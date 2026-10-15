@@ -26,7 +26,7 @@ Strong applied-ML roles increasingly expect public evidence of (a) post-training
 A reviewer can:
 
 1. Land on the GitHub repo and read the headline claim in 10 seconds.
-2. Hit a public Modal URL and get a decision with confidence and decision trace (latency target: see [D-001](DECISIONS.md#d-001-latency-slo-vs-llm-judge-cold-starts)).
+2. Hit a public Modal URL and get a decision with confidence and decision trace (encoder-path p99 <500ms; judge-path and cold-start latency reported separately, see [D-001](DECISIONS.md#d-001-latency-slo-vs-llm-judge-cold-starts)).
 3. See adversarial eval results against 12 attacker strategies.
 4. Find the merged (or in-active-review) OSS PR.
 5. Read a 1,500–2,000 word design doc framed as a customer case study.
@@ -76,7 +76,7 @@ Each phase ends in an explicit gate ([GATES.md](GATES.md)). If a gate fails, the
 - **2.1 Post-training:** train and publish a 1–3B model with verifiable-reward SFT and optional GRPO, with bootstrap CIs and ablations.
 - **2.2 Eval rigor:** ship a 700-pair eval set with datasheet, six perturbation categories, and a 50-pair hand-reviewed gold slice.
 - **2.3 Adversarial eval:** ship a 12-strategy attacker suite with per-strategy degradation measurements.
-- **2.4 Production engineering:** deploy a public three-layer system on Modal with observability logs and decision traces, meeting the latency SLO set in D-001.
+- **2.4 Production engineering:** deploy a public three-layer system on Modal with observability logs and decision traces, meeting the split latency targets in D-001 with no always-warm GPUs.
 - **2.5 OSS contribution:** submit and merge (or reach active review on) a PR to vLLM or HF transformers, with tests and docs.
 
 ### Goal 3 — Maintain velocity and quality

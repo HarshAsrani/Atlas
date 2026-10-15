@@ -3,12 +3,14 @@
 Lightweight ADR log. Status: **Open** / **Decided**.
 
 ## D-001: Latency SLO vs LLM-judge cold starts
-**Status:** Open
-**Context:** The plan targets <500ms p99 for a three-layer system that includes a 1–3B LLM judge on Modal. Cold starts can take many seconds, and keeping a GPU container warm consumes the $500 budget.
-**Options:**
-1. **Encoder-fast-path SLO:** p99 <500ms applies to decisions resolved by the encoder; judge-path latency gets its own looser target, both reported honestly.
-2. **Warm container:** `min_containers=1` for the whole system; budget idle GPU cost explicitly.
-**Decide by:** before Gate 4 (Week 9); estimate costs in Week 1 from the Modal smoke test.
+**Status:** Decided
+**Decision:** No always-warm GPU containers (`min_containers=0` for GPU functions); no extra GPU hours spent on latency. Latency is measured and reported in separate parts instead:
+- **Encoder path:** the p99 <500ms target applies here. Run the encoder on a CPU container or a scale-to-zero container, and measure it warm.
+- **Judge path:** measured on a warm replica for a short benchmark window only (a burst of requests after one warm-up request), reported as its own p50/p99.
+- **Cold start:** reported separately as its own number. It is not folded into p99, and the README and demo UI say so.
+- The headline claim states which path each latency number refers to.
+**Rationale:** Keeps idle GPU cost at zero and protects the $500 cap, and reports are honest because each number is labeled.
+**Revisit if:** the demo feels unusable at cold start; consider a short keep-alive window during interviews only, with the cost logged.
 
 ## D-002: Data sources
 **Status:** Decided
