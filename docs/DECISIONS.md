@@ -26,7 +26,7 @@ Markdown in `/docs`, version-controlled with the code.
 Goal 1 horizon is **16 weeks**, matching Objective 1.3. Objective 1.2 (first interview by Week 14) stays as an intermediate milestone.
 
 ## D-005: GPU budget is $30 of credits, not $500
-**Status:** Open
+**Status:** Deferred (not a blocker). The $30 cap is an experiment to see how long free credits last; raise it whenever needed.
 **Context:** The plan assumes up to $500 GPU spend; the Modal billing cap is $30 (free credits). Qwen2.5-1.5B on an L4 only needs a few dollars for serving tests, but SFT runs (full vs LoRA), optional GRPO, and the adversarial campaign will use far more.
 **Options:** (1) keep $30 and shrink scope: LoRA-only SFT, drop GRPO and the full-vs-LoRA ablation; (2) top up the cap later when training starts (Wk 4); (3) use free/cheaper compute for training (e.g. Colab/Kaggle) and Modal only for serving.
-**Decide by:** before Gate 2 (end of Wk 3), once Wk 2-3 spend is known.
+**Revisit:** when spend nears the cap, or before training starts (Wk 4).
