@@ -52,7 +52,7 @@ Five phases:
 
 | Phase | Weeks | Focus |
 |---|---|---|
-| 0 | 1 | Setup, outside-activities clearance, Modal deployment, OSS target selection |
+| 0 | 1 | Setup, Modal deployment, OSS target selection |
 | 1 | 2–3 | Eval set (700 pairs, 6 perturbation categories), 12-strategy adversarial suite, three baselines |
 | 2 | 4–7 | SFT training and optional GRPO with verifiable rewards |
 | 3 | 8–9 | Three-layer system integration, adversarial evaluation campaign, observability |
@@ -126,7 +126,7 @@ Seed names come from **public sanctions lists** (e.g., OFAC SDN, UN Consolidated
 
 | Week | Phase | Key Deliverable | Gate |
 |---|---|---|---|
-| 1 | 0 | Setup, clearance, Modal live, OSS target selected | Gate 1 |
+| 1 | 0 | Setup, Modal live, OSS target selected | Gate 1 |
 | 2 | 1 | Eval set (500 pairs) + perturbation taxonomy | — |
 | 3 | 1 | Eval set (700 pairs) + 12 adversarial strategies + 3 baselines | Gate 2 |
 | 4 | 2 | SFT data curated (5,000 examples) | — |
@@ -139,11 +139,9 @@ Seed names come from **public sanctions lists** (e.g., OFAC SDN, UN Consolidated
 | 11 | 4 | OSS PR merged or in active review | Gate 5 |
 | 12 | 5 | Design doc + video + applications submitted | Gate 6 |
 
-### Week 1 — Phase 0: Setup (~21 hours)
+### Week 1 — Phase 0: Setup (~18 hours)
 | Day | Task | Hours |
 |---|---|---|
-| 1 | Read the employer's outside-activities policy end-to-end | 2 |
-| 1 | Email compliance with project description; save reply | 1 |
 | 2 | Set up Modal account with $500 billing cap | 1 |
 | 2 | Deploy a 1B model with vLLM on Modal | 3 |
 | 3 | Verify Modal endpoint with a query (<2s response) | 1 |
@@ -154,6 +152,6 @@ Seed names come from **public sanctions lists** (e.g., OFAC SDN, UN Consolidated
 | 6 | Write repo CI skeleton (lint, test, format) | 2 |
 | 7 | Gate 1 verification: end-to-end smoke test | 1 |
 
-**Milestone — Gate 1:** outside-activities clearance in writing; Modal endpoint serving a 1B model; repo skeleton live; OSS target selected.
+**Milestone — Gate 1:** Modal endpoint serving a 1B model; repo skeleton live; OSS target selected.
 
 *Weeks 2–12 will be broken down in the same format as each week approaches.*
