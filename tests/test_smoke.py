@@ -47,3 +47,10 @@ def test_query_non_200(monkeypatch):
         lambda url, json, timeout: httpx.Response(503, request=httpx.Request("POST", url)),
     )
     assert query("http://x", "m", "p")[::2] == (503, "")
+
+
+def test_check_url_flags_dashboard():
+    from atlas.smoke import check_url
+
+    assert check_url("https://modal.com/apps/me/main/deployed/atlas-vllm")
+    assert check_url("https://me--atlas-vllm-serve.modal.run") is None

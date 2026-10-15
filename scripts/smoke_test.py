@@ -7,7 +7,7 @@ docs/DECISIONS.md D-001), then one timed request that must return in <2s.
 import argparse
 import sys
 
-from atlas.smoke import MAX_RESPONSE_SECONDS, evaluate, query
+from atlas.smoke import MAX_RESPONSE_SECONDS, check_url, evaluate, query
 
 DEFAULT_MODEL = "Qwen/Qwen2.5-1.5B-Instruct"
 PROMPT = (
@@ -21,6 +21,11 @@ def main() -> int:
     ap.add_argument("--model", default=DEFAULT_MODEL)
     ap.add_argument("--limit", type=float, default=MAX_RESPONSE_SECONDS)
     args = ap.parse_args()
+
+    hint = check_url(args.url)
+    if hint:
+        print(f"FAIL: {hint}")
+        return 2
 
     _, cold_s, _ = query(args.url, args.model, PROMPT)
     print(f"cold/warm-up request: {cold_s:.2f}s (reported separately, not gated)")
