@@ -53,6 +53,7 @@ def query(
             "temperature": 0,
         },
         timeout=timeout_s,
+        follow_redirects=True,  # Modal returns 303 for requests over 150s (cold start)
     )
     elapsed = time.perf_counter() - start
     text = ""

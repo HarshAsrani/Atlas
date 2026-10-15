@@ -23,7 +23,7 @@ def test_query_parses_completion(monkeypatch):
 
     from atlas.smoke import query
 
-    def fake_post(url, json, timeout):
+    def fake_post(url, json, timeout, **kw):
         assert url == "http://x/v1/chat/completions"
         return httpx.Response(
             200,
@@ -44,7 +44,7 @@ def test_query_non_200(monkeypatch):
     monkeypatch.setattr(
         httpx,
         "post",
-        lambda url, json, timeout: httpx.Response(503, request=httpx.Request("POST", url)),
+        lambda url, json, timeout, **kw: httpx.Response(503, request=httpx.Request("POST", url)),
     )
     assert query("http://x", "m", "p")[::2] == (503, "")
 
