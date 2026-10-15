@@ -4,7 +4,7 @@ Legend: ✅ done in repo · 🤖 Claude can build · 👤 **YOU** (needs your ac
 
 | # | Task (plan hours) | Owner | Status |
 |---|---|---|---|
-| 1 | Create Modal account, set billing cap (1h) | 👤 **YOU** | ☐ confirm cap is set |
+| 1 | Create Modal account, set billing cap (1h) | 👤 **YOU** | ✅ $30 cap |
 | 2 | vLLM-on-Modal app (3h) | 🤖 | ✅ `src/atlas/serving/modal_app.py`; ✅ deployed |
 | 3 | Verify endpoint <2s (1h) | 🤖 | ✅ `scripts/smoke_test.py`; ✅ PASS (see evidence) |
 | 4 | Fork vLLM / HF transformers, read contributing guide (4h) | 👤 **YOU** | ⏳ **TO-DO: OSS research** |
@@ -16,7 +16,7 @@ Legend: ✅ done in repo · 🤖 Claude can build · 👤 **YOU** (needs your ac
 
 ## Gate 1 evidence (fill in)
 
-- [ ] Modal billing cap set to $___ (≤ $500)
+- [x] Modal billing cap set to $30 (free credits). See D-005: plan assumed $500
 - [x] Smoke test output: cold/warm-up 189.48s, timed 0.31s -> 'Yes.', PASS (2026-10-15)
 - [x] CI green on commit 148a8dd (run 9)
 - [ ] OSS target chosen: ____  *(open: only remaining Gate 1 item, plus billing cap confirmation)*
