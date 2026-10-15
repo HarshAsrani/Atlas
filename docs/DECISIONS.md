@@ -9,6 +9,7 @@ Lightweight ADR log. Status: **Open** / **Decided**.
 - **Judge path:** measured on a warm replica for a short benchmark window only (a burst of requests after one warm-up request), reported as its own p50/p99.
 - **Cold start:** reported separately as its own number. It is not folded into p99, and the README and demo UI say so.
 - The headline claim states which path each latency number refers to.
+**First measurement (Week 1, L4, Qwen2.5-1.5B):** cold start ~189s (image start + model load); warm request 0.31s.
 **Rationale:** Keeps idle GPU cost at zero and protects the $500 cap, and reports are honest because each number is labeled.
 **Revisit if:** the demo feels unusable at cold start; consider a short keep-alive window during interviews only, with the cost logged.
 
