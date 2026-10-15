@@ -1,16 +1,18 @@
+PYTHON ?= python3
+
 .PHONY: install lint format test check deploy smoke
 install:
-	pip install -e ".[dev,serve]"
+	$(PYTHON) -m pip install -e ".[dev,serve]"
 lint:
-	ruff check .
+	$(PYTHON) -m ruff check .
 format:
-	ruff format .
+	$(PYTHON) -m ruff format .
 test:
-	python -m pytest
+	$(PYTHON) -m pytest
 check: lint
-	ruff format --check .
-	python -m pytest
+	$(PYTHON) -m ruff format --check .
+	$(PYTHON) -m pytest
 deploy:
-	modal deploy src/atlas/serving/modal_app.py
+	$(PYTHON) -m modal deploy src/atlas/serving/modal_app.py
 smoke:
-	python scripts/smoke_test.py --url "$(ATLAS_URL)"
+	$(PYTHON) scripts/smoke_test.py --url "$(ATLAS_URL)"

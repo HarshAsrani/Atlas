@@ -19,9 +19,10 @@ An open detection system that mirrors fraud/risk architecture in public. Three l
 ## Quickstart
 
 ```bash
-make install        # dev + serve extras
+python3 -m venv .venv && source .venv/bin/activate   # recommended
+make install        # dev + serve extras (uses python3 -m pip)
 make check          # ruff lint, format check, tests
-modal setup         # one-time, authenticates your Modal account
+python3 -m modal setup   # one-time, authenticates your Modal account
 make deploy         # deploys the vLLM server (scales to zero; no warm GPUs)
 ATLAS_URL=https://<your-workspace>--atlas-vllm-serve.modal.run make smoke
 ```
