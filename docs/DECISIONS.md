@@ -21,5 +21,5 @@ Public sanctions lists as seeds + programmatic perturbations + 50-pair hand-revi
 Markdown in `/docs`, version-controlled with the code.
 
 ## D-004: Timeline wording in Goal 1
-**Status:** Open
-Goal 1 states "within 14 weeks" while Objective 1.3 targets Week 16. Confirm whether the goal should read 16 weeks.
+**Status:** Decided
+Goal 1 horizon is **16 weeks**, matching Objective 1.3. Objective 1.2 (first interview by Week 14) stays as an intermediate milestone.

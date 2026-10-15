@@ -67,7 +67,7 @@ Each phase ends in an explicit gate ([GATES.md](GATES.md)). If a gate fails, the
 
 ## 3. Objectives and Goals (SMART)
 
-### Goal 1 — Land interviews at all five target companies
+### Goal 1 — Land interviews at the target companies within 16 weeks
 - **1.1** Submit applications to all five (Mistral, Cohere, Modal, Perplexity, Stripe Radar) by end of Week 12.
 - **1.2** At least one first-round interview by end of Week 14.
 - **1.3** First-round interviews from at least two companies by end of Week 16.
