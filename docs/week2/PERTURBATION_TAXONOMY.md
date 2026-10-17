@@ -80,7 +80,7 @@ Every function has the same shape, `perturb(seed, rng) -> (query, detail) | None
 |---|---|---|
 | exact | primary name, case set at random to same / UPPER / lower | 17,426 / 17,426 |
 | transliteration | a random listed alias written in a non-Latin script; primary name must be Latin | 4,846 |
-| spelling_variant | a listed Latin alias with the same token count and similarity >= 0.9 to the name, else one rewrite: Persons use a regex rule from `ANY_TOKEN_RULES` / `GIVEN_NAME_RULES`; Organizations swap a legal form via `LEGAL_FORM_GROUPS` | 13,813 |
+| spelling_variant | a listed Latin alias with the same token count and similarity >= 0.9 to the name, else one rewrite: Persons use a regex rule from `ANY_TOKEN_RULES` / `GIVEN_NAME_RULES`; Organizations swap a legal form via `LEGAL_FORM_GROUPS` | 11,934 |
 
 17,426 = Person + Organization rows in `data/raw/opensanctions_targets.simple.csv` (vessels, wallets, aircraft removed).
 
@@ -105,6 +105,10 @@ Limited/Ltd, Company/Co, Corporation/Corp, Incorporated/Inc, Limited Liability C
 - Rule: a swap changes the writing, never the legal type, so LLC and Ltd are never swapped (different entity types).
 - Swapping within a group = **spelling_variant**. Dropping the form = **partial** (Day 10, reuses `legal_form_spans`).
 - Matching ignores case, dots, trailing commas; the longest phrase wins (`Limited Liability Company`, not its inner `Company`); ALL-CAPS names stay ALL-CAPS.
+- - **Absence also matches** (decision, Day 9): `Andreessen Horowitz` = `Andreessen & Horowitz` = `Andreessen and Horowitz Ltd`. So the table also lists forms with only one writing (GmbH, AG, KG, SAS, SARL, SRL, SpA, BV, NV, Ltda, FZE, FZCO, DMCC, SAL, EOOD, OOD, AO, CV, Pte Ltd, Sdn Bhd, de CV). They cannot be swapped, but `partial` (Day 10) will drop them, and the `&`/`and` connector, with label 1.
 - Chosen from the data: most frequent final words in org names, and alias pairs differing only in that word.
 
 Open items are tracked in [TODO.md](TODO.md).
+
+### Rule removed
+The given-name rule "add a final a" (Ram -> Rama) was removed because it produced non-names (Dmitry -> Dmitrya). Rama -> Ram (drop) and Valeria/Valerie stay. Ram -> Rama pairs should come from listed aliases.
