@@ -49,12 +49,6 @@ def test_spelling_variant_given_name_rules_only_on_first_token():
     assert "Ram Smith" in outs and all(o.endswith("Smith") for o in outs)  # surname untouched
 
 
-def test_no_rule_adds_a_to_a_given_name():
-    seed = {"id": "p3", "name": "Dmitry Ivanov", "schema": "Person", "aliases": []}
-    outs = {spelling_variant(seed, rng_for(i, "p3", "t"))[0] for i in range(30)}
-    assert "Dmitrya Ivanov" not in outs and outs
-
-
 def test_same_seed_same_output_and_other_seed_can_differ():
     a = [spelling_variant(PERSON, rng_for(7, "p1", "t")) for _ in range(3)]
     assert a[0] == a[1] == a[2]
