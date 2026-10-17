@@ -39,8 +39,76 @@ def transliteration(seed: dict, rng) -> tuple[str, str] | None:
     return (rng.choice(options), "listed non-Latin alias") if options else None
 
 
+# --- legal forms (organizations) --------------------------------------------------------------
+# Hard-coded groups of interchangeable ways to write a legal form / filler word. Chosen from
+# what is common in the list (counts of org names ending in these: Limited 1054, Ltd 870,
+# Company 820, CV 445, LLC 406, SA 225, Inc 133, OOO 132, Co 120, Corporation 86) and from
+# alias pairs that differ only in this word (limited/ltd 55, company/co 36, ooo/llc 14...).
+# Rules for a group: members are written the way they appear in names; matching ignores case,
+# dots and trailing commas (so "L.L.C." and "LLC" are the same key); a swap may only change
+# the writing, never the legal type (LLC and Ltd are NOT in one group: different entity types).
+# shortcut: hand-picked list, add a group when the coverage report shows a common one missing.
+LEGAL_FORM_GROUPS = [
+    ["Limited", "Ltd", "Ltd."],
+    ["Company", "Co", "Co."],
+    ["Corporation", "Corp", "Corp."],
+    ["Incorporated", "Inc", "Inc."],
+    ["Limited Liability Company", "LLC", "L.L.C.", "OOO"],  # OOO = Russian LLC, seen in data
+    ["Joint Stock Company", "JSC"],
+    ["Public Joint Stock Company", "PJSC"],
+    ["Public Limited Company", "PLC"],
+    ["Private Limited", "Pvt Ltd", "Pvt. Ltd."],
+    ["Anonim Sirketi", "A.S.", "AS"],  # Turkish joint-stock company
+    ["S.A. de C.V.", "SA de CV"],  # Mexican, very common (443 names)
+    ["S.A.", "SA"],
+    ["&", "and"],  # "Smith & Co" <-> "Smith and Co"
+]
+
+
+def _key(phrase: str) -> tuple[str, ...]:
+    """Normalise a phrase for matching: lowercase, no dots, no trailing commas, per token."""
+    return tuple(t.lower().replace(".", "").rstrip(",") for t in phrase.split())
+
+
+# (normalised phrase) -> group; longest phrases are tried first so that "Limited Liability
+# Company" is matched whole instead of its inner word "Company".
+_FORM_TO_GROUP = {_key(m): g for g in LEGAL_FORM_GROUPS for m in g}
+_MAX_LEN = max(len(k) for k in _FORM_TO_GROUP)
+
+
+def legal_form_spans(tokens: list[str]) -> list[tuple[int, int, list[str]]]:
+    """All non-overlapping (start, end, group) places in `tokens` holding a legal form."""
+    spans, i = [], 0
+    while i < len(tokens):
+        for n in range(min(_MAX_LEN, len(tokens) - i), 0, -1):
+            group = _FORM_TO_GROUP.get(_key(" ".join(tokens[i : i + n])))
+            if group:
+                spans.append((i, i + n, group))
+                i += n - 1
+                break
+        i += 1
+    return spans
+
+
+def swap_legal_form(seed: dict, rng) -> tuple[str, str] | None:
+    """Rewrite one legal form in an organization name as an equivalent (Limited -> Ltd)."""
+    tokens = seed["name"].split()
+    spans = legal_form_spans(tokens)
+    if not spans:
+        return None
+    start, end, group = rng.choice(spans)
+    old = " ".join(tokens[start:end])
+    comma = "," if old.endswith(",") else ""  # keep "Co., Ltd" style commas
+    old = old.rstrip(",")
+    new = rng.choice([m for m in group if m.lower() != old.lower()])
+    if old.isupper():  # LIMITED -> LTD, not Ltd
+        new = new.upper()
+    return " ".join(tokens[:start] + [new + comma] + tokens[end:]), f"legal form {old!r}->{new!r}"
+
+
 # --- spelling_variant -------------------------------------------------------------------------
-# Rewrite rules for plausible alternate Latin spellings of a PERSON's name. Each rule is
+# Rewrite rules for plausible alternate Latin spellings of a PERSON's name (organizations use
+# the legal-form table above). Each rule is
 # (regex, replacement) and is applied once, to one token, one rule at a time. Case-insensitive;
 # an ALL-CAPS token gets an ALL-CAPS replacement.
 #   ANY_TOKEN_RULES: safe on given names and surnames.
@@ -48,8 +116,8 @@ def transliteration(seed: dict, rng) -> tuple[str, str] | None:
 #   for given names (Ram/Rama, Valerie/Valeria) but would turn surnames into non-names
 #   (Smith -> Smitha). shortcut: first token = given name is wrong for e.g. Chinese/Korean
 #   order; fine for the Slavic/Latin/Arabic/Indian names that dominate the list.
-# Not applied to organizations: they contain ordinary words ("Group", "Trading") where such
-# rewrites would produce non-words.
+# These rules are not applied to organizations: they contain ordinary words ("Group",
+# "Trading") where such rewrites would produce non-words.
 ANY_TOKEN_RULES = [
     ("ey", "ei"),
     ("ei", "ey"),  # Sergey <-> Sergei
@@ -98,7 +166,7 @@ def spelling_variant(seed: dict, rng) -> tuple[str, str] | None:
     if listed:
         return rng.choice(listed), "listed alias"
     if seed["schema"] != "Person":
-        return None
+        return swap_legal_form(seed, rng)
     # Every (token position, rule) that changes something; pick one uniformly.
     options = [
         (i, pat, rep)

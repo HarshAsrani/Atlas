@@ -1,4 +1,10 @@
-from atlas.perturb import exact, is_latin, spelling_variant, transliteration
+from atlas.perturb import (
+    exact,
+    is_latin,
+    spelling_variant,
+    swap_legal_form,
+    transliteration,
+)
 from atlas.seeds import load_seeds, rng_for
 
 PERSON = {"id": "p1", "name": "Sergey Ivanov", "schema": "Person", "aliases": []}
@@ -58,3 +64,31 @@ def test_load_seeds_filters_and_sorts(tmp_path):
     seeds = load_seeds(str(f))
     assert [s["id"] for s in seeds] == ["a", "b"]
     assert seeds[0]["aliases"] == ["Acme Inc", "Acme Ltd"]
+
+
+def swap(name, i=0):
+    out = swap_legal_form({"name": name}, rng_for(i, "x", "legal"))
+    return out[0] if out else None
+
+
+def test_legal_form_swaps_stay_equivalent():
+    assert {swap("Acme Limited", i) for i in range(20)} == {"Acme Ltd", "Acme Ltd."}
+    assert {swap("Acme Co", i) for i in range(20)} == {"Acme Company", "Acme Co."}
+    assert "Acme LLC" in {swap("Acme Limited Liability Company", i) for i in range(20)}
+
+
+def test_legal_form_never_mixes_entity_types():
+    # LLC and Ltd are different legal types: never swapped into each other
+    assert all("Ltd" not in (swap("Acme LLC", i) or "") for i in range(30))
+
+
+def test_legal_form_keeps_case_commas_and_returns_none_without_form():
+    assert {swap("ACME LIMITED", i) for i in range(20)} == {"ACME LTD", "ACME LTD."}
+    assert swap("Acme Co., Ltd", 1) is not None and "," in swap("Acme Co., Ltd", 1)
+    assert swap("Gazprom Group") is None
+    assert swap("Acme Limited Liability Company", 0) != "Acme Ltd Liability Company"  # whole phrase
+
+
+def test_spelling_variant_uses_legal_forms_for_orgs():
+    org = {"id": "o2", "name": "Acme Ltd", "schema": "Organization", "aliases": []}
+    assert spelling_variant(org, r(org))[0] in {"Acme Limited", "Acme Ltd."}

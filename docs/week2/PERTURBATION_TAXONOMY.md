@@ -80,13 +80,13 @@ Every function has the same shape, `perturb(seed, rng) -> (query, detail) | None
 |---|---|---|
 | exact | primary name, case set at random to same / UPPER / lower | 17,426 / 17,426 |
 | transliteration | a random listed alias written in a non-Latin script; primary name must be Latin | 4,846 |
-| spelling_variant | a listed Latin alias with the same token count and similarity >= 0.9 to the name, else (Persons only) one regex rewrite from `ANY_TOKEN_RULES` / `GIVEN_NAME_RULES` | 7,529 |
+| spelling_variant | a listed Latin alias with the same token count and similarity >= 0.9 to the name, else one rewrite: Persons use a regex rule from `ANY_TOKEN_RULES` / `GIVEN_NAME_RULES`; Organizations swap a legal form via `LEGAL_FORM_GROUPS` | 13,813 |
 
 17,426 = Person + Organization rows in `data/raw/opensanctions_targets.simple.csv` (vessels, wallets, aircraft removed).
 
 Known limits (also written as comments in the code):
 - transliteration uses only aliases the list already has, and only the non-Latin -> Latin direction. 4,846 entries is far more than the ~25-30 pairs needed, so no generator was built.
-- spelling_variant rules are hand-written; given-name endings (Ram/Rama) apply to the first token only so surnames are not mangled (Smith -> Smitha). Organization aliases that only swap a legal suffix (LTD/LIMITED) pass the similarity filter; look for them in the gold-slice review.
+- spelling_variant rules are hand-written; given-name endings (Ram/Rama) apply to the first token only so surnames are not mangled (Smith -> Smitha). Organization aliases that swap a legal form for a *different* one (`GROUP` -> `PLC`) still pass the alias similarity filter; look for them in the gold-slice review.
 
 ### Reproducing
 ```
@@ -98,3 +98,13 @@ Randomness: no global RNG. `seeds.rng_for(seed, entry_id, category)` returns a g
 
 ### Deferred decision: similarity measure
 The spelling_variant alias filter uses `difflib.SequenceMatcher` ratio >= 0.9 (gestalt matching, not Levenshtein). Decision (Day 9): keep it until the 50-pair gold slice is hand-reviewed (Day 15). Then check how many gold spelling_variant pairs are wrong, and only if the filter is the cause, try a Levenshtein ratio (e.g. `rapidfuzz`) or a different cutoff.
+
+### Legal forms (organizations)
+`LEGAL_FORM_GROUPS` in `perturb.py` is a hand-written table of interchangeable writings:
+Limited/Ltd, Company/Co, Corporation/Corp, Incorporated/Inc, Limited Liability Company/LLC/L.L.C./OOO, Joint Stock Company/JSC, Public Joint Stock Company/PJSC, Public Limited Company/PLC, Private Limited/Pvt Ltd, Anonim Sirketi/A.S., S.A. de C.V./SA de CV, S.A./SA, &/and.
+- Rule: a swap changes the writing, never the legal type, so LLC and Ltd are never swapped (different entity types).
+- Swapping within a group = **spelling_variant**. Dropping the form = **partial** (Day 10, reuses `legal_form_spans`).
+- Matching ignores case, dots, trailing commas; the longest phrase wins (`Limited Liability Company`, not its inner `Company`); ALL-CAPS names stay ALL-CAPS.
+- Chosen from the data: most frequent final words in org names, and alias pairs differing only in that word.
+
+Open items are tracked in [TODO.md](TODO.md).
