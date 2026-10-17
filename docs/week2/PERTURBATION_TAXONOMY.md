@@ -95,3 +95,6 @@ python scripts/perturb_coverage.py --seed 0     # counts + examples; identical o
 python -m pytest
 ```
 Randomness: no global RNG. `seeds.rng_for(seed, entry_id, category)` returns a generator seeded from that string (SHA-512 based, stable across machines and Python versions), so results depend only on the global seed, the entry and the category, never on row order or on which other entries/categories exist. The global seed is a command-line argument and will be stored in each generated pair file.
+
+### Deferred decision: similarity measure
+The spelling_variant alias filter uses `difflib.SequenceMatcher` ratio >= 0.9 (gestalt matching, not Levenshtein). Decision (Day 9): keep it until the 50-pair gold slice is hand-reviewed (Day 15). Then check how many gold spelling_variant pairs are wrong, and only if the filter is the cause, try a Levenshtein ratio (e.g. `rapidfuzz`) or a different cutoff.
