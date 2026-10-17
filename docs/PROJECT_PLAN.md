@@ -53,7 +53,7 @@ Five phases:
 | Phase | Weeks | Focus |
 |---|---|---|
 | 0 | 1 | Setup, Modal deployment, OSS target selection |
-| 1 | 2–3 | Eval set (700 pairs, 6 perturbation categories), 12-strategy adversarial suite, three baselines |
+| 1 | 2–3 | Eval set (700 pairs, 7 perturbation categories), 12-strategy adversarial suite, three baselines |
 | 2 | 4–7 | SFT training and optional GRPO with verifiable rewards |
 | 3 | 8–9 | Three-layer system integration, adversarial evaluation campaign, observability |
 | 4 | 10–11 | Public Modal deployment, merged OSS PR |
@@ -74,7 +74,7 @@ Each phase ends in an explicit gate ([GATES.md](GATES.md)). If a gate fails, the
 
 ### Goal 2 — Build a public artifact demonstrating four skill clusters
 - **2.1 Post-training:** train and publish a 1–3B model with verifiable-reward SFT and optional GRPO, with bootstrap CIs and ablations.
-- **2.2 Eval rigor:** ship a 700-pair eval set with datasheet, six perturbation categories, and a 50-pair hand-reviewed gold slice.
+- **2.2 Eval rigor:** ship a 700-pair eval set with datasheet, seven perturbation categories, and a 50-pair hand-reviewed gold slice.
 - **2.3 Adversarial eval:** ship a 12-strategy attacker suite with per-strategy degradation measurements.
 - **2.4 Production engineering:** deploy a public three-layer system on Modal with observability logs and decision traces, meeting the split latency targets in D-001 with no always-warm GPUs.
 - **2.5 OSS contribution:** submit and merge (or reach active review on) a PR to vLLM or HF transformers, with tests and docs.
@@ -118,7 +118,7 @@ Each phase ends in an explicit gate ([GATES.md](GATES.md)). If a gate fails, the
 - **No proprietary data, models, or naming patterns.** Public and synthetic data only.
 
 ### Data provenance
-Seed names come from **public sanctions lists** (e.g., OFAC SDN, UN Consolidated, EU Consolidated). The six perturbation categories and 12 attacker strategies are generated **programmatically** from those seeds, plus a 50-pair hand-reviewed gold slice. The datasheet must record source lists, retrieval dates, licenses/terms of use, and generation scripts.
+Seed names come from **public sanctions lists** (e.g., OFAC SDN, UN Consolidated, EU Consolidated). The seven perturbation categories and 12 attacker strategies are generated **programmatically** from those seeds, plus a 50-pair hand-reviewed gold slice. The datasheet must record source lists, retrieval dates, licenses/terms of use, and generation scripts.
 
 ---
 

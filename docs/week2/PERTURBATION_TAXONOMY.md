@@ -18,7 +18,7 @@ Query equals the primary name, ignoring case and whitespace only.
 - `Arsang Safe Trading Co.` vs `ARSANG SAFE TRADING CO.`
 
 ## 2. transliteration (label 1)
-Query is the same name in a **different script** (Cyrillic, Arabic, Chinese, etc.) from the entry's own listed non-Latin aliases, matched against the Latin primary name, or the reverse. Latin-to-Latin respellings are NOT transliteration; a listed one is an alias (category 3).
+Query is the same name in a **different script** (Cyrillic, Arabic, Chinese, etc.) from the entry's own listed non-Latin aliases, as the query against the Latin primary name. Latin-to-Latin respellings are NOT transliteration; they are spelling_variant (category 7).
 - `Сергей Иванович Неверов` vs `Sergey Ivanovich NEVEROV`
 - `علی اکبر رشیدی بارجینی` vs `Aliakbar Rashidi-Barjini`
 - `上海驰顺精细化工有限公司` vs `Shanghai Cishun Fine Chemical CO, LTD.`
@@ -68,3 +68,30 @@ If a typo, partial or common_name_fp query matches more than one listed entity, 
 2. Native-script queries = transliteration.
 3. Legal-suffix drop = partial.
 4. Collisions are kept, flagged, and held out (see above).
+
+## Implementation status (Day 9)
+
+Code: `src/atlas/seeds.py` (load seeds, per-entry RNG), `src/atlas/perturb.py` (the functions).
+Done: exact, transliteration, spelling_variant. Day 10: alias, common_name_fp, typo, partial.
+
+Every function has the same shape, `perturb(seed, rng) -> (query, detail) | None`; `None` = this entry cannot produce the category.
+
+| Category | How the query is made | Entries that qualify (seed 0) |
+|---|---|---|
+| exact | primary name, case set at random to same / UPPER / lower | 17,426 / 17,426 |
+| transliteration | a random listed alias written in a non-Latin script; primary name must be Latin | 4,846 |
+| spelling_variant | a listed Latin alias with the same token count and similarity >= 0.9 to the name, else (Persons only) one regex rewrite from `ANY_TOKEN_RULES` / `GIVEN_NAME_RULES` | 7,529 |
+
+17,426 = Person + Organization rows in `data/raw/opensanctions_targets.simple.csv` (vessels, wallets, aircraft removed).
+
+Known limits (also written as comments in the code):
+- transliteration uses only aliases the list already has, and only the non-Latin -> Latin direction. 4,846 entries is far more than the ~25-30 pairs needed, so no generator was built.
+- spelling_variant rules are hand-written; given-name endings (Ram/Rama) apply to the first token only so surnames are not mangled (Smith -> Smitha). Organization aliases that only swap a legal suffix (LTD/LIMITED) pass the similarity filter; look for them in the gold-slice review.
+
+### Reproducing
+```
+pip install -e ".[dev]"
+python scripts/perturb_coverage.py --seed 0     # counts + examples; identical output on every run
+python -m pytest
+```
+Randomness: no global RNG. `seeds.rng_for(seed, entry_id, category)` returns a generator seeded from that string (SHA-512 based, stable across machines and Python versions), so results depend only on the global seed, the entry and the category, never on row order or on which other entries/categories exist. The global seed is a command-line argument and will be stored in each generated pair file.
