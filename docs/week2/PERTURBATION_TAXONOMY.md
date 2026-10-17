@@ -52,8 +52,11 @@ Query keeps enough of the name to still identify the entity: drop a middle or pa
 - Target mix for 200 pairs: roughly 30 each for categories 1 to 3 and 5 to 6 (about 150 positives) and 50 for common_name_fp. Real label balance to be settled by you.
 - The 50-pair gold slice is stratified across these categories and hand-labeled by you.
 
-## Boundaries that need your call
-1. (Resolved: dropped middle name = partial.)
-2. (Resolved: transliteration = script change only.)
-3. Is a legal-suffix drop (LLC) partial? Draft: yes.
-4. Should partial or typo ever be label 0 when the result collides with another listed name? Draft: such pairs are dropped.
+## Collisions (decided)
+If a typo, partial or common_name_fp query matches more than one listed entity, the pair is kept and flagged `collision=true` with the ids of all colliding entries. Collision pairs are held out of the headline 700-pair metrics and form a separate "ambiguous identity" test set, reserved for the later enrichment experiment (adding DOB, country, identifiers to disambiguate).
+
+## Resolved boundaries
+1. Dropped middle name = partial.
+2. Native-script queries = transliteration.
+3. Legal-suffix drop = partial.
+4. Collisions are kept, flagged, and held out (see above).
