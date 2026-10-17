@@ -17,15 +17,16 @@ Query equals the primary name, ignoring case and whitespace only.
 - `Arsang Safe Trading Co.` vs `ARSANG SAFE TRADING CO.`
 
 ## 2. transliteration (label 1)
-Query is a different romanization of the same name, taken from the entry's own aliases where one exists, else from a rule table (ey/ei, y/i, kh/h, ya/ia). Native-script aliases (Cyrillic, Arabic, Chinese) are also used as the query against the Latin primary name.
-- `Sergey Ivanovich NEVEROV` vs `Sergei Ivanovich NEVEROV`
+Query is the same name in a **different script** (Cyrillic, Arabic, Chinese, etc.) from the entry's own listed non-Latin aliases, matched against the Latin primary name, or the reverse. Latin-to-Latin respellings are NOT transliteration; a listed one is an alias (category 3).
 - `Сергей Иванович Неверов` vs `Sergey Ivanovich NEVEROV`
-- `Aliakbar Rashidi-Barjini` vs `Ali Akbar Rashidi-Barjini`
+- `علی اکبر رشیدی بارجینی` vs `Aliakbar Rashidi-Barjini`
+- `上海驰顺精细化工有限公司` vs `Shanghai Cishun Fine Chemical CO, LTD.`
 
 ## 3. alias (label 1)
-Query is a listed alias that is NOT a pure respelling of the primary name (those go in transliteration). Nicknames, former names, trading names, short forms.
+Query is a listed Latin-script alias: nicknames, former names, trading names, short forms, and Latin respellings.
 - `Miguelon` vs `Miguel Angel De Anda Ledezma`
 - `LLC Inkor` vs `LIMITED LIABILITY COMPANY INKOR`
+- `Sergei Ivanovich NEVEROV` vs `Sergey Ivanovich NEVEROV`
 
 ## 4. common_name_fp (label 0)
 A different person or organization that shares common tokens with a listed entry (very frequent given name plus surname, or generic company words). Built by combining a listed entry's most common tokens with other tokens drawn from the list, then **checked against the whole list so the query is not itself a listed name or alias**.
@@ -52,7 +53,7 @@ Query keeps enough of the name to still identify the entity: drop a middle or pa
 - The 50-pair gold slice is stratified across these categories and hand-labeled by you.
 
 ## Boundaries that need your call
-1. Is `Andrey Puchkov` (middle name dropped) partial, or alias? Draft: partial, because it is derived by rule and not listed.
-2. Do native-script queries count as transliteration? Draft: yes.
+1. (Resolved: dropped middle name = partial.)
+2. (Resolved: transliteration = script change only.)
 3. Is a legal-suffix drop (LLC) partial? Draft: yes.
 4. Should partial or typo ever be label 0 when the result collides with another listed name? Draft: such pairs are dropped.
