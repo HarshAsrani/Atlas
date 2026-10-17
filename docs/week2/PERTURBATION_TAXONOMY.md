@@ -1,4 +1,4 @@
-# Perturbation Taxonomy v1 (DRAFT, awaiting approval)
+# Perturbation Taxonomy v1 (7 categories) (DRAFT, awaiting approval)
 
 Each eval pair is `(query_name, list_name, label)`. `list_name` is a sanctions-list entry (seed from `data/raw/opensanctions_targets.simple.csv`, Person and Organization only). `label` = 1 if the query refers to the same entity, 0 otherwise. Examples use real list names.
 
@@ -10,6 +10,7 @@ Each eval pair is `(query_name, list_name, label)`. `list_name` is a sanctions-l
 | 4 | common_name_fp | Different entity sharing common name tokens | 0 |
 | 5 | typo | Small character-level errors | 1 |
 | 6 | partial | Name with parts dropped or reordered | 1 |
+| 7 | spelling_variant | Same name, plausible alternate Latin spelling | 1 |
 
 ## 1. exact (label 1)
 Query equals the primary name, ignoring case and whitespace only.
@@ -23,10 +24,9 @@ Query is the same name in a **different script** (Cyrillic, Arabic, Chinese, etc
 - `上海驰顺精细化工有限公司` vs `Shanghai Cishun Fine Chemical CO, LTD.`
 
 ## 3. alias (label 1)
-Query is a listed Latin-script alias: nicknames, former names, trading names, short forms, and Latin respellings.
+Query is a listed Latin-script alias that is a genuinely different name: nicknames, former names, trading names, short forms. Respellings of the same name go in spelling_variant.
 - `Miguelon` vs `Miguel Angel De Anda Ledezma`
 - `LLC Inkor` vs `LIMITED LIABILITY COMPANY INKOR`
-- `Sergei Ivanovich NEVEROV` vs `Sergey Ivanovich NEVEROV`
 
 ## 4. common_name_fp (label 0)
 A different person or organization that shares common tokens with a listed entry (very frequent given name plus surname, or generic company words). Built by combining a listed entry's most common tokens with other tokens drawn from the list, then **checked against the whole list so the query is not itself a listed name or alias**.
@@ -49,8 +49,16 @@ Query keeps enough of the name to still identify the entity: drop a middle or pa
 ## Rules shared by all categories
 - Label 0 pairs are only created by common_name_fp. Add random-negative pairs (unrelated names) as a separate `control` split so they do not count as a seventh category.
 - Every pair records `category`, `seed_id`, `schema` (Person or Organization) and the perturbation applied.
-- Target mix for 200 pairs: roughly 30 each for categories 1 to 3 and 5 to 6 (about 150 positives) and 50 for common_name_fp. Real label balance to be settled by you.
+- Target mix for 200 pairs: roughly 25 each for the six match categories (150 positives) and 50 for common_name_fp. Real label balance to be settled by you.
 - The 50-pair gold slice is stratified across these categories and hand-labeled by you.
+
+## 7. spelling_variant (label 1)
+Query is a different but legitimate Latin-script spelling of the same name, the kind produced by differing romanization habits or regional forms, not by a typing slip. Covers romanization variants (y/i, ey/ei, kh/h, ou/u, ee/i), added or dropped endings (a/e/ah/i), and doubled or single letters. Source: listed Latin aliases that differ from the primary name only in such ways, else a rule table applied to the name. Differs from typo (random error, not a form a real person would write) and from alias (different name).
+- `Sergei Ivanovich NEVEROV` vs `Sergey Ivanovich NEVEROV`
+- `Ali Akbar Rashidi-Barjini` vs `Aliakbar Rashidi-Barjini`
+- `Rama Sharma` vs `Ram Sharma`
+- `Valeria Smith` vs `Valerie Smith`
+- `Mohammed Al-Khatib` vs `Muhammad Alkhatib`
 
 ## Collisions (decided)
 If a typo, partial or common_name_fp query matches more than one listed entity, the pair is kept and flagged `collision=true` with the ids of all colliding entries. Collision pairs are held out of the headline 700-pair metrics and form a separate "ambiguous identity" test set, reserved for the later enrichment experiment (adding DOB, country, identifiers to disambiguate).
