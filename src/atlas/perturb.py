@@ -62,6 +62,13 @@ LEGAL_FORM_GROUPS = [
     ["S.A. de C.V.", "SA de CV"],  # Mexican, very common (443 names)
     ["S.A.", "SA"],
     ["&", "and"],  # "Smith & Co" <-> "Smith and Co"
+    ["Pte Ltd", "Pte. Ltd."],
+    ["Sdn Bhd", "Sdn. Bhd."],
+    ["de C.V.", "de CV"],
+    # Forms with only ONE writing: they cannot be swapped, but they must be recognised so
+    # that `partial` can DROP them ("Acme GmbH" ~ "Acme": absence of a legal word still matches).
+    *[[f] for f in ("GmbH", "AG", "KG", "SAS", "SARL", "SRL", "SpA", "BV", "NV", "Ltda")],
+    *[[f] for f in ("FZE", "FZCO", "DMCC", "SAL", "EOOD", "OOD", "AO", "CV")],
 ]
 
 
@@ -93,7 +100,7 @@ def legal_form_spans(tokens: list[str]) -> list[tuple[int, int, list[str]]]:
 def swap_legal_form(seed: dict, rng) -> tuple[str, str] | None:
     """Rewrite one legal form in an organization name as an equivalent (Limited -> Ltd)."""
     tokens = seed["name"].split()
-    spans = legal_form_spans(tokens)
+    spans = [sp for sp in legal_form_spans(tokens) if len(sp[2]) > 1]  # need an alternative
     if not spans:
         return None
     start, end, group = rng.choice(spans)
@@ -112,10 +119,12 @@ def swap_legal_form(seed: dict, rng) -> tuple[str, str] | None:
 # (regex, replacement) and is applied once, to one token, one rule at a time. Case-insensitive;
 # an ALL-CAPS token gets an ALL-CAPS replacement.
 #   ANY_TOKEN_RULES: safe on given names and surnames.
-#   GIVEN_NAME_RULES: only on the FIRST token. Adding/dropping a final "a" is a real variation
-#   for given names (Ram/Rama, Valerie/Valeria) but would turn surnames into non-names
-#   (Smith -> Smitha). shortcut: first token = given name is wrong for e.g. Chinese/Korean
-#   order; fine for the Slavic/Latin/Arabic/Indian names that dominate the list.
+#   GIVEN_NAME_RULES: only on the FIRST token. Dropping a final "a" (Rama -> Ram) and
+#   ia <-> ie (Valeria/Valerie) are real given-name variations but would damage surnames.
+#   The reverse Ram -> Rama is deliberately NOT a rule: it makes non-names (Dmitry -> Dmitrya).
+#   Such pairs should come from listed aliases instead (decision: Day 9 review).
+#   shortcut: first token = given name is wrong for e.g. Chinese/Korean order;
+#   fine for the Slavic/Latin/Arabic/Indian names that dominate the list.
 # These rules are not applied to organizations: they contain ordinary words ("Group",
 # "Trading") where such rewrites would produce non-words.
 ANY_TOKEN_RULES = [
@@ -133,7 +142,6 @@ ANY_TOKEN_RULES = [
 ]
 GIVEN_NAME_RULES = [
     (r"(?<=[^aeiou])a\b", ""),  # Rama -> Ram
-    (r"(?<=[^aeiou\W])$", "a"),  # Ram -> Rama ($ = end of token)
     (r"ia\b", "ie"),
     (r"ie\b", "ia"),  # Valeria <-> Valerie
 ]

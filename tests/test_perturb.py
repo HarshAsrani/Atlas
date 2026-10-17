@@ -1,6 +1,7 @@
 from atlas.perturb import (
     exact,
     is_latin,
+    legal_form_spans,
     spelling_variant,
     swap_legal_form,
     transliteration,
@@ -43,9 +44,15 @@ def test_spelling_variant_rules_change_name_but_not_org():
 
 
 def test_spelling_variant_given_name_rules_only_on_first_token():
-    seed = {"id": "p2", "name": "Ram Smith", "schema": "Person", "aliases": []}
+    seed = {"id": "p2", "name": "Rama Smith", "schema": "Person", "aliases": []}
     outs = {spelling_variant(seed, rng_for(i, "p2", "t"))[0] for i in range(30)}
-    assert "Rama Smith" in outs and all(o.endswith("Smith") for o in outs)  # never "Smitha"
+    assert "Ram Smith" in outs and all(o.endswith("Smith") for o in outs)  # surname untouched
+
+
+def test_no_rule_adds_a_to_a_given_name():
+    seed = {"id": "p3", "name": "Dmitry Ivanov", "schema": "Person", "aliases": []}
+    outs = {spelling_variant(seed, rng_for(i, "p3", "t"))[0] for i in range(30)}
+    assert "Dmitrya Ivanov" not in outs and outs
 
 
 def test_same_seed_same_output_and_other_seed_can_differ():
@@ -92,3 +99,10 @@ def test_legal_form_keeps_case_commas_and_returns_none_without_form():
 def test_spelling_variant_uses_legal_forms_for_orgs():
     org = {"id": "o2", "name": "Acme Ltd", "schema": "Organization", "aliases": []}
     assert spelling_variant(org, r(org))[0] in {"Acme Limited", "Acme Ltd."}
+
+
+def test_single_form_legal_words_are_recognised_but_not_swapped():
+    assert swap("Acme GmbH") is None  # nothing to swap to
+    spans = legal_form_spans("Acme GmbH".split())
+    assert [(a, b) for a, b, _ in spans] == [(1, 2)]  # but `partial` can find it to drop
+    assert [(a, b) for a, b, _ in legal_form_spans("Acme Pte Ltd".split())] == [(1, 3)]
