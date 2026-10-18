@@ -12,7 +12,7 @@ from atlas.seeds import load_seeds, rng_for
 
 p = argparse.ArgumentParser()
 p.add_argument("--seed", type=int, default=0)
-p.add_argument("--csv", default="data/raw/opensanctions_targets.simple.csv")
+p.add_argument("--csv", default="data/raw/opensanctions/targets.simple.csv")
 p.add_argument("--examples", type=int, default=6)
 args = p.parse_args()
 

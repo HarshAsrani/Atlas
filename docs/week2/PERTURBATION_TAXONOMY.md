@@ -1,6 +1,6 @@
 # Perturbation Taxonomy v1 (7 categories) (DRAFT, awaiting approval)
 
-Each eval pair is `(query_name, list_name, label)`. `list_name` is a sanctions-list entry (seed from `data/raw/opensanctions_targets.simple.csv`, Person and Organization only). `label` = 1 if the query refers to the same entity, 0 otherwise. Examples use real list names.
+Each eval pair is `(query_name, list_name, label)`. `list_name` is a sanctions-list entry (seed from `data/raw/opensanctions/targets.simple.csv`, Person and Organization only). `label` = 1 if the query refers to the same entity, 0 otherwise. Examples use real list names.
 
 | # | Category | What it tests | Label |
 |---|----------|---------------|-------|
@@ -82,7 +82,7 @@ Every function has the same shape, `perturb(seed, rng) -> (query, detail) | None
 | transliteration | a random listed alias written in a non-Latin script; primary name must be Latin | 4,846 |
 | spelling_variant | a listed Latin alias with the same token count and similarity >= 0.9 to the name, else one rewrite: Persons use a regex rule from `ANY_TOKEN_RULES` / `GIVEN_NAME_RULES`; Organizations swap a legal form via `LEGAL_FORM_GROUPS` | 11,934 |
 
-17,426 = Person + Organization rows in `data/raw/opensanctions_targets.simple.csv` (vessels, wallets, aircraft removed).
+17,426 = Person + Organization rows in `data/raw/opensanctions/targets.simple.csv` (vessels, wallets, aircraft removed).
 
 Known limits (also written as comments in the code):
 - transliteration uses only aliases the list already has, and only the non-Latin -> Latin direction. 4,846 entries is far more than the ~25-30 pairs needed, so no generator was built.
