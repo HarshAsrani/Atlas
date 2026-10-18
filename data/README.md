@@ -7,7 +7,7 @@ Eval + training data. Generated from public lists; datasheet added in Week 2.
 | File | Source | Terms | Notes |
 |---|---|---|---|
 | `raw/opensanctions_targets.simple.csv` | [OpenSanctions](https://www.opensanctions.org) "targets.simple" (dataset: US OFAC SDN list, cleaned and merged) | **CC BY-NC 4.0** ([license](https://creativecommons.org/licenses/by-nc/4.0/)): attribution required, **non-commercial use only** | Retrieved 2026-10-16. Adds non-Latin aliases not present in the Treasury files. |
-| `raw/sdn.csv` | [US Treasury OFAC](https://ofac.treasury.gov/) SDN list (legacy CSV) | US government publication; OFAC states no license terms. Not legal advice. | No header row; nulls are `-0-`; remarks cut at 1,000 chars (full text in `sdn_comments.csv`, not yet downloaded); strong aliases are in `alt.csv` (not yet downloaded), weak aliases are in the remarks. |
+| `raw/sdn.csv` | [US Treasury OFAC](https://ofac.treasury.gov/) SDN list (legacy CSV) | US government publication; OFAC states no license terms. Not legal advice. | Retrieved 2026-10-16. No header row; nulls are `-0-`; remarks cut at 1,000 chars (full text in `sdn_comments.csv`, not yet downloaded); strong aliases are in `alt.csv` (not yet downloaded), weak aliases are in the remarks. |
 
 ## Attribution
 
