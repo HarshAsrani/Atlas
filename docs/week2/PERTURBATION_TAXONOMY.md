@@ -1,6 +1,6 @@
 # Perturbation Taxonomy v1.1 (7 categories, approved Day 9; amended Day 9 after design councils)
 
-Each eval pair is `(query_name, list_name, label)`. `list_name` is a sanctions-list entry (seeds: Treasury `sdn_enhanced.xml`, Person and Organization only, once confirmed on Day 10, D-006; until then the OpenSanctions CSV). Pairs come from one entity-level split (D-007). `label` = 1 if the query refers to the same entity, 0 otherwise. Examples use real list names.
+Each eval pair is `(query_name, list_name, label)`. `list_name` is a sanctions-list entry (seeds: Treasury `sdn_enhanced.xml`, Person and Organization only; D-006). Pairs come from one entity-level split (D-007). `label` = 1 if the query refers to the same entity, 0 otherwise. Examples use real list names.
 
 | # | Category | What it tests | Label |
 |---|----------|---------------|-------|
@@ -18,7 +18,7 @@ Query equals the primary name, ignoring case and whitespace only.
 - `Arsang Safe Trading Co.` vs `ARSANG SAFE TRADING CO.`
 
 ## 2. transliteration (label 1)
-Query is the same name in a **different script** (Cyrillic, Arabic, Chinese, etc.), taken from the entry's own native-script translations in the Treasury XML (until Day 10: OpenSanctions aliases), as the query against the Latin primary name. Latin-to-Latin respellings are NOT transliteration; they are spelling_variant (category 7).
+Query is the same name in a **different script** (Cyrillic, Arabic, Chinese, etc.), taken from the entry's own native-script translations in the Treasury XML, as the query against the Latin primary name. Latin-to-Latin respellings are NOT transliteration; they are spelling_variant (category 7).
 - `Сергей Иванович Неверов` vs `Sergey Ivanovich NEVEROV`
 - `علی اکبر رشیدی بارجینی` vs `Aliakbar Rashidi-Barjini`
 - `上海驰顺精细化工有限公司` vs `Shanghai Cishun Fine Chemical CO, LTD.`
@@ -78,14 +78,14 @@ Every function has the same shape, `perturb(seed, rng) -> (query, detail) | None
 
 | Category | How the query is made | Entries that qualify (seed 0) |
 |---|---|---|
-| exact | primary name, case set at random to same / UPPER / lower | 17,426 / 17,426 |
-| transliteration | a random listed alias written in a non-Latin script; primary name must be Latin | 4,846 |
-| spelling_variant | a listed Latin alias with the same token count and similarity >= 0.9 to the name, else one rewrite: Persons use a regex rule from `ANY_TOKEN_RULES` / `GIVEN_NAME_RULES`; Organizations swap a legal form via `LEGAL_FORM_GROUPS` | 11,934 |
+| exact | primary name, case set at random to same / UPPER / lower | 17,556 / 17,556 |
+| transliteration | a random listed alias written in a non-Latin script; primary name must be Latin | 4,838 |
+| spelling_variant | a listed Latin alias with the same token count and similarity >= 0.9 to the name, else one rewrite: Persons use a regex rule from `ANY_TOKEN_RULES` / `GIVEN_NAME_RULES`; Organizations swap a legal form via `LEGAL_FORM_GROUPS` | 11,962 |
 
-17,426 = Person + Organization rows in `data/raw/opensanctions/targets.simple.csv` (vessels, wallets, aircraft removed).
+17,556 = Person (7,516) + Organization (10,040) seeds in the Treasury enhanced XML (vessels and aircraft removed).
 
 Known limits (also written as comments in the code):
-- transliteration uses only aliases the list already has, and only the non-Latin -> Latin direction. 4,846 entries is far more than the ~25-30 pairs needed, so no generator was built.
+- transliteration uses only the entry's own native-script translations, and only the non-Latin -> Latin direction. 4,838 entries qualify, far more than the pairs needed, so no generator was built.
 - spelling_variant rules are hand-written and still to be verified on ~300 generated names (Week 2, Day 11). Given-name rules apply to the first token only; the 'add a' direction (Ram -> Rama) was removed because it made non-names (Dmitry -> Dmitrya), so such pairs must come from listed strong aliases. Organization aliases that swap a legal form for a *different* one (`GROUP` -> `PLC`) still pass the alias similarity filter; check them in the gold-slice review.
 
 ### Reproducing

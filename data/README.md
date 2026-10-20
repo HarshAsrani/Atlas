@@ -1,28 +1,22 @@
 # Data
 
-Eval + training data. Generated from public lists; datasheet added in Week 2.
+Eval and training data, generated from one public source: the US Treasury OFAC SDN list.
 
-## Sources and licenses (read before reusing anything here)
+## Source and license
 
-| File | Source | Terms | Notes |
-|---|---|---|---|
-| `raw/opensanctions/targets.simple.csv` | [OpenSanctions](https://www.opensanctions.org) "targets.simple" (dataset: US OFAC SDN list, cleaned and merged) | **CC BY-NC 4.0** ([license](https://creativecommons.org/licenses/by-nc/4.0/)): attribution required, **non-commercial use only** | Retrieved 2026-10-16. Has header row. Merges strong and weak aliases and adds non-Latin aliases not present in the Treasury files. |
-| `raw/treasury/sdn.csv` | [US Treasury OFAC](https://ofac.treasury.gov/) SDN list, legacy CSV (main table, 19,457 records) | US government publication; OFAC states no license terms. Not legal advice. | Retrieved 2026-10-16. No header row (12 columns: ent_num, SDN_Name, SDN_Type, Program, Title, Call_Sign, Vess_type, Tonnage, GRT, Vess_flag, Vess_owner, Remarks); nulls are `-0-`; entities have type `-0-`; ends with one malformed line. Weak aliases are inside Remarks as `a.k.a. '...'`. |
-| `raw/treasury/alt.csv` | OFAC, same release | as above | Retrieved 2026-10-16. No header (ent_num, alt_num, alt_type, alt_name, alt_remarks). 20,196 **strong** aliases (aka 19,677, fka 502, nka 17) for 8,849 entities. Latin script only. |
-| `raw/treasury/sdn_enhanced.xml` | OFAC enhanced XML, same release (as of 2026-10-15) | as above | Retrieved 2026-10-16. 110 MB, stored with **Git LFS** (`git lfs pull` after cloning). 19,457 entities (Individual 7,516, Entity 10,040, Vessel 1,559, Aircraft 342). Native-script translations: 4,869 entities have at least one non-Latin name (Cyrillic, Arabic, Chinese, Korean, ...). Per-name `isPrimary`, `isLowQuality` (OFAC weak alias), alias type and first/middle/last name parts. Proposed primary seed source (D-006). |
-| `raw/treasury/sdn_comments.csv` | OFAC, same release | as above | Retrieved 2026-10-16. No header (ent_num, overflow text). 36 rows: the part of Remarks cut at 1,000 characters in `sdn.csv`. |
+| File | What it is | Notes |
+|---|---|---|
+| `raw/treasury/sdn_enhanced.xml` | OFAC **enhanced XML**, data as of 2026-10-15 | **Primary and only seed source.** Retrieved 2026-10-16. 110 MB, stored with **Git LFS** (`git lfs pull` after cloning). 19,457 entities (Individual 7,516; Entity 10,040; Vessel 1,559; Aircraft 342). Per name: `isPrimary`, `isLowQuality` (OFAC's weak alias flag), alias type, scripts (Latin, Cyrillic, Arabic, Chinese, Korean, ...), and name parts (First, Middle, Last, Patronymic, Matronymic). 4,869 entities have at least one non-Latin translation. |
+| `raw/treasury/sdn.csv`, `alt.csv`, `sdn_comments.csv` | Legacy OFAC CSV release, same date | Not used by the code. Latin-only. No header row; nulls are `-0-`; the main file ends with one malformed line; remarks are cut at 1,000 characters (overflow in `sdn_comments.csv`). Kept only as a cross-check for the XML. |
 
-Not downloaded: `add.csv` (addresses, only needed for later enrichment tests).
+**Terms.** OFAC publishes the SDN list as a US government reference publication and states no license terms (see the OFAC data specification). We treat it as public domain; this is not legal advice. OFAC says the Federal Register governs if the two differ. Everything derived from this data (eval pairs, splits, generator output) can be released under a permissive license (decided by Day 30, D-006).
 
-The legacy Treasury CSVs contain no non-Latin characters; the enhanced XML does (above). Weak (`isLowQuality`) name records: 4,555 (translation level). Name-part types include First, Middle, Last, Patronymic and Matronymic (the last two for ~730 Latin American and Slavic names).
+**Retired source.** An earlier commit (Day 8-9) contained a copy of OpenSanctions' `targets.simple.csv` (CC BY-NC 4.0, https://www.opensanctions.org). It was used only for a one-time check that the Treasury XML is complete, then removed (D-006). No code or data in this repo depends on it. The file remains in git history, which CC BY-NC permits with attribution.
 
-**Validation (Day 9, `scripts/validate_xml_vs_opensanctions.py`):** the XML matches 17,369 of 17,426 OpenSanctions seeds (99.7%) by primary name, has 187 Individual/Entity records OpenSanctions lacks, and contains 98.8% of OpenSanctions' aliases; the remainder are OpenSanctions' own additions. OpenSanctions is proposed to be retired after Day 10 (D-006).
+## How the seeds are read
 
-## Attribution
-
-Contains data from OpenSanctions (https://www.opensanctions.org), used under CC BY-NC 4.0.
-Changes made: names and aliases are filtered to Person/Organization and used to generate perturbed query names. Derived data (eval pairs built from the OpenSanctions file) inherits **CC BY-NC 4.0**: do not use it commercially.
+`src/atlas/seeds.py: load_seeds()` streams the XML (about 5 s) and returns one dict per Individual (`schema="Person"`) or Entity (`"Organization"`): `id`, primary Latin `name` ("First LAST" for people), strong `aliases` (all scripts, including native-script translations), `weak_aliases` (`isLowQuality`), and `name_parts`. About 1,500 Arabic names arrive wrapped in invisible bidi-control characters (U+202B/U+202C); these are stripped. 17,556 seeds in the 2026-10-15 file.
 
 ## Not for compliance use
 
-These are research snapshots of live, changing sanctions lists. Do not use them to make real screening or compliance decisions. Consult the official OFAC lists and the Federal Register.
+These are research snapshots of a live, changing sanctions list. Do not use them to make real screening or compliance decisions. Consult the official OFAC lists and the Federal Register.

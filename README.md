@@ -32,7 +32,7 @@ ATLAS_URL=https://<your-workspace>--atlas-vllm-serve.modal.run make smoke
 src/atlas/     package: serving, smoke-test logic (later: encoder, judge, router)
 scripts/       runnable entry points
 tests/         pytest suite (coverage target >=80% on core modules)
-data/          raw sources (raw/opensanctions, raw/treasury), splits, generated sets; see data/README.md for licenses
+data/          raw Treasury OFAC data (raw/treasury), splits, generated sets; see data/README.md
 eval/          eval harness and attacker suite
 training/      SFT / GRPO code
 docs/          plan, gates, decisions, weeks/ (one file per week), week2/ taxonomy
@@ -40,4 +40,4 @@ docs/          plan, gates, decisions, weeks/ (one file per week), week2/ taxono
 
 ## Data and provenance
 
-Public sanctions lists plus programmatic perturbations only; no proprietary data, models, or naming patterns. Sources and licenses: [data/README.md](data/README.md). The OpenSanctions-derived data is CC BY-NC 4.0 (non-commercial). Not for real compliance use.
+Public sanctions lists plus programmatic perturbations only; no proprietary data, models, or naming patterns. Source and terms: [data/README.md](data/README.md) (US Treasury OFAC SDN list). Not for real compliance use.

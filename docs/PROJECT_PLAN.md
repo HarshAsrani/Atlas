@@ -115,7 +115,7 @@ Each phase ends in an explicit gate ([GATES.md](GATES.md)). If a gate fails, the
 - **No multi-node or distributed training.** Reproducibility matters more than scale.
 - **No second domain.** Sanctions is the first use case. The framework generalizes; no new use cases are added.
 - **No full ablation matrix.** A fixed list only: full vs LoRA; label-only vs label+rationale vs shuffled-rationale; router ablation; and, only if GRPO runs, exact-match vs F1-weighted reward.
-- **No leaderboard, public submission API or HF dataset of OpenSanctions rows.** A dataset release, if any, follows D-006.
+- **No leaderboard or public submission API.** A dataset release follows D-006.
 - **No hybrid router as a separate deliverable.** The three-layer system *is* the routing.
 - **No second annotator or inter-annotator study.** The 50-pair gold slice is labeled by the owner alone; label noise is reported as unmeasured and the slice is never used for tuning.
 - **No workshop paper or academic publication.** The design doc can be arXiv'd later.
@@ -124,7 +124,7 @@ Each phase ends in an explicit gate ([GATES.md](GATES.md)). If a gate fails, the
 - **No proprietary data, models, or naming patterns.** Public and synthetic data only.
 
 ### Data provenance
-Seed names come from the **public US Treasury OFAC SDN list** (enhanced XML, public domain, with native-script names and name parts); OpenSanctions' cleaned copy (CC BY-NC 4.0) was used for a one-time validation (the XML covers 99.7% of it) and is proposed to be retired after Day 10 (D-006). UN and EU lists are optional later additions. The seven perturbation categories and 12 attacker strategies are generated **programmatically** from those seeds, plus a 50-pair hand-reviewed gold slice. The datasheet must record source lists, retrieval dates, licenses/terms of use, and generation scripts.
+Seed names come from one source: the **public US Treasury OFAC SDN list** (enhanced XML, public domain, with native-script names and name parts; D-006). UN and EU lists are optional later additions. The seven perturbation categories and 12 attacker strategies are generated **programmatically** from those seeds, plus a 50-pair hand-reviewed gold slice. The datasheet must record source lists, retrieval dates, licenses/terms of use, and generation scripts.
 
 ---
 

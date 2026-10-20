@@ -1,23 +1,23 @@
 """Report how many seed entries can produce each perturbation category, with examples.
 
-Run:  python scripts/perturb_coverage.py [--seed 0] [--csv PATH]  (default: the OpenSanctions CSV)
-Same --seed and same CSV always print identical output (see seeds.rng_for).
+Run:  python scripts/perturb_coverage.py [--seed 0] [--xml PATH]  (default: Treasury enhanced XML)
+Same --seed and same XML always print identical output (see seeds.rng_for).
 """
 
 import argparse
 import random
 
 from atlas.perturb import CATEGORIES
-from atlas.seeds import load_seeds, rng_for
+from atlas.seeds import DEFAULT_XML, load_seeds, rng_for
 
 p = argparse.ArgumentParser()
 p.add_argument("--seed", type=int, default=0)
-p.add_argument("--csv", default="data/raw/opensanctions/targets.simple.csv")
+p.add_argument("--xml", default=DEFAULT_XML)
 p.add_argument("--examples", type=int, default=6)
 args = p.parse_args()
 
-seeds = load_seeds(args.csv)
-print(f"{len(seeds)} seeds loaded from {args.csv} (seed={args.seed})")
+seeds = load_seeds(args.xml)
+print(f"{len(seeds)} seeds loaded from {args.xml} (seed={args.seed})")
 for cat, fn in CATEGORIES.items():
     hits = []
     for s in seeds:

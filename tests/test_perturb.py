@@ -54,17 +54,45 @@ def test_same_seed_same_output_and_other_seed_can_differ():
     assert a[0] == a[1] == a[2]
 
 
-def test_load_seeds_filters_and_sorts(tmp_path):
-    f = tmp_path / "s.csv"
-    f.write_text(
-        "id,schema,name,aliases\n"
-        "b,Person,Bo,\n"
-        "a,Organization,Acme,Acme Inc;Acme Ltd\n"
-        "c,Vessel,Ship,\n"
-    )
+XML = """<sanctionsData xmlns="https://sanctionslistservice.ofac.treas.gov/api/PublicationPreview/exports/ENHANCED_XML">
+<entity id="20"><generalInfo><entityType>Vessel</entityType></generalInfo></entity>
+<entity id="9"><generalInfo><entityType>Entity</entityType></generalInfo><names>
+ <name><isPrimary>true</isPrimary><isLowQuality>false</isLowQuality><translations>
+  <translation><isPrimary>true</isPrimary><script>Latin</script>
+   <formattedFullName>ACME, S.A.</formattedFullName></translation></translations></name>
+</names></entity>
+<entity id="10"><generalInfo><entityType>Individual</entityType></generalInfo><names>
+ <name><isPrimary>true</isPrimary><isLowQuality>false</isLowQuality><translations>
+  <translation><isPrimary>true</isPrimary><script>Latin</script>
+   <formattedFirstName>Sergey</formattedFirstName><formattedLastName>IVANOV</formattedLastName>
+   <formattedFullName>IVANOV, Sergey</formattedFullName><nameParts>
+    <namePart><type>First Name</type><value>Sergey</value></namePart>
+    <namePart><type>Last Name</type><value>Ivanov</value></namePart></nameParts></translation>
+  <translation><isPrimary>false</isPrimary><script>Cyrillic</script>
+   <formattedFullName>&#x202B;ИВАНОВ, Сергей&#x202C;</formattedFullName>
+  </translation></translations></name>
+ <name><isPrimary>false</isPrimary><isLowQuality>false</isLowQuality><translations>
+  <translation><isPrimary>true</isPrimary><script>Latin</script>
+   <formattedFullName>IVANOFF, Sergei</formattedFullName></translation></translations></name>
+ <name><isPrimary>false</isPrimary><isLowQuality>true</isLowQuality><translations>
+  <translation><isPrimary>true</isPrimary><script>Latin</script>
+   <formattedFullName>SERGE</formattedFullName></translation></translations></name>
+</names></entity>
+</sanctionsData>"""
+
+
+def test_load_seeds_parses_treasury_xml(tmp_path):
+    f = tmp_path / "sdn.xml"
+    f.write_text(XML, encoding="utf-8")
     seeds = load_seeds(str(f))
-    assert [s["id"] for s in seeds] == ["a", "b"]
-    assert seeds[0]["aliases"] == ["Acme Inc", "Acme Ltd"]
+    assert [s["id"] for s in seeds] == ["10", "9"]  # vessel skipped, sorted by id
+    person, org = seeds
+    assert person["schema"] == "Person" and person["name"] == "Sergey IVANOV"
+    # strong aliases, "First LAST", bidi controls stripped
+    assert person["aliases"] == ["Сергей ИВАНОВ", "Sergei IVANOFF"]
+    assert person["weak_aliases"] == ["SERGE"]  # isLowQuality kept apart
+    assert person["name_parts"] == [("First Name", "Sergey"), ("Last Name", "Ivanov")]
+    assert org["schema"] == "Organization" and org["name"] == "ACME, S.A."  # entities not reordered
 
 
 def swap(name, i=0):

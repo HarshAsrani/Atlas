@@ -28,13 +28,12 @@ Goal 1 horizon is **16 weeks**, matching Objective 1.3. Objective 1.2 (first int
 **Status:** Decided (Day 9)
 No hard GPU cap for now. Spend is tracked against a plan, not limited. Planned ~115 GPU-hours (smoke tests 4, contamination probe 2, teacher traces 2, SFT exploration 15, ablations 3, 3 seeds 12, optional GRPO 25, evaluation inference 6, deploy 10, pilot 3, ~40% buffer); at roughly $2.50/h (A100-80) to $4/h (H100) that is about $290-460, plus a named API line for frontier baselines (computed when prices are checked). **Prices are from memory and unverified.** Named budget lines: extra seeds, eval inference (12 attacks x eval pairs x systems incl. frontier API), cold starts and demo hosting after Week 12. Review the ledger at every gate. "Not crazy" is the rule; if projected spend passes ~$800, stop and ask.
 
-## D-006: Data sources, licensing and release
-**Status:** Decided, except where marked
-- **Primary seed source (Proposed, owner confirms at start of Day 10; evidence below): Treasury `sdn_enhanced.xml`** (public domain; native-script names, first/middle/last/patronymic/matronymic name parts, alias type, `isLowQuality` flag). The older CSVs (`sdn.csv`, `alt.csv`, `sdn_comments.csv`) are Latin-only and kept only for cross-checks.
-- **Validation done on Day 9** (`scripts/validate_xml_vs_opensanctions.py`, reproducible): all 19,457 XML entities have a Latin primary name; 17,369 of 17,426 OpenSanctions seeds (99.7%) match exactly one XML entity by primary name; 187 XML Individual/Entity records have no OpenSanctions match (so XML is the larger set); 98.8% of OpenSanctions aliases (29,475 of 29,848) appear among the XML's name strings, and the other ~373 are OpenSanctions' own additions (legal-form expansions, spelling variants, a few merge quirks), not OFAC list content. Nothing needed from OpenSanctions is missing from the XML.
-- **OpenSanctions `targets.simple.csv`** is CC BY-NC 4.0 (verified by the owner on the OpenSanctions page). **Proposed: retire it after Day 10** (remove from the working pipeline and the repo; it stays in git history, which CC BY-NC permits with attribution; the attribution in `data/README.md` stays). The commercial GTC the owner pasted does not apply (no contract).
-- **Release (Decided):** (1) the generator, with a split manifest (ids and seeds, no OpenSanctions rows), plus (2) a synthetic benchmark of fictional entities recombined from real name tokens. If seeds move to the Treasury XML (above), Treasury-derived pairs are public domain and may also be released. The release shape is finalized by Day 30.
-- Every released artifact carries: retrieval dates, source attributions, a 'not for compliance use' notice.
+## D-006: Data source, licensing and release
+**Status:** Decided (Day 9; owner chose a single source)
+- **One source: the Treasury OFAC enhanced SDN XML** (`data/raw/treasury/sdn_enhanced.xml`, public domain, Git LFS). It has native-script names, name parts (First/Middle/Last/Patronymic/Matronymic), alias type and OFAC's weak-alias flag. The legacy Treasury CSVs are Latin-only and kept only as a cross-check; the code does not read them.
+- **Retired: OpenSanctions `targets.simple.csv`** (CC BY-NC 4.0). It was used only for a one-time completeness check of the XML (the XML matched 99.7% of its 17,426 seeds, had 187 more entities, and contained 98.8% of its aliases; the remaining ~1% were OpenSanctions' own additions, not OFAC list content). It was then removed from the repo and from the pipeline. It remains in git history, which CC BY-NC permits with attribution (noted in `data/README.md`). Nothing derived from it is used. The check script was deleted with it.
+- **Release:** everything we derive is from public-domain data, so it may be released under a permissive license. Planned: (1) the generator with a split manifest (ids and seeds), (2) a synthetic benchmark of fictional entities recombined from real name tokens, and (3) the Treasury-derived pairs. Final shape decided by Day 30.
+- Every released artifact carries: retrieval date, source, a 'not for compliance use' notice.
 - Code license (e.g. MIT) is separate from data license: Open, decide by Day 30.
 
 ## D-007: Eval design
@@ -42,7 +41,7 @@ No hard GPU cap for now. Spend is tracked against a plan, not limited. Planned ~
 - **Entity-level train / dev / test split (70/15/15, seed 0) before generating anything.** Aliases of one entity stay together. Train feeds SFT and encoder training; dev feeds model selection, thresholds and the gate; test is scored once. The split file is committed.
 - **Recall set** (700 pairs each for dev and test; positives-heavy) and a separate **negatives panel** (3,000 names each for dev and test) so false-positive rate at 1% is measured on at least 3,000 names. The panel includes hard negatives (same surname with a different given name, shared legal form) and random controls. Controls are not a perturbation category.
 - **Collisions** (a query matching several listed entities) are kept, flagged and held out of the headline; results are always reported with and without them.
-- **Weak aliases** (OFAC's `isLowQuality`; nicknames and noms-de-guerre OFAC does not expect screening on) are held out of the headline positives and reported as a separate 'confirm-only' set. (**Proposed, confirm Day 10.**)
+- **Weak aliases** (OFAC's `isLowQuality`; nicknames and noms-de-guerre OFAC does not expect screening on) are held out of the headline positives and reported as a separate 'confirm-only' set. (**Proposed, confirm Day 10.** The loader already keeps them apart in `weak_aliases`.)
 - **Headline metric:** recall at fixed FPR; precision reported at a stated prevalence (precision = TPR*pi / (TPR*pi + FPR*(1-pi))), as 'alerts per 10,000 screened'. F1 is secondary.
 - **Gold slice:** 50 pairs from the test set, labeled by the owner alone (no second annotator), never used for tuning or selection. Label noise is reported as unmeasured.
 - **Attacks are separate code** from the pair generator, and applied only to dev/test queries. A preprocessing normalization (NFKC, zero-width strip, confusable fold) is evaluated as an on/off ablation.
@@ -75,4 +74,4 @@ Plain-English headline (X of 100 caught, Y of 1,000 innocent flagged), latency n
 
 ## D-012: Open items
 **Status:** Open
-(a) At the start of Day 10 confirm: Treasury XML as the primary seed source, OpenSanctions retired after Day 10, and the weak-alias hold-out (D-006, D-007). (b) Code license. (c) Blog platform. (d) OSS target (Gate 1 item). (e) Verify GPU prices.
+(a) Confirm at the start of Day 10: weak aliases (OFAC `isLowQuality`) are held out of the headline positives (D-007). (b) Code license. (c) Blog platform. (d) OSS target (Gate 1 item). (e) Verify GPU prices.
