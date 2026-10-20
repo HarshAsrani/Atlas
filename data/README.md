@@ -14,7 +14,9 @@ Eval + training data. Generated from public lists; datasheet added in Week 2.
 
 Not downloaded: `add.csv` (addresses, only needed for later enrichment tests).
 
-The legacy Treasury CSVs contain no non-Latin characters; the enhanced XML does (above). Record counts of weak aliases there: 4,421 low-quality non-primary name records vs 43,127 others (unit to be confirmed on Day 10).
+The legacy Treasury CSVs contain no non-Latin characters; the enhanced XML does (above). Weak (`isLowQuality`) name records: 4,555 (translation level). Name-part types include First, Middle, Last, Patronymic and Matronymic (the last two for ~730 Latin American and Slavic names).
+
+**Validation (Day 9, `scripts/validate_xml_vs_opensanctions.py`):** the XML matches 17,369 of 17,426 OpenSanctions seeds (99.7%) by primary name, has 187 Individual/Entity records OpenSanctions lacks, and contains 98.8% of OpenSanctions' aliases; the remainder are OpenSanctions' own additions. OpenSanctions is proposed to be retired after Day 10 (D-006).
 
 ## Attribution
 

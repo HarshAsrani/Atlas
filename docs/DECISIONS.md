@@ -30,8 +30,9 @@ No hard GPU cap for now. Spend is tracked against a plan, not limited. Planned ~
 
 ## D-006: Data sources, licensing and release
 **Status:** Decided, except where marked
-- **Primary seed source (Proposed, confirm Day 10): Treasury `sdn_enhanced.xml`** (public domain; native-script names, first/middle/last name parts, alias type, `isLowQuality` flag). The older CSVs (`sdn.csv`, `alt.csv`, `sdn_comments.csv`) are Latin-only and kept for cross-checks.
-- **OpenSanctions `targets.simple.csv`** is CC BY-NC 4.0 (verified by the owner on the OpenSanctions page). It stays in the repo with attribution (`data/README.md`) but is a cross-check, not a released source. The commercial GTC the owner pasted does not apply (no contract).
+- **Primary seed source (Proposed, owner confirms at start of Day 10; evidence below): Treasury `sdn_enhanced.xml`** (public domain; native-script names, first/middle/last/patronymic/matronymic name parts, alias type, `isLowQuality` flag). The older CSVs (`sdn.csv`, `alt.csv`, `sdn_comments.csv`) are Latin-only and kept only for cross-checks.
+- **Validation done on Day 9** (`scripts/validate_xml_vs_opensanctions.py`, reproducible): all 19,457 XML entities have a Latin primary name; 17,369 of 17,426 OpenSanctions seeds (99.7%) match exactly one XML entity by primary name; 187 XML Individual/Entity records have no OpenSanctions match (so XML is the larger set); 98.8% of OpenSanctions aliases (29,475 of 29,848) appear among the XML's name strings, and the other ~373 are OpenSanctions' own additions (legal-form expansions, spelling variants, a few merge quirks), not OFAC list content. Nothing needed from OpenSanctions is missing from the XML.
+- **OpenSanctions `targets.simple.csv`** is CC BY-NC 4.0 (verified by the owner on the OpenSanctions page). **Proposed: retire it after Day 10** (remove from the working pipeline and the repo; it stays in git history, which CC BY-NC permits with attribution; the attribution in `data/README.md` stays). The commercial GTC the owner pasted does not apply (no contract).
 - **Release (Decided):** (1) the generator, with a split manifest (ids and seeds, no OpenSanctions rows), plus (2) a synthetic benchmark of fictional entities recombined from real name tokens. If seeds move to the Treasury XML (above), Treasury-derived pairs are public domain and may also be released. The release shape is finalized by Day 30.
 - Every released artifact carries: retrieval dates, source attributions, a 'not for compliance use' notice.
 - Code license (e.g. MIT) is separate from data license: Open, decide by Day 30.
@@ -74,4 +75,4 @@ Plain-English headline (X of 100 caught, Y of 1,000 innocent flagged), latency n
 
 ## D-012: Open items
 **Status:** Open
-(a) Confirm Treasury XML as the primary seed source and the weak-alias hold-out (D-006, D-007) on Day 10. (b) Code license. (c) Blog platform. (d) OSS target (Gate 1 item). (e) Verify GPU prices.
+(a) At the start of Day 10 confirm: Treasury XML as the primary seed source, OpenSanctions retired after Day 10, and the weak-alias hold-out (D-006, D-007). (b) Code license. (c) Blog platform. (d) OSS target (Gate 1 item). (e) Verify GPU prices.

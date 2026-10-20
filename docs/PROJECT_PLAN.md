@@ -124,7 +124,7 @@ Each phase ends in an explicit gate ([GATES.md](GATES.md)). If a gate fails, the
 - **No proprietary data, models, or naming patterns.** Public and synthetic data only.
 
 ### Data provenance
-Seed names come from the **public US Treasury OFAC SDN list** (enhanced XML, public domain, with native-script names and name parts); OpenSanctions' cleaned copy (CC BY-NC 4.0) is a cross-check only (D-006). UN and EU lists are optional later additions. The seven perturbation categories and 12 attacker strategies are generated **programmatically** from those seeds, plus a 50-pair hand-reviewed gold slice. The datasheet must record source lists, retrieval dates, licenses/terms of use, and generation scripts.
+Seed names come from the **public US Treasury OFAC SDN list** (enhanced XML, public domain, with native-script names and name parts); OpenSanctions' cleaned copy (CC BY-NC 4.0) was used for a one-time validation (the XML covers 99.7% of it) and is proposed to be retired after Day 10 (D-006). UN and EU lists are optional later additions. The seven perturbation categories and 12 attacker strategies are generated **programmatically** from those seeds, plus a 50-pair hand-reviewed gold slice. The datasheet must record source lists, retrieval dates, licenses/terms of use, and generation scripts.
 
 ---
 
