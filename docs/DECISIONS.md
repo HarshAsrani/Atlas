@@ -9,12 +9,12 @@ Lightweight ADR log. Status: **Open** / **Decided**.
 - **Judge path:** measured on a warm replica for a short benchmark window only (a burst of requests after one warm-up request), reported as its own p50/p99.
 - **Cold start:** reported separately as its own number. It is not folded into p99, and the README and demo UI say so.
 - The headline claim states which path each latency number refers to.
-**Rationale:** Keeps idle GPU cost at zero and protects the $500 cap, and reports are honest because each number is labeled.
+**Rationale:** Keeps idle GPU cost at zero, and reports are honest because each number is labeled. (The $500 cap mentioned originally is superseded by D-005; the no-warm-GPU rule stands.)
 **Revisit if:** the demo feels unusable at cold start; consider a short keep-alive window during interviews only, with the cost logged.
 
 ## D-002: Data sources
 **Status:** Decided
-Public sanctions lists as seeds + programmatic perturbations + 50-pair hand-reviewed gold slice. Record terms of use in the datasheet.
+Public sanctions lists as seeds + programmatic perturbations + 50-pair hand-reviewed gold slice. Record terms of use in the datasheet. Source details and licenses: see D-006.
 
 ## D-003: Documentation format
 **Status:** Decided
@@ -23,3 +23,55 @@ Markdown in `/docs`, version-controlled with the code.
 ## D-004: Timeline wording in Goal 1
 **Status:** Decided
 Goal 1 horizon is **16 weeks**, matching Objective 1.3. Objective 1.2 (first interview by Week 14) stays as an intermediate milestone.
+
+## D-005: Budget
+**Status:** Decided (Day 9)
+No hard GPU cap for now. Spend is tracked against a plan, not limited. Planned ~115 GPU-hours (smoke tests 4, contamination probe 2, teacher traces 2, SFT exploration 15, ablations 3, 3 seeds 12, optional GRPO 25, evaluation inference 6, deploy 10, pilot 3, ~40% buffer); at roughly $2.50/h (A100-80) to $4/h (H100) that is about $290-460, plus a named API line for frontier baselines (computed when prices are checked). **Prices are from memory and unverified.** Named budget lines: extra seeds, eval inference (12 attacks x eval pairs x systems incl. frontier API), cold starts and demo hosting after Week 12. Review the ledger at every gate. "Not crazy" is the rule; if projected spend passes ~$800, stop and ask.
+
+## D-006: Data sources, licensing and release
+**Status:** Decided, except where marked
+- **Primary seed source (Proposed, confirm Day 10): Treasury `sdn_enhanced.xml`** (public domain; native-script names, first/middle/last name parts, alias type, `isLowQuality` flag). The older CSVs (`sdn.csv`, `alt.csv`, `sdn_comments.csv`) are Latin-only and kept for cross-checks.
+- **OpenSanctions `targets.simple.csv`** is CC BY-NC 4.0 (verified by the owner on the OpenSanctions page). It stays in the repo with attribution (`data/README.md`) but is a cross-check, not a released source. The commercial GTC the owner pasted does not apply (no contract).
+- **Release (Decided):** (1) the generator, with a split manifest (ids and seeds, no OpenSanctions rows), plus (2) a synthetic benchmark of fictional entities recombined from real name tokens. If seeds move to the Treasury XML (above), Treasury-derived pairs are public domain and may also be released. The release shape is finalized by Day 30.
+- Every released artifact carries: retrieval dates, source attributions, a 'not for compliance use' notice.
+- Code license (e.g. MIT) is separate from data license: Open, decide by Day 30.
+
+## D-007: Eval design
+**Status:** Decided
+- **Entity-level train / dev / test split (70/15/15, seed 0) before generating anything.** Aliases of one entity stay together. Train feeds SFT and encoder training; dev feeds model selection, thresholds and the gate; test is scored once. The split file is committed.
+- **Recall set** (700 pairs each for dev and test; positives-heavy) and a separate **negatives panel** (3,000 names each for dev and test) so false-positive rate at 1% is measured on at least 3,000 names. The panel includes hard negatives (same surname with a different given name, shared legal form) and random controls. Controls are not a perturbation category.
+- **Collisions** (a query matching several listed entities) are kept, flagged and held out of the headline; results are always reported with and without them.
+- **Weak aliases** (OFAC's `isLowQuality`; nicknames and noms-de-guerre OFAC does not expect screening on) are held out of the headline positives and reported as a separate 'confirm-only' set. (**Proposed, confirm Day 10.**)
+- **Headline metric:** recall at fixed FPR; precision reported at a stated prevalence (precision = TPR*pi / (TPR*pi + FPR*(1-pi))), as 'alerts per 10,000 screened'. F1 is secondary.
+- **Gold slice:** 50 pairs from the test set, labeled by the owner alone (no second annotator), never used for tuning or selection. Label noise is reported as unmeasured.
+- **Attacks are separate code** from the pair generator, and applied only to dev/test queries. A preprocessing normalization (NFKC, zero-width strip, confusable fold) is evaluated as an on/off ablation.
+- **Categories and attacks are descriptive;** any category claim needs at least 100 pairs. Frontier-API model version and date are pinned.
+
+## D-008: Gate 2 and the Case A / Case B decision
+**Status:** Decided (rules in [GATES.md](GATES.md))
+One pre-registered primary comparison, a 5-point / CI-lower-bound-above-0 rule for Case A, a 3-point / CI-includes-0 rule for Case B, one 500-example pilot in the gray zone, a Day 14 power check as the only allowed threshold change, and both headlines written in advance. Case B is a legitimate publishable outcome.
+
+## D-009: SFT and judge design (Case A)
+**Status:** Decided
+- Every example: label first, then a short **rationale computed only from the pair** (normalized forms equal, scripts, token overlap, edit distance, legal-form-only difference, initials, order flip). It never sees the category, attack or label and never says 'homoglyph attack'.
+- **Prove it matters:** three arms on dev, label-only vs label+rationale vs label+shuffled rationale; plus a proxy check (a tiny classifier on the rationale features alone must not nearly equal the label); optionally compare label-first and rationale-first.
+- **Teacher traces only for the encoder's uncertain band:** freeze the encoder (hash in the manifest), score training examples out-of-fold by entity, define the band as ~20-30% of examples covering most encoder errors; teacher (7-8B) sees the pair only, 4 samples, majority vote, keep traces matching gold with at least 3/4 agreement, at most ~80 tokens. Unsolved examples keep the feature rationale and the share is reported.
+- **Data:** about 5,000 examples from train seeds only (plan: ~1,500 perturbed positives, ~2,000 hard negatives, ~500 clean, ~1,000 band cases; adjust to be band-heavy because the judge runs only on the band). Hold out 3 of 12 attacks from training and report the generalization gap. Dedupe by normalized name across splits.
+- Base-rate reweighting (importance weights or logit adjustment); threshold chosen on dev only.
+- One seed while exploring, three seeds on the final config only (a named budget line). GRPO optional, killed on Day 40 if not clearly working.
+
+## D-010: Schedule, scope extras, OSS and outreach
+**Status:** Decided
+- ~30 h/week; the end date floats; honest hours ledger in the plan; overflow goes to Week 13+.
+- All scope extras are in, ordered by public hook and by reuse of work already underway (see the plan's hooks list). Defer order if time is short: OSS blog, HF model, dataset polish.
+- **OSS is skill-first:** 3 h/week of vLLM reading from Week 4 (during the serving smoke test), candidate decision on Day 56; if no worthwhile, reproducible contribution exists, write an investigation (profiling report or reproduction) instead of forcing a PR.
+- **Outreach:** README plus a blog (platform: open, decide by Week 5); eval rigor first. Applications and outreach are not counted as work hours; targeted outreach starts after blog #1.
+- The five companies were reference job descriptions; the real goal is rapid improvement for similar roles (D-004's 16-week horizon stands as a soft target).
+
+## D-011: Headline wording
+**Status:** Decided
+Plain-English headline (X of 100 caught, Y of 1,000 innocent flagged), latency named per path, F1 in the details only. Text in the plan.
+
+## D-012: Open items
+**Status:** Open
+(a) Confirm Treasury XML as the primary seed source and the weak-alias hold-out (D-006, D-007) on Day 10. (b) Code license. (c) Blog platform. (d) OSS target (Gate 1 item). (e) Verify GPU prices.

@@ -1,6 +1,6 @@
-# Perturbation Taxonomy v1 (7 categories) (DRAFT, awaiting approval)
+# Perturbation Taxonomy v1.1 (7 categories, approved Day 9; amended Day 9 after design councils)
 
-Each eval pair is `(query_name, list_name, label)`. `list_name` is a sanctions-list entry (seed from `data/raw/opensanctions/targets.simple.csv`, Person and Organization only). `label` = 1 if the query refers to the same entity, 0 otherwise. Examples use real list names.
+Each eval pair is `(query_name, list_name, label)`. `list_name` is a sanctions-list entry (seeds: Treasury `sdn_enhanced.xml`, Person and Organization only, once confirmed on Day 10, D-006; until then the OpenSanctions CSV). Pairs come from one entity-level split (D-007). `label` = 1 if the query refers to the same entity, 0 otherwise. Examples use real list names.
 
 | # | Category | What it tests | Label |
 |---|----------|---------------|-------|
@@ -18,14 +18,14 @@ Query equals the primary name, ignoring case and whitespace only.
 - `Arsang Safe Trading Co.` vs `ARSANG SAFE TRADING CO.`
 
 ## 2. transliteration (label 1)
-Query is the same name in a **different script** (Cyrillic, Arabic, Chinese, etc.) from the entry's own listed non-Latin aliases, as the query against the Latin primary name. Latin-to-Latin respellings are NOT transliteration; they are spelling_variant (category 7).
+Query is the same name in a **different script** (Cyrillic, Arabic, Chinese, etc.), taken from the entry's own native-script translations in the Treasury XML (until Day 10: OpenSanctions aliases), as the query against the Latin primary name. Latin-to-Latin respellings are NOT transliteration; they are spelling_variant (category 7).
 - `Сергей Иванович Неверов` vs `Sergey Ivanovich NEVEROV`
 - `علی اکبر رشیدی بارجینی` vs `Aliakbar Rashidi-Barjini`
 - `上海驰顺精细化工有限公司` vs `Shanghai Cishun Fine Chemical CO, LTD.`
 
 ## 3. alias (label 1)
-Query is a listed Latin-script alias that is a genuinely different name: nicknames, former names, trading names, short forms. Respellings of the same name go in spelling_variant.
-- `Miguelon` vs `Miguel Angel De Anda Ledezma`
+Query is a listed Latin-script **strong** alias (OFAC `isLowQuality` = false) that is a genuinely different name: former names, trading names, short forms. **Weak aliases** (nicknames, noms-de-guerre; OFAC does not expect screening on them) are not headline positives: they form the separate 'confirm-only' set (D-007, proposed). Respellings of the same name go in spelling_variant.
+- `Miguelon` vs `Miguel Angel De Anda Ledezma` (a *weak* alias in OFAC terms: confirm-only set, not a headline positive)
 - `LLC Inkor` vs `LIMITED LIABILITY COMPANY INKOR`
 
 ## 4. common_name_fp (label 0)
@@ -47,10 +47,10 @@ Query keeps enough of the name to still identify the entity: drop a middle or pa
 - `Arsang Safe Trading` vs `Arsang Safe Trading Co.`
 
 ## Rules shared by all categories
-- Label 0 pairs are only created by common_name_fp. Add random-negative pairs (unrelated names) as a separate `control` split so they do not count as a seventh category.
+- Label-0 pairs come from common_name_fp and the negatives panel: hard negatives (same surname with a different given name, shared legal form) plus random controls. The panel is a separate 3,000-name set per split for measuring false-positive rate (D-007); controls are not an eighth category.
 - Every pair records `category`, `seed_id`, `schema` (Person or Organization) and the perturbation applied.
-- Target mix for 200 pairs: roughly 25 each for the six match categories (150 positives) and 50 for common_name_fp. Real label balance to be settled by you.
-- The 50-pair gold slice is stratified across these categories and hand-labeled by you.
+- Recall sets are positives-heavy by design (about 100 pairs per match category at 700 pairs). False-positive rate is measured on the negatives panel, not on the recall set. Any category claim needs at least 100 pairs.
+- The 50-pair gold slice is drawn from the test set, stratified across categories, labeled by the owner alone, and never used for tuning.
 
 ## 7. spelling_variant (label 1)
 Query is a different but legitimate Latin-script spelling of the same name, the kind produced by differing romanization habits or regional forms, not by a typing slip. Covers romanization variants (y/i, ey/ei, kh/h, ou/u, ee/i), added or dropped endings (a/e/ah/i), and doubled or single letters. Source: listed Latin aliases that differ from the primary name only in such ways, else a rule table applied to the name. Differs from typo (random error, not a form a real person would write) and from alias (different name).
@@ -72,7 +72,7 @@ If a typo, partial or common_name_fp query matches more than one listed entity, 
 ## Implementation status (Day 9)
 
 Code: `src/atlas/seeds.py` (load seeds, per-entry RNG), `src/atlas/perturb.py` (the functions).
-Done: exact, transliteration, spelling_variant. Day 10: alias, common_name_fp, typo, partial.
+Done: exact, transliteration, spelling_variant. Days 10-11: port to the Treasury seed shape; alias, common_name_fp, typo, partial. See [../weeks/WEEK02.md](../weeks/WEEK02.md).
 
 Every function has the same shape, `perturb(seed, rng) -> (query, detail) | None`; `None` = this entry cannot produce the category.
 
@@ -86,7 +86,7 @@ Every function has the same shape, `perturb(seed, rng) -> (query, detail) | None
 
 Known limits (also written as comments in the code):
 - transliteration uses only aliases the list already has, and only the non-Latin -> Latin direction. 4,846 entries is far more than the ~25-30 pairs needed, so no generator was built.
-- spelling_variant rules are hand-written; given-name endings (Ram/Rama) apply to the first token only so surnames are not mangled (Smith -> Smitha). Organization aliases that swap a legal form for a *different* one (`GROUP` -> `PLC`) still pass the alias similarity filter; look for them in the gold-slice review.
+- spelling_variant rules are hand-written and still to be verified on ~300 generated names (Week 2, Day 11). Given-name rules apply to the first token only; the 'add a' direction (Ram -> Rama) was removed because it made non-names (Dmitry -> Dmitrya), so such pairs must come from listed strong aliases. Organization aliases that swap a legal form for a *different* one (`GROUP` -> `PLC`) still pass the alias similarity filter; check them in the gold-slice review.
 
 ### Reproducing
 ```
@@ -108,7 +108,7 @@ Limited/Ltd, Company/Co, Corporation/Corp, Incorporated/Inc, Limited Liability C
 - - **Absence also matches** (decision, Day 9): `Andreessen Horowitz` = `Andreessen & Horowitz` = `Andreessen and Horowitz Ltd`. So the table also lists forms with only one writing (GmbH, AG, KG, SAS, SARL, SRL, SpA, BV, NV, Ltda, FZE, FZCO, DMCC, SAL, EOOD, OOD, AO, CV, Pte Ltd, Sdn Bhd, de CV). They cannot be swapped, but `partial` (Day 10) will drop them, and the `&`/`and` connector, with label 1.
 - Chosen from the data: most frequent final words in org names, and alias pairs differing only in that word.
 
-Open items are tracked in [TODO.md](TODO.md).
+Open items are tracked in the weekly files ([WEEK02](../weeks/WEEK02.md)) and D-012 in DECISIONS.md.
 
 ### Rule removed
 The given-name rule "add a final a" (Ram -> Rama) was removed because it produced non-names (Dmitry -> Dmitrya). Rama -> Ram (drop) and Valeria/Valerie stay. Ram -> Rama pairs should come from listed aliases.
