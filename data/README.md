@@ -17,6 +17,32 @@ Eval and training data, generated from one public source: the US Treasury OFAC S
 
 `src/atlas/seeds.py: load_seeds()` streams the XML (about 5 s) and returns one dict per Individual (`schema="Person"`) or Entity (`"Organization"`): `id`, primary Latin `name` ("First LAST" for people), strong `aliases` (all scripts, including native-script translations), `weak_aliases` (`isLowQuality`), and `name_parts`. About 1,500 Arabic names arrive wrapped in invisible bidi-control characters (U+202B/U+202C); these are stripped. 17,556 seeds in the 2026-10-15 file.
 
+## Entity-level split (`splits/split_v1.csv`)
+
+`python scripts/make_split.py --seed 0` writes `id,split` for every seed (train / dev / test). Entities that share a normalized name or alias (strong or weak) form one cluster, and clusters are assigned whole (`src/atlas/split.py`, D-007). Same seed and same XML give a byte-identical file (checked on rerun).
+
+| Item | Value |
+|---|---|
+| Entities / clusters | 17,556 / 17,374 |
+| Clusters with more than one entity | 124, covering 306 entities; largest cluster 11 |
+| train / dev / test | 12,289 (70.0%) / 2,634 (15.0%) / 2,633 (15.0%) |
+| Native-script alias: train / dev / test | 3,358 / 748 / 732 (sum 4,838) |
+| Weak alias: train / dev / test | 1,793 / 415 / 395 (sum 2,603) |
+| XML SHA-256 | `50eab89b83c0c9dc2e8344792562f77bfe69c88a212b571d7ce43443de456fe1` |
+| Split SHA-256 | `fbdddc58c7a9f699295c84f54edf36c4a430f171832deb8eb4a20312ec2736bf` |
+
+## Seed audit (Day 10)
+
+`python scripts/seed_audit.py` (read-only). Results for the 2026-10-15 file:
+
+- 0 duplicate ids; 0 entities with no name parts.
+- 15 primary names shared by two entities (collisions). They are kept, flagged, and never split apart (D-007).
+- 0 names shorter than 3 characters; 0 names without letters; 249 with a digit (`7TH OF TIR`, `OFFICE 39`); 836 with a comma (mostly organizations, `..., INC.`); 3 with a double space.
+- 1,494 names with leading or trailing punctuation (mostly a trailing dot, e.g. `LTDA.`). Expected; not an error.
+- 5,703 entities (32.5%) have no alias at all, so only the primary name can match them.
+
+Defects in the perturbation code found while reviewing samples are listed in `docs/week2/DAY10_DEFECT_REVIEW.md`.
+
 ## Not for compliance use
 
 These are research snapshots of a live, changing sanctions list. Do not use them to make real screening or compliance decisions. Consult the official OFAC lists and the Federal Register.
