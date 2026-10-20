@@ -1,20 +1,43 @@
 # Atlas — Phase Gates
 
-Gates are **go / pivot** checkpoints. Thresholds below are **proposed defaults**; tune them when real numbers exist and log any change in [DECISIONS.md](DECISIONS.md). Every metric uses bootstrap 95% CIs.
+Gates are **go / pivot** checkpoints. Gate 2 is **pre-registered**: its rules below are committed before any baseline result exists, and the only allowed change is the power-check adjustment on Day 14 (see below), logged in [DECISIONS.md](DECISIONS.md) (D-008). Every metric uses cluster-bootstrap 95% CIs (resampling seed entities, not pairs). Gate days move only if the end date moves (D-010).
 
-Gate timing tolerance: ±2 days (Objective 3.1).
-
-| Gate | End of | Pass criteria (proposed) | If it fails (pivot) |
+| Gate | Day | Pass criteria | If it fails (pivot) |
 |---|---|---|---|
-| **1: Setup** | Wk 1 | Modal endpoint serves a 1B model, <2s response · Billing cap set · Repo skeleton + CI green · OSS target chosen (3 candidates considered) | Items slip ≤2 days; otherwise cut scope per Out-of-scope list |
-| **2: Eval + baselines** | Wk 3 | 700 pairs across 6 categories, datasheet complete (sources, dates, terms, generation scripts) · 50-pair gold slice reviewed · 12 attacker strategies implemented and unit-tested · 3 baselines scored with CIs · Eval reproducible with one command | Ship 500 pairs + fewer strategies (≥8); document the gap |
-| **3: Model** | Wk 7 | SFT model beats best baseline on F1 with non-overlapping or clearly separated CIs · Full vs LoRA ablation reported · GRPO run done **or** explicitly dropped (40h cap respected) · Adversarial re-eval run | GRPO fails/overruns → ship SFT only and write a postmortem. SFT underperforms → ship eval suite + baselines as the main contribution |
-| **4: System + adv. eval** | Wk 9 | Three-layer system end-to-end · Decision traces + prediction logs + latency metrics emitted · Per-strategy degradation table for all 12 strategies · Latency measured per D-001 (encoder path, judge path, cold start reported separately) · Cost per 1K decisions computed | Route more traffic to the encoder path; shrink the judge; report honest degradation |
-| **5: Deploy + OSS** | Wk 11 | Public Modal URL live and stable · Latency/cost within budget · OSS PR submitted with tests/docs, merged **or** in active review (maintainer engaged) | PR stalls → keep it open, add a second small contribution, describe the status honestly in the write-up |
-| **6: Ship** | Wk 12 | Design doc (1,500–2,000 words) · ≤60s demo video · README headline claim filled with real numbers · Applications submitted to all five | Submit with what exists; late polish does not block applications |
+| **1: Setup** | 7 | Modal endpoint serves a 1B model, <2s · Repo skeleton + CI green · OSS target considered (3 candidates) | Items slip; no scope cut |
+| **2: Eval + baselines** | 21 | See Gate 2 table below | Case B path, not a failure |
+| **3: Model** | 49 | Case A: judge beats the better of {Jaro-Winkler, hardened encoder} on **band examples**, paired CI lower bound > 0, evaluated once on test · selection done on dev only · full-vs-LoRA and label-only / +rationale / shuffled-rationale ablations reported · 3 seeds on the final config · held-out-attack gap reported · GRPO done or dropped (kill Day 40). Case B: hardened encoder reported with the same rigor and the judge reported as a labeled negative-result ablation | Ship eval suite + baselines + best system as the contribution, with a postmortem |
+| **4: System + adversarial** | 63 | Three-layer system end to end · decision traces, prediction logs, latency per path (D-001) · per-strategy degradation table for all 12 attacks, exploratory with CIs · router ablation (encoder-only / judge-only / routed) with cost/recall Pareto and alerts per 10,000 screened · cost per 1K decisions | Route more traffic to the encoder; report honest degradation |
+| **5: Deploy + OSS** | 77 | Public Modal URL live, latency reported per path, cold start separate · OSS contribution: merged, in review, **or** a written investigation with a reproduction (D-010) | Keep it open; the investigation counts |
+| **6: Ship** | 84 | Design doc 1,500-2,000 words · 60s video · README headline filled with real numbers · clean-clone reproduction passes | Ship what exists |
+
+## Gate 2 (Day 21), pre-registered
+
+**Deliverables**
+- Dev and test recall sets (700 pairs each), negatives panels (3,000 names each, incl. hard negatives), 50-pair gold slice labeled by the owner, 12 attacks implemented and unit-tested, datasheet complete, one-command eval.
+- Baselines on clean and attacked **dev**: (0) Jaro-Winkler/token-set, (1) fine-tuned encoder, (2) 1.5B zero-shot, (3) frontier API (model version and date pinned).
+
+**Metric.** Recall at a fixed 1% false-positive rate, measured on the negatives panel (so the FPR denominator has at least 3,000 names). Differences between systems use a paired cluster bootstrap on the same resamples.
+
+**Primary comparison (the only confirmatory test).** The best judge variant against the better of {Jaro-Winkler, encoder}, pooled over all attacked dev positives. At most 3 judge variants are allowed: 1.5B zero-shot, frontier API, final SFT.
+
+| Outcome | Rule | What happens |
+|---|---|---|
+| **Case A** (judge justified) | Difference ≥ 5 points **and** paired CI lower bound > 0 | Weeks 4-7 as planned: SFT judge working the encoder's uncertain band |
+| **Case B** (encoder is enough) | CI includes 0 and difference < 3, **or** CI upper bound < 5 | Weeks 4-7 harden the encoder; judge SFT is a time-boxed negative-result ablation |
+| **Gray zone** | Anything else | One pre-registered pilot: 500 examples, LoRA, ~3 h, run once, then apply the table again |
+
+**Power check (Day 14).** Simulate the design on the dev prototype. If the smallest detectable effect is above 5 points, the Case A threshold becomes that value (and the Case B 3-point rule scales with it). Log the change in D-008. This is the only permitted change.
+
+**Categories are descriptive.** Per-category and per-attack results are reported with CIs, no significance stars, and are not gate conditions. Any category claim needs at least 100 pairs for that category; for highlighted cells use Benjamini-Hochberg.
+
+**Pre-registered headlines**
+- Case A: "A routed encoder + judge system catches [X] of 100 disguised sanctioned names while wrongly flagging [Y] of 1,000 innocent ones; the judge adds +[Z] points on the cases the encoder is unsure about."
+- Case B: "A hardened fine-tuned encoder catches [X] of 100 disguised sanctioned names while wrongly flagging [Y] of 1,000 innocent ones; a 1-3B LLM judge adds only [Z]."
 
 ## Cross-cutting checks (every gate)
-- GPU spend to date vs. the $500 cap
+- GPU spend and hours to date vs the ledger in [PROJECT_PLAN.md](PROJECT_PLAN.md) (no hard cap, D-005)
 - CI green; coverage ≥80% on core modules
-- No proprietary data, models, or naming patterns anywhere in the repo or docs
+- No test-set or gold-slice use for tuning or selection; the test set is scored once
+- No proprietary data, models, or naming patterns; licenses and attributions per [data/README.md](../data/README.md)
 - Claims in docs match the numbers in the latest eval run

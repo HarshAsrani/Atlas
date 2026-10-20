@@ -2,19 +2,19 @@
 
 An open detection system that mirrors fraud/risk architecture in public. Three layers, 12 adversarial perturbation strategies, bootstrap CIs on every metric. Synthetic and public data only.
 
-> **Headline claim (placeholder, filled at Gate 6):** Atlas achieves **[X]% F1** on a 700-pair adversarial sanctions-screening eval, with encoder-path p99 **<500ms**, **$[Y]/1K decisions**, and a documented robustness margin against 12 attacker strategies. Latency is reported per path (encoder / judge / cold start), see [D-001](docs/DECISIONS.md).
+> **Headline claim (placeholder, filled at Gate 6):** Atlas catches **[X] of 100** disguised sanctioned names while wrongly flagging **[Y] of 1,000** innocent ones on a held-out, adversarially perturbed eval, with encoder-path p99 **[N] ms** (judge path and cold start reported separately, see [D-001](docs/DECISIONS.md)). Reproducible with one command.
 
-**Status:** Week 1 (Phase 0, setup). See [docs/PROJECT_PLAN.md](docs/PROJECT_PLAN.md) and [docs/GATES.md](docs/GATES.md).
+**Status:** Week 2 (Phase 1, eval foundation). Weekly plan: [docs/weeks/](docs/weeks/README.md). See [docs/PROJECT_PLAN.md](docs/PROJECT_PLAN.md) and [docs/GATES.md](docs/GATES.md).
 
 ## Deliverables
 
 | # | Deliverable | Location | Status |
 |---|---|---|---|
-| 1 | Eval set: 700 pairs, 6 perturbation categories, datasheet | [`data/`](data), [`eval/`](eval) | Not started (Wk 2-3) |
+| 1 | Eval set: entity-split dev/test, 7 perturbation categories, negatives panel, datasheet | [`data/`](data), [`eval/`](eval) | In progress (Wk 2-3) |
 | 2 | Adversarial suite: 12 attacker strategies with per-strategy degradation | [`eval/`](eval) | Not started (Wk 3, 9) |
 | 3 | Trained model: SFT (+ optional GRPO) 1-3B judge | [`training/`](training) | Not started (Wk 4-7) |
 | 4 | Three-layer system, public Modal demo, observability | [`src/atlas/`](src/atlas) | Serving scaffold (Wk 1) |
-| 5 | OSS PR (vLLM or HF transformers) + design doc | [`docs/`](docs) | Not started (Wk 11-12) |
+| 5 | OSS contribution (vLLM or HF transformers) + design doc | [`docs/`](docs) | Not started (Wk 11-12) |
 
 ## Quickstart
 
@@ -32,12 +32,12 @@ ATLAS_URL=https://<your-workspace>--atlas-vllm-serve.modal.run make smoke
 src/atlas/     package: serving, smoke-test logic (later: encoder, judge, router)
 scripts/       runnable entry points
 tests/         pytest suite (coverage target >=80% on core modules)
-data/          eval + training data (generated; see datasheet when added)
+data/          raw Treasury OFAC data (raw/treasury), splits, generated sets; see data/README.md
 eval/          eval harness and attacker suite
 training/      SFT / GRPO code
-docs/          plan, gates, decisions, weekly checklists
+docs/          plan, gates, decisions, weeks/ (one file per week), week2/ taxonomy
 ```
 
 ## Data and provenance
 
-Public sanctions lists plus programmatic perturbations only; no proprietary data, models, or naming patterns.
+Public sanctions lists plus programmatic perturbations only; no proprietary data, models, or naming patterns. Source and terms: [data/README.md](data/README.md) (US Treasury OFAC SDN list). Not for real compliance use.
