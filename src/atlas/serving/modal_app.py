@@ -17,7 +17,9 @@ app = modal.App("atlas-vllm")
 
 image = (
     modal.Image.debian_slim(python_version="3.12")
-    .pip_install("vllm==0.8.5", "huggingface_hub[hf_transfer]")
+    .pip_install(
+        "vllm==0.8.5", "transformers>=4.51.1,<5", "huggingface_hub[hf_transfer]"
+    )  # transformers 5 breaks vllm 0.8.5 tokenizer
     .env({"HF_HUB_ENABLE_HF_TRANSFER": "1"})
 )
 
