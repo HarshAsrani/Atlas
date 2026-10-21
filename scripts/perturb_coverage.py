@@ -7,7 +7,7 @@ Same --seed and same XML always print identical output (see seeds.rng_for).
 import argparse
 import random
 
-from atlas.perturb import CATEGORIES
+from atlas.perturb import CATEGORIES, make_common_name_fp
 from atlas.seeds import DEFAULT_XML, load_seeds, rng_for
 
 p = argparse.ArgumentParser()
@@ -18,7 +18,7 @@ args = p.parse_args()
 
 seeds = load_seeds(args.xml)
 print(f"{len(seeds)} seeds loaded from {args.xml} (seed={args.seed})")
-for cat, fn in CATEGORIES.items():
+for cat, fn in {**CATEGORIES, "common_name_fp": make_common_name_fp(seeds)}.items():
     hits = []
     for s in seeds:
         out = fn(s, rng_for(args.seed, s["id"], cat))

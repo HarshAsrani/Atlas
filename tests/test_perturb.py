@@ -1,14 +1,26 @@
 from atlas.perturb import (
+    alias,
+    collisions,
     exact,
     is_latin,
     legal_form_spans,
+    make_common_name_fp,
+    partial,
     spelling_variant,
     swap_legal_form,
     transliteration,
+    typo,
 )
-from atlas.seeds import load_seeds, rng_for
+from atlas.seeds import load_seeds, name_index, norm_key, rng_for
 
-PERSON = {"id": "p1", "name": "Sergey Ivanov", "schema": "Person", "aliases": []}
+PERSON = {
+    "id": "p1",
+    "name": "Sergey Ivanov",
+    "schema": "Person",
+    "aliases": [],
+    "weak_aliases": [],
+    "name_parts": [("First Name", "Sergey"), ("Last Name", "Ivanov")],
+}
 ORG = {"id": "o1", "name": "Trading Group", "schema": "Organization", "aliases": []}
 
 
@@ -44,7 +56,14 @@ def test_spelling_variant_rules_change_name_but_not_org():
 
 
 def test_spelling_variant_given_name_rules_only_on_first_token():
-    seed = {"id": "p2", "name": "Rama Smith", "schema": "Person", "aliases": []}
+    seed = {
+        "id": "p2",
+        "name": "Rama Smith",
+        "schema": "Person",
+        "aliases": [],
+        "weak_aliases": [],
+        "name_parts": [("First Name", "Rama"), ("Last Name", "Smith")],
+    }
     outs = {spelling_variant(seed, rng_for(i, "p2", "t"))[0] for i in range(30)}
     assert "Ram Smith" in outs and all(o.endswith("Smith") for o in outs)  # surname untouched
 
@@ -102,7 +121,7 @@ def swap(name, i=0):
 
 def test_legal_form_swaps_stay_equivalent():
     assert {swap("Acme Limited", i) for i in range(20)} == {"Acme Ltd", "Acme Ltd."}
-    assert {swap("Acme Co", i) for i in range(20)} == {"Acme Company", "Acme Co."}
+    assert {swap("Acme Co", i) for i in range(20)} == {"Acme Company"}  # "Co." would change no key
     assert "Acme LLC" in {swap("Acme Limited Liability Company", i) for i in range(20)}
 
 
@@ -128,3 +147,100 @@ def test_single_form_legal_words_are_recognised_but_not_swapped():
     spans = legal_form_spans("Acme GmbH".split())
     assert [(a, b) for a, b, _ in spans] == [(1, 2)]  # but `partial` can find it to drop
     assert [(a, b) for a, b, _ in legal_form_spans("Acme Pte Ltd".split())] == [(1, 3)]
+
+
+def person(name, parts):
+    return {
+        "id": name,
+        "name": name,
+        "schema": "Person",
+        "aliases": [],
+        "weak_aliases": [],
+        "name_parts": parts,
+    }
+
+
+def test_surname_never_gets_given_name_rule():  # Day 10 defect: CASANOVA -> CASANOVAH
+    seed = person("Fatima CASANOVA", [("First Name", "Fatima"), ("Last Name", "CASANOVA")])
+    outs = {spelling_variant(seed, rng_for(i, seed["id"], "t"))[0] for i in range(200)}
+    assert outs == {
+        "Fatimah CASANOVA",
+        "Fatim CASANOVA",
+    }  # the given name changes, never the surname
+
+
+def test_rule_keeps_capital_letter_of_match():  # Day 10 defect: Khalifa -> halifa
+    seed = person("Khalifa Smith", [("First Name", "Khalifa"), ("Last Name", "Smith")])
+    outs = {spelling_variant(seed, rng_for(i, seed["id"], "t"))[0] for i in range(200)}
+    assert outs and all(o[0].isupper() for o in outs)
+
+
+def test_legal_form_swap_never_changes_only_punctuation():  # Day 10 defect: INC -> INC.
+    org = {"id": "o", "name": "Acme Inc", "schema": "Organization", "aliases": []}
+    for i in range(30):
+        out = spelling_variant(org, rng_for(i, "o", "t"))
+        assert out is None or norm_key(out[0]) != norm_key("Acme Inc")
+
+
+def test_transliteration_skips_mixed_script_aliases():  # Day 10 defect: Latin O inside Cyrillic
+    seed = {**PERSON, "aliases": ["ОБЩЕСТВО OГРАНИЧЕННОЙ"]}
+    assert transliteration(seed, r(seed)) is None
+
+
+def test_mohammed_rule_does_not_touch_other_names():  # Day 11: "John" -> "Juhn" was a defect
+    for name in ("John", "Mohan"):
+        seed = person(f"{name} KEOT", [("First Name", name), ("Last Name", "KEOT")])
+        outs = {o for i in range(40) if (o := spelling_variant(seed, rng_for(i, name, "t")))}
+        assert all(not q.startswith(("Juhn", "Muhan")) for q, _ in outs)
+    seed = person("Mohammad ALI", [("First Name", "Mohammad"), ("Last Name", "ALI")])
+    assert any(
+        o[0].startswith("Muhammad")
+        for i in range(60)
+        if (o := spelling_variant(seed, rng_for(i, "m", "t")))
+    )
+
+
+def test_alias_is_a_listed_name_that_is_not_a_respelling():
+    seed = {**PERSON, "aliases": ["Sergei Ivanov", "Serge"]}
+    assert alias(seed, r(seed)) == ("Serge", "listed alias, different name")
+    assert alias({**PERSON, "aliases": ["Sergei Ivanov"]}, r(PERSON)) is None
+
+
+def test_typo_is_one_or_two_edits_and_never_the_name():
+    name = "Andrey Puchkov"
+    for i in range(50):
+        out = typo({**PERSON, "name": name}, rng_for(i, "p", "typo"))
+        assert out is not None and out[0] != name
+        assert abs(len(out[0]) - len(name)) <= 2
+
+
+def test_typo_skips_short_and_non_latin_names():
+    assert typo({**PERSON, "name": "Ali"}, r(PERSON)) is None
+    assert typo({**PERSON, "name": "Сергей Иванов"}, r(PERSON)) is None
+
+
+def test_partial_drops_middle_or_patronymic_and_reorders():
+    seed = person(
+        "Javier TORRES FELIX",
+        [("First Name", "Javier"), ("Patronymic", "TORRES"), ("Matronymic", "FELIX")],
+    )
+    outs = {partial(seed, rng_for(i, "p", "partial"))[0] for i in range(60)}
+    assert outs == {"Javier FELIX", "Javier TORRES", "TORRES FELIX, Javier"}
+
+
+def test_partial_drops_legal_form_for_orgs():
+    org = {"name": "Acme Ltd", "schema": "Organization"}
+    assert {partial(org, rng_for(i, "o", "p"))[0] for i in range(10)} == {"Acme"}
+
+
+def test_common_name_fp_keeps_given_name_and_flags_collisions():
+    a = person("Andrey Puchkov", [("First Name", "Andrey"), ("Last Name", "Puchkov")])
+    b = person("Ivan Ivanov", [("First Name", "Ivan"), ("Last Name", "Ivanov")])
+    c = person("Andrey Ivanov", [("First Name", "Andrey"), ("Last Name", "Ivanov")])
+    seeds = sorted([a, b, c], key=lambda s: s["id"])
+    fn = make_common_name_fp(seeds)
+    out = fn(a, rng_for(0, "Andrey Puchkov", "common_name_fp"))
+    assert out is not None and out[0].startswith("Andrey ") and out[0] != "Andrey Puchkov"
+    index = name_index(seeds)
+    assert collisions(index, "Andrey Ivanov", a["id"]) == [c["id"]]  # another listed entry
+    assert collisions(index, "Andrey Puchkov", a["id"]) == []  # only itself: not a collision

@@ -41,7 +41,7 @@ No hard GPU cap for now. Spend is tracked against a plan, not limited. Planned ~
 - **Entity-level train / dev / test split (70/15/15, seed 0) before generating anything.** Aliases of one entity stay together. Train feeds SFT and encoder training; dev feeds model selection, thresholds and the gate; test is scored once. The split file is committed.
 - **Recall set** (700 pairs each for dev and test; positives-heavy) and a separate **negatives panel** (3,000 names each for dev and test) so false-positive rate at 1% is measured on at least 3,000 names. The panel includes hard negatives (same surname with a different given name, shared legal form) and random controls. Controls are not a perturbation category.
 - **Collisions** (a query matching several listed entities) are kept, flagged and held out of the headline; results are always reported with and without them.
-- **Weak aliases** (OFAC's `isLowQuality`; nicknames and noms-de-guerre OFAC does not expect screening on) are held out of the headline positives and reported as a separate 'confirm-only' set. (**Proposed, confirm Day 10.** The loader already keeps them apart in `weak_aliases`.)
+- **Weak aliases** (OFAC's `isLowQuality`; nicknames and noms-de-guerre OFAC does not expect screening on) are held out of the headline positives and reported as a separate 'confirm-only' set. (**Confirmed by the owner, Day 10.** The loader already keeps them apart in `weak_aliases`.)
 - **Headline metric:** recall at fixed FPR; precision reported at a stated prevalence (precision = TPR*pi / (TPR*pi + FPR*(1-pi))), as 'alerts per 10,000 screened'. F1 is secondary.
 - **Gold slice:** 50 pairs from the test set, labeled by the owner alone (no second annotator), never used for tuning or selection. Label noise is reported as unmeasured.
 - **Attacks are separate code** from the pair generator, and applied only to dev/test queries. A preprocessing normalization (NFKC, zero-width strip, confusable fold) is evaluated as an on/off ablation.
@@ -74,4 +74,4 @@ Plain-English headline (X of 100 caught, Y of 1,000 innocent flagged), latency n
 
 ## D-012: Open items
 **Status:** Open
-(a) Confirm at the start of Day 10: weak aliases (OFAC `isLowQuality`) are held out of the headline positives (D-007). (b) Code license. (c) Blog platform. (d) OSS target (Gate 1 item). (e) Verify GPU prices.
+(a) Weak aliases (OFAC `isLowQuality`) held out of the headline positives (D-007): **confirmed by the owner, Day 10.** (b) Code license. (c) Blog platform. (d) OSS target (Gate 1 item). (e) Verify GPU prices.

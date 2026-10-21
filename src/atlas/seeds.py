@@ -17,6 +17,7 @@ Reproducibility rules used across the eval-set code:
 """
 
 import random
+import re
 import xml.etree.ElementTree as ET
 
 NS = "{https://sanctionslistservice.ofac.treas.gov/api/PublicationPreview/exports/ENHANCED_XML}"
@@ -98,6 +99,20 @@ def load_seeds(path: str = DEFAULT_XML) -> list[dict]:
                 seeds.append(seed)
             el.clear()
     return sorted(seeds, key=lambda s: s["id"])
+
+
+def norm_key(text: str) -> str:
+    """Form used to decide two names are the same: casefold, letters and digits, single spaces."""
+    return " ".join(re.findall(r"\w+", text.casefold()))
+
+
+def name_index(seeds: list[dict]) -> dict[str, list[str]]:
+    """Normalized name or alias -> ids of every entity that has it (used for collisions)."""
+    index: dict[str, list[str]] = {}
+    for s in seeds:
+        for key in {norm_key(t) for t in [s["name"], *s["aliases"], *s["weak_aliases"]]} - {""}:
+            index.setdefault(key, []).append(s["id"])
+    return index
 
 
 def rng_for(seed: int, entry_id: str, category: str) -> random.Random:

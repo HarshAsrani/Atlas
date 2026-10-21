@@ -16,10 +16,10 @@ Legend: ✅ done in repo · 🤖 Claude can build · 👤 **YOU** (needs your ac
 
 ## Gate 1 evidence (fill in)
 
-- [ ] Modal billing cap set to $___ (≤ $500)
-- [ ] Smoke test output: cold/warm-up ___s, timed ___s, PASS
+- [ ] Modal billing cap set to $___ (≤ $500). Owner (Day 10): no billing evidence recorded yet
+- [x] Smoke test run (owner, Day 10). Output numbers not recorded in this repo
 - [ ] CI green on commit ____
-- [ ] OSS target chosen: ____
+- [ ] OSS target chosen: not yet (owner, Day 10)
 
 ## Known risks to verify on first deploy
 
