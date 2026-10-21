@@ -332,12 +332,12 @@ CI (`.github/workflows/ci.yml`): `pip install -e ".[dev]"`, `ruff check .`, `ruf
 
 **Known shortcuts in the code** (marked `shortcut:` in the source): transliteration uses only aliases the list already has; given-name rules come from name parts, so a name with no First Name part falls back to its first token (wrong for Chinese and Korean order); legal-form groups are hand-picked.
 
-**Serving gaps on `main`:**
-- `smoke.query` does not follow redirects. Modal returns 303 for requests over 150 s (cold start), so a cold request can fail on `main`.
-- The vLLM pin is not verified on `main`. The `relaxed-cerf` branch pins `transformers<5` because `vllm 0.8.5` crashes with `transformers` 5.
-- `smoke_test.py` on `main` does not catch a dashboard URL pasted by mistake.
+**Serving gaps (fixed on `main` in `8416dcf`, ported from `claude/relaxed-cerf-gryqk8`):**
+- `smoke.query` now follows redirects (Modal returns 303 for requests over 150 s, cold start).
+- `modal_app.py` pins `transformers>=4.51.1,<5` (`vllm 0.8.5` crashes on transformers 5). Still unverified on a real deploy.
+- `smoke.check_url` and `smoke_test.py` flag a Modal dashboard URL pasted by mistake.
 
-These three fixes exist on branch `claude/relaxed-cerf-gryqk8` and are not on `main`. Porting them is a separate decision.
+Not ported from that branch: the Makefile `PYTHON` variable and the old Gate 1 docs and data files.
 
 ---
 
