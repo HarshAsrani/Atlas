@@ -4,16 +4,9 @@ Clusters, not entities, are assigned, so no name or alias can appear in two spli
 Weak aliases count too: they are aliases, and sharing one still links two entities.
 """
 
-import re
-
-from atlas.seeds import rng_for
+from atlas.seeds import norm_key, rng_for
 
 TRAIN_END, DEV_END = 0.70, 0.85  # cumulative cut points for 70 / 15 / 15
-
-
-def _key(text: str) -> str:
-    """Case-, punctuation- and spacing-insensitive form used to decide two names are shared."""
-    return " ".join(re.findall(r"\w+", text.casefold()))
 
 
 def clusters(seeds: list[dict]) -> dict[str, str]:
@@ -29,7 +22,7 @@ def clusters(seeds: list[dict]) -> dict[str, str]:
     owner: dict[str, str] = {}  # normalized name -> first entity id that has it
     for s in seeds:
         for text in [s["name"], *s["aliases"], *s["weak_aliases"]]:
-            k = _key(text)
+            k = norm_key(text)
             if not k:
                 continue
             if k in owner:

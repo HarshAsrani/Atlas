@@ -74,4 +74,4 @@ Plain-English headline (X of 100 caught, Y of 1,000 innocent flagged), latency n
 
 ## D-012: Open items
 **Status:** Open
-(a) Confirm at the start of Day 10: weak aliases (OFAC `isLowQuality`) are held out of the headline positives (D-007). (b) Code license. (c) Blog platform. (d) OSS target (Gate 1 item). (e) Verify GPU prices.
+(a) Weak aliases (OFAC `isLowQuality`) held out of the headline positives (D-007): **confirmed by the owner, Day 10.** (b) Code license. (c) Blog platform. (d) OSS target (Gate 1 item). (e) Verify GPU prices.
