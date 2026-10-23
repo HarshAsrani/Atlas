@@ -36,6 +36,8 @@ Gates are **go / pivot** checkpoints. Gate 2 is **pre-registered**: its rules be
 - *Negatives panel (dev, 3,000 names):* 15% surname_hard, 10% given_hard, 15% org_form_hard, 30% control_person, 30% control_org; controls recombined from the split's own OFAC tokens (D-014).
 - *Data:* `data/splits/split_v1.csv`, seed 0, XML as of 2026-10-15; hashes in each manifest. The test set is built once, the same way, and scored once.
 - *Scoring:* a query is screened against the whole list's primary names plus strong aliases and native-script names (D-015; weak aliases out); its score is the best match; every system uses the same list. Baseline 0 is Jaro-Winkler; its token-set variant is added in Week 3. The primary-names-only list is a labelled ablation, not the gate.
+- *Power rerun (D-015):* before Gate 2 is read, `scripts/power_check.py` is rerun on attacked dev queries with the real encoder (Week 3, Day 19); if the smallest detectable gain is above 5 points the D-008 rule is applied first.
+- *Judge score (D-015):* log-odds of "same entity" at the answer token (logprobs or verbalised confidence for API models); ties at the threshold are reported with best- and worst-case recall.
 - *Pre-declared sensitivity (D-015):* the primary comparison is also reported on spelling_variant, typo and partial only. It is not a gate input.
 - *Metric and intervals:* recall at 1% FPR (flagged = score strictly above the threshold); cluster bootstrap over entities, 2,000 replicates, 95% percentile interval; differences are paired on the same resamples.
 

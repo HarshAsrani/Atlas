@@ -16,7 +16,7 @@ make pairs                                                       # rebuilds data
 - **Pair builder:** `make pairs` writes the dev prototype (200 pairs, 1,000 names) with a manifest. The full dev size (700 / 3,000) also builds: 100 pairs per category, 3 panel collisions.
 - **Stats and baseline:** `stats.py` (recall at FPR, precision at prevalence, cluster bootstrap, paired difference, latency CI), `baselines.py` (Jaro-Winkler against primary names; Levenshtein as a second matcher). On the prototype, Jaro-Winkler against the alias-aware list (primary names + strong aliases + native names, D-015) has recall 79.4% at 1% FPR: 100% exact, transliteration, alias, native_alias (listed strings), 71% spelling_variant, 68% typo, 14% partial. Against primary names only it was 35.2% (0% on the three alias-type categories); that list is now a labelled ablation, run once on final systems, not at every step.
 - **Gate 2 power check (redone after D-015):** smallest detectable gain 4 points at the measured 11.1% disagreement (3 at half, **6 at double**). Not above 5, so thresholds are unchanged (D-008), but it is close: if the real encoder and judge disagree on more than about twice as many positives as two string matchers, the rule triggers. It is a clean-query pilot with a string-matcher stand-in; rerun with attacked queries and the real systems before Gate 2 is read. Design locked in `docs/GATES.md`.
-- **Decided since Day 9:** D-013 (native-script categories), D-014 (panel, rapidfuzz), D-015 (baseline 0 screens primary names plus aliases; supersedes D-014's list). **Open in D-015:** how the judge produces a score for recall at a fixed FPR (proposal in the entry).
+- **Decided since Day 9:** D-013 (native-script categories), D-014 (panel, rapidfuzz), D-015 (baseline 0 screens primary names plus aliases; supersedes D-014's list). **Judge score confirmed (2026-10-23):** log-odds of "same entity" at the answer token; a five-point watch list for it is in D-015.
 - **Confirmed by the owner:** weak aliases held out of the headline positives (D-007, D-012a).
 - **Gate 1 (owner, Day 10):** smoke test run; OSS target not chosen; Modal billing not recorded.
 - **Serving fixes** are on `main` (`8416dcf`). Not ported: the Makefile `PYTHON` variable.
@@ -32,7 +32,6 @@ Scale to dev 700 + test 700 recall pairs and 3,000-name panels (dev, test); edge
 1. Gate 1 leftovers: OSS target, Modal billing evidence (`docs/week1/GATE1_CHECKLIST.md`).
 2. Test-set build: confirm that Day 15 may add a test-split build to `make_pairs.py` (a change to a dev-only guard).
 3. The Case B rule has a 3-point band below the detectable effect (4 points): fine to leave as pre-registered?
-3b. D-015 open item: confirm the proposed judge score (P(yes) from logits for local models; logprobs or verbalised confidence for API models) before Day 19.
 4. Later (by Day 30, no need now): code license, blog platform, GPU price check.
 
 ## Suggested first prompt for the next session
