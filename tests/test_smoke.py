@@ -23,7 +23,7 @@ def test_query_parses_completion(monkeypatch):
 
     from atlas.smoke import query
 
-    def fake_post(url, json, timeout):
+    def fake_post(url, json, timeout, **kw):
         assert url == "http://x/v1/chat/completions"
         return httpx.Response(
             200,
@@ -44,6 +44,13 @@ def test_query_non_200(monkeypatch):
     monkeypatch.setattr(
         httpx,
         "post",
-        lambda url, json, timeout: httpx.Response(503, request=httpx.Request("POST", url)),
+        lambda url, json, timeout, **kw: httpx.Response(503, request=httpx.Request("POST", url)),
     )
     assert query("http://x", "m", "p")[::2] == (503, "")
+
+
+def test_check_url_flags_dashboard():
+    from atlas.smoke import check_url
+
+    assert check_url("https://modal.com/apps/me/main/deployed/atlas-vllm")
+    assert check_url("https://me--atlas-vllm-serve.modal.run") is None

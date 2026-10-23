@@ -10,6 +10,16 @@ import httpx
 MAX_RESPONSE_SECONDS = 2.0  # Gate 1 threshold for a *warm* request
 
 
+def check_url(url: str) -> str | None:
+    """Return a hint if `url` looks like the Modal dashboard rather than the endpoint."""
+    if "modal.com/apps" in url:
+        return (
+            "That is the Modal dashboard page, not the endpoint. Use the URL printed by "
+            "`make deploy`, which looks like https://<workspace>--atlas-vllm-serve.modal.run"
+        )
+    return None
+
+
 @dataclass(frozen=True)
 class SmokeResult:
     ok: bool
@@ -43,6 +53,7 @@ def query(
             "temperature": 0,
         },
         timeout=timeout_s,
+        follow_redirects=True,  # Modal returns 303 for requests over 150s (cold start)
     )
     elapsed = time.perf_counter() - start
     text = ""
