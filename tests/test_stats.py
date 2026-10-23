@@ -79,3 +79,15 @@ def test_latency_percentile_and_ci():
     point, lo, hi = latency_ci(samples, 0.99, n_boot=200)
     assert point == 99.0 and lo <= point <= hi
     assert latency_ci(samples, 0.99, n_boot=200) == (point, lo, hi)
+
+
+def test_ties_at_the_threshold_split_strict_and_randomized_recall():
+    from atlas.stats import recall_at_fpr_ties
+
+    neg = [0.5] * 100  # every negative ties at the threshold
+    pos = [0.5] * 10 + [0.9] * 10
+    strict, randomized = recall_at_fpr_ties(pos, neg, 0.05)
+    assert strict == 0.5  # only the 0.9s are above the threshold
+    assert randomized == pytest.approx(0.5 + 0.5 * 0.05)  # 5% of the tied positives are flagged
+    s2, r2 = recall_at_fpr_ties([0.99, 0.2], NEG, 0.05)
+    assert s2 == r2 == 0.5  # no ties at the threshold: the two agree

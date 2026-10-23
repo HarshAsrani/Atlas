@@ -38,3 +38,12 @@ def test_score_is_the_best_match_and_matches_the_textbook_value():
 
 def test_unrelated_names_score_low():
     assert jaro_winkler_scores(["Qwxz"], screening_list(SEEDS))[0] < 0.5
+
+
+def test_preprocess_is_applied_to_the_list_and_token_set_ignores_word_order():
+    from atlas.baselines import token_set_scores
+
+    seeds = [{"name": "Ser​gey IVANOV", "aliases": [], "weak_aliases": []}]
+    assert screening_list(seeds, preprocess=lambda t: t.replace("​", "")) == ["sergey ivanov"]
+    assert token_set_scores(["IVANOV sergey"], ["sergey ivanov"]) == [1.0]
+    assert token_set_scores(["ivanov"], ["sergey ivanov"]) == [1.0]  # a subset scores 1.0: ties

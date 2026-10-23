@@ -25,6 +25,21 @@ def recall_at_fpr(pos: list[float], neg: list[float], fpr: float = 0.01) -> floa
     return sum(p > thr for p in pos) / len(pos)
 
 
+def recall_at_fpr_ties(
+    pos: list[float], neg: list[float], fpr: float = 0.01
+) -> tuple[float, float]:
+    """(strict, randomized) recall at `fpr`. Strict flags only scores above the threshold, so ties
+    at the threshold are left unflagged (the conservative number used everywhere). Randomized
+    flags tied scores at random so exactly `fpr` of the negatives are flagged (the fair ROC point).
+    They differ only when scores tie at the threshold: D-015 watch item 1."""
+    thr = threshold_at_fpr(neg, fpr)
+    allowed = int(fpr * len(neg))
+    above_n, tied_n = sum(x > thr for x in neg), sum(x == thr for x in neg)
+    above_p, tied_p = sum(x > thr for x in pos), sum(x == thr for x in pos)
+    share = (allowed - above_n) / tied_n if tied_n else 0.0
+    return above_p / len(pos), (above_p + share * tied_p) / len(pos)
+
+
 def precision_at_prevalence(tpr: float, fpr: float, prevalence: float) -> float:
     """precision = TPR*pi / (TPR*pi + FPR*(1-pi)); 0 if nothing is flagged."""
     flagged = tpr * prevalence + fpr * (1 - prevalence)

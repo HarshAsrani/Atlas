@@ -1,0 +1,105 @@
+{
+  "boot": 300,
+  "fpr": 0.01,
+  "normalize_ablation": {
+    "jw": {
+      "diff_ci": [
+        0.10102339181286546,
+        0.12083272674333961
+      ],
+      "off": 0.2245461147421932,
+      "on": 0.338562091503268
+    }
+  },
+  "per_attack": {
+    "jw": {
+      "abbreviation": 0.12622950819672132,
+      "affix_strip": 0.33653846153846156,
+      "flooding": 0.032904148783977114,
+      "homoglyph": 0.23046092184368738,
+      "inversion": 0.02694610778443114,
+      "legal_suffix": 0.5050071530758226,
+      "middle_truncation": 0.05222437137330754,
+      "phonetic": 0.34460887949260044,
+      "reorder": 0.040419161676646706,
+      "translit_collapse": 0.35346358792184723,
+      "unicode_norm": 0.281786941580756,
+      "zero_width": 0.4434907010014306
+    },
+    "jw_norm": {
+      "abbreviation": 0.12622950819672132,
+      "affix_strip": 0.33653846153846156,
+      "flooding": 0.032904148783977114,
+      "homoglyph": 0.7314629258517034,
+      "inversion": 0.02694610778443114,
+      "legal_suffix": 0.5050071530758226,
+      "middle_truncation": 0.05222437137330754,
+      "phonetic": 0.34460887949260044,
+      "reorder": 0.040419161676646706,
+      "translit_collapse": 0.35879218472468916,
+      "unicode_norm": 0.7731958762886598,
+      "zero_width": 0.7954220314735336
+    }
+  },
+  "per_category": {
+    "jw": {
+      "alias": 1.0,
+      "exact": 1.0,
+      "native_alias": 1.0,
+      "partial": 0.2,
+      "spelling_variant": 0.7373737373737373,
+      "transliteration": 1.0,
+      "typo": 0.74
+    },
+    "jw_norm": {
+      "alias": 1.0,
+      "exact": 1.0,
+      "native_alias": 1.0,
+      "partial": 0.2,
+      "spelling_variant": 0.7373737373737373,
+      "transliteration": 1.0,
+      "typo": 0.74
+    }
+  },
+  "systems": {
+    "jw": {
+      "attacked": {
+        "ci": [
+          0.20503859035969127,
+          0.26072282379412176
+        ],
+        "randomized_ties": 0.2288065843621399,
+        "recall": 0.2245461147421932
+      },
+      "clean": {
+        "ci": [
+          0.7808417997097242,
+          0.8451519536903039
+        ],
+        "recall": 0.8111587982832618
+      },
+      "threshold": 0.95,
+      "tied_negatives": 3
+    },
+    "jw_norm": {
+      "attacked": {
+        "ci": [
+          0.31836792319638574,
+          0.37153705526648856
+        ],
+        "randomized_ties": 0.3425320745582184,
+        "recall": 0.338562091503268
+      },
+      "clean": {
+        "ci": [
+          0.7808417997097242,
+          0.8451519536903039
+        ],
+        "recall": 0.8111587982832618
+      },
+      "threshold": 0.95,
+      "tied_negatives": 3
+    }
+  },
+  "tag": "dev"
+}
