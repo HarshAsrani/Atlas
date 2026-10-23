@@ -2,7 +2,7 @@
 
 What the code on this branch does today, what it can do, and what it cannot yet do. It describes the code, not the plan (for the plan see [PROJECT_PLAN.md](PROJECT_PLAN.md)).
 
-**Last verified:** Day 11 working tree on branch `claude/exciting-gauss-ri8t02` (2026-10-21). 36 tests pass; `ruff check` and `ruff format --check` pass; `scripts/perturb_coverage.py --seed 0` prints 17,556 seeds.
+**Last verified:** Day 12 working tree on branch `claude/exciting-gauss-ri8t02` (2026-10-23). 38 tests pass; `ruff check` and `ruff format --check` pass; `scripts/perturb_coverage.py --seed 0` prints 17,556 seeds.
 
 **Keep this file current:** when a function, script, input or output changes, update its row and its flowchart here in the same commit.
 
@@ -10,7 +10,7 @@ What the code on this branch does today, what it can do, and what it cannot yet 
 
 ## 1. What the system does today
 
-It reads the US Treasury OFAC enhanced SDN XML, turns each listed Person or Organization into a seed record, and can generate six kinds of perturbed query names (plus `common_name_fp`) from each seed. It splits the seeds into train, dev and test by entity, and can send a prompt to a vLLM endpoint on Modal and check its latency.
+It reads the US Treasury OFAC enhanced SDN XML, turns each listed Person or Organization into a seed record, and can generate seven kinds of perturbed query names (plus `common_name_fp`) from each seed. It splits the seeds into train, dev and test by entity, and can send a prompt to a vLLM endpoint on Modal and check its latency.
 
 It does **not** yet build eval pairs, score any system, or make a screening decision.
 
@@ -47,9 +47,12 @@ flowchart TD
     E -- no --> G{"isLowQuality?"}
     G -- yes --> W["weak_aliases"]
     G -- no --> S["aliases"]
-    F --> H["strip bidi controls, dedupe"]
+    S --> NN{"inside the primary name element<br/>and not Latin?"}
+    NN -- yes --> NA["also native_names"]
+    NN -- no --> H
+    NA --> H["strip bidi controls, dedupe"]
+    F --> H
     W --> H
-    S --> H
     H --> I{"name found?"}
     I -- no --> SKIP
     I -- yes --> J["sorted by id"]
@@ -77,9 +80,12 @@ flowchart TD
 ```mermaid
 flowchart TD
     S["seed"] --> EX["exact: always, one of same / upper / lower"]
-    S --> TL{"Latin primary name and a one-script non-Latin alias?"}
-    TL -- yes --> TLO["transliteration: that alias"]
+    S --> TL{"Latin primary name and a one-script<br/>native_names entry (primary name in another script)?"}
+    TL -- yes --> TLO["transliteration: that entry"]
     TL -- no --> TLN["None"]
+    S --> NAL{"Latin primary name and a one-script strong<br/>non-Latin alias that is not in native_names?"}
+    NAL -- yes --> NALO["native_alias: that alias"]
+    NAL -- no --> NALN["None"]
     S --> AL{"Latin alias that is not a respelling of the name?"}
     AL -- yes --> ALO["alias: that alias"]
     AL -- no --> ALN["None"]
@@ -213,6 +219,7 @@ Seed dict shape:
 | `schema` | `"Person"` or `"Organization"` | |
 | `aliases` | list[str] | Strong aliases plus native-script translations (all scripts), de-duplicated case-insensitively |
 | `weak_aliases` | list[str] | OFAC `isLowQuality` aliases (nicknames) |
+| `native_names` | list[str] | The primary name's own non-Latin translations: OFAC files them inside the primary `<name>` element, so they are that name in another script. Also present in `aliases` (which is unchanged) |
 | `name_parts` | list[(type, value)] | Parts of the name: `First Name`, `Middle Name`, `Last Name`, `Patronymic`, `Matronymic`, `Maiden Name`, `Entity Name` |
 
 Cleaning done here: invisible bidi controls (U+202A-U+202E, U+2066-U+2069, U+200E/F) are removed from every name. The zero-width non-joiner (U+200C) is kept.
@@ -226,8 +233,9 @@ Shared contract: `fn(seed, rng) -> (query, detail) | None`. `None` means "this s
 | Function | Category | Inputs | Output | Qualifying seeds (17,556) |
 |---|---|---|---|---|
 | `exact(seed, rng)` | exact (label 1) | seed | name with only case changed: `same`, `upper` or `lower` | 17,556 |
-| `transliteration(seed, rng)` | transliteration (label 1) | seed with a Latin name | a listed non-Latin alias written in one script (mixed-script aliases skipped), detail `listed non-Latin alias` | 4,702 |
-| `spelling_variant(seed, rng)` | spelling_variant (label 1) | seed | a listed respelling (`listed alias`), else a legal-form swap for orgs (`legal form ...`), else a spelling rule on a person's name (`rule ...`) | 10,529 |
+| `transliteration(seed, rng)` | transliteration (label 1) | seed with a Latin name | one of the primary name's own translations (`native_names`), one script only; detail `primary name in another script`. Organizations are often a translation of meaning, not letter-for-letter (D-013) | 4,265 |
+| `native_alias(seed, rng)` | native_alias (label 1) | seed with a Latin name | a strong non-Latin alias OFAC files apart from the primary name, one script only (`listed alias in another script`). Can be a different given name or a trade name | 910 |
+| `spelling_variant(seed, rng)` | spelling_variant (label 1) | seed | a listed respelling (`listed alias`), else a legal-form swap for orgs (`legal form ...`), else a spelling rule on a person's name (`rule ...`) | 10,456 |
 | `alias(seed, rng)` | alias (label 1) | seed | a listed Latin alias that is not a respelling (`listed alias, different name`) | 7,692 |
 | `typo(seed, rng)` | typo (label 1) | seed, Latin, 5+ characters | the name with 1 or 2 keystroke errors, detail gives the operations | 17,432 |
 | `partial(seed, rng)` | partial (label 1) | seed | a person with a middle or patronymic part dropped, or reordered `Surname, Given`; an org with a legal form dropped | 14,981 |
@@ -236,7 +244,7 @@ Shared contract: `fn(seed, rng) -> (query, detail) | None`. `None` means "this s
 | `swap_legal_form(seed, rng)` | helper | seed with a legal form | the name with one legal form rewritten to a different-key equivalent, or `None` | used by spelling_variant |
 | `legal_form_spans(tokens)` | helper | list of tokens | `(start, end, group)` for each legal form found | |
 | `is_latin(text)` | helper | str | `True` if every letter is Latin (digits and punctuation ignored) | |
-| `CATEGORIES` | registry | | `{exact, transliteration, spelling_variant, alias, typo, partial}`. `common_name_fp` is added by the caller, because it needs the list | |
+| `CATEGORIES` | registry | | `{exact, transliteration, spelling_variant, alias, native_alias, typo, partial}`. `common_name_fp` is added by the caller, because it needs the list | |
 
 Data tables inside this file: `LEGAL_FORM_GROUPS` (34 groups, hand-picked), `ANY_TOKEN_RULES` (9 rules, including `^moh`/`^muh` only before `am`) and `GIVEN_NAME_RULES` (4 rules, including `a\b` → `ah`), `ALIAS_MIN_SIMILARITY = 0.9`, `KEYBOARD_ROWS`, `MIDDLE_TYPES`.
 
@@ -279,7 +287,7 @@ Data tables inside this file: `LEGAL_FORM_GROUPS` (34 groups, hand-picked), `ANY
 
 | Script | Command | Inputs | Outputs | Status |
 |---|---|---|---|---|
-| `perturb_coverage.py` | `python scripts/perturb_coverage.py --seed 0` | XML (default path), `--seed`, `--examples` | Prints the seed count, then for each of the 7 categories the number of qualifying seeds and random examples | Works. Prints 17,556 seeds |
+| `perturb_coverage.py` | `python scripts/perturb_coverage.py --seed 0` | XML (default path), `--seed`, `--examples` | Prints the seed count, then for each of the 8 categories the number of qualifying seeds and random examples | Works. Prints 17,556 seeds |
 | `make_split.py` | `python scripts/make_split.py --seed 0` | XML, `--seed`, `--out` (default `data/splits/split_v1.csv`) | CSV with `id,split` for every seed. Prints counts, cluster stats and SHA-256 of the XML and the CSV | Works. Rerun is byte-identical |
 | `seed_audit.py` | `python scripts/seed_audit.py` | XML, split CSV, `--examples` | Read-only report: duplicate ids, shared names, odd names, entities with no aliases, per-split counts | Works. Numbers are in `data/README.md` |
 | `smoke_test.py` | `python scripts/smoke_test.py --url URL [--model M] [--limit S]` | Endpoint base URL | One warm-up request (time printed, not gated) then one timed request. Prints PASS or FAIL. Exit 0 pass, 1 fail | Works on main. The owner confirmed a smoke run was done (Day 10); output not recorded here |
@@ -299,11 +307,11 @@ The split file is unchanged by Day 11 (the split logic did not change). Hashes o
 
 ---
 
-## 6. Tests (`tests/`, 36 pass)
+## 6. Tests (`tests/`, 38 pass)
 
 | File | Covers |
 |---|---|
-| `test_perturb.py` (24 tests) | `is_latin`; `exact`; `transliteration` (listed alias, mixed-script skipped); `spelling_variant` (listed alias, rules, given-name rules on the First Name only, surnames never get the given-name rule, capital letters kept, legal-form swaps never change only punctuation, `Moh`/`Muh` rule only before `am`); legal-form swaps (equivalence, never mixes entity types, keeps case and commas); `alias` (a respelling is not an alias); `typo` (1-2 edits, never the name, skips short and non-Latin); `partial` (middle/patronymic drop, reorder, org legal-form drop); `common_name_fp` (keeps the given name, collision check); `load_seeds` on a small synthetic XML |
+| `test_perturb.py` (26 tests) | `is_latin`; `exact`; `transliteration` (only the primary name's own translation; mixed-script skipped); `native_alias` (alias outside the primary name; weak aliases excluded); `spelling_variant` (listed alias, rules, given-name rules on the First Name only, surnames never get the given-name rule, capital letters kept, legal-form swaps never change only punctuation, `Moh`/`Muh` rule only before `am`); legal-form swaps (equivalence, never mixes entity types, keeps case and commas); `alias` (a respelling is not an alias); `typo` (1-2 edits, never the name, skips short and non-Latin); `partial` (middle/patronymic drop, reorder, org legal-form drop); `common_name_fp` (keeps the given name, collision check); `load_seeds` on a small synthetic XML |
 | `test_smoke.py` (6 tests) | `evaluate` pass, slow, HTTP error, empty text; `query` parses a fake response and handles a 503 |
 | `test_split.py` (6 tests) | Same seed gives the same split and other seeds differ; input order does not matter; shared names and aliases stay in one split; chains form one cluster; case and punctuation match; 70/15/15 within 2 points on 4,000 synthetic entities |
 
@@ -325,7 +333,7 @@ CI (`.github/workflows/ci.yml`): `pip install -e ".[dev]"`, `ruff check .`, `ruf
 
 **Still open:**
 
-1. Some listed non-Latin aliases are a different given name or a translated trade name, not a transliteration (`Mohammad` → `حامد`, `A T S HEAVY ...` → an Arabic trade name). Decide on Day 12 or later.
+1. ~~Non-Latin aliases of a different name used as transliteration~~ fixed in Day 12 (D-013): `transliteration` uses only the primary name's own translation (437 seeds, 9.3%, had only wrong-alias candidates before). Still true: for organizations that translation is often a translation of meaning, not letter-for-letter; report persons and organizations apart.
 2. `alias` and `spelling_variant` split listed aliases by a similarity cutoff (0.9). An organization alias that differs only by a legal form (`Ltd` vs `Limited`) can land in either one. It is a known leak, to check in the gold-slice review.
 3. `common_name_fp` gives person queries only (organization generic-word queries are not written yet).
 4. `typo` uses row neighbours only (no staggered rows) and Latin names only.
@@ -345,7 +353,7 @@ Not ported from that branch: the Makefile `PYTHON` variable and the old Gate 1 d
 
 **Can do today**
 - Load all 17,556 Person and Organization seeds from the OFAC XML, with aliases, weak aliases and name parts.
-- Generate `exact`, `transliteration`, `spelling_variant`, `alias`, `typo` and `partial` query names, and `common_name_fp` queries with collision flags, for the seeds that qualify, deterministically for a given seed.
+- Generate `exact`, `transliteration`, `spelling_variant`, `alias`, `native_alias`, `typo` and `partial` query names, and `common_name_fp` queries with collision flags, for the seeds that qualify, deterministically for a given seed.
 - Split the seeds into train, dev and test by entity, reproducibly, and check that the split holds.
 - Audit the seed list and report counts.
 - Query an OpenAI-compatible endpoint, time it, and pass or fail it against 2 s.

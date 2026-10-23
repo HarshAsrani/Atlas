@@ -75,3 +75,10 @@ Plain-English headline (X of 100 caught, Y of 1,000 innocent flagged), latency n
 ## D-012: Open items
 **Status:** Open
 (a) Weak aliases (OFAC `isLowQuality`) held out of the headline positives (D-007): **confirmed by the owner, Day 10.** (b) Code license. (c) Blog platform. (d) OSS target (Gate 1 item). (e) Verify GPU prices.
+
+## D-013: Native-script names: `transliteration` redefined, `native_alias` added (eighth category)
+**Status:** Decided (owner asked for the separate category, Day 12; reliability checked first)
+- **Why:** the loader pooled every non-Latin translation into `aliases`, so 437 of 4,702 "transliteration" seeds (9.3%) had only translations of a *different* alias (e.g. `Mohammad Mahdi ZAKER HOSSEIN` paired with the Arabic of `ZAKER HOSSEIN, Hamed`). OFAC groups the translations of one name inside one `<name>` element, so the grouping is exact and needs no heuristic.
+- **transliteration** now uses only the primary name's own translations (`native_names`, 4,265 seeds). **native_alias** is a strong (not `isLowQuality`) non-Latin alias filed under another `<name>` (910 seeds; script mix by translation: Cyrillic 807, Arabic 259, Chinese 52, other 14). Both are label 1. `aliases` is unchanged, so the split is byte-identical.
+- **Limits, stated so claims stay honest:** the label is "OFAC lists it for this entity", not "letter-for-letter". For organizations the primary-name translation is often a translation of meaning (Cyrillic check: 26% of 1,059 look like a literal transliteration, vs 100% of 1,460 persons). Report persons and organizations separately. `native_alias` is Cyrillic-heavy (about 80%), and dev has 144 seeds (58 persons, 86 organizations): above the 100-pair floor overall, below it per schema.
+- The plan and taxonomy said "seven categories"; the taxonomy now lists eight. The plan wording is updated at the Day 14 week close.

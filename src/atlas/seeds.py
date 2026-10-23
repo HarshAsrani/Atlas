@@ -9,6 +9,8 @@ A seed is a dict:
     aliases       STRONG aliases and native-script translations, all scripts, deduplicated
     weak_aliases  OFAC `isLowQuality` aliases (nicknames etc.; OFAC does not expect screening)
     name_parts    [(type, value), ...] of the primary Latin name (First/Middle/Last/Patronymic/...)
+    native_names  the primary name's own non-Latin translations (OFAC groups them under the
+                  primary name, so they are that name in another script); also in `aliases`
 
 Reproducibility rules used across the eval-set code:
   * Seeds are returned sorted by id, so file order never matters.
@@ -68,6 +70,7 @@ def _parse_entity(el) -> dict | None:
         "aliases": [],
         "weak_aliases": [],
         "name_parts": [],
+        "native_names": [],
     }
     for name in el.iter(NS + "name"):
         primary_name = _text(name, "isPrimary") == "true"
@@ -82,9 +85,11 @@ def _parse_entity(el) -> dict | None:
                 ]
             elif text:
                 seed["weak_aliases" if weak else "aliases"].append(text)
+                if primary_name and _text(tr, "script") != "Latin":
+                    seed["native_names"].append(text)  # OFAC files it under the primary name
     if seed["name"] is None:  # checked on the Oct-2026 file: never happens
         return None
-    for key in ("aliases", "weak_aliases"):
+    for key in ("aliases", "weak_aliases", "native_names"):
         seed[key] = _dedupe(seed[key], exclude=seed["name"])
     return seed
 
