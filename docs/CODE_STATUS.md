@@ -2,7 +2,7 @@
 
 What the code on this branch does today, what it can do, and what it cannot yet do. It describes the code, not the plan (for the plan see [PROJECT_PLAN.md](PROJECT_PLAN.md)).
 
-**Last verified:** Day 18 working tree on branch `claude/exciting-gauss-ri8t02` (2026-10-23). 94 tests pass; `ruff check` and `ruff format --check` pass; `scripts/perturb_coverage.py --seed 0` prints 17,556 seeds.
+**Last verified:** Day 19 working tree on branch `claude/exciting-gauss-ri8t02` (2026-10-23). 101 tests pass; `ruff check` and `ruff format --check` pass; `scripts/perturb_coverage.py --seed 0` prints 17,556 seeds.
 
 **Keep this file current:** when a function, script, input or output changes, update its row and its flowchart here in the same commit.
 
@@ -255,6 +255,22 @@ flowchart LR
     T --> SC
 ```
 
+### 2.13 Baselines, the encoder, and the report
+
+```mermaid
+flowchart TD
+    TR[("train entities")] --> MT["make_train_pairs.py"]
+    MT --> TRI[("encoder_triplets.csv<br/>36,851, no held-out attacks")]
+    TRI --> TE["train_encoder.py<br/>(owner's Mac)"]
+    TE --> W[("encoder weights<br/>git-ignored, shared via Hugging Face")]
+    D[("dev recall, attacked, panel")] --> SS["score_systems.py"]
+    W --> SS
+    SS --> SC[("data/results/dev_scores_SYSTEM.csv<br/>id, kind, score")]
+    SC --> RB["report_baselines.py:<br/>threshold on clean negatives,<br/>recall + bootstrap CI, per attack,<br/>ties, normalize on/off"]
+    SC --> PC["power_check.py --systems A,B"]
+    RB --> J[("dev_baselines.json + tables")]
+```
+
 ---
 
 ## 3. Library modules (`src/atlas/`)
@@ -329,6 +345,7 @@ Data tables inside this file: `LEGAL_FORM_GROUPS` (34 groups, hand-picked), `ANY
 | Function | Inputs | Outputs | Notes |
 |---|---|---|---|
 | `threshold_at_fpr(neg, fpr)` | negative scores | score a name must exceed | at most `fpr` of the negatives are above it |
+| `recall_at_fpr_ties(pos, neg, fpr)` | scores | `(strict, randomized)` recall | they differ only when scores tie at the threshold (D-015 watch item 1); the report shows both |
 | `recall_at_fpr(pos, neg, fpr=0.01)` | positive and negative scores | float | strictly greater than the threshold; ties are not flagged |
 | `precision_at_prevalence(tpr, fpr, prevalence)`, `alerts_per_10k(...)` | rates | float | precision = TPR*pi / (TPR*pi + FPR*(1-pi)) |
 | `bootstrap_recall(pos, pos_ids, neg, neg_ids, fpr, n_boot, seed)` | scores and cluster ids | list of replicates | whole clusters resampled; positives and negatives separately |
@@ -340,11 +357,13 @@ Data tables inside this file: `LEGAL_FORM_GROUPS` (34 groups, hand-picked), `ANY
 
 | Function | Inputs | Outputs | Notes |
 |---|---|---|---|
-| `screening_list(seeds, include_aliases=True)` | seeds | sorted, de-duplicated `norm_key` of every primary name plus strong aliases and native-script names (42,719 strings) | weak aliases are left out (D-007). `include_aliases=False` gives the 17,536 primary names of D-014: a labelled ablation, not the baseline (D-015) |
+| `screening_list(seeds, include_aliases=True, preprocess=None)` | seeds | sorted, de-duplicated `norm_key` of every primary name plus strong aliases and native-script names (42,719 strings) | weak aliases are left out (D-007). `include_aliases=False` gives the 17,536 primary names of D-014: a labelled ablation, not the baseline (D-015) |
 | `jaro_winkler_scores(queries, names)` | strings | best Jaro-Winkler similarity (0-1) per query | `rapidfuzz`; 1,200 queries over 42,719 strings take a few seconds |
 | `levenshtein_scores(queries, names)` | strings | best normalized Levenshtein similarity | not a Gate 2 baseline; a second matcher for the power check |
+| `token_set_scores(queries, names)` | strings | best token-set similarity (0-1) | ignores word order; 1.0 whenever one name's words are a subset of the other's, so it ties heavily at the top: on the dev panel 186 of 2,997 negatives score exactly 1.0, and it cannot reach 1% FPR |
+| `listed_strings(seeds, preprocess=None)` | seeds | the screening list as written (not lowercased), for models that read text as is | used by the encoder |
 
-The token-set variant of baseline 0, the fine-tuned encoder, the 1.5B zero-shot model and the frontier API baseline are not written yet (Week 3).
+The 1.5B zero-shot model and the frontier API baseline are not written yet (Day 20). The encoder code is written but the model is trained on the owner's Mac (`docs/TRAIN_ENCODER.md`).
 
 ### `power.py`: power check for the Gate 2 primary comparison (D-008)
 
@@ -373,6 +392,19 @@ Contract: `attack(text, rng) -> (attacked, detail) | None`. Registry `ATTACKS` (
 | `inversion` | reverse the whole name ("Bank of Alpha" to "Alpha Bank") | 669 |
 
 `normalize(text)` is the defence: NFKC, zero-width strip, confusable fold (only inside tokens that mix Latin with Cyrillic or Greek; a ZWNJ between Arabic letters is kept). It undoes zero_width, unicode_norm and homoglyph (tested) and nothing else.
+
+### `encoder.py`: baseline 1, the bi-encoder (imports `torch` lazily; extra `encoder`)
+
+| Function | Inputs | Outputs | Notes |
+|---|---|---|---|
+| `load(path, device=None)` | model directory or Hugging Face id | `(tokenizer, model, device)` | converts fp16 weights to float32; `pick_device()` prefers mps, then cuda, then cpu |
+| `embed_batch`, `encode(tok, model, texts, device, batch=256, max_len=48)` | texts | L2-normalized mean-pooled embeddings (CPU float32, input order) | the same pooling as the base model |
+| `best_cosine(query_vecs, list_vecs)`, `encoder_scores(queries, list_texts, tok, model, device)` | | best cosine of each query to any listed string | the encoder's score |
+| `train(rows, tok, model, device, epochs, batch, lr, seed, max_len, scale=20)` | triplet dict rows | loss per step | contrastive loss over in-batch positives and hard negatives; a candidate whose text equals the anchor's positive is masked |
+
+### `trainpairs.py`: encoder training triplets (D-009, D-016)
+
+`build_triplets(train_seeds, index, seed, clean_per_seed=2, attacked_per_seed=1)` gives rows `(anchor, positive, negative, entity_id, source)`: perturbed queries and queries attacked by the nine non-held-out attacks; positive = the primary name; hard negative = the most similar primary name (Jaro-Winkler) of a different name cluster. Train entities only.
 
 ### `gold.py`: the 50-pair gold slice (D-007)
 
@@ -417,7 +449,11 @@ Contract: `attack(text, rng) -> (attacked, detail) | None`. Registry `ATTACKS` (
 | `make_split.py` | `python scripts/make_split.py --seed 0` | XML, `--seed`, `--out` (default `data/splits/split_v1.csv`) | CSV with `id,split` for every seed. Prints counts, cluster stats and SHA-256 of the XML and the CSV | Works. Rerun is byte-identical |
 | `seed_audit.py` | `python scripts/seed_audit.py` | XML, split CSV, `--examples` | Read-only report: duplicate ids, shared names, odd names, entities with no aliases, per-split counts | Works. Numbers are in `data/README.md` |
 | `make_pairs.py` | `make pairs` or `python scripts/make_pairs.py [--split dev\|test] [--seed 0] [--recall 200] [--panel 1000] [--weak 100] [--tag dev_proto]` | XML, split file | `data/pairs/<tag>_recall.csv`, `_panel.csv`, `_weak.csv`, `_ambiguous.csv`, `_manifest.json` (seed, counts, collisions, edge cases, near-duplicates, SHA-256 of XML, split, code and outputs). Stops if a query repeats or a panel name equals a recall query. Refuses to overwrite a test set (built once). Rerun is byte-identical | Works. Full size: `--recall 700 --panel 3000 --tag dev` and `--split test --tag test` (both built) |
-| `power_check.py` | `python scripts/power_check.py [--n-pos 700] [--n-neg 3000] [--primary-only]` | the dev prototype files, XML | Prints and writes `data/pairs/dev_proto_power.json`: baseline recall, measured disagreement, smallest detectable gain at three disagreement levels. About 10 minutes | Works |
+| `score_systems.py` | `python scripts/score_systems.py [--tag dev] [--systems jw,jw_norm,tokenset,tokenset_norm] [--encoder PATH]` | the recall, attacked and panel CSVs; XML | one `data/results/<tag>_scores_<system>.csv` per system (id, kind, score) for clean, attacked and negative queries. `_norm` systems run `normalize` first. About 1 minute per Jaro-Winkler or Levenshtein system, 6 for token-set | Works (dev: jw, jw_norm, tokenset, tokenset_norm, lev_norm) |
+| `report_baselines.py` | `python scripts/report_baselines.py [--tag dev] [--boot 2000]` | the pair CSVs and score files | markdown tables (overall with CIs, per attack, per category, tie check, normalize on/off paired) and `data/results/<tag>_baselines.json`. About 5 minutes | Works |
+| `make_train_pairs.py` | `python scripts/make_train_pairs.py` | XML, split file | `data/train/encoder_triplets.csv` (36,851 rows) and its manifest. Byte-identical on rerun | Works (built, committed) |
+| `train_encoder.py` | `python scripts/train_encoder.py [--half] [--out models/encoder_v1]` | the triplets; base model from Hugging Face | model + tokenizer + `train_log.json`. Run on a laptop; see `docs/TRAIN_ENCODER.md` | Written and tested on a tiny model; **not yet run on the real model** |
+| `power_check.py` | `python scripts/power_check.py [--n-pos 700] [--n-neg 3000] [--primary-only] [--systems A,B]` | the dev prototype files, XML | Prints and writes `data/pairs/dev_proto_power.json`: baseline recall, measured disagreement, smallest detectable gain at three disagreement levels. About 10 minutes | Works |
 | `make_attacked.py` | `python scripts/make_attacked.py [--tag dev]` | `data/pairs/<tag>_recall.csv` | `<tag>_attacked.csv` (one row per applicable pair and attack: 6,897 for dev) and `<tag>_attacked_manifest.json` (per-attack coverage, SHA-256 of input, attack code, output). The panel is not attacked. The attacked test set is built once. Rerun is byte-identical | Works (dev built) |
 | `make_gold.py` | `python scripts/make_gold.py` | the built test set, XML | `data/gold/gold_slice.csv` with blank labels; refuses to overwrite | Works. Waiting for the owner's labels (`data/gold/LABELING.md`) |
 | `gold_report.py` | `python scripts/gold_report.py` | the labelled slice, the test set | per-group agreement with the generator with Wilson intervals, and every disagreement. Diagnostic only | Works (checked on a fake-labelled scratch copy); needs real labels |
@@ -437,6 +473,8 @@ Contract: `attack(text, rng) -> (attacked, detail) | None`. Registry `ATTACKS` (
 | `data/pairs/dev_proto_recall.csv` | 200 dev recall pairs (28-29 per category), 1 collision | `make pairs` | Git |
 | `data/pairs/dev_proto_panel.csv` | 1,000 dev negatives panel names, 1 collision | `make pairs` | Git |
 | `data/pairs/dev_proto_weak.csv`, `dev_proto_ambiguous.csv` | 100 weak-alias pairs; the colliding rows | `make pairs` | Git |
+| `data/train/encoder_triplets.csv`, manifest | 36,851 training triplets from train entities | `make_train_pairs.py` | Git |
+| `data/results/dev_scores_*.csv`, `dev_baselines.json` | per-system scores and the baseline metrics on dev | `score_systems.py`, `report_baselines.py` | Git |
 | `data/pairs/dev_attacked.csv`, `dev_attacked_manifest.json` | the dev recall set under the 12 attacks, 6,897 rows | `make_attacked.py` | Git |
 | `data/pairs/dev_*.csv`, `test_*.csv`, `*_manifest.json` | full-size dev and test: 700 recall pairs, 3,000 panel names, 100 weak pairs, ambiguous rows | `make_pairs.py --split dev\|test` | Git |
 | `data/pairs/dev_proto_manifest.json` | seed, counts, SHA-256 of XML, split, code and outputs | `make pairs` | Git |
@@ -446,7 +484,7 @@ The split file is unchanged since Day 10. Hashes of the current files are in `da
 
 ---
 
-## 6. Tests (`tests/`, 94 pass, about 13 s)
+## 6. Tests (`tests/`, 101 pass, about 2 min; the 5 encoder tests dominate and are skipped where `torch` is not installed, e.g. CI)
 
 | File | Covers |
 |---|---|
@@ -454,10 +492,11 @@ The split file is unchanged since Day 10. Hashes of the current files are in `da
 | `test_smoke.py` (7 tests) | `evaluate` pass, slow, HTTP error, empty text; `query` parses a fake response and handles a 503; `check_url` flags the Modal dashboard URL |
 | `test_split.py` (6 tests) | Same seed gives the same split and other seeds differ; input order does not matter; shared names and aliases stay in one split; chains form one cluster; case and punctuation match; 70/15/15 within 2 points on 4,000 synthetic entities |
 | `test_pairs.py` (12 tests) | equal quotas and remainder rule; only the given seeds; determinism and seed dependence; a query matching another listed entry is flagged; panel shares, unique names, controls never listed, hard negatives keep their surname or legal form and never equal their own target; one pair per query string; the panel never reuses a recall query; the weak set; edge counts and near-duplicates |
-| `test_stats.py` (9 tests) | threshold and recall at FPR (strict, ties not flagged); precision and alerts at a prevalence; percentile interval; bootstrap reproducible and seed-dependent; clusters resampled whole; paired difference zero for identical systems and positive for a better one; latency percentile and CI |
-| `test_baselines.py` (6 tests) | screening list has primary names and strong aliases but not weak ones; primary-only ablation list; a listed alias matches only when aliases are in the list; exact match scores 1; textbook Jaro-Winkler value (MARTHA / MARHTA, 0.9611); unrelated name scores low |
+| `test_stats.py` (10 tests) | ties at the threshold: strict and randomized recall agree unless scores tie; | threshold and recall at FPR (strict, ties not flagged); precision and alerts at a prevalence; percentile interval; bootstrap reproducible and seed-dependent; clusters resampled whole; paired difference zero for identical systems and positive for a better one; latency percentile and CI |
+| `test_baselines.py` (7 tests) | the preprocess option and the token-set scorer (a subset scores 1.0); | screening list has primary names and strong aliases but not weak ones; primary-only ablation list; a listed alias matches only when aliases are in the list; exact match scores 1; textbook Jaro-Winkler value (MARTHA / MARHTA, 0.9611); unrelated name scores low |
 | `test_attacks.py` (21 tests) | 12 attacks and 3 held out; every attack changes its output, is deterministic and applies somewhere; `None` when there is nothing to attack; per-attack properties (homoglyph uses Cyrillic or Greek, zero-width adds only invisible characters, structure and word attacks, lossy transliteration, phonetic); `normalize` undoes zero_width, unicode_norm and homoglyph and leaves genuine Persian, Russian and mixed text alone |
 | `test_gold.py` (4 tests) | gold slice stratified with collisions left out; blank rows hide category and label; deterministic and shuffled; Wilson interval |
+| `test_encoder.py` (5 tests) | on a tiny random BERT, no downloads: embeddings unit length and independent of batch size; `best_cosine` equals brute force; training lowers the loss and pulls each perturbed name to its listed name; duplicate positives in a batch are masked; fp16 save and reload |
 | `test_power.py` (4 tests) | power rises with the gain and falls with disagreement; net gain stays the asked gain when hits are scarce; the minimum detectable effect is the first gain reaching 80% (about 10 s) |
 
 Tests use synthetic data, so they run without Git LFS. Coverage of `src/atlas` is about 97%. `modal_app.py` is excluded in `pyproject.toml`.
@@ -482,6 +521,9 @@ CI (`.github/workflows/ci.yml`): `pip install -e ".[dev]"`, `ruff check .`, `ruf
 2. `alias` and `spelling_variant` split listed aliases by a similarity cutoff (0.9). An organization alias that differs only by a legal form (`Ltd` vs `Limited`) can land in either one. It is a known leak, to check in the gold-slice review.
 3. `common_name_fp` gives person queries only (organization generic-word queries are not written yet).
 4. `typo` uses row neighbours only (no staggered rows) and Latin names only.
+5. **Token-set cannot operate at 1% FPR on the dev panel.** 6.2% of negatives (186 of 2,997) score exactly 1.0, because the panel's names are built from words of listed names and token-set scores any subset as a perfect match. Strict recall is 0%; with ties split at random it is 5.9% (8.6% normalized). It is reported, not used as a comparator.
+6. **The encoder is not trained yet.** The code and the 36,851 training triplets exist and the training loop is tested on a tiny model; the real run happens on the owner's Mac. The power rerun that counts, and the Gate 2 comparator, wait for it.
+7. **The gold slice has no labels yet**, so label noise is unmeasured and the similarity-filter diagnosis is blocked (D-016 item 6).
 
 **Known shortcuts in the code** (marked `shortcut:` in the source): transliteration uses only aliases the list already has; given-name rules come from name parts, so a name with no First Name part falls back to its first token (wrong for Chinese and Korean order); legal-form groups are hand-picked.
 
@@ -509,7 +551,7 @@ Not ported from that branch: the Makefile `PYTHON` variable and the old Gate 1 d
 **Cannot do yet**
 - Score the test set (built, hashed, deliberately not scored; D-007). Full-size dev and test sets exist in `data/pairs/`.
 - Run any attacker strategy (0 of 12).
-- Run any baseline other than Jaro-Winkler (token-set variant, fine-tuned encoder, 1.5B zero-shot, frontier API), or score attacked queries.
+- Score the encoder (not trained yet), the 1.5B zero-shot model or the frontier API (Day 20). Jaro-Winkler and token-set are scored on clean and attacked dev, with `normalize` off and on.
 - Train or run any model. The only model call in the repo is the Qwen smoke test.
 - Make a screening decision, or serve the three-layer system.
 - Produce a finished datasheet (a skeleton exists, `docs/DATASHEET.md`) or a dataset release.
