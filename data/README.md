@@ -31,6 +31,24 @@ Eval and training data, generated from one public source: the US Treasury OFAC S
 | XML SHA-256 | `50eab89b83c0c9dc2e8344792562f77bfe69c88a212b571d7ce43443de456fe1` |
 | Split SHA-256 | `fbdddc58c7a9f699295c84f54edf36c4a430f171832deb8eb4a20312ec2736bf` |
 
+## Dev prototype pairs (`pairs/`, Days 12-14)
+
+`make pairs` (or `python scripts/make_pairs.py --seed 0`) builds, from **dev seeds only**, a recall set and a negatives panel (D-007, D-014), plus a manifest. Same seed, XML and split give byte-identical files (checked on rerun). The test set has not been built; it is built once, later. Full size for Gate 2: `--recall 700 --panel 3000 --tag dev`.
+
+| File | Content |
+|---|---|
+| `pairs/dev_proto_recall.csv` | 200 positive pairs: 29 each for exact, transliteration, spelling_variant, alias; 28 each for native_alias, typo, partial. 1 collision |
+| `pairs/dev_proto_panel.csv` | 1,000 negative names: surname_hard 150, given_hard 100, org_form_hard 150, control_person 300, control_org 300. 1 collision |
+| `pairs/dev_proto_manifest.json` | seed, counts, SHA-256 of the XML, split file, code files and both CSVs |
+| `pairs/dev_proto_power.json` | inputs and results of the Day 14 power check (`scripts/power_check.py`) |
+
+| Item | SHA-256 |
+|---|---|
+| `dev_proto_recall.csv` | `1c48b37306d61229f0bcb07cd9269c1147cc9e420fe7d2bd090da8cdefc18921` |
+| `dev_proto_panel.csv` | `a644baac37a141b6ab95466cfba49a664a31b1dcbcf9629f3821052dc24839c2` |
+
+Control names are recombined from OFAC tokens, so they are sanctions-flavoured, not real customers (D-014). Baselines screen against primary names only. Datasheet skeleton: `docs/DATASHEET.md`.
+
 ## Seed audit (Day 10)
 
 `python scripts/seed_audit.py` (read-only). Results for the 2026-10-15 file:

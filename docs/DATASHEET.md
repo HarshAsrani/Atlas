@@ -1,0 +1,43 @@
+# Datasheet: Atlas sanctions-name evaluation set (skeleton)
+
+Status: **skeleton (Day 14)**. Facts below are true of the dev prototype (`data/pairs/dev_proto_*`); entries marked TODO are filled when the full dev and test sets exist (Week 3). Follows the usual datasheet headings. Not for compliance use.
+
+## 1. Motivation
+- **Purpose:** measure how well a name-matching system recognises a sanctioned name that has been changed (transliterated, respelled, mistyped, shortened, replaced by an alias), while not flagging innocent names. First use case of the Atlas detection project.
+- **Who made it, who paid:** a single-person project; no external funding. TODO: name, contact, repository link.
+
+## 2. Composition
+- **Instances:** two kinds.
+  - *Recall pairs* `(query, list_name, label=1)`: a perturbed form of a listed entity's primary name. Categories: exact, transliteration, spelling_variant, alias, native_alias, typo, partial (taxonomy v1.2).
+  - *Negatives panel*: names that must not match, in five kinds: `surname_hard` (listed surname, other given name), `given_hard` (listed given name, other surname), `org_form_hard` (listed legal form, other words), `control_person`, `control_org` (random recombinations).
+- **Size (prototype, seed 0, dev entities only):** 200 recall pairs (28 or 29 per category; 1 held out as a collision) and 1,000 panel names (150 / 100 / 150 / 300 / 300; 1 collision). Planned full size: 700 pairs and 3,000 names per split (GATES.md). TODO: final counts.
+- **Fields:** recall: `pair_id, category, seed_id, schema, query, list_name, label, detail, collision, collision_ids`. Panel: `name_id, kind, schema, query, target_id, detail, collision, collision_ids`.
+- **Splits:** entity-level 70/15/15 (`data/splits/split_v1.csv`, 17,556 entities, 17,374 clusters; entities sharing a name or alias are never separated). Pairs are built per split; only dev exists so far. The test set is scored once.
+- **Collisions:** a query that also equals a name or alias of another listed entry is kept, flagged `collision=true` with the ids, and held out of headline numbers (reported with and without).
+- **What is not in it:** dates of birth, addresses, identifiers, vessels, aircraft. Only names, aliases and name parts.
+- **Sensitive content:** the list names are real people and organizations that the US Treasury has sanctioned. Controls are synthetic recombinations, not real people; a recombined name can coincide with a real person by chance (checked only against the sanctions list).
+- **Weak aliases** (OFAC `isLowQuality`: nicknames, noms-de-guerre) are excluded from the headline positives (D-007) and are TODO as a separate 'confirm-only' set.
+
+## 3. Collection and generation
+- **Source:** one source, the US Treasury OFAC enhanced SDN XML, data as of 2026-10-15, retrieved 2026-10-16 (D-006). Public domain as a US government reference publication; not legal advice. SHA-256 of the file is in `data/README.md` and every manifest.
+- **Seeds:** `atlas.seeds.load_seeds` (Person and Organization entities; bidi-control characters stripped).
+- **Queries:** programmatic, from `atlas.perturb` with a per-(seed, entity, category) random stream (`rng_for`), so any run is repeatable. No human labeling. TODO: 50-pair gold slice labeled by the owner alone, drawn from the test set (D-007).
+- **Reproduce:** `make pairs` (prototype) or `python scripts/make_pairs.py --recall 700 --panel 3000 --tag dev`. The manifest records seed, counts, and SHA-256 of the XML, the split file, the code files and the outputs.
+
+## 4. Preprocessing
+Bidi controls removed; names matched case-, punctuation- and spacing-insensitively (`norm_key`); aliases de-duplicated case-insensitively; native-script translations kept in two roles (`native_names` for the primary name's own translation, otherwise `native_alias`, D-013).
+
+## 5. Uses
+- **Intended:** comparing name-matching systems under perturbation: recall at a fixed false-positive rate with cluster-bootstrap intervals, and per-category results (descriptive; a category claim needs at least 100 pairs).
+- **Not suitable for:** real screening or compliance decisions; measuring performance on real customer names (controls are recombined from sanctions-list tokens, which may make the false-positive rate read higher or lower than on real customers).
+
+## 6. Known limitations
+- Baseline definition matters: systems here screen against **primary names only**, so listed aliases (alias, native_alias, transliteration) are not trivially matched. Jaro-Winkler scores 0% on those three categories by construction.
+- For organizations the primary-name translation is often a translation of meaning, not letter-for-letter (D-013): report persons and organizations apart. `native_alias` is about 80% Cyrillic.
+- Perturbations are rule-based and hand-written; some produce names a real person would not write. Defect reviews: `docs/week2/DAY10_DEFECT_REVIEW.md`, `DAY11_REVIEW.md`. Organization alias vs spelling_variant can overlap for legal-form-only differences.
+- Label noise is unmeasured until the gold slice is labeled.
+
+## 7. Distribution and maintenance
+- **License:** derived data from public-domain sources, to be released under a permissive licence; code licence undecided (D-012). TODO: choose, add the retrieval date and "not for compliance use" notice to every release file.
+- **Versioning:** split `v1`; pairs are regenerated from (XML hash, split hash, seed, code hash). A new OFAC snapshot means a new split.
+- **Maintenance:** TODO.
