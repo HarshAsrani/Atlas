@@ -5,7 +5,7 @@ Run:  python scripts/score_systems.py [--tag dev] [--systems jw,jw_norm,tokenset
 Reads data/pairs/<tag>_recall.csv, _attacked.csv, _panel.csv; writes one file per system,
 data/results/<tag>_scores_<system>.csv with columns id, kind (clean|attacked|neg), score.
 Systems (jw, tokenset, lev, encoder) screen against primary names + strong aliases + native
-names (D-015); lev is only a second matcher for the power check. A "_norm" system
+names (D-015); the encoder lowercases queries and list (D-017); lev is only a second matcher for the power check. A "_norm" system
 runs attacks.normalize on the queries and on the list first (the on/off ablation, D-007).
 --encoder adds `encoder` and `encoder_norm` (needs the `encoder` extra and trained weights).
 Scoring only: no thresholds and no metrics here (see scripts/report_baselines.py).
@@ -68,6 +68,9 @@ for system in systems:
     qs = [normalize(q) for q in queries] if norm else queries
     pre = normalize if norm else None
     if base == "encoder":
+        # D-017: the cased encoder missed case-only differences, so fold both sides to lowercase
+        qs = [q.casefold() for q in qs]
+        pre = (lambda t: normalize(t).casefold()) if norm else str.casefold
         from atlas.baselines import listed_strings
         from atlas.encoder import encoder_scores, load
 

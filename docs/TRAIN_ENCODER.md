@@ -39,7 +39,7 @@ I expect roughly 5-20 minutes on Apple silicon, but I have not measured it; trus
 python scripts/score_systems.py --tag dev --systems "" --encoder models/encoder_v1
 ```
 
-This writes `data/results/dev_scores_encoder.csv` and `dev_scores_encoder_norm.csv`.
+Queries and the list are lowercased first (D-017). This writes `data/results/dev_scores_encoder.csv` and `dev_scores_encoder_norm.csv`.
 
 **5. Push the small files** (weights are git-ignored on purpose)
 
