@@ -1,48 +1,45 @@
-# Next session: start here (Day 15, Week 3)
+# Next session: start here (Day 20, Week 3)
 
-Branch: `claude/exciting-gauss-ri8t02` (the session's designated branch; `main` is merged into it). Read, in order: `CLAUDE.md` (auto-loaded), this file, `docs/CODE_STATUS.md` (what the code does now, with flowcharts), `docs/PROJECT_PLAN.md` (§5 ledger), `docs/GATES.md` (including the "Locked on Day 14" block), `docs/DECISIONS.md` (D-005 to D-014), `docs/weeks/WEEK03.md`, `data/README.md`, `docs/week2/DAY11_REVIEW.md`, `docs/week2/NATIVE_SCRIPT_ANALYSIS.md`. Skip everything else until needed.
+Branch: `claude/exciting-gauss-ri8t02` (the session's designated branch; `main` is merged into it). Read, in order: `CLAUDE.md` (auto-loaded), this file, `docs/CODE_STATUS.md` (what the code does now, with flowcharts), `docs/PROJECT_PLAN.md` (§5 ledger), `docs/GATES.md` (including the "Locked on Day 14" block), `docs/DECISIONS.md` (D-005 to D-016), `docs/weeks/WEEK03.md`, `docs/week3/DAY19_BASELINES.md`, `data/README.md`. Skip everything else until needed.
 
 ## First commands
 ```
 git pull origin claude/exciting-gauss-ri8t02 && git lfs pull   # sdn_enhanced.xml is Git LFS (110 MB)
-pip install -e ".[dev,analysis]" && python -m pytest -q          # expect 65 passing (about 12 s), no LFS needed
+pip install -e ".[dev,analysis]" && python -m pytest -q          # expect 101 passing, no LFS needed
 python scripts/perturb_coverage.py --seed 0                      # needs the XML; ~10 s; expect 17,556 seeds
 make pairs                                                       # rebuilds data/pairs/dev_proto_*; no diff expected
 ```
+The encoder extra (`pip install -e ".[encoder]"`, torch + transformers) is only needed to train or score the encoder.
 
-## Where we are (Week 2 closed, Days 8-14)
-- **Seeds and split:** 17,556 seeds from the OFAC enhanced XML; entity-level split `data/splits/split_v1.csv` (70/15/15, seed 0).
-- **Perturbations (7 positive categories + common_name_fp):** exact 17,556, transliteration 4,265, spelling_variant 10,456, alias 7,692, native_alias 910, typo 17,432, partial 14,981, common_name_fp 7,509 (seed 0, whole list). `transliteration` = the primary name's own translation, `native_alias` = another listed native-script alias (D-013).
-- **Pair builder:** `make pairs` writes the dev prototype (200 pairs, 1,000 names) with a manifest. The full dev size (700 / 3,000) also builds: 100 pairs per category, 3 panel collisions.
-- **Stats and baseline:** `stats.py` (recall at FPR, precision at prevalence, cluster bootstrap, paired difference, latency CI), `baselines.py` (Jaro-Winkler against primary names; Levenshtein as a second matcher). On the prototype, Jaro-Winkler against the alias-aware list (primary names + strong aliases + native names, D-015) has recall 79.4% at 1% FPR: 100% exact, transliteration, alias, native_alias (listed strings), 71% spelling_variant, 68% typo, 14% partial. Against primary names only it was 35.2% (0% on the three alias-type categories); that list is now a labelled ablation, run once on final systems, not at every step.
-- **Gate 2 power check (redone after D-015):** smallest detectable gain 4 points at the measured 11.1% disagreement (3 at half, **6 at double**). Not above 5, so thresholds are unchanged (D-008), but it is close: if the real encoder and judge disagree on more than about twice as many positives as two string matchers, the rule triggers. It is a clean-query pilot with a string-matcher stand-in; rerun with attacked queries and the real systems before Gate 2 is read. Design locked in `docs/GATES.md`.
-- **Decided since Day 9:** D-013 (native-script categories), D-014 (panel, rapidfuzz), D-015 (baseline 0 screens primary names plus aliases; supersedes D-014's list). **Judge score confirmed (2026-10-23):** log-odds of "same entity" at the answer token; a six-point watch list for it is in D-015 (item 6: verbalised confidence is not a real confidence, so API models use logprobs or vote share first).
-- **Confirmed by the owner:** weak aliases held out of the headline positives (D-007, D-012a).
-- **Gate 1 (owner, Day 10):** smoke test run; OSS target not chosen; Modal billing not recorded.
-- **Serving fixes** are on `main` (`8416dcf`). Not ported: the Makefile `PYTHON` variable.
+## Where we are (Days 15-19 done)
+- **Sets (Day 15-16):** dev and test recall sets (700 pairs each, 100 per positive category), negatives panels (3,000 names each), weak-alias confirm-only sets, collision sets, near-duplicate checks, all with manifests and hard invariants. `make_pairs.py --split test` refuses to overwrite; **the test set is scored once** (D-007).
+- **Attacks (Day 16-17):** 12 attacks in `src/atlas/attacks.py`, a `normalize()` defence, held-out attacks homoglyph, phonetic, flooding (D-016). `data/pairs/dev_attacked.csv`: 700 pairs -> 6,897 rows.
+- **Gold slice and encoder pipeline (Day 17-18):** `data/gold/gold_slice.csv` (50 pairs, labels blank), `data/train/encoder_triplets.csv` (36,851 rows, train entities only), `scripts/train_encoder.py`, `scripts/score_systems.py --encoder`.
+- **String baselines on dev (Day 19):** Jaro-Winkler clean recall 81.1% at 1% FPR, attacked 22.5%, with `normalize` 33.9% (+11.4). Token-set cannot reach 1% FPR (186 of 2,997 negatives tie at 1.0). Headroom is in reorder, truncation, flooding, inversion, abbreviation (all <= 13%). Details: `docs/week3/DAY19_BASELINES.md`.
+- **Interim power rerun (attacked queries, two string systems):** smallest detectable gain 4 points at the measured 13.7% disagreement (3 at half, 6 at double). The thresholds stand for now (D-008). The rerun that counts needs the real encoder.
+- **Decided:** D-013 (native-script categories), D-014 (panel), D-015 (screening list = primary + strong aliases + native names; judge score = log-odds of "same entity"), D-016 items 1-16 (Day 14-19 build choices).
+- **Serving fixes** are on `main`. Not ported: the Makefile `PYTHON` variable.
 
-## Day 15 task (5 h): see WEEK03.md
-Scale to dev 700 + test 700 recall pairs and 3,000-name panels (dev, test); edge cases (single-token, very short, long organization names, collisions); near-duplicate checks; collision and weak-alias sets built separately.
-- **The test set is built once and scored once** (D-007). `make_pairs.py` is dev-only on purpose (`split == "dev"` is hard-coded); building test needs a deliberate, reviewed change, and nothing may be tuned on it.
-- Weak-alias 'confirm-only' set is still to be built (the datasheet lists it as TODO).
-- Known gaps to look at here: `common_name_fp` has no organization queries; org aliases that differ only by legal form can land in `alias` or `spelling_variant`; near-duplicate pairs (same entity, near-identical query) are not yet checked.
-- Per-category claims need at least 100 pairs; `native_alias` persons alone are 58 dev seeds, so report persons and organizations together or say so.
+## Day 20 task (5 h): see WEEK03.md
+Baseline 2 (1.5B zero-shot judge) and baseline 3 (frontier API; pin the model version and date, log cost). Judge score per D-015: logprobs where the API offers them, otherwise vote share over k samples; verbalised confidence only as a labelled last resort with checks. Report ties at the threshold (best- and worst-case recall). Day 21: metrics, Pareto, Gate 2 decision (read the power rerun first; apply D-008 if the smallest detectable gain is above 5).
+- Nothing may be tuned on the test set or the gold slice (D-007).
+- The API needs network access: the owner said huggingface.co is allowed; the frontier API host and key (environment secret) are still to be settled.
 
-## Questions to ask the owner (open items)
-
-1. **Train the encoder on your Mac** (`docs/TRAIN_ENCODER.md`), push `data/results/dev_scores_encoder*.csv`; tell me, and I run the report and the real power rerun.
-2. **Label `data/gold/gold_slice.csv`** (50 pairs, 30-60 min; see `data/gold/LABELING.md`), then run `python scripts/gold_report.py`. Also confirm the reading in D-016 item 6: gold results diagnose the similarity filter, any change is chosen on dev.
+## Waiting on the owner
+1. **Train the encoder on your Mac** (`docs/TRAIN_ENCODER.md`), push `data/results/dev_scores_encoder*.csv` and `models/encoder_v1/train_log.json`. Then I run `report_baselines.py` and the real `power_check.py --systems <best baseline>,encoder`, a Gate 2 prerequisite.
+2. **Label `data/gold/gold_slice.csv`** alone (50 pairs, 30-60 min; `data/gold/LABELING.md`; do not look at the categories), then `python scripts/gold_report.py`. Also confirm D-016 item 6: gold results diagnose the similarity filter, any change is chosen on dev.
 3. **D-016 item 14:** confirm that the Gate 2 comparator is each baseline at its better of `normalize` off/on (chosen on dev).
-4. Gate 1 leftovers: OSS target, Modal billing evidence (`docs/week1/GATE1_CHECKLIST.md`).
-5. The Case B rule has a 3-point band below the detectable effect (4 points): fine to leave as pre-registered?
-6. Later (by Day 30, no need now): code license, blog platform, GPU price check.
+4. **Weights route:** Hugging Face Hub (recommended; private repo needs `HF_TOKEN` as an environment secret), see `docs/TRAIN_ENCODER.md`.
+5. Gate 1 leftovers: OSS target, Modal billing evidence (`docs/week1/GATE1_CHECKLIST.md`).
+6. Case B has a 3-point band below the detectable effect (4 points): fine to leave as pre-registered?
+7. Later (by Day 30): code license, blog platform, GPU price check.
 
 ## Suggested first prompt for the next session
-> Read `docs/NEXT_SESSION.md` and the files it lists, run the first commands, and confirm the tests pass (65), the coverage script prints 17,556 seeds, and `make pairs` leaves no diff. Then ask me the open questions at the bottom of that file. After that, do the Day 15 task from `docs/weeks/WEEK03.md`. Keep ponytail mode, explain what you do, and commit and push when done.
+> Read `docs/NEXT_SESSION.md` and the files it lists, run the first commands, and confirm the tests pass (101) and the coverage script prints 17,556 seeds. Then ask me the open questions in that file. After that, do the Day 20 task from `docs/weeks/WEEK03.md`. Keep ponytail mode, explain what you do, and commit and push when done.
 
 ## Gotchas
-- Parsing the 110 MB XML takes about 5 s per `load_seeds()` call; the unit tests use a tiny synthetic XML and do not need Git LFS.
-- `scripts/power_check.py` takes about 10 minutes; do not run it in the foreground of a short timeout.
+- Parsing the 110 MB XML takes about 5 s per `load_seeds()` call; unit tests use a tiny synthetic XML and need no Git LFS.
+- `scripts/score_systems.py` takes ~14 min (token-set is slow), `report_baselines.py` ~5 min, `power_check.py --systems` ~25 min: run them in the background.
 - `python -m pytest` runs with coverage on by default (`pyproject.toml`).
 - Ponytail: no new abstractions beyond what the day needs; comments say why, not what.
 - Do not rerun the design councils; their conclusions are in DECISIONS.md.

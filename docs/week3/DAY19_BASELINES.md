@@ -62,7 +62,15 @@ The encoder (baseline 1) is not in these tables: it is trained on the owner's Ma
 
 ## Interim power rerun on attacked queries (string systems only)
 
-In progress. First scenario: pilot = Jaro-Winkler + normalize on the 6,885 attacked rows (recall 33.9%), second matcher = Levenshtein + normalize (33.3%), disagreeing on 13.7% of positives: smallest detectable gain **4 points** (power 55% at 3, 83% at 4, 95% at 5). The half and double disagreement scenarios are still running; this paragraph is completed when they finish.
+`python scripts/power_check.py --tag dev --systems jw_norm,lev_norm` (about 25 minutes). Pilot: Jaro-Winkler + normalize on the 6,885 attacked rows (recall 33.9%); second matcher: Levenshtein + normalize (33.3%), which disagrees with it on 13.7% of positives. Planned size 700 positives and 3,000 negatives, 80% power, 95% paired cluster bootstrap.
+
+| disagreement | smallest detectable gain | power at the gains tried |
+|---|---|---|
+| half, 6.9% | 3 points | 17% at 1, 55% at 2, 83% at 3 |
+| measured, 13.7% | **4 points** | 55% at 3, 83% at 4, 95% at 5 |
+| double, 27.4% | **6 points** | 26% at 3, 74% at 5, 94% at 6 |
+
+Same conclusion as the clean-query check (D-008): not above 5 at the measured disagreement, so the thresholds stand; at twice the disagreement the smallest detectable gain is 6, above 5. **This is an interim result**: both systems are string matchers, and the one that counts uses the real encoder as the second system and the better baseline as the pilot (GATES.md prerequisite). Each simulated unit draws one random attacked row, which is conservative.
 
 ## Limits
 
