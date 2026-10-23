@@ -2,7 +2,7 @@
 
 What the code on this branch does today, what it can do, and what it cannot yet do. It describes the code, not the plan (for the plan see [PROJECT_PLAN.md](PROJECT_PLAN.md)).
 
-**Last verified:** Day 15 working tree on branch `claude/exciting-gauss-ri8t02` (2026-10-23). 69 tests pass; `ruff check` and `ruff format --check` pass; `scripts/perturb_coverage.py --seed 0` prints 17,556 seeds.
+**Last verified:** Day 15 working tree on branch `claude/exciting-gauss-ri8t02` (2026-10-23). 73 tests pass; `ruff check` and `ruff format --check` pass; `scripts/perturb_coverage.py --seed 0` prints 17,556 seeds.
 
 **Keep this file current:** when a function, script, input or output changes, update its row and its flowchart here in the same commit.
 
@@ -338,6 +338,15 @@ The token-set variant of baseline 0, the fine-tuned encoder, the 1.5B zero-shot 
 | `simulate_power(pos, neg, delta, discordant, n_pos, n_neg, ...)` | pilot scores, gain, share of disagreement, planned sizes | power in [0, 1] | draws a study of the planned size from the pilot, flips pairs at random to make system B, runs the paired bootstrap, counts studies whose 95% interval is above 0 |
 | `minimum_detectable_effect(pos, neg, discordant, n_pos, n_neg, target=0.8, max_points=30, ...)` | same | (smallest whole-point gain, powers tried) | bisection; `None` if `max_points` is not enough |
 
+### `gold.py`: the 50-pair gold slice (D-007)
+
+| Function | Inputs | Outputs | Notes |
+|---|---|---|---|
+| `build_gold(recall, panel, list_name_of, seed, per_category=5, per_kind=3)` | the test CSV rows, a function giving a negative's list name | `(blank rows, key rows)` | stratified, collisions left out, shuffled; blank rows carry only `gold_id, query, list_name, owner_label, owner_note`; the key (category, generator label) is rebuilt from the same seed, never stored with the slice |
+| `LABELS` | | `{"same": 1, "different": 0}` | anything else (`unsure`, blank) is left out of agreement |
+
+`stats.wilson(k, n)` gives the 95% interval used for the agreement.
+
 ### `smoke.py`: Gate 1 endpoint check
 
 | Function | Inputs | Outputs | Notes |
@@ -373,6 +382,8 @@ The token-set variant of baseline 0, the fine-tuned encoder, the 1.5B zero-shot 
 | `seed_audit.py` | `python scripts/seed_audit.py` | XML, split CSV, `--examples` | Read-only report: duplicate ids, shared names, odd names, entities with no aliases, per-split counts | Works. Numbers are in `data/README.md` |
 | `make_pairs.py` | `make pairs` or `python scripts/make_pairs.py [--split dev\|test] [--seed 0] [--recall 200] [--panel 1000] [--weak 100] [--tag dev_proto]` | XML, split file | `data/pairs/<tag>_recall.csv`, `_panel.csv`, `_weak.csv`, `_ambiguous.csv`, `_manifest.json` (seed, counts, collisions, edge cases, near-duplicates, SHA-256 of XML, split, code and outputs). Stops if a query repeats or a panel name equals a recall query. Refuses to overwrite a test set (built once). Rerun is byte-identical | Works. Full size: `--recall 700 --panel 3000 --tag dev` and `--split test --tag test` (both built) |
 | `power_check.py` | `python scripts/power_check.py [--n-pos 700] [--n-neg 3000] [--primary-only]` | the dev prototype files, XML | Prints and writes `data/pairs/dev_proto_power.json`: baseline recall, measured disagreement, smallest detectable gain at three disagreement levels. About 10 minutes | Works |
+| `make_gold.py` | `python scripts/make_gold.py` | the built test set, XML | `data/gold/gold_slice.csv` with blank labels; refuses to overwrite | Works. Waiting for the owner's labels (`data/gold/LABELING.md`) |
+| `gold_report.py` | `python scripts/gold_report.py` | the labelled slice, the test set | per-group agreement with the generator with Wilson intervals, and every disagreement. Diagnostic only | Works (checked on a fake-labelled scratch copy); needs real labels |
 | `native_script_check.py` | `python scripts/native_script_check.py` (needs `pip install -e ".[analysis]"`) | XML (default path) | A table: how closely romanized Cyrillic matches the Latin name, for the primary name's own translation vs other strong aliases, split by Person and Organization | Works. Deterministic. Numbers in `docs/week2/NATIVE_SCRIPT_ANALYSIS.md` |
 | `smoke_test.py` | `python scripts/smoke_test.py --url URL [--model M] [--limit S]` | Endpoint base URL | One warm-up request (time printed, not gated) then one timed request. Prints PASS or FAIL. Exit 0 pass, 1 fail | Works on main. The owner confirmed a smoke run was done (Day 10); output not recorded here |
 | `Makefile` | `make install / lint / format / test / check / deploy / smoke / pairs` | `ATLAS_URL` for `smoke` | | Works |
@@ -397,7 +408,7 @@ The split file is unchanged since Day 10. Hashes of the current files are in `da
 
 ---
 
-## 6. Tests (`tests/`, 69 pass, about 13 s)
+## 6. Tests (`tests/`, 73 pass, about 13 s)
 
 | File | Covers |
 |---|---|
@@ -407,6 +418,7 @@ The split file is unchanged since Day 10. Hashes of the current files are in `da
 | `test_pairs.py` (12 tests) | equal quotas and remainder rule; only the given seeds; determinism and seed dependence; a query matching another listed entry is flagged; panel shares, unique names, controls never listed, hard negatives keep their surname or legal form and never equal their own target; one pair per query string; the panel never reuses a recall query; the weak set; edge counts and near-duplicates |
 | `test_stats.py` (9 tests) | threshold and recall at FPR (strict, ties not flagged); precision and alerts at a prevalence; percentile interval; bootstrap reproducible and seed-dependent; clusters resampled whole; paired difference zero for identical systems and positive for a better one; latency percentile and CI |
 | `test_baselines.py` (6 tests) | screening list has primary names and strong aliases but not weak ones; primary-only ablation list; a listed alias matches only when aliases are in the list; exact match scores 1; textbook Jaro-Winkler value (MARTHA / MARHTA, 0.9611); unrelated name scores low |
+| `test_gold.py` (4 tests) | gold slice stratified with collisions left out; blank rows hide category and label; deterministic and shuffled; Wilson interval |
 | `test_power.py` (4 tests) | power rises with the gain and falls with disagreement; net gain stays the asked gain when hits are scarce; the minimum detectable effect is the first gain reaching 80% (about 10 s) |
 
 Tests use synthetic data, so they run without Git LFS. Coverage of `src/atlas` is about 97%. `modal_app.py` is excluded in `pyproject.toml`.

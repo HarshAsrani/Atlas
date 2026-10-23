@@ -29,6 +29,7 @@ Scale to dev 700 + test 700 recall pairs and 3,000-name panels (dev, test); edge
 - Per-category claims need at least 100 pairs; `native_alias` persons alone are 58 dev seeds, so report persons and organizations together or say so.
 
 ## Questions to ask the owner (open items)
+0. **Label `data/gold/gold_slice.csv`** (50 pairs, 30-60 min; see `data/gold/LABELING.md`), then run `python scripts/gold_report.py`. Also confirm the reading in D-016 item 6: gold results diagnose the similarity filter, any change is chosen on dev.
 1. Gate 1 leftovers: OSS target, Modal billing evidence (`docs/week1/GATE1_CHECKLIST.md`).
 2. Test-set build: confirm that Day 15 may add a test-split build to `make_pairs.py` (a change to a dev-only guard).
 3. The Case B rule has a 3-point band below the detectable effect (4 points): fine to leave as pre-registered?
