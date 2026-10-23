@@ -47,7 +47,7 @@ Eval and training data, generated from one public source: the US Treasury OFAC S
 | `dev_proto_recall.csv` | `1c48b37306d61229f0bcb07cd9269c1147cc9e420fe7d2bd090da8cdefc18921` |
 | `dev_proto_panel.csv` | `a644baac37a141b6ab95466cfba49a664a31b1dcbcf9629f3821052dc24839c2` |
 
-Control names are recombined from OFAC tokens, so they are sanctions-flavoured, not real customers (D-014). Baselines screen against primary names only. Datasheet skeleton: `docs/DATASHEET.md`.
+Control names are recombined from OFAC tokens, so they are sanctions-flavoured, not real customers (D-014). Baselines screen against primary names plus strong aliases and native names (D-015). Datasheet skeleton: `docs/DATASHEET.md`.
 
 ## Seed audit (Day 10)
 

@@ -2,11 +2,29 @@ import pytest
 
 from atlas.baselines import jaro_winkler_scores, screening_list
 
-SEEDS = [{"name": "Sergey IVANOV"}, {"name": "ACME, S.A."}, {"name": "sergey ivanov"}]
+SEEDS = [
+    {
+        "name": "Sergey IVANOV",
+        "aliases": ["Сергей ИВАНОВ", "Serge Ivanoff"],
+        "weak_aliases": ["Serj"],
+    },
+    {"name": "ACME, S.A.", "aliases": [], "weak_aliases": []},
+    {"name": "sergey ivanov", "aliases": [], "weak_aliases": []},
+]
 
 
-def test_screening_list_is_normalized_deduplicated_and_sorted():
-    assert screening_list(SEEDS) == ["acme s a", "sergey ivanov"]
+def test_screening_list_has_primary_names_and_strong_aliases_but_not_weak_ones():
+    assert screening_list(SEEDS) == ["acme s a", "serge ivanoff", "sergey ivanov", "сергей иванов"]
+
+
+def test_primary_only_list_is_the_ablation():
+    assert screening_list(SEEDS, include_aliases=False) == ["acme s a", "sergey ivanov"]
+
+
+def test_a_listed_alias_matches_only_when_aliases_are_in_the_list():
+    q = ["Сергей Иванов"]
+    assert jaro_winkler_scores(q, screening_list(SEEDS)) == [1.0]
+    assert jaro_winkler_scores(q, screening_list(SEEDS, include_aliases=False))[0] < 0.5
 
 
 def test_exact_match_scores_one_whatever_the_case_or_punctuation():

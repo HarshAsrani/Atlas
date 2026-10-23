@@ -5,6 +5,7 @@ Scores the dev prototype with two different matchers (Jaro-Winkler, normalized L
 how often they disagree on positives at 1% FPR as the paired-disagreement estimate, then finds the
 smallest gain in recall (whole points) detected with 80% power at the PLANNED size, using the
 prototype's scores as the pilot. Also reruns at half and double the disagreement.
+Screens against primary names + aliases (D-015); --primary-only reruns the old D-014 list.
 Writes data/pairs/<tag>_power.json. Collision rows are held out, as in the headline.
 """
 
@@ -28,6 +29,9 @@ p.add_argument("--n-neg", type=int, default=3000)
 p.add_argument("--fpr", type=float, default=0.01)
 p.add_argument("--sims", type=int, default=100)
 p.add_argument("--boot", type=int, default=200)
+p.add_argument(
+    "--primary-only", action="store_true", help="old D-014 list (ablation, not the gate)"
+)
 args = p.parse_args()
 
 d = Path(args.pairs_dir)
@@ -39,7 +43,7 @@ def rows(name: str) -> list[dict]:
 
 
 recall, panel = rows("recall"), rows("panel")
-names = screening_list(load_seeds(args.xml))
+names = screening_list(load_seeds(args.xml), include_aliases=not args.primary_only)
 pq, nq = [r["query"] for r in recall], [r["query"] for r in panel]
 a_pos, a_neg = jaro_winkler_scores(pq, names), jaro_winkler_scores(nq, names)
 b_pos, b_neg = levenshtein_scores(pq, names), levenshtein_scores(nq, names)
@@ -94,4 +98,6 @@ out = {
     },
     "results": results,
 }
-(d / f"{args.tag}_power.json").write_text(json.dumps(out, indent=2, sort_keys=True) + "\n")
+out["design"]["screening_list"] = "primary names only" if args.primary_only else "primary + aliases"
+suffix = "_primary_only" if args.primary_only else ""
+(d / f"{args.tag}_power{suffix}.json").write_text(json.dumps(out, indent=2, sort_keys=True) + "\n")

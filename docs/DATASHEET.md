@@ -32,7 +32,8 @@ Bidi controls removed; names matched case-, punctuation- and spacing-insensitive
 - **Not suitable for:** real screening or compliance decisions; measuring performance on real customer names (controls are recombined from sanctions-list tokens, which may make the false-positive rate read higher or lower than on real customers).
 
 ## 6. Known limitations
-- Baseline definition matters: systems here screen against **primary names only**, so listed aliases (alias, native_alias, transliteration) are not trivially matched. Jaro-Winkler scores 0% on those three categories by construction.
+- Baseline definition matters: systems screen against the primary names **plus strong aliases and native-script names** (D-015), as a real screening list does, so on clean queries alias, native_alias and transliteration are near-exact lookups (Jaro-Winkler 100% on the prototype). Against primary names alone the same baseline scores 0% on them and 35% overall instead of 79%; that is reported only as a labelled list-coverage ablation.
+- Seven of the eight categories are strings OFAC itself filed or simple rewrites of them, so clean-query results say little about disguised names; attacked queries (Week 3) are the adversarial part. Until then, interim results say "perturbed forms of listed names".
 - For organizations the primary-name translation is often a translation of meaning, not letter-for-letter (D-013): report persons and organizations apart. `native_alias` is about 80% Cyrillic.
 - Perturbations are rule-based and hand-written; some produce names a real person would not write. Defect reviews: `docs/week2/DAY10_DEFECT_REVIEW.md`, `DAY11_REVIEW.md`. Organization alias vs spelling_variant can overlap for legal-form-only differences.
 - Label noise is unmeasured until the gold slice is labeled.

@@ -35,7 +35,8 @@ Gates are **go / pivot** checkpoints. Gate 2 is **pre-registered**: its rules be
 - *Recall set (dev, 700 pairs):* 100 per category over the seven positive categories (exact, transliteration, spelling_variant, alias, native_alias, typo, partial; D-013). Collision pairs are held out of headline numbers and reported separately.
 - *Negatives panel (dev, 3,000 names):* 15% surname_hard, 10% given_hard, 15% org_form_hard, 30% control_person, 30% control_org; controls recombined from the split's own OFAC tokens (D-014).
 - *Data:* `data/splits/split_v1.csv`, seed 0, XML as of 2026-10-15; hashes in each manifest. The test set is built once, the same way, and scored once.
-- *Scoring:* a query is screened against the primary names of the whole list; its score is the best match (D-014). Baseline 0 is Jaro-Winkler; its token-set variant is added in Week 3.
+- *Scoring:* a query is screened against the whole list's primary names plus strong aliases and native-script names (D-015; weak aliases out); its score is the best match; every system uses the same list. Baseline 0 is Jaro-Winkler; its token-set variant is added in Week 3. The primary-names-only list is a labelled ablation, not the gate.
+- *Pre-declared sensitivity (D-015):* the primary comparison is also reported on spelling_variant, typo and partial only. It is not a gate input.
 - *Metric and intervals:* recall at 1% FPR (flagged = score strictly above the threshold); cluster bootstrap over entities, 2,000 replicates, 95% percentile interval; differences are paired on the same resamples.
 
 **Categories are descriptive.** Per-category and per-attack results are reported with CIs, no significance stars, and are not gate conditions. Any category claim needs at least 100 pairs for that category; for highlighted cells use Benjamini-Hochberg.

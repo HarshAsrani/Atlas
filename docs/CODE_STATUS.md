@@ -2,7 +2,7 @@
 
 What the code on this branch does today, what it can do, and what it cannot yet do. It describes the code, not the plan (for the plan see [PROJECT_PLAN.md](PROJECT_PLAN.md)).
 
-**Last verified:** Day 14 working tree on branch `claude/exciting-gauss-ri8t02` (2026-10-23). 63 tests pass; `ruff check` and `ruff format --check` pass; `scripts/perturb_coverage.py --seed 0` prints 17,556 seeds.
+**Last verified:** Day 14 + D-015 working tree on branch `claude/exciting-gauss-ri8t02` (2026-10-23). 65 tests pass; `ruff check` and `ruff format --check` pass; `scripts/perturb_coverage.py --seed 0` prints 17,556 seeds.
 
 **Keep this file current:** when a function, script, input or output changes, update its row and its flowchart here in the same commit.
 
@@ -323,8 +323,8 @@ Data tables inside this file: `LEGAL_FORM_GROUPS` (34 groups, hand-picked), `ANY
 
 | Function | Inputs | Outputs | Notes |
 |---|---|---|---|
-| `screening_list(seeds)` | seeds | sorted, de-duplicated `norm_key` of every **primary** name | aliases are not in the list (D-014) |
-| `jaro_winkler_scores(queries, names)` | strings | best Jaro-Winkler similarity (0-1) per query | `rapidfuzz`; 1,200 queries over 17,536 names take about 3 s |
+| `screening_list(seeds, include_aliases=True)` | seeds | sorted, de-duplicated `norm_key` of every primary name plus strong aliases and native-script names (42,719 strings) | weak aliases are left out (D-007). `include_aliases=False` gives the 17,536 primary names of D-014: a labelled ablation, not the baseline (D-015) |
+| `jaro_winkler_scores(queries, names)` | strings | best Jaro-Winkler similarity (0-1) per query | `rapidfuzz`; 1,200 queries over 42,719 strings take a few seconds |
 | `levenshtein_scores(queries, names)` | strings | best normalized Levenshtein similarity | not a Gate 2 baseline; a second matcher for the power check |
 
 The token-set variant of baseline 0, the fine-tuned encoder, the 1.5B zero-shot model and the frontier API baseline are not written yet (Week 3).
@@ -370,7 +370,7 @@ The token-set variant of baseline 0, the fine-tuned encoder, the 1.5B zero-shot 
 | `make_split.py` | `python scripts/make_split.py --seed 0` | XML, `--seed`, `--out` (default `data/splits/split_v1.csv`) | CSV with `id,split` for every seed. Prints counts, cluster stats and SHA-256 of the XML and the CSV | Works. Rerun is byte-identical |
 | `seed_audit.py` | `python scripts/seed_audit.py` | XML, split CSV, `--examples` | Read-only report: duplicate ids, shared names, odd names, entities with no aliases, per-split counts | Works. Numbers are in `data/README.md` |
 | `make_pairs.py` | `make pairs` or `python scripts/make_pairs.py --seed 0 [--recall 200] [--panel 1000] [--tag dev_proto]` | XML, split file | `data/pairs/<tag>_recall.csv`, `<tag>_panel.csv`, `<tag>_manifest.json` (seed, counts, SHA-256 of XML, split, code files and outputs). Dev seeds only. Rerun is byte-identical | Works. Full size: `--recall 700 --panel 3000 --tag dev` |
-| `power_check.py` | `python scripts/power_check.py [--n-pos 700] [--n-neg 3000]` | the dev prototype files, XML | Prints and writes `data/pairs/dev_proto_power.json`: baseline recall, measured disagreement, smallest detectable gain at three disagreement levels. About 10 minutes | Works |
+| `power_check.py` | `python scripts/power_check.py [--n-pos 700] [--n-neg 3000] [--primary-only]` | the dev prototype files, XML | Prints and writes `data/pairs/dev_proto_power.json`: baseline recall, measured disagreement, smallest detectable gain at three disagreement levels. About 10 minutes | Works |
 | `native_script_check.py` | `python scripts/native_script_check.py` (needs `pip install -e ".[analysis]"`) | XML (default path) | A table: how closely romanized Cyrillic matches the Latin name, for the primary name's own translation vs other strong aliases, split by Person and Organization | Works. Deterministic. Numbers in `docs/week2/NATIVE_SCRIPT_ANALYSIS.md` |
 | `smoke_test.py` | `python scripts/smoke_test.py --url URL [--model M] [--limit S]` | Endpoint base URL | One warm-up request (time printed, not gated) then one timed request. Prints PASS or FAIL. Exit 0 pass, 1 fail | Works on main. The owner confirmed a smoke run was done (Day 10); output not recorded here |
 | `Makefile` | `make install / lint / format / test / check / deploy / smoke / pairs` | `ATLAS_URL` for `smoke` | | Works |
@@ -393,7 +393,7 @@ The split file is unchanged since Day 10. Hashes of the current files are in `da
 
 ---
 
-## 6. Tests (`tests/`, 63 pass, about 11 s)
+## 6. Tests (`tests/`, 65 pass, about 11 s)
 
 | File | Covers |
 |---|---|
@@ -402,7 +402,7 @@ The split file is unchanged since Day 10. Hashes of the current files are in `da
 | `test_split.py` (6 tests) | Same seed gives the same split and other seeds differ; input order does not matter; shared names and aliases stay in one split; chains form one cluster; case and punctuation match; 70/15/15 within 2 points on 4,000 synthetic entities |
 | `test_pairs.py` (8 tests) | equal quotas and remainder rule; only the given seeds; determinism and seed dependence; a query matching another listed entry is flagged; panel shares, unique names, controls never listed, hard negatives keep their surname or legal form and never equal their own target |
 | `test_stats.py` (9 tests) | threshold and recall at FPR (strict, ties not flagged); precision and alerts at a prevalence; percentile interval; bootstrap reproducible and seed-dependent; clusters resampled whole; paired difference zero for identical systems and positive for a better one; latency percentile and CI |
-| `test_baselines.py` (4 tests) | screening list normalized and sorted; exact match scores 1; textbook Jaro-Winkler value (MARTHA / MARHTA, 0.9611); unrelated name scores low |
+| `test_baselines.py` (6 tests) | screening list has primary names and strong aliases but not weak ones; primary-only ablation list; a listed alias matches only when aliases are in the list; exact match scores 1; textbook Jaro-Winkler value (MARTHA / MARHTA, 0.9611); unrelated name scores low |
 | `test_power.py` (4 tests) | power rises with the gain and falls with disagreement; net gain stays the asked gain when hits are scarce; the minimum detectable effect is the first gain reaching 80% (about 10 s) |
 
 Tests use synthetic data, so they run without Git LFS. Coverage of `src/atlas` is about 97%. `modal_app.py` is excluded in `pyproject.toml`.
