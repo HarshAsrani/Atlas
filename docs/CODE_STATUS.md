@@ -2,7 +2,7 @@
 
 What the code on this branch does today, what it can do, and what it cannot yet do. It describes the code, not the plan (for the plan see [PROJECT_PLAN.md](PROJECT_PLAN.md)).
 
-**Last verified:** Day 15 working tree on branch `claude/exciting-gauss-ri8t02` (2026-10-23). 73 tests pass; `ruff check` and `ruff format --check` pass; `scripts/perturb_coverage.py --seed 0` prints 17,556 seeds.
+**Last verified:** Day 18 working tree on branch `claude/exciting-gauss-ri8t02` (2026-10-23). 94 tests pass; `ruff check` and `ruff format --check` pass; `scripts/perturb_coverage.py --seed 0` prints 17,556 seeds.
 
 **Keep this file current:** when a function, script, input or output changes, update its row and its flowchart here in the same commit.
 
@@ -240,6 +240,21 @@ flowchart LR
     URL[("endpoint URL")] --> ST["smoke_test.py"]
 ```
 
+### 2.12 Attacks and the defence
+
+```mermaid
+flowchart LR
+    R[("<tag>_recall.csv<br/>700 clean positives")] --> M["make_attacked.py"]
+    M --> A["for each pair, each of the 12 attacks:<br/>attack(query, rng_for(seed, pair|attack))"]
+    A --> N{"applies and changes the text?"}
+    N -- yes --> O[("<tag>_attacked.csv<br/>one row per (pair, attack)")]
+    N -- no --> S["skipped"]
+    O --> SC["a system scores the attacked query"]
+    SC -. "ablation: normalize() first" .-> SC2["NFKC, zero-width strip,<br/>confusable fold"]
+    P[("clean negatives panel")] --> T["threshold at 1% FPR"]
+    T --> SC
+```
+
 ---
 
 ## 3. Library modules (`src/atlas/`)
@@ -338,6 +353,27 @@ The token-set variant of baseline 0, the fine-tuned encoder, the 1.5B zero-shot 
 | `simulate_power(pos, neg, delta, discordant, n_pos, n_neg, ...)` | pilot scores, gain, share of disagreement, planned sizes | power in [0, 1] | draws a study of the planned size from the pilot, flips pairs at random to make system B, runs the paired bootstrap, counts studies whose 95% interval is above 0 |
 | `minimum_detectable_effect(pos, neg, discordant, n_pos, n_neg, target=0.8, max_points=30, ...)` | same | (smallest whole-point gain, powers tried) | bisection; `None` if `max_points` is not enough |
 
+### `attacks.py`: the 12 attacker strategies and the defence (D-007, D-016)
+
+Contract: `attack(text, rng) -> (attacked, detail) | None`. Registry `ATTACKS` (in plan order), `HELD_OUT = (homoglyph, phonetic, flooding)`.
+
+| Attack | What it does | Applies to (dev, of 700) |
+|---|---|---|
+| `homoglyph` | 1-3 Latin letters become Cyrillic or Greek lookalikes (48-entry table) | 500 |
+| `zero_width` | 1-3 invisible characters inside the name | 700 |
+| `unicode_norm` | fullwidth or math-bold letters, or decomposed accents | 583 |
+| `translit_collapse` | strip diacritics, collapse sh/ch/kh/zh/ts, or drop a long word's inner vowels | 564 |
+| `reorder` | swap first and last, move last to front, or "Last, rest" | 669 |
+| `middle_truncation` | drop middle tokens or shorten them to initials | 518 |
+| `affix_strip` | remove a particle, honorific, generational suffix or legal form | 209 |
+| `phonetic` | 1-3 sound-alike substitutions | 474 |
+| `abbreviation` | shorten words (case kept) or the first name to an initial | 611 |
+| `legal_suffix` | add a legal-entity word | 700 |
+| `flooding` | add 2-4 very common name words at the front or back | 700 |
+| `inversion` | reverse the whole name ("Bank of Alpha" to "Alpha Bank") | 669 |
+
+`normalize(text)` is the defence: NFKC, zero-width strip, confusable fold (only inside tokens that mix Latin with Cyrillic or Greek; a ZWNJ between Arabic letters is kept). It undoes zero_width, unicode_norm and homoglyph (tested) and nothing else.
+
 ### `gold.py`: the 50-pair gold slice (D-007)
 
 | Function | Inputs | Outputs | Notes |
@@ -382,6 +418,7 @@ The token-set variant of baseline 0, the fine-tuned encoder, the 1.5B zero-shot 
 | `seed_audit.py` | `python scripts/seed_audit.py` | XML, split CSV, `--examples` | Read-only report: duplicate ids, shared names, odd names, entities with no aliases, per-split counts | Works. Numbers are in `data/README.md` |
 | `make_pairs.py` | `make pairs` or `python scripts/make_pairs.py [--split dev\|test] [--seed 0] [--recall 200] [--panel 1000] [--weak 100] [--tag dev_proto]` | XML, split file | `data/pairs/<tag>_recall.csv`, `_panel.csv`, `_weak.csv`, `_ambiguous.csv`, `_manifest.json` (seed, counts, collisions, edge cases, near-duplicates, SHA-256 of XML, split, code and outputs). Stops if a query repeats or a panel name equals a recall query. Refuses to overwrite a test set (built once). Rerun is byte-identical | Works. Full size: `--recall 700 --panel 3000 --tag dev` and `--split test --tag test` (both built) |
 | `power_check.py` | `python scripts/power_check.py [--n-pos 700] [--n-neg 3000] [--primary-only]` | the dev prototype files, XML | Prints and writes `data/pairs/dev_proto_power.json`: baseline recall, measured disagreement, smallest detectable gain at three disagreement levels. About 10 minutes | Works |
+| `make_attacked.py` | `python scripts/make_attacked.py [--tag dev]` | `data/pairs/<tag>_recall.csv` | `<tag>_attacked.csv` (one row per applicable pair and attack: 6,897 for dev) and `<tag>_attacked_manifest.json` (per-attack coverage, SHA-256 of input, attack code, output). The panel is not attacked. The attacked test set is built once. Rerun is byte-identical | Works (dev built) |
 | `make_gold.py` | `python scripts/make_gold.py` | the built test set, XML | `data/gold/gold_slice.csv` with blank labels; refuses to overwrite | Works. Waiting for the owner's labels (`data/gold/LABELING.md`) |
 | `gold_report.py` | `python scripts/gold_report.py` | the labelled slice, the test set | per-group agreement with the generator with Wilson intervals, and every disagreement. Diagnostic only | Works (checked on a fake-labelled scratch copy); needs real labels |
 | `native_script_check.py` | `python scripts/native_script_check.py` (needs `pip install -e ".[analysis]"`) | XML (default path) | A table: how closely romanized Cyrillic matches the Latin name, for the primary name's own translation vs other strong aliases, split by Person and Organization | Works. Deterministic. Numbers in `docs/week2/NATIVE_SCRIPT_ANALYSIS.md` |
@@ -400,6 +437,7 @@ The token-set variant of baseline 0, the fine-tuned encoder, the 1.5B zero-shot 
 | `data/pairs/dev_proto_recall.csv` | 200 dev recall pairs (28-29 per category), 1 collision | `make pairs` | Git |
 | `data/pairs/dev_proto_panel.csv` | 1,000 dev negatives panel names, 1 collision | `make pairs` | Git |
 | `data/pairs/dev_proto_weak.csv`, `dev_proto_ambiguous.csv` | 100 weak-alias pairs; the colliding rows | `make pairs` | Git |
+| `data/pairs/dev_attacked.csv`, `dev_attacked_manifest.json` | the dev recall set under the 12 attacks, 6,897 rows | `make_attacked.py` | Git |
 | `data/pairs/dev_*.csv`, `test_*.csv`, `*_manifest.json` | full-size dev and test: 700 recall pairs, 3,000 panel names, 100 weak pairs, ambiguous rows | `make_pairs.py --split dev\|test` | Git |
 | `data/pairs/dev_proto_manifest.json` | seed, counts, SHA-256 of XML, split, code and outputs | `make pairs` | Git |
 | `data/pairs/dev_proto_power.json` | power-check inputs and results | `power_check.py` | Git |
@@ -408,7 +446,7 @@ The split file is unchanged since Day 10. Hashes of the current files are in `da
 
 ---
 
-## 6. Tests (`tests/`, 73 pass, about 13 s)
+## 6. Tests (`tests/`, 94 pass, about 13 s)
 
 | File | Covers |
 |---|---|
@@ -418,6 +456,7 @@ The split file is unchanged since Day 10. Hashes of the current files are in `da
 | `test_pairs.py` (12 tests) | equal quotas and remainder rule; only the given seeds; determinism and seed dependence; a query matching another listed entry is flagged; panel shares, unique names, controls never listed, hard negatives keep their surname or legal form and never equal their own target; one pair per query string; the panel never reuses a recall query; the weak set; edge counts and near-duplicates |
 | `test_stats.py` (9 tests) | threshold and recall at FPR (strict, ties not flagged); precision and alerts at a prevalence; percentile interval; bootstrap reproducible and seed-dependent; clusters resampled whole; paired difference zero for identical systems and positive for a better one; latency percentile and CI |
 | `test_baselines.py` (6 tests) | screening list has primary names and strong aliases but not weak ones; primary-only ablation list; a listed alias matches only when aliases are in the list; exact match scores 1; textbook Jaro-Winkler value (MARTHA / MARHTA, 0.9611); unrelated name scores low |
+| `test_attacks.py` (21 tests) | 12 attacks and 3 held out; every attack changes its output, is deterministic and applies somewhere; `None` when there is nothing to attack; per-attack properties (homoglyph uses Cyrillic or Greek, zero-width adds only invisible characters, structure and word attacks, lossy transliteration, phonetic); `normalize` undoes zero_width, unicode_norm and homoglyph and leaves genuine Persian, Russian and mixed text alone |
 | `test_gold.py` (4 tests) | gold slice stratified with collisions left out; blank rows hide category and label; deterministic and shuffled; Wilson interval |
 | `test_power.py` (4 tests) | power rises with the gain and falls with disagreement; net gain stays the asked gain when hits are scarce; the minimum detectable effect is the first gain reaching 80% (about 10 s) |
 
