@@ -55,7 +55,7 @@ Five phases:
 | Phase | Weeks | Focus |
 |---|---|---|
 | 0 | 1 | Setup, Modal deployment, OSS target selection |
-| 1 | 2–3 | Eval set (dev + test, 7 perturbation categories, separate negatives panel), 12-strategy adversarial suite, four baselines (incl. Jaro-Winkler) |
+| 1 | 2–3 | Eval set (dev + test, 8 perturbation categories, separate negatives panel), 12-strategy adversarial suite, four baselines (incl. Jaro-Winkler) |
 | 2 | 4–7 | Tokenization study, contamination probe, serving smoke test; then Case A (SFT judge, optional GRPO) or Case B (hardened encoder), decided at Gate 2 |
 | 3 | 8–9 | Three-layer system integration, adversarial evaluation campaign, observability |
 | 4 | 10–11 | Public Modal deployment, OSS contribution |
@@ -76,7 +76,7 @@ Each phase ends in an explicit gate ([GATES.md](GATES.md)). If a gate fails, the
 
 ### Goal 2 — Build a public artifact demonstrating four skill clusters
 - **2.1 Post-training:** train and publish a 1–3B model with verifiable-reward SFT and optional GRPO, with bootstrap CIs and ablations.
-- **2.2 Eval rigor:** ship a 700-pair dev and a 700-pair test recall set plus separate negatives panels (3,000 names each), a datasheet, seven perturbation categories, and a 50-pair gold slice labeled by the owner alone (label noise reported as unmeasured).
+- **2.2 Eval rigor:** ship a 700-pair dev and a 700-pair test recall set plus separate negatives panels (3,000 names each), a datasheet, eight perturbation categories (D-013), and a 50-pair gold slice labeled by the owner alone (label noise reported as unmeasured).
 - **2.3 Adversarial eval:** ship a 12-strategy attacker suite with per-strategy degradation measurements.
 - **2.4 Production engineering:** deploy a public three-layer system on Modal with observability logs and decision traces, meeting the split latency targets in D-001 with no always-warm GPUs.
 - **2.5 OSS contribution:** a worthwhile contribution to vLLM or HF transformers (merged, in review, or a documented investigation), with tests and docs where a PR exists. No PR for its own sake.
@@ -92,7 +92,7 @@ Each phase ends in an explicit gate ([GATES.md](GATES.md)). If a gate fails, the
 ## 4. Scope Statement
 
 ### In scope
-- A sanctions name-screening eval with datasheet and a 7-category perturbation taxonomy (exact, transliteration, alias, common-name false positive, typo, partial, spelling variant; see [taxonomy](week2/PERTURBATION_TAXONOMY.md)): entity-level train/dev/test split, 700-pair dev and test recall sets, separate negatives panels (3,000 names each, incl. hard negatives), collisions and weak aliases reported as separate 'ambiguous' sets.
+- A sanctions name-screening eval with datasheet and an 8-category perturbation taxonomy (exact, transliteration, alias, native-script alias, common-name false positive, typo, partial, spelling variant; see [taxonomy](week2/PERTURBATION_TAXONOMY.md)): entity-level train/dev/test split, 700-pair dev and test recall sets, separate negatives panels (3,000 names each, incl. hard negatives), collisions and weak aliases reported as separate 'ambiguous' sets.
 - Four baselines: Jaro-Winkler/token-set (baseline 0), fine-tuned encoder, 1-3B LLM zero-shot, frontier API (model version pinned).
 - A tokenization study (how the 1.5B and encoder tokenizers see non-Latin scripts, homoglyphs and zero-width characters) and a contamination probe (real vs recombined-name list).
 - A 12-strategy adversarial attacker suite: homoglyph, zero-width insertion, Unicode normalization, transliteration collapse, name reordering, middle-name truncation, suffix/prefix stripping, phonetic substitution, abbreviation, legal-entity suffix addition, common-name flooding, ordered-pair inversion.
@@ -124,7 +124,7 @@ Each phase ends in an explicit gate ([GATES.md](GATES.md)). If a gate fails, the
 - **No proprietary data, models, or naming patterns.** Public and synthetic data only.
 
 ### Data provenance
-Seed names come from one source: the **public US Treasury OFAC SDN list** (enhanced XML, public domain, with native-script names and name parts; D-006). UN and EU lists are optional later additions. The seven perturbation categories and 12 attacker strategies are generated **programmatically** from those seeds, plus a 50-pair hand-reviewed gold slice. The datasheet must record source lists, retrieval dates, licenses/terms of use, and generation scripts.
+Seed names come from one source: the **public US Treasury OFAC SDN list** (enhanced XML, public domain, with native-script names and name parts; D-006). UN and EU lists are optional later additions. The eight perturbation categories and 12 attacker strategies are generated **programmatically** from those seeds, plus a 50-pair hand-reviewed gold slice. The datasheet must record source lists, retrieval dates, licenses/terms of use, and generation scripts.
 
 ---
 

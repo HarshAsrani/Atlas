@@ -192,6 +192,7 @@ flowchart LR
     XML[("sdn_enhanced.xml")] --> PC["perturb_coverage.py<br/>prints counts + examples"]
     XML --> MS["make_split.py"]
     XML --> SA["seed_audit.py<br/>read-only report"]
+    XML --> NC["native_script_check.py<br/>needs the analysis extra"]
     MS --> CSV[("split_v1.csv")]
     CSV --> SA
     URL[("endpoint URL")] --> ST["smoke_test.py"]
@@ -290,6 +291,7 @@ Data tables inside this file: `LEGAL_FORM_GROUPS` (34 groups, hand-picked), `ANY
 | `perturb_coverage.py` | `python scripts/perturb_coverage.py --seed 0` | XML (default path), `--seed`, `--examples` | Prints the seed count, then for each of the 8 categories the number of qualifying seeds and random examples | Works. Prints 17,556 seeds |
 | `make_split.py` | `python scripts/make_split.py --seed 0` | XML, `--seed`, `--out` (default `data/splits/split_v1.csv`) | CSV with `id,split` for every seed. Prints counts, cluster stats and SHA-256 of the XML and the CSV | Works. Rerun is byte-identical |
 | `seed_audit.py` | `python scripts/seed_audit.py` | XML, split CSV, `--examples` | Read-only report: duplicate ids, shared names, odd names, entities with no aliases, per-split counts | Works. Numbers are in `data/README.md` |
+| `native_script_check.py` | `python scripts/native_script_check.py` (needs `pip install -e ".[analysis]"`) | XML (default path) | A table: how closely romanized Cyrillic matches the Latin name, for the primary name's own translation vs other strong aliases, split by Person and Organization | Works. Deterministic. Numbers in `docs/week2/NATIVE_SCRIPT_ANALYSIS.md` |
 | `smoke_test.py` | `python scripts/smoke_test.py --url URL [--model M] [--limit S]` | Endpoint base URL | One warm-up request (time printed, not gated) then one timed request. Prints PASS or FAIL. Exit 0 pass, 1 fail | Works on main. The owner confirmed a smoke run was done (Day 10); output not recorded here |
 | `Makefile` | `make install / lint / format / test / check / deploy / smoke` | `ATLAS_URL` for `smoke` | | Works |
 

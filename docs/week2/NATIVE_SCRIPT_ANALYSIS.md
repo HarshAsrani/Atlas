@@ -23,12 +23,12 @@ OFAC puts the translations of one name inside one `<name>` element. The old load
 
 ## Independent check (Cyrillic only)
 
-Romanize the Cyrillic (with `unidecode`, in a scratch install only: not a project dependency) and compare to the Latin primary name (difflib ratio):
+`python scripts/native_script_check.py` (needs `pip install -e ".[analysis]"`, which adds `unidecode`; deterministic) romanizes the Cyrillic and compares it to the Latin primary name (difflib ratio):
 
 | Group | Persons: share with similarity >= 0.6 (median) | Organizations (median) |
 |---|---|---|
-| Primary name's own translation | 100% of 1,460 (0.96) | 25.6% of 1,059 (0.41) |
-| Other alias (strong) | 91.5% of 271 (0.79) | 8.6% of 537 (0.38) |
+| Primary name's own translation (`transliteration`) | 100% of 1,460 (0.96) | 25.6% of 1,059 (0.41) |
+| Other strong alias (`native_alias`) | 91.4% of 269 (0.79) | 8.6% of 536 (0.38) |
 
 Reading: for persons the primary-name group is a literal transliteration in every case; the other-alias group is mostly a variant of the same name, with some real different names. For organizations the primary-name Cyrillic is mostly a translation of meaning ("LIMITED LIABILITY COMPANY" -> "ОБЩЕСТВО С ОГРАНИЧЕННОЙ ОТВЕТСТВЕННОСТЬЮ"), so its low letter similarity is expected and does not mean the pair is wrong.
 
@@ -40,6 +40,8 @@ Romanization is only reliable for Cyrillic. Arabic, Persian and Chinese could no
 - `native_alias` is not "a different name" in every case (a Belarusian name written in Russian script is close to a transliteration). The categories differ by how OFAC files the string, not by how the letters compare.
 - Report persons and organizations separately. `native_alias` is about 80% Cyrillic, and persons alone are 58 dev seeds, below the 100-pair floor for a category claim (GATES.md).
 
-## Not committed
+## Reproducing
 
-The analysis script (it parses the XML a second time to get the grouping) and the `unidecode` check live in the session scratchpad only. The shipped code keeps the grouping as `native_names` in the seed, so the numbers above are reproducible from `scripts/perturb_coverage.py` (4,265 and 910) without them. The Cyrillic similarity table is not reproducible from the repo.
+- Counts: `python scripts/perturb_coverage.py --seed 0` (transliteration 4,265, native_alias 910).
+- Similarity table: `python scripts/native_script_check.py`. It reads `native_names` from the seeds, so it does not parse the XML a second time. The first run of this analysis (a throwaway script) used the raw translations and gave 271 and 537 for the "other alias" rows; the shipped seeds de-duplicate case-insensitively, hence 269 and 536. The primary-name rows are identical.
+- The Day 12 grouping analysis that found the 437 / 473 / 3,792 split (old pooled aliases against the XML grouping) is not committed: it only mattered for the decision, and the loader now keeps the grouping.
