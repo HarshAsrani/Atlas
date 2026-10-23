@@ -29,11 +29,13 @@ Scale to dev 700 + test 700 recall pairs and 3,000-name panels (dev, test); edge
 - Per-category claims need at least 100 pairs; `native_alias` persons alone are 58 dev seeds, so report persons and organizations together or say so.
 
 ## Questions to ask the owner (open items)
-0. **Label `data/gold/gold_slice.csv`** (50 pairs, 30-60 min; see `data/gold/LABELING.md`), then run `python scripts/gold_report.py`. Also confirm the reading in D-016 item 6: gold results diagnose the similarity filter, any change is chosen on dev.
-1. Gate 1 leftovers: OSS target, Modal billing evidence (`docs/week1/GATE1_CHECKLIST.md`).
-2. Test-set build: confirm that Day 15 may add a test-split build to `make_pairs.py` (a change to a dev-only guard).
-3. The Case B rule has a 3-point band below the detectable effect (4 points): fine to leave as pre-registered?
-4. Later (by Day 30, no need now): code license, blog platform, GPU price check.
+
+1. **Train the encoder on your Mac** (`docs/TRAIN_ENCODER.md`), push `data/results/dev_scores_encoder*.csv`; tell me, and I run the report and the real power rerun.
+2. **Label `data/gold/gold_slice.csv`** (50 pairs, 30-60 min; see `data/gold/LABELING.md`), then run `python scripts/gold_report.py`. Also confirm the reading in D-016 item 6: gold results diagnose the similarity filter, any change is chosen on dev.
+3. **D-016 item 14:** confirm that the Gate 2 comparator is each baseline at its better of `normalize` off/on (chosen on dev).
+4. Gate 1 leftovers: OSS target, Modal billing evidence (`docs/week1/GATE1_CHECKLIST.md`).
+5. The Case B rule has a 3-point band below the detectable effect (4 points): fine to leave as pre-registered?
+6. Later (by Day 30, no need now): code license, blog platform, GPU price check.
 
 ## Suggested first prompt for the next session
 > Read `docs/NEXT_SESSION.md` and the files it lists, run the first commands, and confirm the tests pass (65), the coverage script prints 17,556 seeds, and `make pairs` leaves no diff. Then ask me the open questions at the bottom of that file. After that, do the Day 15 task from `docs/weeks/WEEK03.md`. Keep ponytail mode, explain what you do, and commit and push when done.
