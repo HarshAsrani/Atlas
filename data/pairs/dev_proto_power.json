@@ -1,0 +1,56 @@
+{
+  "design": {
+    "boot": 200,
+    "ci": 0.95,
+    "fpr": 0.01,
+    "n_neg": 3000,
+    "n_pos": 700,
+    "power": 0.8,
+    "sims": 100
+  },
+  "pilot": {
+    "baseline_recall": 0.35175879396984927,
+    "names": 999,
+    "pairs": 199,
+    "panel_sha256": "a644baac37a141b6ab95466cfba49a664a31b1dcbcf9629f3821052dc24839c2",
+    "recall_sha256": "1c48b37306d61229f0bcb07cd9269c1147cc9e420fe7d2bd090da8cdefc18921"
+  },
+  "results": {
+    "double": {
+      "discordant": 0.2312,
+      "mde_points": 5,
+      "power_tried": {
+        "3": 0.37,
+        "4": 0.63,
+        "5": 0.86,
+        "7": 0.98,
+        "15": 1.0,
+        "30": 1.0
+      }
+    },
+    "estimated": {
+      "discordant": 0.1156,
+      "mde_points": 4,
+      "power_tried": {
+        "3": 0.6,
+        "4": 0.88,
+        "5": 0.96,
+        "7": 1.0,
+        "15": 1.0,
+        "30": 1.0
+      }
+    },
+    "half": {
+      "discordant": 0.0578,
+      "mde_points": 3,
+      "power_tried": {
+        "1": 0.22,
+        "2": 0.57,
+        "3": 0.94,
+        "7": 1.0,
+        "15": 1.0,
+        "30": 1.0
+      }
+    }
+  }
+}

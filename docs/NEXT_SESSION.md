@@ -1,43 +1,45 @@
-# Next session: start here (Day 12)
+# Next session: start here (Day 15, Week 3)
 
-Branch: `claude/exciting-gauss-ri8t02` (the session's designated branch; the older hand-off named `claude/elegant-shannon-wkxdig`, which is merged into `main`). Read, in order: `CLAUDE.md` (auto-loaded), this file, `docs/CODE_STATUS.md` (what the code does now, with flowcharts), `docs/PROJECT_PLAN.md` (§5 ledger), `docs/GATES.md`, `docs/DECISIONS.md` (D-005 to D-012), `docs/weeks/WEEK02.md`, `data/README.md`, `docs/week2/DAY11_REVIEW.md`. Skip everything else until needed.
+Branch: `claude/exciting-gauss-ri8t02` (the session's designated branch; `main` is merged into it). Read, in order: `CLAUDE.md` (auto-loaded), this file, `docs/CODE_STATUS.md` (what the code does now, with flowcharts), `docs/PROJECT_PLAN.md` (§5 ledger), `docs/GATES.md` (including the "Locked on Day 14" block), `docs/DECISIONS.md` (D-005 to D-014), `docs/weeks/WEEK03.md`, `data/README.md`, `docs/week2/DAY11_REVIEW.md`, `docs/week2/NATIVE_SCRIPT_ANALYSIS.md`. Skip everything else until needed.
 
 ## First commands
 ```
 git pull origin claude/exciting-gauss-ri8t02 && git lfs pull   # sdn_enhanced.xml is Git LFS (110 MB)
-pip install -e ".[dev]" && python -m pytest -q                   # expect 38 passing, no LFS needed
+pip install -e ".[dev,analysis]" && python -m pytest -q          # expect 63 passing (about 11 s), no LFS needed
 python scripts/perturb_coverage.py --seed 0                      # needs the XML; ~10 s; expect 17,556 seeds
+make pairs                                                       # rebuilds data/pairs/dev_proto_*; no diff expected
 ```
 
-## Where we are (Day 11 done)
-- **Day 10:** entity-level split `data/splits/split_v1.csv` (70/15/15, seed 0, byte-identical on rerun); seed audit in `data/README.md`; defect review in `docs/week2/DAY10_DEFECT_REVIEW.md`.
-- **Day 11:** `alias`, `typo`, `partial`, and `common_name_fp` (persons; with `collisions` for the flag). Day 10 defects fixed: no-op legal swaps, lowercased capitals, the `a\b` surname rule, mixed-script "transliteration", and the `oh`/`uh` rule. See `docs/week2/DAY11_REVIEW.md`.
-- **Qualifying seeds (seed 0, 17,556 seeds):** exact 17,556, transliteration 4,265, spelling_variant 10,456, alias 7,692, native_alias 910, typo 17,432, partial 14,981, common_name_fp 7,509 (8 collisions).
-- **Decided:** gate rules (D-008), eval design (D-007), SFT/judge design (D-009), schedule/OSS/outreach (D-010), headline (D-011), budget (D-005), single data source and release shape (D-006).
+## Where we are (Week 2 closed, Days 8-14)
+- **Seeds and split:** 17,556 seeds from the OFAC enhanced XML; entity-level split `data/splits/split_v1.csv` (70/15/15, seed 0).
+- **Perturbations (7 positive categories + common_name_fp):** exact 17,556, transliteration 4,265, spelling_variant 10,456, alias 7,692, native_alias 910, typo 17,432, partial 14,981, common_name_fp 7,509 (seed 0, whole list). `transliteration` = the primary name's own translation, `native_alias` = another listed native-script alias (D-013).
+- **Pair builder:** `make pairs` writes the dev prototype (200 pairs, 1,000 names) with a manifest. The full dev size (700 / 3,000) also builds: 100 pairs per category, 3 panel collisions.
+- **Stats and baseline:** `stats.py` (recall at FPR, precision at prevalence, cluster bootstrap, paired difference, latency CI), `baselines.py` (Jaro-Winkler against primary names; Levenshtein as a second matcher). On the prototype, Jaro-Winkler has recall 35.2% at 1% FPR: 100% exact, 75% typo, 57% spelling_variant, 14% partial, 0% alias, native_alias and transliteration (those strings are not in a primary-name list, by design, D-014).
+- **Gate 2 power check:** smallest detectable gain 4 points (3 at half the measured disagreement, 5 at double). Not above 5, so thresholds are unchanged (D-008). Design locked in `docs/GATES.md`.
+- **Decided since Day 9:** D-013 (native-script categories), D-014 (panel, screening list, rapidfuzz).
 - **Confirmed by the owner:** weak aliases held out of the headline positives (D-007, D-012a).
 - **Gate 1 (owner, Day 10):** smoke test run; OSS target not chosen; Modal billing not recorded.
-- **Serving fixes** (transformers pin, redirect handling, dashboard-URL hint) were ported to `main` (`8416dcf`); `main` is merged into this branch. Not ported: the Makefile `PYTHON` variable.
-- **Day 12 prep (done):** `native_names` added to the seed shape and the `native_alias` category (D-013). See `docs/week2/NATIVE_SCRIPT_ANALYSIS.md`.
+- **Serving fixes** are on `main` (`8416dcf`). Not ported: the Makefile `PYTHON` variable.
 
-## Day 12 task (5 h): see WEEK02.md
-**Pair builder:** recall sets and a negatives panel from dev seeds, a manifest (seed, counts, code and data hashes), and `make pairs`. First 200 dev pairs and a 1,000-name panel prototype.
-- Store `collision` and the colliding ids on each pair (use `perturb.collisions`); collision pairs are held out of the headline metrics (taxonomy, "Collisions").
-- Dev split only (`data/splits/split_v1.csv`, `split == "dev"`). The test set is not touched.
-- Hard negatives (same surname, different given name) come from `common_name_fp`-style draws; controls are random pairs.
-
-Acceptance: one command makes the pairs; identical on rerun; manifest records seed, counts and hashes.
+## Day 15 task (5 h): see WEEK03.md
+Scale to dev 700 + test 700 recall pairs and 3,000-name panels (dev, test); edge cases (single-token, very short, long organization names, collisions); near-duplicate checks; collision and weak-alias sets built separately.
+- **The test set is built once and scored once** (D-007). `make_pairs.py` is dev-only on purpose (`split == "dev"` is hard-coded); building test needs a deliberate, reviewed change, and nothing may be tuned on it.
+- Weak-alias 'confirm-only' set is still to be built (the datasheet lists it as TODO).
+- Known gaps to look at here: `common_name_fp` has no organization queries; org aliases that differ only by legal form can land in `alias` or `spelling_variant`; near-duplicate pairs (same entity, near-identical query) are not yet checked.
+- Per-category claims need at least 100 pairs; `native_alias` persons alone are 58 dev seeds, so report persons and organizations together or say so.
 
 ## Questions to ask the owner (open items)
 1. Gate 1 leftovers: OSS target, Modal billing evidence (`docs/week1/GATE1_CHECKLIST.md`).
-2. Whether to port the three serving fixes from `claude/relaxed-cerf-gryqk8` to `main`.
-3. ~~Day 10 defect 5~~ resolved (D-013): `transliteration` uses only the primary name's own translation; the rest became the `native_alias` category. Pair builder note: `native_alias` has 144 dev seeds (58 persons, 86 organizations), so persons alone are below the 100-pair floor.
+2. Test-set build: confirm that Day 15 may add a test-split build to `make_pairs.py` (a change to a dev-only guard).
+3. The Case B rule has a 3-point band below the detectable effect (4 points): fine to leave as pre-registered?
 4. Later (by Day 30, no need now): code license, blog platform, GPU price check.
 
 ## Suggested first prompt for the next session
-> Read `docs/NEXT_SESSION.md` and the files it lists, run the first commands, and confirm the tests pass (38) and the coverage script prints 17,556 seeds. Then ask me the open questions at the bottom of that file. After that, do the Day 12 task from `docs/weeks/WEEK02.md`. Keep ponytail mode, explain what you do, and commit and push when done.
+> Read `docs/NEXT_SESSION.md` and the files it lists, run the first commands, and confirm the tests pass (63), the coverage script prints 17,556 seeds, and `make pairs` leaves no diff. Then ask me the open questions at the bottom of that file. After that, do the Day 15 task from `docs/weeks/WEEK03.md`. Keep ponytail mode, explain what you do, and commit and push when done.
 
 ## Gotchas
 - Parsing the 110 MB XML takes about 5 s per `load_seeds()` call; the unit tests use a tiny synthetic XML and do not need Git LFS.
+- `scripts/power_check.py` takes about 10 minutes; do not run it in the foreground of a short timeout.
 - `python -m pytest` runs with coverage on by default (`pyproject.toml`).
 - Ponytail: no new abstractions beyond what the day needs; comments say why, not what.
 - Do not rerun the design councils; their conclusions are in DECISIONS.md.

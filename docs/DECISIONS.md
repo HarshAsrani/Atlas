@@ -51,6 +51,8 @@ No hard GPU cap for now. Spend is tracked against a plan, not limited. Planned ~
 **Status:** Decided (rules in [GATES.md](GATES.md))
 One pre-registered primary comparison, a 5-point / CI-lower-bound-above-0 rule for Case A, a 3-point / CI-includes-0 rule for Case B, one 500-example pilot in the gray zone, a Day 14 power check as the only allowed threshold change, and both headlines written in advance. Case B is a legitimate publishable outcome.
 
+**Day 14 power check (2026-10-23): thresholds unchanged.** Smallest detectable gain at the planned size (700 / 3,000, 80% power, 95% paired cluster bootstrap) is 4 points at the measured 11.6% disagreement between two matchers (3 at half, 5 at double). The rule changes the thresholds only above 5, so Case A stays 5 points and Case B stays 3 points / upper bound 5. First run of this check overstated power (it fixed the number of flipped pairs, so the observed gap always equalled the tested gain); it was corrected to flip pairs at random before the result above. Details and limits: [GATES.md](GATES.md), `data/pairs/dev_proto_power.json`.
+
 ## D-009: SFT and judge design (Case A)
 **Status:** Decided
 - Every example: label first, then a short **rationale computed only from the pair** (normalized forms equal, scripts, token overlap, edit distance, legal-form-only difference, initials, order flip). It never sees the category, attack or label and never says 'homoglyph attack'.

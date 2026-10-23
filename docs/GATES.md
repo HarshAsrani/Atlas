@@ -29,6 +29,15 @@ Gates are **go / pivot** checkpoints. Gate 2 is **pre-registered**: its rules be
 
 **Power check (Day 14).** Simulate the design on the dev prototype. If the smallest detectable effect is above 5 points, the Case A threshold becomes that value (and the Case B 3-point rule scales with it). Log the change in D-008. This is the only permitted change.
 
+**Power check result (Day 14, 2026-10-23): no change.** Simulated at the planned size (700 positives, 3,000 negatives, recall at 1% FPR, paired cluster bootstrap, 95% interval above 0, 80% power) from the 199-pair dev prototype scored with Jaro-Winkler (recall 35.2%). The two string matchers disagree on 11.6% of positives. The smallest detectable gain is **4 points** (3 at half that disagreement, 5 at double). It is not above 5, so Case A stays at 5 points and Case B at 3 points / upper bound 5, as pre-registered (D-008). Read with care: the Case B "difference below 3" band sits under the detectable effect (a true 3-point gain is detected in 60% of studies), so a small real gain can land in it; it is reported as is. Limits: a 199-pair pilot; Jaro-Winkler stands in for "the better of {Jaro-Winkler, encoder}", and a stronger encoder changes both recall and disagreement; each simulated pair is its own cluster. Reproduce: `python scripts/power_check.py` (`data/pairs/dev_proto_power.json`).
+
+**Locked on Day 14 (changes need a DECISIONS.md entry):**
+- *Recall set (dev, 700 pairs):* 100 per category over the seven positive categories (exact, transliteration, spelling_variant, alias, native_alias, typo, partial; D-013). Collision pairs are held out of headline numbers and reported separately.
+- *Negatives panel (dev, 3,000 names):* 15% surname_hard, 10% given_hard, 15% org_form_hard, 30% control_person, 30% control_org; controls recombined from the split's own OFAC tokens (D-014).
+- *Data:* `data/splits/split_v1.csv`, seed 0, XML as of 2026-10-15; hashes in each manifest. The test set is built once, the same way, and scored once.
+- *Scoring:* a query is screened against the primary names of the whole list; its score is the best match (D-014). Baseline 0 is Jaro-Winkler; its token-set variant is added in Week 3.
+- *Metric and intervals:* recall at 1% FPR (flagged = score strictly above the threshold); cluster bootstrap over entities, 2,000 replicates, 95% percentile interval; differences are paired on the same resamples.
+
 **Categories are descriptive.** Per-category and per-attack results are reported with CIs, no significance stars, and are not gate conditions. Any category claim needs at least 100 pairs for that category; for highlighted cells use Benjamini-Hochberg.
 
 **Pre-registered headlines**
