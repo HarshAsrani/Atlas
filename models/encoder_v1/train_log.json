@@ -1,0 +1,20 @@
+{
+  "base": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+  "batch": 32,
+  "device": "mps",
+  "epochs": 2,
+  "git_commit": "34887e02f451315756f2f28e63e0123db2d73b13",
+  "half": true,
+  "loss_first_50": 0.8566357359290123,
+  "loss_last_50": 0.06594725725706667,
+  "lr": 2e-05,
+  "max_len": 48,
+  "seconds": 889.5,
+  "seed": 0,
+  "steps": 2302,
+  "torch": "2.14.1",
+  "transformers": "5.20.2",
+  "triplets": 36851,
+  "triplets_sha256": "0c4193c8c6095b092e44cc371752dfc1860bee02034f4dfc923b59925889a645",
+  "weights_sha256": "87b3142012355f12f64bac97f149bd272e5e34ca7dc9415cedc79ee0ba5ec578"
+}
