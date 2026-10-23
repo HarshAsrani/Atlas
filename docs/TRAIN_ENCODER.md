@@ -31,7 +31,7 @@ It prints a loss line every 50 steps and the total time. The full run is 575 ste
 python scripts/train_encoder.py --half --out models/encoder_v1
 ```
 
-I expect roughly 5-20 minutes on Apple silicon, but I have not measured it; trust the trial. If it runs out of memory, add `--batch 64`. If MPS raises an unsupported-operation error, run with `PYTORCH_ENABLE_MPS_FALLBACK=1`, or force the CPU with `--device cpu` (much slower). What to check at the end: the loss line should fall from a first-50 mean of about 2-3 to well under 1. `models/encoder_v1/train_log.json` records the settings, versions, the SHA-256 of the triplets and of the weights.
+I expect roughly 5-20 minutes on Apple silicon, but I have not measured it; trust the trial. `--batch N` sets the batch size (default 128; try 64 or 32 on a 16 GB Mac; the step count rises as it falls: 36,851 / N per epoch). A smaller batch also means fewer in-batch negatives per step, so the model differs slightly; the log records the value. Defaults for the other options: `--epochs 2`, `--lr 2e-5`, `--max-len 48`, `--seed 0`, device auto (mps, then cuda, then cpu), `--limit` off, `--half` off. If MPS raises an unsupported-operation error, run with `PYTORCH_ENABLE_MPS_FALLBACK=1`, or force the CPU with `--device cpu` (much slower). What to check at the end: the loss line should fall from a first-50 mean of about 2-3 to well under 1. `models/encoder_v1/train_log.json` records the settings, versions, the SHA-256 of the triplets and of the weights.
 
 **4. Score it on dev** (about 5-10 minutes on the GPU; embeds 42,719 listed strings and 10,597 queries, with and without `normalize`)
 
