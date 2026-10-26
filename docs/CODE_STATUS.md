@@ -2,7 +2,7 @@
 
 What the code on this branch does today, what it can do, and what it cannot yet do. It describes the code, not the plan (for the plan see [PROJECT_PLAN.md](PROJECT_PLAN.md)).
 
-**Last verified:** Day 11 working tree on branch `claude/exciting-gauss-ri8t02` (2026-10-21). 36 tests pass; `ruff check` and `ruff format --check` pass; `scripts/perturb_coverage.py --seed 0` prints 17,556 seeds.
+**Last verified:** Day 12 work on branch `claude/serene-wright-hj8g4y` (2026-10-26). 53 tests pass; `ruff check` and `ruff format --check` pass on the new files; `scripts/perturb_coverage.py --seed 0` prints 17,556 seeds; `scripts/make_pairs.py --n 200 --seed 0` is byte-identical on rerun. Earlier Day 11 notes said 36 tests; the tree had 37 at that commit.
 
 **Keep this file current:** when a function, script, input or output changes, update its row and its flowchart here in the same commit.
 
@@ -249,6 +249,33 @@ Data tables inside this file: `LEGAL_FORM_GROUPS` (34 groups, hand-picked), `ANY
 | `clusters(seeds)` | seeds | `{id: root_id}` | Entities that share a `norm_key` of a name or alias (strong or weak) are one cluster. Root = lowest id in the cluster, so the result does not depend on input order. |
 | `assign_splits(seeds, seed)` | seeds, int | `{id: "train" | "dev" | "test"}` | Clusters are ordered by a seeded key, then cut at 70% and 85% of the running entity count. Whole clusters only. |
 
+### `pairs.py`: dev pair builder (Day 12, dev split only)
+
+| Function | Inputs | Outputs | Notes |
+|---|---|---|---|
+| `build_pairs(dev, seed, n)` | dev seeds, int, int | list of pair dicts | Half recall positives (label 1, round-robin over the 6 categories), a quarter hard negatives (`common_name_fp`), a quarter random controls (label 0). Each pair has `pair_id`, `set`, `category`, `label`, `entity_id`, `query`, `name` (the listed name), `reason`, `collision`, `collision_ids`. Raises `RuntimeError` if a category finds no seed in 50 draws. |
+| `file_sha256(path)` | path | hex str | Used for the manifests. |
+
+The test set is never read: callers pass the dev seeds. Collisions are flagged, not dropped (D-007).
+
+### `judge.py`: baseline 3, a frontier chat model as judge (Day 12)
+
+| Item | Value |
+|---|---|
+| Endpoint | `POST https://api.openai.com/v1/chat/completions` |
+| Model | `gpt-6-luna` (listed by `GET /v1/models` on 2026-10-26; no dated snapshot is listed) |
+| Request | system prompt `SYSTEM`, user `Query: ...\nListed name: ...`, `max_completion_tokens=32`, `reasoning_effort="none"` |
+| Why `none` | Probe on 2026-10-26: with the default reasoning, 16 of 16 output tokens went to hidden reasoning and the answer came back empty. `low` answered, using 31 reasoning tokens. `none` answers `Yes` in 4 output tokens. Reasoning is off in this baseline; the judge's quality may be lower than with reasoning on. |
+| Output | `verdict` (True / False / None if the reply is not yes or no), `raw`, `served_model`, token counts |
+| Cost | `cost_usd(prompt, completion)` with a third-party list price of $0.10 in / $0.50 out per 1M tokens. **Not verified:** the agent proxy blocks openai.com, so the pricing page could not be read. |
+| Limits | No retry or backoff on 429 or 5xx (shortcut, noted in code). Sequential, one request per pair. |
+
+| Function | Inputs | Outputs | Notes |
+|---|---|---|---|
+| `parse_verdict(text)` | str or None | True / False / None | Accepts `yes` / `no` with case, spaces and a trailing `.` or `!`. Anything else is None. |
+| `OpenAIJudge(model, api_key, transport=None)` | | | `transport` is for tests (`httpx.MockTransport`). |
+| `OpenAIJudge.judge(query, name)` | two strings | dict | Raises on HTTP errors. |
+
 ### `smoke.py`: Gate 1 endpoint check
 
 | Function | Inputs | Outputs | Notes |
@@ -283,7 +310,23 @@ Data tables inside this file: `LEGAL_FORM_GROUPS` (34 groups, hand-picked), `ANY
 | `make_split.py` | `python scripts/make_split.py --seed 0` | XML, `--seed`, `--out` (default `data/splits/split_v1.csv`) | CSV with `id,split` for every seed. Prints counts, cluster stats and SHA-256 of the XML and the CSV | Works. Rerun is byte-identical |
 | `seed_audit.py` | `python scripts/seed_audit.py` | XML, split CSV, `--examples` | Read-only report: duplicate ids, shared names, odd names, entities with no aliases, per-split counts | Works. Numbers are in `data/README.md` |
 | `smoke_test.py` | `python scripts/smoke_test.py --url URL [--model M] [--limit S]` | Endpoint base URL | One warm-up request (time printed, not gated) then one timed request. Prints PASS or FAIL. Exit 0 pass, 1 fail | Works on main. The owner confirmed a smoke run was done (Day 10); output not recorded here |
-| `Makefile` | `make install / lint / format / test / check / deploy / smoke` | `ATLAS_URL` for `smoke` | | Works |
+| `make_pairs.py` | `python scripts/make_pairs.py --n 200 --seed 0` | XML, split CSV, `--n`, `--seed`, `--out-dir` | `data/pairs/dev_n{n}_seed{s}.jsonl` and `.manifest.json` (seed, counts by set and category, collision count, XML / split / code / pairs SHA-256). Dev entities only | Works. Rerun is byte-identical (checked on the 200-pair trial) |
+| `baseline3_openai.py` | `OPENAI_API_KEY=... python scripts/baseline3_openai.py --pairs data/pairs/dev_n200_seed0.jsonl --limit 200 --model gpt-6-luna` | pairs JSONL, `--limit`, `--model`, `--out-dir` | `runs/baseline3/<stem>.<model>.jsonl` (one row per pair with the verdict and raw reply) and `.summary.json` (confusion counts, parse failures, tokens, cost estimate, pairs and prompt hashes, served model). Reads the key from the environment and never prints it | Trial run on 200 dev pairs; see the run record below |
+| `Makefile` | `make install / lint / format / test / check / deploy / smoke / pairs` | `ATLAS_URL` for `smoke` | `make pairs` runs `make_pairs.py --n 200 --seed 0` | Works |
+
+---
+
+### Baseline 3 trial record (200 dev pairs, `gpt-6-luna`, 2026-10-26)
+
+| Item | Value |
+|---|---|
+| Confusion (label x verdict) | TP 95, FN 5, FP 1, TN 99; parse failures 0 |
+| By category (correct / n) | exact 17/17, transliteration 16/17, spelling_variant 17/17, alias 13/17, typo 16/16, partial 16/16, common_name_fp 49/50, random_control 50/50 |
+| Tokens | 17,487 prompt, 800 completion (about 87 prompt and 4 completion tokens per pair) |
+| Cost | about $0.0021 at the unverified $0.10 / $0.50 per 1M list price |
+| Caveat | A 200-pair trial, not a metric. The Gate 2 metric (recall at 1% FPR on a 3,000-name panel) is not computed yet (Day 13 stats module). Reasoning is off (`reasoning_effort: none`). |
+
+Full-run cost estimate (not run): clean dev recall 700 + negatives panel 3,000 = 3,700 pairs; with 12 attacks on the same pairs, about 48,100 calls, about 4.2M prompt and 0.2M completion tokens. At the unverified list price that is about $0.5. At ten times the list price, about $5. Both are far below the D-005 review line (about $800). The 700 and 3,000 pair sets do not exist yet.
 
 ---
 
@@ -294,15 +337,19 @@ Data tables inside this file: `LEGAL_FORM_GROUPS` (34 groups, hand-picked), `ANY
 | `data/raw/treasury/sdn_enhanced.xml` | OFAC enhanced XML, 2026-10-15 | Downloaded by hand | Git LFS (`git lfs pull`) |
 | `data/raw/treasury/sdn.csv`, `alt.csv`, `sdn_comments.csv` | Legacy OFAC CSVs | Downloaded by hand | Git, not read by code (cross-check only) |
 | `data/splits/split_v1.csv` | 17,556 rows: `id`, `split` (12,289 train / 2,634 dev / 2,633 test) | `make_split.py --seed 0` | Git |
+| `data/pairs/dev_n200_seed0.jsonl` + `.manifest.json` | 200 dev pairs (100 recall, 100 negatives; 50 collisions flagged) with the manifest | `make_pairs.py --n 200 --seed 0` | Git |
+| `runs/baseline3/dev_n200_seed0.gpt-6-luna.*` | Baseline 3 trial: one row per pair with verdict and raw reply, plus summary | `baseline3_openai.py` | Git |
 
 The split file is unchanged by Day 11 (the split logic did not change). Hashes of the current files are in `data/README.md`.
 
 ---
 
-## 6. Tests (`tests/`, 36 pass)
+## 6. Tests (`tests/`, 53 pass)
 
 | File | Covers |
 |---|---|
+| `test_pairs.py` (4 tests) | Counts and labels (20 recall positives across all 6 categories, 20 negatives); same seed gives the same pairs and other seeds differ; each pair names its own listed entity and negatives never repeat that entity's name; a shared name is flagged as a collision |
+| `test_judge.py` (12 tests) | `parse_verdict` (yes/no with case and punctuation; anything else is None); `cost_usd` per million tokens; the request carries the model, `reasoning_effort: none`, the key and the query/name text; an unparseable reply is None; HTTP 500 raises |
 | `test_perturb.py` (24 tests) | `is_latin`; `exact`; `transliteration` (listed alias, mixed-script skipped); `spelling_variant` (listed alias, rules, given-name rules on the First Name only, surnames never get the given-name rule, capital letters kept, legal-form swaps never change only punctuation, `Moh`/`Muh` rule only before `am`); legal-form swaps (equivalence, never mixes entity types, keeps case and commas); `alias` (a respelling is not an alias); `typo` (1-2 edits, never the name, skips short and non-Latin); `partial` (middle/patronymic drop, reorder, org legal-form drop); `common_name_fp` (keeps the given name, collision check); `load_seeds` on a small synthetic XML |
 | `test_smoke.py` (6 tests) | `evaluate` pass, slow, HTTP error, empty text; `query` parses a fake response and handles a 503 |
 | `test_split.py` (6 tests) | Same seed gives the same split and other seeds differ; input order does not matter; shared names and aliases stay in one split; chains form one cluster; case and punctuation match; 70/15/15 within 2 points on 4,000 synthetic entities |

@@ -1,0 +1,26 @@
+{
+  "seed": 0,
+  "n_requested": 200,
+  "n_written": 200,
+  "split": "dev",
+  "dev_entities": 2634,
+  "counts_by_set_label": {
+    "recall/label1": 100,
+    "negative/label0": 100
+  },
+  "counts_by_category": {
+    "exact": 17,
+    "transliteration": 17,
+    "spelling_variant": 17,
+    "alias": 17,
+    "typo": 16,
+    "partial": 16,
+    "common_name_fp": 50,
+    "random_control": 50
+  },
+  "collision_pairs": 50,
+  "xml_sha256": "50eab89b83c0c9dc2e8344792562f77bfe69c88a212b571d7ce43443de456fe1",
+  "split_sha256": "fbdddc58c7a9f699295c84f54edf36c4a430f171832deb8eb4a20312ec2736bf",
+  "code_sha256": "926d2e96081dcb5aa241ab2a4e469456a598b3b834c1d33794c915deb287017e",
+  "pairs_sha256": "9e3715110cf1702c2cd8106602d9c758751cad724bba70cc91e75558077a9df9"
+}
