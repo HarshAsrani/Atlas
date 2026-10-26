@@ -14,7 +14,7 @@ from atlas.judge import messages
 OPENAI_URL = "https://api.openai.com/v1/chat/completions"
 # Third-party list price, confirmed by the owner (openai.com is blocked by the proxy, so unchecked).
 PRICE_PER_MTOK = {"prompt": 0.10, "completion": 0.50}
-RETRY_STATUS = {429, 500, 502, 503, 504}
+RETRY_STATUS = {429, 500, 502, 503, 504, 520}  # 520: transient upstream error seen on the raw run
 ATTEMPTS = 5
 
 
