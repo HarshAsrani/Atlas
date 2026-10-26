@@ -25,20 +25,16 @@ app = modal.App("atlas-judge")
 out_vol = modal.Volume.from_name("atlas-judge-out", create_if_missing=True)
 hf_cache = modal.Volume.from_name("atlas-hf-cache", create_if_missing=True)
 image = (
-    # a CUDA "devel" image has nvcc, which causal-conv1d needs to build; torch is pinned to the
-    # same CUDA minor version (12.8) so the extension matches
-    modal.Image.from_registry("nvidia/cuda:12.8.1-devel-ubuntu22.04", add_python="3.12")
-    .pip_install("torch==2.8.0", index_url="https://download.pytorch.org/whl/cu128")
-    .pip_install("ninja", "packaging", "wheel", "setuptools")
-    .env({"TORCH_CUDA_ARCH_LIST": "8.9", "CAUSAL_CONV1D_FORCE_BUILD": "TRUE", "MAX_JOBS": "4"})
-    .run_commands("pip install causal-conv1d --no-build-isolation")  # builds once (L4 = sm_89)
-    .pip_install("transformers==5.20.2", "huggingface_hub", "tqdm", "flash-linear-attention")
+    modal.Image.debian_slim(python_version="3.12")
+    .pip_install(
+        "torch", "transformers==5.20.2", "huggingface_hub", "tqdm", "flash-linear-attention"
+    )
     .env({"PYTHONPATH": "/root/src", "PYTHONUNBUFFERED": "1"})
     .add_local_dir("src", "/root/src")
     .add_local_dir("scripts", "/root/scripts")
     .add_local_dir("data/pairs", "/root/data/pairs")
     .add_local_file("data/results/dev_candidates.csv", "/root/data/results/dev_candidates.csv")
-)
+)  # causal_conv1d needs a compiler (CUDA devel image); skipped, its fallback costs little
 
 
 @app.function(
