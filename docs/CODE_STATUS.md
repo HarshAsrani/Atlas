@@ -2,7 +2,7 @@
 
 What the code on this branch does today, what it can do, and what it cannot yet do. It describes the code, not the plan (for the plan see [PROJECT_PLAN.md](PROJECT_PLAN.md)).
 
-**Last verified:** Day 19 working tree on branch `claude/exciting-gauss-ri8t02` (2026-10-23). 101 tests pass; `ruff check` and `ruff format --check` pass; `scripts/perturb_coverage.py --seed 0` prints 17,556 seeds.
+**Last verified:** Day 19 working tree on branch `claude/exciting-gauss-ri8t02` (2026-10-23). 104 tests pass; `ruff check` and `ruff format --check` pass; `scripts/perturb_coverage.py --seed 0` prints 17,556 seeds.
 
 **Keep this file current:** when a function, script, input or output changes, update its row and its flowchart here in the same commit.
 
@@ -12,7 +12,7 @@ What the code on this branch does today, what it can do, and what it cannot yet 
 
 It reads the US Treasury OFAC enhanced SDN XML, turns each listed Person or Organization into a seed record, and can generate seven kinds of perturbed query names (plus `common_name_fp`) from each seed. It splits the seeds into train, dev and test by entity, and can send a prompt to a vLLM endpoint on Modal and check its latency.
 
-It builds a dev **prototype** recall set (200 pairs) and negatives panel (1,000 names), scores them with a Jaro-Winkler baseline, and has the statistics (recall at fixed FPR, cluster bootstrap, paired difference) and the power-check code for Gate 2. It does **not** yet build the full-size sets or any test set, run the other baselines (encoder, 1.5B, frontier API), or make a screening decision.
+It builds a dev **prototype** recall set (200 pairs) and negatives panel (1,000 names), scores them with a Jaro-Winkler baseline, and has the statistics (recall at fixed FPR, cluster bootstrap, paired difference) and the power-check code for Gate 2. It does **not** yet build the full-size sets or any test set, run the other baselines (encoder, Qwen3.5-2B, frontier API), or make a screening decision.
 
 ```mermaid
 flowchart LR
@@ -363,7 +363,7 @@ Data tables inside this file: `LEGAL_FORM_GROUPS` (34 groups, hand-picked), `ANY
 | `token_set_scores(queries, names)` | strings | best token-set similarity (0-1) | ignores word order; 1.0 whenever one name's words are a subset of the other's, so it ties heavily at the top: on the dev panel 186 of 2,997 negatives score exactly 1.0, and it cannot reach 1% FPR |
 | `listed_strings(seeds, preprocess=None)` | seeds | the screening list as written (not lowercased), for models that read text as is | used by the encoder |
 
-The 1.5B zero-shot model and the frontier API baseline are not written yet (Day 20). The encoder code is written but the model is trained on the owner's Mac (`docs/TRAIN_ENCODER.md`).
+The judge baselines (`src/atlas/judge.py`, `make_candidates.py`, `score_judge.py`) are written for the Qwen3.5-2B zero-shot model; the frontier API client is not written yet (Day 20). The encoder code is written but the model is trained on the owner's Mac (`docs/TRAIN_ENCODER.md`).
 
 ### `power.py`: power check for the Gate 2 primary comparison (D-008)
 
@@ -459,6 +459,8 @@ Contract: `attack(text, rng) -> (attacked, detail) | None`. Registry `ATTACKS` (
 | `gold_report.py` | `python scripts/gold_report.py` | the labelled slice, the test set | per-group agreement with the generator with Wilson intervals, and every disagreement. Diagnostic only | Works (checked on a fake-labelled scratch copy); needs real labels |
 | `native_script_check.py` | `python scripts/native_script_check.py` (needs `pip install -e ".[analysis]"`) | XML (default path) | A table: how closely romanized Cyrillic matches the Latin name, for the primary name's own translation vs other strong aliases, split by Person and Organization | Works. Deterministic. Numbers in `docs/week2/NATIVE_SCRIPT_ANALYSIS.md` |
 | `smoke_test.py` | `python scripts/smoke_test.py --url URL [--model M] [--limit S]` | Endpoint base URL | One warm-up request (time printed, not gated) then one timed request. Prints PASS or FAIL. Exit 0 pass, 1 fail | Works on main. The owner confirmed a smoke run was done (Day 10); output not recorded here |
+| `make_candidates.py` | `python scripts/make_candidates.py --encoder models/encoder_v1 [--k 5]` | pair files, XML, trained encoder | `data/results/<tag>_candidates.csv`: the encoder's k best listed strings per query (id, kind, rank, candidate, cosine); queries normalized and lowercased | Written Day 20; needs the weights (Mac); not yet run |
+| `score_judge.py` | `python scripts/score_judge.py [--model Qwen/Qwen3.5-2B] [--normalize] [--limit N]` | candidates file, pair files | `<tag>_judge_<name>_pairs.csv` (resumable) and `<tag>_scores_<name>.csv` (best pair score per query = logit Yes - logit No, thinking off); sanity-checks the model first | Written Day 20; mechanics checked on a tiny random Qwen3.5 model; real weights not run |
 | `Makefile` | `make install / lint / format / test / check / deploy / smoke / pairs` | `ATLAS_URL` for `smoke` | | Works |
 
 ---
@@ -484,7 +486,7 @@ The split file is unchanged since Day 10. Hashes of the current files are in `da
 
 ---
 
-## 6. Tests (`tests/`, 101 pass, about 2 min; the 5 encoder tests dominate and are skipped where `torch` is not installed, e.g. CI)
+## 6. Tests (`tests/`, 104 pass, about 2 min; the 5 encoder tests dominate and are skipped where `torch` is not installed, e.g. CI)
 
 | File | Covers |
 |---|---|
@@ -551,7 +553,7 @@ Not ported from that branch: the Makefile `PYTHON` variable and the old Gate 1 d
 **Cannot do yet**
 - Score the test set (built, hashed, deliberately not scored; D-007). Full-size dev and test sets exist in `data/pairs/`.
 - Run any attacker strategy (0 of 12).
-- Score the encoder (not trained yet), the 1.5B zero-shot model or the frontier API (Day 20). Jaro-Winkler and token-set are scored on clean and attacked dev, with `normalize` off and on.
+- Score the encoder (not trained yet), the Qwen3.5-2B zero-shot model or the frontier API (Day 20). Jaro-Winkler and token-set are scored on clean and attacked dev, with `normalize` off and on.
 - Train or run any model. The only model call in the repo is the Qwen smoke test.
 - Make a screening decision, or serve the three-layer system.
 - Produce a finished datasheet (a skeleton exists, `docs/DATASHEET.md`) or a dataset release.

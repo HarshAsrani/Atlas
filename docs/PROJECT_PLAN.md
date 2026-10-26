@@ -93,11 +93,11 @@ Each phase ends in an explicit gate ([GATES.md](GATES.md)). If a gate fails, the
 
 ### In scope
 - A sanctions name-screening eval with datasheet and an 8-category perturbation taxonomy (exact, transliteration, alias, native-script alias, common-name false positive, typo, partial, spelling variant; see [taxonomy](week2/PERTURBATION_TAXONOMY.md)): entity-level train/dev/test split, 700-pair dev and test recall sets, separate negatives panels (3,000 names each, incl. hard negatives), collisions and weak aliases reported as separate 'ambiguous' sets.
-- Four baselines: Jaro-Winkler/token-set (baseline 0), fine-tuned encoder, 1-3B LLM zero-shot, frontier API (model version pinned).
-- A tokenization study (how the 1.5B and encoder tokenizers see non-Latin scripts, homoglyphs and zero-width characters) and a contamination probe (real vs recombined-name list).
+- Four baselines: Jaro-Winkler/token-set (baseline 0), fine-tuned encoder, 1-3B LLM (Qwen3.5-2B) zero-shot, frontier API (model version pinned).
+- A tokenization study (how the 2B and encoder tokenizers see non-Latin scripts, homoglyphs and zero-width characters) and a contamination probe (real vs recombined-name list).
 - A 12-strategy adversarial attacker suite: homoglyph, zero-width insertion, Unicode normalization, transliteration collapse, name reordering, middle-name truncation, suffix/prefix stripping, phonetic substitution, abbreviation, legal-entity suffix addition, common-name flooding, ordered-pair inversion.
 - A three-layer detection system: fast encoder (BERT-style baseline), LLM judge (1–3B post-trained model), and routing logic between them.
-- Case A only: SFT on a 1–3B model (Qwen2.5-1.5B recommended) on label + input-derived rationale, with teacher traces only for the encoder's uncertain band (D-009). Case B instead hardens the encoder. Chosen at Gate 2.
+- Case A only: SFT on a 1–3B model (Qwen3.5-2B recommended) on label + input-derived rationale, with teacher traces only for the encoder's uncertain band (D-009). Case B instead hardens the encoder. Chosen at Gate 2.
 - Optional GRPO with class-balanced rewards, capped at 40 hours total effort.
 - A public Modal deployment with a Streamlit/Gradio demo interface.
 - Observability: prediction logs, latency tracking, decision traces (which layer decided).

@@ -1,0 +1,30 @@
+# Run the Qwen3.5-2B judge on your Mac (baseline 2)
+
+The judge never sees the 42,719-string list. The trained encoder first picks its 5 best listed strings for every query (the shortlist); the judge reads each (query, candidate) pair and answers Yes or No; a query's score is its best pair score (D-019). Score = logit(Yes) minus logit(No) at the answer token, thinking mode off (Qwen3.5-2B is non-thinking by default).
+
+**1. Update and shortlist** (needs `models/encoder_v1`; a few minutes)
+```
+git pull --no-rebase origin claude/exciting-gauss-ri8t02
+pip install -e ".[encoder]"
+python scripts/make_candidates.py --encoder models/encoder_v1 --k 5
+git add data/results/dev_candidates.csv && git commit -m "Encoder shortlist (k=5) for the judge baselines" && git push origin claude/exciting-gauss-ri8t02
+```
+Push it: the frontier-API baseline reuses the same shortlist from the sandbox.
+
+**2. A trial** (downloads the model, about 4.5 GB; prints a sanity check first, a match should score above a non-match)
+```
+python scripts/score_judge.py --limit 200
+```
+It prints pairs per second. The full run is 52,985 pairs per variant. If memory is tight add `--batch 8`. I have not measured the speed: the 2B model uses a hybrid attention whose fast kernels are CUDA-only, so on Apple silicon it falls back to plain PyTorch ("falling back to its reference PyTorch implementation" warnings are expected). Use the trial rate to estimate hours; the run resumes if interrupted (rerun the same command).
+
+**3. The two variants** (raw query, then normalized query; D-016 item 14)
+```
+python scripts/score_judge.py
+python scripts/score_judge.py --normalize
+```
+
+**4. Push the results**
+```
+git add data/results/dev_scores_qwen3_5_2b*.csv data/results/dev_judge_qwen3_5_2b*_pairs.csv
+git commit -m "Qwen3.5-2B judge: dev scores" && git push origin claude/exciting-gauss-ri8t02
+```

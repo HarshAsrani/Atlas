@@ -15,11 +15,11 @@ Gates are **go / pivot** checkpoints. Gate 2 is **pre-registered**: its rules be
 
 **Deliverables**
 - Dev and test recall sets (700 pairs each), negatives panels (3,000 names each, incl. hard negatives), 50-pair gold slice labeled by the owner, 12 attacks implemented and unit-tested, datasheet complete, one-command eval.
-- Baselines on clean and attacked **dev**: (0) Jaro-Winkler/token-set, (1) fine-tuned encoder, (2) 1.5B zero-shot, (3) frontier API (model version and date pinned).
+- Baselines on clean and attacked **dev**: (0) Jaro-Winkler/token-set, (1) fine-tuned encoder, (2) Qwen3.5-2B zero-shot, (3) frontier API (model version and date pinned).
 
 **Metric.** Recall at a fixed 1% false-positive rate, measured on the negatives panel (so the FPR denominator has at least 3,000 names). Differences between systems use a paired cluster bootstrap on the same resamples.
 
-**Primary comparison (the only confirmatory test).** The best judge variant against the better of {Jaro-Winkler, encoder}, pooled over all attacked dev positives. At most 3 judge variants are allowed: 1.5B zero-shot, frontier API, final SFT.
+**Primary comparison (the only confirmatory test).** The best judge variant against the better of {Jaro-Winkler, encoder}, pooled over all attacked dev positives. At most 3 judge variants are allowed: 2B zero-shot, frontier API, final SFT.
 
 | Outcome | Rule | What happens |
 |---|---|---|

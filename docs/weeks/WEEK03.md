@@ -9,7 +9,7 @@
 | 17 | Attacks 1-6 in `src/atlas/attacks.py` (separate from the pair generator; path changed from `eval/attacks/`, D-016): homoglyph, zero-width, Unicode normalization, transliteration collapse, reordering, truncation; unit tests; normalization preprocessing as its own function | 7 |
 | 18 | Attacks 7-12: suffix/prefix, phonetic, abbreviation, legal suffix, flooding, inversion; unit tests; **choose the 3 held-out attacks** for SFT and record them | 6 |
 | 19 | Baseline 0 (Jaro-Winkler, token-set) and baseline 1 (fine-tuned encoder on train seeds); clean and attacked dev; **rerun `scripts/power_check.py` on attacked dev queries with the encoder (D-015 prerequisite for Gate 2)** | 5 |
-| 20 | Baseline 2 (1.5B zero-shot) and baseline 3 (frontier API; pin model version and date; log cost) | 4 |
+| 20 | Baseline 2 (Qwen3.5-2B zero-shot) and baseline 3 (frontier API; pin model version and date; log cost) | 4 |
 | 21 | Metrics, CIs, paired differences, Pareto; **Gate 2 decision** per GATES.md (read the power rerun first; apply D-008 if the smallest detectable gain is above 5); report ties at the threshold for the judge score (D-015); write the result and the chosen case | 2 |
 
 **Status (Day 19):**

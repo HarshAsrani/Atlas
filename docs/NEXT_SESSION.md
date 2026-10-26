@@ -5,7 +5,7 @@ Branch: `claude/exciting-gauss-ri8t02` (the session's designated branch; `main` 
 ## First commands
 ```
 git pull origin claude/exciting-gauss-ri8t02 && git lfs pull   # sdn_enhanced.xml is Git LFS (110 MB)
-pip install -e ".[dev,analysis]" && python -m pytest -q          # expect 101 passing, no LFS needed
+pip install -e ".[dev,analysis]" && python -m pytest -q          # expect 104 passing, no LFS needed
 python scripts/perturb_coverage.py --seed 0                      # needs the XML; ~10 s; expect 17,556 seeds
 make pairs                                                       # rebuilds data/pairs/dev_proto_*; no diff expected
 ```
@@ -21,13 +21,14 @@ The encoder extra (`pip install -e ".[encoder]"`, torch + transformers) is only 
 - **Serving fixes** are on `main`. Not ported: the Makefile `PYTHON` variable.
 
 ## Day 20 task (5 h): see WEEK03.md
-Baseline 2 (1.5B zero-shot judge) and baseline 3 (frontier API; pin the model version and date, log cost). Judge score per D-015: logprobs where the API offers them, otherwise vote share over k samples; verbalised confidence only as a labelled last resort with checks. Report ties at the threshold (best- and worst-case recall). Day 21: metrics, Pareto, Gate 2 decision (read the power rerun first; apply D-008 if the smallest detectable gain is above 5).
+Baseline 2 (Qwen3.5-2B zero-shot judge) and baseline 3 (frontier API; pin the model version and date, log cost). Judge score per D-015: logprobs where the API offers them, otherwise vote share over k samples; verbalised confidence only as a labelled last resort with checks. Report ties at the threshold (best- and worst-case recall). Day 21: metrics, Pareto, Gate 2 decision (read the power rerun first; apply D-008 if the smallest detectable gain is above 5).
 - Nothing may be tuned on the test set or the gold slice (D-007).
 - The API needs network access: the owner said huggingface.co is allowed; the frontier API host and key (environment secret) are still to be settled.
 
 - **Encoder done (D-017):** trained (batch 32), scored lowercased. Encoder + normalize attacked 52.6% vs Jaro-Winkler + normalize 33.9%; it is the comparator. Weak spots: typos (39% clean), middle_truncation, phonetic, flooding. Power rerun (proxy pair): smallest detectable gain 6 points; redo on Day 21 with encoder vs the best judge, then apply D-008.
 
 ## Waiting on the owner
+0. **Run the judge on your Mac** (`docs/RUN_JUDGE.md`): shortlist, 200-pair trial, then both variants; push the results. Confirm D-019 item 2 (encoder shortlist, k = 5). Add `OPENAI_API_KEY` and allow `api.openai.com` (and, for weight downloads in the sandbox, the Hugging Face file hosts `*.hf.co`).
 1. **Retrain with lowercase training texts?** Optional (the scoring-time fold already works); only if typos matter. Decide after Day 20.
 2. **Label `data/gold/gold_slice.csv`** alone (50 pairs, 30-60 min; `data/gold/LABELING.md`; do not look at the categories), then `python scripts/gold_report.py`. Also confirm D-016 item 6: gold results diagnose the similarity filter, any change is chosen on dev.
 3. **D-016 item 14:** confirm that the Gate 2 comparator is each baseline at its better of `normalize` off/on (chosen on dev).
@@ -37,7 +38,7 @@ Baseline 2 (1.5B zero-shot judge) and baseline 3 (frontier API; pin the model ve
 7. Later (by Day 30): code license, blog platform, GPU price check.
 
 ## Suggested first prompt for the next session
-> Read `docs/NEXT_SESSION.md` and the files it lists, run the first commands, and confirm the tests pass (101) and the coverage script prints 17,556 seeds. Then ask me the open questions in that file. After that, do the Day 20 task from `docs/weeks/WEEK03.md`. Keep ponytail mode, explain what you do, and commit and push when done.
+> Read `docs/NEXT_SESSION.md` and the files it lists, run the first commands, and confirm the tests pass (104) and the coverage script prints 17,556 seeds. Then ask me the open questions in that file. After that, do the Day 20 task from `docs/weeks/WEEK03.md`. Keep ponytail mode, explain what you do, and commit and push when done.
 
 ## Gotchas
 - Parsing the 110 MB XML takes about 5 s per `load_seeds()` call; unit tests use a tiny synthetic XML and need no Git LFS.

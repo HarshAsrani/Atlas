@@ -1,0 +1,88 @@
+"""Score the encoder's shortlist with a local LLM judge (baseline 2, D-019). Meant for the Mac.
+
+Run:  python scripts/score_judge.py [--model Qwen/Qwen3.5-2B] [--tag dev] [--normalize]
+        [--batch 16] [--limit N] [--device mps]
+Input:  data/results/<tag>_candidates.csv (scripts/make_candidates.py) and the dev pair files.
+Output: data/results/<tag>_judge_<name>[_norm]_pairs.csv (one row per query and candidate,
+        appended as it goes, so an interrupted run resumes) and <tag>_scores_<name>[_norm].csv
+        (id, kind, score = best pair score per query; the same layout as the other systems).
+Score = logit(Yes) - logit(No) at the answer token; thinking off. --normalize shows the judge the
+normalized query (the on/off ablation, D-016 item 14). Always check a --limit 200 run first.
+"""
+
+import argparse
+import csv
+import time
+from pathlib import Path
+
+from atlas.attacks import normalize
+from atlas.judge import best_per_query, load_local, local_scores
+
+p = argparse.ArgumentParser()
+p.add_argument("--tag", default="dev")
+p.add_argument("--model", default="Qwen/Qwen3.5-2B")
+p.add_argument("--normalize", action="store_true")
+p.add_argument("--batch", type=int, default=16)
+p.add_argument("--limit", type=int, help="score only the first N pairs (a trial)")
+p.add_argument("--pairs-dir", default="data/pairs")
+p.add_argument("--out-dir", default="data/results")
+p.add_argument("--device", choices=["mps", "cuda", "cpu"])
+args = p.parse_args()
+
+out = Path(args.out_dir)
+name = args.model.split("/")[-1].lower().replace(".", "").replace("-", "_")
+name += "_norm" if args.normalize else ""
+pairs_path = out / f"{args.tag}_judge_{name}_pairs.csv"
+queries = {}
+for file, idc, qc, kind in [
+    ("recall", "pair_id", "query", "clean"),
+    ("attacked", "attacked_id", "query_attacked", "attacked"),
+    ("panel", "name_id", "query", "neg"),
+]:
+    with open(Path(args.pairs_dir) / f"{args.tag}_{file}.csv", newline="") as f:
+        queries |= {r[idc]: (kind, r[qc]) for r in csv.DictReader(f)}
+with open(out / f"{args.tag}_candidates.csv", newline="") as f:
+    cands = list(csv.DictReader(f))[: args.limit]
+
+shown = normalize if args.normalize else str
+done = {}
+if pairs_path.exists():
+    with open(pairs_path, newline="") as f:
+        done = {(r["id"], r["rank"]): float(r["score"]) for r in csv.DictReader(f)}
+todo = [c for c in cands if (c["id"], c["rank"]) not in done]
+print(f"{len(cands)} pairs, {len(done)} done, {len(todo)} to score with {args.model}")
+
+if todo:
+    tok, model, device = load_local(args.model, args.device)
+    sane = local_scores(
+        [("Vladimir PUTIN", "PUTIN, Vladimir"), ("Maria Silva", "Oleg PETROV")], tok, model, device
+    )
+    print(f"sanity (a match, then a non-match): {sane[0]:.2f}, {sane[1]:.2f}")
+    if sane[0] <= sane[1]:
+        raise SystemExit("sanity check failed: the model did not load properly or ignores the task")
+    new = not pairs_path.exists()
+    start = time.time()
+    with open(pairs_path, "a", newline="") as f:
+        w = csv.writer(f)
+        if new:
+            w.writerow(["id", "rank", "score"])
+        step = args.batch * 20
+        for i in range(0, len(todo), step):
+            chunk = todo[i : i + step]
+            pairs = [(shown(queries[c["id"]][1]), c["candidate"]) for c in chunk]
+            scores = local_scores(pairs, tok, model, device, args.batch)
+            w.writerows(
+                (c["id"], c["rank"], f"{s:.4f}") for c, s in zip(chunk, scores, strict=True)
+            )
+            f.flush()
+            done |= {(c["id"], c["rank"]): s for c, s in zip(chunk, scores, strict=True)}
+            rate = (i + len(chunk)) / (time.time() - start)
+            print(f"  {i + len(chunk)}/{len(todo)} pairs, {rate:.1f} pairs/s", flush=True)
+
+best = best_per_query([(i, s) for (i, _), s in done.items()])
+scores_path = out / f"{args.tag}_scores_{name}.csv"
+with open(scores_path, "w", newline="") as f:
+    w = csv.writer(f)
+    w.writerow(["id", "kind", "score"])
+    w.writerows((i, queries[i][0], f"{s:.4f}") for i, s in best.items() if i in queries)
+print(f"{len(best)} queries -> {scores_path}")

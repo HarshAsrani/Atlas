@@ -79,7 +79,7 @@ Same conclusion as the clean-query check (D-008): not above 5 at the measured di
 - Dev only. Nothing here touches the test set, and the thresholds are set on the dev panel.
 - The threshold comes from the **clean** panel; false positives under attack are not measured (a Week 9 item).
 - Pooled attacked recall weights attacks by coverage (affix_strip has 208 rows, zero_width 699). The Gate 2 comparison pools this way, as pre-registered; the per-attack and spelling/typo/partial views are descriptive (D-015).
-- No encoder, no 1.5B model, no frontier API yet (Day 20), and no gold labels.
+- No encoder, no 2B model, no frontier API yet (Day 20), and no gold labels.
 
 ## Encoder (baseline 1), added after the owner's Mac run
 
