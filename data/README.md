@@ -15,7 +15,7 @@ Eval and training data, generated from one public source: the US Treasury OFAC S
 
 ## How the seeds are read
 
-`src/atlas/seeds.py: load_seeds()` streams the XML (about 5 s) and returns one dict per Individual (`schema="Person"`) or Entity (`"Organization"`): `id`, primary Latin `name` ("First LAST" for people), strong `aliases` (all scripts, including native-script translations), `weak_aliases` (`isLowQuality`), and `name_parts`. About 1,500 Arabic names arrive wrapped in invisible bidi-control characters (U+202B/U+202C); these are stripped. 17,556 seeds in the 2026-10-15 file.
+`src/atlas/seeds.py: load_seeds()` streams the XML (about 5 s) and returns one dict per Individual (`schema="Person"`) or Entity (`"Organization"`): `id`, primary Latin `name` ("First LAST" for people), strong `aliases` (all scripts, including native-script translations), `weak_aliases` (`isLowQuality`), `name_parts`, and `native_names` (the primary name's own non-Latin translations, which OFAC files inside the primary name; see D-013). About 1,500 Arabic names arrive wrapped in invisible bidi-control characters (U+202B/U+202C); these are stripped. 17,556 seeds in the 2026-10-15 file.
 
 ## Entity-level split (`splits/split_v1.csv`)
 
@@ -30,6 +30,38 @@ Eval and training data, generated from one public source: the US Treasury OFAC S
 | Weak alias: train / dev / test | 1,793 / 415 / 395 (sum 2,603) |
 | XML SHA-256 | `50eab89b83c0c9dc2e8344792562f77bfe69c88a212b571d7ce43443de456fe1` |
 | Split SHA-256 | `fbdddc58c7a9f699295c84f54edf36c4a430f171832deb8eb4a20312ec2736bf` |
+
+## Pairs (`pairs/`, Days 12-15)
+
+`make pairs` (or `python scripts/make_pairs.py --seed 0`) builds, from **dev seeds only**, a recall set and a negatives panel (D-007, D-014), plus a manifest. Same seed, XML and split give byte-identical files (checked on rerun). The test set has not been built; it is built once, later. Full size for Gate 2: `--recall 700 --panel 3000 --tag dev`.
+
+| File | Content |
+|---|---|
+| `pairs/dev_proto_recall.csv` | 200 positive pairs: 29 each for exact, transliteration, spelling_variant, alias; 28 each for native_alias, typo, partial. 1 collision |
+| `pairs/dev_proto_panel.csv` | 1,000 negative names: surname_hard 150, given_hard 100, org_form_hard 150, control_person 300, control_org 300. 1 collision |
+| `pairs/dev_proto_weak.csv`, `pairs/dev_proto_ambiguous.csv` | 100 weak-alias pairs (confirm-only); the colliding rows of the three sets |
+| `pairs/dev_proto_manifest.json` | seed, counts, SHA-256 of the XML, split file, code files and the CSVs |
+| `pairs/dev_proto_power.json` | inputs and results of the Day 14 power check (`scripts/power_check.py`) |
+
+| Item | SHA-256 |
+|---|---|
+| `dev_proto_recall.csv` | `1c48b37306d61229f0bcb07cd9269c1147cc9e420fe7d2bd090da8cdefc18921` |
+| `dev_proto_panel.csv` | `a644baac37a141b6ab95466cfba49a664a31b1dcbcf9629f3821052dc24839c2` |
+
+### Full-size dev and test sets (Day 15)
+
+`python scripts/make_pairs.py --split dev --recall 700 --panel 3000 --tag dev` and the same with `--split test --tag test`. Each split gets four files plus a manifest: `<tag>_recall.csv` (700 positives, 100 per category), `<tag>_panel.csv` (3,000 negatives), `<tag>_weak.csv` (100 weak-alias pairs, the 'confirm-only' set, D-007) and `<tag>_ambiguous.csv` (every colliding row from the other three, the 'ambiguous identity' set). Collision rows also stay in their own file, flagged, and are held out of headline numbers.
+
+- **The test set is built once and not scored** (D-007). `make_pairs.py` refuses to overwrite an existing test set; delete the files deliberately to rebuild.
+- **Invariants checked at build time:** no query appears twice in the recall set; no panel name equals a recall query (the same string cannot be a positive and a negative). Day 15 found both problems in the first test build and fixed the builder.
+- **Edge cases** are counted in each manifest (single-token, under 5 characters, 8 or more tokens), and **near-duplicates** (different entities, Jaro-Winkler 0.97 or more) are counted as information: dev 2, test 0.
+
+| Set | Collisions (recall / panel / weak) | Single-token / <5 chars / 8+ tokens | `recall.csv` SHA-256 | `panel.csv` SHA-256 |
+|---|---|---|---|---|
+| dev | 1 / 3 / 3 | 31 / 9 / 27 | `ed5c10c07f6a881c0785db557fe42daeacad1394e6d2c2bd8d0151bbd51004c2` | `87601e03d0e566cd2407932ab4be216d46941ce9aaf5b1e450945fd5a6046897` |
+| test | 0 / 1 / 2 | 30 / 6 / 25 | `7f562ca9b7cf532da6705ae261cd27d7c0cf010bb9c8c28e145b5e7a5ed8d383` | `4ca5f38b677c2efd94c28dca0a49122578ac6e2e6aafc7ecf5db6569da511c2e` |
+
+Control names are recombined from OFAC tokens, so they are sanctions-flavoured, not real customers (D-014). Baselines screen against primary names plus strong aliases and native names (D-015). Datasheet skeleton: `docs/DATASHEET.md`.
 
 ## Seed audit (Day 10)
 

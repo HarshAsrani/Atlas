@@ -1,78 +1,27 @@
-import json
-
-import httpx
 import pytest
 
-from atlas.judge import OpenAIJudge, cost_usd, parse_verdict
+from atlas.judge import best_per_query, messages
 
 
-@pytest.mark.parametrize(
-    ("text", "expected"),
-    [
-        ("yes", True),
-        ("Yes.", True),
-        (" no ", False),
-        ("NO!", False),
-        ("maybe", None),
-        ("yes, they match", None),
-        ("", None),
-        (None, None),
-    ],
-)
-def test_parse_verdict(text, expected):
-    assert parse_verdict(text) is expected
+def test_prompt_carries_both_names_and_asks_for_one_word():
+    m = messages("Vladimir PUTIN", "PUTIN, Vladimir")
+    assert m[0]["role"] == "system" and m[1]["role"] == "user"
+    assert "Vladimir PUTIN" in m[1]["content"] and "PUTIN, Vladimir" in m[1]["content"]
+    assert "Yes or No" in m[1]["content"]
 
 
-def test_cost_usd_uses_per_million_prices():
-    assert cost_usd(1_000_000, 0) == pytest.approx(0.10)
-    assert cost_usd(0, 1_000_000) == pytest.approx(0.50)
+def test_best_per_query_keeps_the_highest_pair_score():
+    got = best_per_query([("a", -2.0), ("b", 1.0), ("a", 3.0), ("a", 0.5)])
+    assert got == {"a": 3.0, "b": 1.0}
 
 
-def _judge(handler):
-    return OpenAIJudge("gpt-6-luna", "test-key", transport=httpx.MockTransport(handler))
+def test_top_candidates_returns_k_best_in_order():
+    torch = pytest.importorskip("torch")
+    from atlas.judge import top_candidates
 
-
-def test_judge_sends_pair_and_reads_verdict():
-    seen = {}
-
-    def handler(request):
-        seen["auth"] = request.headers["authorization"]
-        seen["body"] = json.loads(request.content)
-        return httpx.Response(
-            200,
-            json={
-                "model": "gpt-6-luna",
-                "choices": [{"message": {"content": "Yes"}}],
-                "usage": {"prompt_tokens": 40, "completion_tokens": 4},
-            },
-        )
-
-    out = _judge(handler).judge("Mostafa Esbati", "Mustafa Esbati")
-    assert out["verdict"] is True
-    assert out["prompt_tokens"] == 40 and out["completion_tokens"] == 4
-    assert out["served_model"] == "gpt-6-luna"
-    assert seen["auth"] == "Bearer test-key"
-    assert seen["body"]["model"] == "gpt-6-luna"
-    assert seen["body"]["reasoning_effort"] == "none"
-    user = seen["body"]["messages"][1]["content"]
-    assert user == "Query: Mostafa Esbati\nListed name: Mustafa Esbati"
-
-
-def test_judge_reports_unparseable_answer_as_none():
-    def handler(request):
-        return httpx.Response(
-            200,
-            json={
-                "model": "gpt-6-luna",
-                "choices": [{"message": {"content": ""}}],
-                "usage": {"prompt_tokens": 40, "completion_tokens": 32},
-            },
-        )
-
-    assert _judge(handler).judge("a", "b")["verdict"] is None
-
-
-def test_judge_raises_on_http_error():
-    judge = _judge(lambda request: httpx.Response(500, json={"error": "boom"}))
-    with pytest.raises(httpx.HTTPStatusError):
-        judge.judge("a", "b")
+    lists = torch.eye(4)
+    queries = torch.tensor([[0.0, 0.9, 0.1, 0.0], [1.0, 0.0, 0.0, 0.2]])
+    got = top_candidates(queries, lists, k=2)
+    assert [j for j, _ in got[0]] == [1, 2]
+    assert [j for j, _ in got[1]] == [0, 3]
+    assert got[0][0][1] == pytest.approx(0.9)

@@ -10,7 +10,7 @@ An open detection system that mirrors fraud/risk architecture in public. Three l
 
 | # | Deliverable | Location | Status |
 |---|---|---|---|
-| 1 | Eval set: entity-split dev/test, 7 perturbation categories, negatives panel, datasheet | [`data/`](data), [`eval/`](eval) | In progress (Wk 2-3) |
+| 1 | Eval set: entity-split dev/test, 8 perturbation categories, negatives panel, datasheet | [`data/`](data), [`eval/`](eval) | In progress (Wk 2-3) |
 | 2 | Adversarial suite: 12 attacker strategies with per-strategy degradation | [`eval/`](eval) | Not started (Wk 3, 9) |
 | 3 | Trained model: SFT (+ optional GRPO) 1-3B judge | [`training/`](training) | Not started (Wk 4-7) |
 | 4 | Three-layer system, public Modal demo, observability | [`src/atlas/`](src/atlas) | Serving scaffold (Wk 1) |

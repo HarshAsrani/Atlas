@@ -5,6 +5,7 @@ from atlas.perturb import (
     is_latin,
     legal_form_spans,
     make_common_name_fp,
+    native_alias,
     partial,
     spelling_variant,
     swap_legal_form,
@@ -20,6 +21,7 @@ PERSON = {
     "aliases": [],
     "weak_aliases": [],
     "name_parts": [("First Name", "Sergey"), ("Last Name", "Ivanov")],
+    "native_names": [],
 }
 ORG = {"id": "o1", "name": "Trading Group", "schema": "Organization", "aliases": []}
 
@@ -38,10 +40,27 @@ def test_exact_only_changes_case():
         assert q.lower() == "sergey ivanov"
 
 
-def test_transliteration_uses_non_latin_alias_or_none():
-    seed = {**PERSON, "aliases": ["Sergei Ivanov", "Сергей Иванов"]}
-    assert transliteration(seed, r(seed))[0] == "Сергей Иванов"
+def test_transliteration_uses_only_the_primary_names_own_translation():
+    # Day 12 finding: a non-Latin alias OFAC files under another alias is a different name
+    seed = {
+        **PERSON,
+        "aliases": ["Sergei Ivanov", "Сергей Иванов", "Серж Иванов"],
+        "native_names": ["Сергей Иванов"],
+    }
+    assert transliteration(seed, r(seed)) == ("Сергей Иванов", "primary name in another script")
+    assert transliteration({**seed, "native_names": []}, r(seed)) is None
     assert transliteration(PERSON, r(PERSON)) is None
+
+
+def test_native_alias_is_a_non_latin_alias_outside_the_primary_name():
+    seed = {
+        **PERSON,
+        "aliases": ["Sergei Ivanov", "Сергей Иванов", "Серж Иванов"],
+        "native_names": ["Сергей Иванов"],
+    }
+    assert native_alias(seed, r(seed)) == ("Серж Иванов", "listed alias in another script")
+    assert native_alias({**seed, "aliases": ["Сергей Иванов"]}, r(seed)) is None  # own name only
+    assert native_alias({**seed, "weak_aliases": ["Серж"], "aliases": []}, r(seed)) is None
 
 
 def test_spelling_variant_prefers_listed_alias():
@@ -92,7 +111,9 @@ XML = """<sanctionsData xmlns="https://sanctionslistservice.ofac.treas.gov/api/P
   </translation></translations></name>
  <name><isPrimary>false</isPrimary><isLowQuality>false</isLowQuality><translations>
   <translation><isPrimary>true</isPrimary><script>Latin</script>
-   <formattedFullName>IVANOFF, Sergei</formattedFullName></translation></translations></name>
+   <formattedFullName>IVANOFF, Sergei</formattedFullName></translation>
+  <translation><isPrimary>false</isPrimary><script>Cyrillic</script>
+   <formattedFullName>ИВАНОВ, Серж</formattedFullName></translation></translations></name>
  <name><isPrimary>false</isPrimary><isLowQuality>true</isLowQuality><translations>
   <translation><isPrimary>true</isPrimary><script>Latin</script>
    <formattedFullName>SERGE</formattedFullName></translation></translations></name>
@@ -108,7 +129,9 @@ def test_load_seeds_parses_treasury_xml(tmp_path):
     person, org = seeds
     assert person["schema"] == "Person" and person["name"] == "Sergey IVANOV"
     # strong aliases, "First LAST", bidi controls stripped
-    assert person["aliases"] == ["Сергей ИВАНОВ", "Sergei IVANOFF"]
+    assert person["aliases"] == ["Сергей ИВАНОВ", "Sergei IVANOFF", "Серж ИВАНОВ"]
+    # only the translation inside the primary <name> is the primary name in another script
+    assert person["native_names"] == ["Сергей ИВАНОВ"]
     assert person["weak_aliases"] == ["SERGE"]  # isLowQuality kept apart
     assert person["name_parts"] == [("First Name", "Sergey"), ("Last Name", "Ivanov")]
     assert org["schema"] == "Organization" and org["name"] == "ACME, S.A."  # entities not reordered
@@ -183,8 +206,13 @@ def test_legal_form_swap_never_changes_only_punctuation():  # Day 10 defect: INC
 
 
 def test_transliteration_skips_mixed_script_aliases():  # Day 10 defect: Latin O inside Cyrillic
-    seed = {**PERSON, "aliases": ["ОБЩЕСТВО OГРАНИЧЕННОЙ"]}
+    seed = {
+        **PERSON,
+        "aliases": ["ОБЩЕСТВО OГРАНИЧЕННОЙ"],
+        "native_names": ["ОБЩЕСТВО OГРАНИЧЕННОЙ"],
+    }
     assert transliteration(seed, r(seed)) is None
+    assert native_alias({**seed, "native_names": []}, r(seed)) is None
 
 
 def test_mohammed_rule_does_not_touch_other_names():  # Day 11: "John" -> "Juhn" was a defect

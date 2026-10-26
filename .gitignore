@@ -35,7 +35,7 @@ MANIFEST
 # Installer logs
 pip-log.txt
 pip-delete-this-directory.txt
-
+*.DS_Store
 # Unit test / coverage reports
 htmlcov/
 .tox/
@@ -218,3 +218,8 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# trained model weights are shared through Hugging Face, not Git (docs/TRAIN_ENCODER.md)
+models/**/*.safetensors
+models/**/*.bin
+models/**/*.pt

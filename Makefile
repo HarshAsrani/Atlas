@@ -15,4 +15,4 @@ deploy:
 smoke:
 	python scripts/smoke_test.py --url "$(ATLAS_URL)"
 pairs:
-	python scripts/make_pairs.py --n 200 --seed 0
+	python scripts/make_pairs.py --seed 0

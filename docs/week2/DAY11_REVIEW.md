@@ -26,6 +26,8 @@ Shared helpers: `seeds.norm_key` and `seeds.name_index` (the split uses the same
 | Mixed-script aliases counted as transliteration | 175 in the list | excluded | `_one_script` check; transliteration hits in train: 3,258 |
 | `oh`/`uh` rule fires on any token (`John` -> `Juhn`, `Mohan` -> `Muhan`) | seen | 0 | now `^moh(?=am)` and `^muh(?=am)`, so only the Mohammed family |
 
+(Superseded on Day 12: transliteration is now 4,265 and spelling_variant 10,456, see [NATIVE_SCRIPT_ANALYSIS.md](NATIVE_SCRIPT_ANALYSIS.md) and D-013. The 10,529 below was taken before the last `moh`/`muh` tightening.)
+
 Counts for the existing categories changed: transliteration 4,838 -> 4,702 (aliases written in mixed scripts no longer qualify); spelling_variant 11,962 -> 10,529. The drop comes from three fixes: a surname ending in `a` no longer gets the `a\b` rule, the `oh`/`uh` rule now needs `moh`/`muh` before `am`, and an organization whose only legal form has no different writing no longer gets a swap.
 
 ## Spelling-variant rule check (the ~300 names)
