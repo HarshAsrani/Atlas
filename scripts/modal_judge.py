@@ -1,8 +1,9 @@
 """Run scripts/score_judge.py on a Modal GPU instead of the laptop (baseline 2, D-019).
 
 Run:  modal run scripts/modal_judge.py [--normalize] [--batch 64] [--limit 200]
-Needs `pip install -e ".[serve]"`, `modal setup` done once, and data/results/dev_candidates.csv
-(scripts/make_candidates.py). The first call downloads Qwen3.5-2B into a Modal volume.
+Needs `pip install -e ".[serve]"`, `modal setup` done once, a Modal secret named `huggingface`
+(`modal secret create huggingface HF_TOKEN=<a read-only token>`), and
+data/results/dev_candidates.csv (scripts/make_candidates.py). The first call downloads Qwen3.5-2B into a Modal volume.
 Scores go to a persistent volume, so an interrupted or timed-out run resumes where it stopped
 (rerun the same command); on success the two CSVs are also written to data/results/ here.
 Run the raw variant first: the --normalize run reuses its scores for unchanged queries.
@@ -23,22 +24,27 @@ app = modal.App("atlas-judge")
 out_vol = modal.Volume.from_name("atlas-judge-out", create_if_missing=True)
 hf_cache = modal.Volume.from_name("atlas-hf-cache", create_if_missing=True)
 image = (
-    modal.Image.debian_slim(python_version="3.12")
-    .pip_install(
-        "torch", "transformers==5.20.2", "huggingface_hub", "tqdm", "flash-linear-attention"
-    )
+    # a CUDA "devel" image has nvcc, which causal-conv1d needs to build; torch is pinned to the
+    # same CUDA minor version (12.8) so the extension matches
+    modal.Image.from_registry("nvidia/cuda:12.8.1-devel-ubuntu22.04", add_python="3.12")
+    .pip_install("torch==2.8.0", index_url="https://download.pytorch.org/whl/cu128")
+    .pip_install("ninja", "packaging", "wheel", "setuptools")
+    .env({"TORCH_CUDA_ARCH_LIST": "8.9", "CAUSAL_CONV1D_FORCE_BUILD": "TRUE", "MAX_JOBS": "4"})
+    .run_commands("pip install causal-conv1d --no-build-isolation")  # builds once (L4 = sm_89)
+    .pip_install("transformers==5.20.2", "huggingface_hub", "tqdm", "flash-linear-attention")
     .env({"PYTHONPATH": "/root/src", "PYTHONUNBUFFERED": "1"})
     .add_local_dir("src", "/root/src")
     .add_local_dir("scripts", "/root/scripts")
     .add_local_dir("data/pairs", "/root/data/pairs")
     .add_local_file("data/results/dev_candidates.csv", "/root/data/results/dev_candidates.csv")
-)  # fast kernel for the linear attention; causal_conv1d needs a compiler, so its fallback stays
+)
 
 
 @app.function(
     image=image,
     gpu=GPU,
     volumes={"/out": out_vol, "/root/.cache/huggingface": hf_cache},
+    secrets=[modal.Secret.from_name("huggingface")],  # HF_TOKEN: faster, authenticated downloads
     timeout=60 * 60 * 4,
 )
 def run(normalize: bool, batch: int, limit: int) -> dict[str, str]:
