@@ -1,0 +1,63 @@
+# Day 20: baseline 3, the OpenAI API judge (`gpt-6-luna`): trial record
+
+Status: **trial only, no full run.** The trial found that the API does not return the scores the
+D-015 rule needs. Owner decision needed (see the end).
+
+## Model and settings
+
+| Item | Value |
+|---|---|
+| Model id | `gpt-6-luna`, listed by `GET /v1/models` on 2026-10-26. No dated snapshot is listed; the served model in every response is `gpt-6-luna`. |
+| Prompt | `atlas.judge.messages` (frozen, the same as the local judge) |
+| Reasoning | `reasoning_effort: none` (the lowest value the model accepts; owner: "okay for now") |
+| Logprobs | `logprobs: true`, `top_logprobs: 5` (the API maximum) |
+| Output cap | `max_completion_tokens: 8` (a cap of 1 is rejected: "output limit reached") |
+| Temperature | not sent: the model accepts only the default (1). Temperature does not change the logprobs of a one-token answer. |
+| Pricing | $0.10 in / $0.50 out per 1M tokens, third-party listing, confirmed by the owner. The proxy blocks openai.com, so it is not checked against OpenAI's page. |
+
+## Trial: 200 candidate pairs (first 40 dev queries, clean recall, shortlist k = 5)
+
+Command: `OPENAI_API_KEY=... python scripts/score_api_judge.py --tag dev --limit 200 --fresh`
+
+| Item | Value |
+|---|---|
+| Calls | 200, no errors, no retries needed |
+| Tokens | 25,223 in, 800 out (about 126 in and 4 out per pair) |
+| Cost | $0.0029 (estimate, at the list price) |
+| Answers | Yes 77, No 123 |
+| Pairs with a log-odds score | **17 of 200.** The other 183 list only the answer token itself in `top_logprobs`. |
+
+Hard answers against the dev recall labels (label 1 = the candidate is the query's listed target):
+
+| | Answer Yes | Answer No |
+|---|---|---|
+| Target (40 pairs) | 40 | 0 |
+| Not the target (160 pairs) | 37 | 123 |
+
+This is 40 queries, not a metric. It is a false-positive rate of 23% on the shortlist, and recall
+on 40 targets, so it says nothing about recall at 1% FPR.
+
+## What the API returns
+
+- The answer token's `logprob` is 0.0 or about -1e-4 (a near-certain answer).
+- `top_logprobs` lists only the sampled token in 183 of 200 pairs. The alternative (the other
+  Yes/No token) is missing, so the log-odds of D-015 (`log-sum-exp(Yes variants) -
+  log-sum-exp(No variants)`) cannot be formed for those pairs.
+- The 17 pairs that do list both sides give scores, but they are a biased subset, so the scores
+  file is not written (a partial file would drop queries from `report_baselines.py`).
+- Imputing a value for a missing side would invent a score, so `atlas.api_judge.api_score`
+  returns `None` for it.
+
+## Options for the owner (D-015 item 6 and Task 1, step 3)
+
+1. **Vote share over k samples** at the default temperature (k = 5 start, about 5x the cost; a
+   D-008 note, because it changes how the judge is scored). This gives k + 1 distinct values.
+2. **Hard label only**: report the API judge at its single operating point (TPR and FPR), next to
+   the curves of the other systems, not on them (D-015 item 6). The trial above is already this
+   kind of point, on 40 queries.
+3. **Verbalised confidence**, labelled "ordinal, uncalibrated", with the D-015 item 6 checks
+   (at least 10 distinct values, rewording rank correlation of at least 0.8, AUROC above 0.5).
+
+No option is chosen here. The full run (about 53,000 pairs: about $0.5 at the list price, about
+$5 at ten times) would produce only hard answers under the current scorer. It is not run until the
+owner chooses.

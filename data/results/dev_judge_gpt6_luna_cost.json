@@ -1,0 +1,13 @@
+{
+  "model_requested": "gpt-6-luna",
+  "served_models": [],
+  "reasoning_effort": "none",
+  "started_utc": "2026-10-26T22:22:54+00:00",
+  "calls_this_run": 0,
+  "prompt_tokens_this_run": 0,
+  "completion_tokens_this_run": 0,
+  "cost_usd_estimate_this_run": 0.0,
+  "cost_note": "third-party list price, unverified (atlas/api_judge.py)",
+  "pairs_scored_total": 200,
+  "pairs_with_score": 17
+}

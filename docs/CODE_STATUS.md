@@ -415,7 +415,21 @@ Contract: `attack(text, rng) -> (attacked, detail) | None`. Registry `ATTACKS` (
 
 `stats.wilson(k, n)` gives the 95% interval used for the agreement.
 
-### `smoke.py`: Gate 1 endpoint check
+### `api_judge.py`: baseline 3, the OpenAI API judge (D-018, Day 20)
+
+| Function | Inputs | Outputs | Notes |
+|---|---|---|---|
+| `api_score(top)` | `top_logprobs` of the answer token | float or `None` | Log-odds of Yes vs No (D-015): log-sum-exp of the Yes variants minus the No variants. `None` when either side is missing from the list (no imputed value). |
+| `api_answer(client, model, query, listed)` | async httpx client, names | dict: `answer`, `chosen_logprob`, `top_logprobs`, `served_model`, token counts | One request with the frozen `atlas.judge.messages`, `reasoning_effort: none`, `logprobs`, `top_logprobs: 5`. No temperature (the model accepts only the default). Retries 429 and 5xx with backoff, up to 5 attempts; other errors raise. |
+| `cost_usd(prompt, completion)` | token counts | float | Third-party list price, confirmed by the owner; not checked against openai.com (the proxy blocks it). |
+
+### `scripts/score_api_judge.py` (Day 20)
+
+Run: `OPENAI_API_KEY=... python scripts/score_api_judge.py --tag dev [--limit 200] [--normalize] [--fresh] [--max-cost 10]`.
+Same inputs and resume behaviour as `score_judge.py`. Writes `data/results/<tag>_judge_gpt6_luna[_norm]_pairs.csv`,
+`_cost.json`, and `<tag>_scores_gpt6_luna[_norm].csv` only when every pair has a score. Trial record: `docs/week3/DAY20_BASELINES.md`.
+
+
 
 | Function | Inputs | Outputs | Notes |
 |---|---|---|---|
