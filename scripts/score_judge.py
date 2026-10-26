@@ -8,6 +8,7 @@ Output: data/results/<tag>_judge_<name>[_norm]_pairs.csv (one row per query and 
         (id, kind, score = best pair score per query; the same layout as the other systems).
 Score = logit(Yes) - logit(No) at the answer token; thinking off. --normalize shows the judge the
 normalized query (the on/off ablation, D-016 item 14). Always check a --limit 200 run first.
+Pairs already in the pairs file are skipped (that is how it resumes); --fresh rescores them.
 """
 
 import argparse
@@ -23,6 +24,7 @@ p.add_argument("--tag", default="dev")
 p.add_argument("--model", default="Qwen/Qwen3.5-2B")
 p.add_argument("--normalize", action="store_true")
 p.add_argument("--batch", type=int, default=16)
+p.add_argument("--fresh", action="store_true", help="ignore and overwrite earlier pair scores")
 p.add_argument("--limit", type=int, help="score only the first N pairs (a trial)")
 p.add_argument("--pairs-dir", default="data/pairs")
 p.add_argument("--out-dir", default="data/results")
@@ -45,6 +47,8 @@ with open(out / f"{args.tag}_candidates.csv", newline="") as f:
     cands = list(csv.DictReader(f))[: args.limit]
 
 shown = normalize if args.normalize else str
+if args.fresh:
+    pairs_path.unlink(missing_ok=True)
 done = {}
 if pairs_path.exists():
     with open(pairs_path, newline="") as f:

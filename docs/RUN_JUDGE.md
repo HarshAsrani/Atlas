@@ -13,7 +13,7 @@ Push it: the frontier-API baseline reuses the same shortlist from the sandbox.
 
 **2. A trial** (downloads the model, about 4.5 GB; prints a sanity check first, a match should score above a non-match)
 ```
-python scripts/score_judge.py --limit 200
+python scripts/score_judge.py --limit 200 --fresh            # --fresh rescores; without it finished pairs are skipped
 ```
 It prints pairs per second. The full run is 52,985 pairs per variant. If memory is tight add `--batch 8`. I have not measured the speed: the 2B model uses a hybrid attention whose fast kernels are CUDA-only, so on Apple silicon it falls back to plain PyTorch ("falling back to its reference PyTorch implementation" warnings are expected). Use the trial rate to estimate hours; the run resumes if interrupted (rerun the same command).
 
