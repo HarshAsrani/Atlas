@@ -7,8 +7,10 @@ Output: data/results/<tag>_judge_<name>[_norm]_pairs.csv (one row per query and 
         appended as it goes, so an interrupted run resumes) and <tag>_scores_<name>[_norm].csv
         (id, kind, score = best pair score per query; the same layout as the other systems).
 Score = logit(Yes) - logit(No) at the answer token; thinking off. --normalize shows the judge the
-normalized query (the on/off ablation, D-016 item 14). Always check a --limit 200 run first.
-Pairs already in the pairs file are skipped (that is how it resumes); --fresh rescores them.
+normalized query (the on/off ablation, D-016 item 14); pairs whose query it leaves unchanged
+(about 83% on dev) reuse the raw run's score, so run the raw variant first.
+Always check a --limit 200 run first. Pairs already in the pairs file are skipped (that is
+how it resumes); --fresh rescores them.
 """
 
 import argparse
@@ -49,10 +51,25 @@ with open(out / f"{args.tag}_candidates.csv", newline="") as f:
 shown = normalize if args.normalize else str
 if args.fresh:
     pairs_path.unlink(missing_ok=True)
-done = {}
-if pairs_path.exists():
-    with open(pairs_path, newline="") as f:
-        done = {(r["id"], r["rank"]): float(r["score"]) for r in csv.DictReader(f)}
+
+
+def read_pairs(path: Path) -> dict:
+    if not path.exists():
+        return {}
+    with open(path, newline="") as f:
+        return {(r["id"], r["rank"]): float(r["score"]) for r in csv.DictReader(f)}
+
+
+done = read_pairs(pairs_path)
+if args.normalize:  # an unchanged query is the same prompt: reuse the raw run's score
+    raw = read_pairs(Path(str(pairs_path).replace("_norm_pairs", "_pairs")))
+    same = {
+        (c["id"], c["rank"]): raw[c["id"], c["rank"]]
+        for c in cands
+        if (c["id"], c["rank"]) in raw and shown(queries[c["id"]][1]) == queries[c["id"]][1]
+    }
+    done = same | done
+    print(f"{len(same)} pairs reused from the raw run (normalize left the query unchanged)")
 todo = [c for c in cands if (c["id"], c["rank"]) not in done]
 print(f"{len(cands)} pairs, {len(done)} done, {len(todo)} to score with {args.model}")
 

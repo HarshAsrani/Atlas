@@ -17,7 +17,7 @@ python scripts/score_judge.py --limit 200 --fresh            # --fresh rescores;
 ```
 It prints pairs per second. The full run is 52,985 pairs per variant. If memory is tight add `--batch 8`. I have not measured the speed: the 2B model uses a hybrid attention whose fast kernels are CUDA-only, so on Apple silicon it falls back to plain PyTorch ("falling back to its reference PyTorch implementation" warnings are expected). Use the trial rate to estimate hours; the run resumes if interrupted (rerun the same command).
 
-**3. The two variants** (raw query, then normalized query; D-016 item 14)
+**3. The two variants** (raw query, then normalized query; D-016 item 14). Run the raw one first: the normalized run reuses the raw score for every query that `normalize` leaves unchanged (83% of dev queries), so it only scores about 9,000 pairs, roughly 30 minutes at 5 pairs/s.
 ```
 python scripts/score_judge.py
 python scripts/score_judge.py --normalize
@@ -25,6 +25,6 @@ python scripts/score_judge.py --normalize
 
 **4. Push the results**
 ```
-git add data/results/dev_scores_qwen3_5_2b*.csv data/results/dev_judge_qwen3_5_2b*_pairs.csv
+git add data/results/dev_scores_qwen35_2b*.csv data/results/dev_judge_qwen35_2b*_pairs.csv
 git commit -m "Qwen3.5-2B judge: dev scores" && git push origin claude/exciting-gauss-ri8t02
 ```
