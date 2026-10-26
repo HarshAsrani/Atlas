@@ -1,6 +1,6 @@
 """Run scripts/score_judge.py on a Modal GPU instead of the laptop (baseline 2, D-019).
 
-Run:  [ATLAS_GPU=A100-80GB] modal run scripts/modal_judge.py [--normalize] [--batch 128]
+Run:  [ATLAS_GPU=A100-80GB] modal run scripts/modal_judge.py [--normalize] [--batch 16]
         [--limit 200] [--fresh]
 Needs `pip install -e ".[serve]"`, `modal setup` done once, a Modal secret named `huggingface`
 (`modal secret create huggingface HF_TOKEN=<a read-only token>`), and
@@ -84,7 +84,7 @@ def profile():
 @app.local_entrypoint()
 def main(
     normalize: bool = False,
-    batch: int = 64,
+    batch: int = 16,
     limit: int = 0,
     fresh: bool = False,
     out_dir: str = "data/results",

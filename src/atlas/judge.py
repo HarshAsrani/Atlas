@@ -68,23 +68,34 @@ def yes_no_ids(tok) -> tuple[int, int]:
     return ids[0][0], ids[1][0]
 
 
+def prompts(tok, pairs: list[tuple[str, str]]) -> list[str]:
+    return [
+        tok.apply_chat_template(
+            messages(q, c), tokenize=False, add_generation_prompt=True, enable_thinking=False
+        )
+        for q, c in pairs
+    ]
+
+
 def local_scores(pairs: list[tuple[str, str]], tok, model, device: str, batch: int = 16):
-    """logit(Yes) - logit(No) at the first answer token, for each (query, listed) pair."""
+    """logit(Yes) - logit(No) at the first answer token, for each (query, listed) pair.
+
+    Pairs are sorted by prompt length so a batch pads little, and padded to a multiple of 16
+    tokens so the GPU sees few distinct shapes (new shapes cost kernel tuning and allocation).
+    """
     import torch
 
     yes, no = yes_no_ids(tok)
-    out: list[float] = []
-    for i in range(0, len(pairs), batch):
-        texts = [
-            tok.apply_chat_template(
-                messages(q, c), tokenize=False, add_generation_prompt=True, enable_thinking=False
-            )
-            for q, c in pairs[i : i + batch]
-        ]
-        enc = tok(texts, return_tensors="pt", padding=True).to(device)
+    texts = prompts(tok, pairs)
+    order = sorted(range(len(texts)), key=lambda i: len(texts[i]))
+    out = [0.0] * len(texts)
+    for i in range(0, len(order), batch):
+        idx = order[i : i + batch]
+        enc = tok(
+            [texts[j] for j in idx], return_tensors="pt", padding=True, pad_to_multiple_of=16
+        ).to(device)
         with torch.no_grad():
-            logits = (
-                model(**enc, logits_to_keep=1).logits[:, -1, :].float()
-            )  # head on the last token only
-        out += (logits[:, yes] - logits[:, no]).tolist()
+            logits = model(**enc, logits_to_keep=1).logits[:, -1, :].float()  # last token only
+        for j, v in zip(idx, (logits[:, yes] - logits[:, no]).tolist(), strict=True):
+            out[j] = v
     return out

@@ -38,8 +38,8 @@ If the laptop is too slow, `scripts/modal_judge.py` runs `score_judge.py` on an 
 ```
 git pull --no-rebase origin claude/exciting-gauss-ri8t02
 modal run scripts/modal_judge.py --limit 200 --fresh        # a trial: progress bar and rate; --fresh rescores
-modal run scripts/modal_judge.py --batch 128                # raw variant, full (GPU choice: ATLAS_GPU=A100-80GB modal run ...)
-modal run scripts/modal_judge.py --normalize --batch 64     # then the normalized variant
+modal run scripts/modal_judge.py --batch 16                 # raw variant, full (GPU choice: ATLAS_GPU=A100-80GB modal run ...)
+modal run scripts/modal_judge.py --normalize --batch 16  # then the normalized variant
 git add data/results/dev_scores_qwen35_2b*.csv data/results/dev_judge_qwen35_2b*_pairs.csv
 git commit -m "Qwen3.5-2B judge: dev scores (Modal L4)" && git push origin claude/exciting-gauss-ri8t02
 ```

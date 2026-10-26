@@ -1,10 +1,10 @@
 """Where does the judge's time go? Run on the GPU you score on (see modal_judge.py::profile).
 
 Run:  python scripts/profile_judge.py [--model Qwen/Qwen3.5-2B] [--tag dev]
-Scores real shortlist pairs at several batch sizes, splitting prompt building + tokenizing from
-the model forward (GPU synchronised), then prints the torch profiler's top operations for one
-batch. Scoring only; nothing is written. Read the 'cuda' vs 'cpu' totals: cpu >> cuda means the
-GPU is waiting for Python/kernel launches, not for arithmetic.
+Scores real shortlist pairs at several batch sizes (16 twice, to expose throttling), splitting
+prompt building + tokenizing from the model forward (GPU synchronised), then prints the torch
+profiler's top operations for one batch. Scoring only; nothing is written. Read the 'cuda' vs
+'cpu' totals: cpu >> cuda means the GPU is waiting for Python/kernel launches, not arithmetic.
 """
 
 import argparse
@@ -14,7 +14,7 @@ from pathlib import Path
 
 import torch
 
-from atlas.judge import load_local, messages, yes_no_ids
+from atlas.judge import load_local, local_scores, prompts, yes_no_ids
 
 p = argparse.ArgumentParser()
 p.add_argument("--model", default="Qwen/Qwen3.5-2B")
@@ -46,13 +46,8 @@ def sync():
 
 
 def prepare(batch):
-    texts = [
-        tok.apply_chat_template(
-            messages(q, c), tokenize=False, add_generation_prompt=True, enable_thinking=False
-        )
-        for q, c in batch
-    ]
-    return tok(texts, return_tensors="pt", padding=True).to(device)
+    texts = prompts(tok, batch)
+    return tok(texts, return_tensors="pt", padding=True, pad_to_multiple_of=16).to(device)
 
 
 def forward(enc):
@@ -62,7 +57,7 @@ def forward(enc):
 
 forward(prepare(pairs[:8]))  # warm-up: kernel compilation and autotuning happen here
 sync()
-for bs in (16, 64, 128, 256):
+for bs in (16, 64, 128, 16):  # 16 twice: a slower second pass means the GPU is throttling
     t_prep = t_fwd = tokens = 0.0
     for i in range(0, len(pairs) - bs + 1, bs):
         a = time.time()
@@ -78,6 +73,12 @@ for bs in (16, 64, 128, 256):
         f"batch {bs:4}: {n / (t_prep + t_fwd):6.1f} pairs/s  (prepare {t_prep:5.1f}s, "
         f"forward {t_fwd:5.1f}s, {tokens / n:.0f} tokens/pair incl. padding)"
     )
+
+t = time.time()
+local_scores(pairs, tok, model, device, 16)
+sync()
+rate = len(pairs) / (time.time() - t)
+print(f"local_scores (sorted, as used by score_judge), batch 16: {rate:.1f} pairs/s")
 
 enc = prepare(pairs[:64])
 acts = [torch.profiler.ProfilerActivity.CPU]
