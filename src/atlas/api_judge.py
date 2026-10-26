@@ -1,43 +1,29 @@
-"""Baseline 3 (D-018): the OpenAI API judge, gpt-6-luna, scored like the local judge (D-015).
+"""Baseline 3 (D-018, D-022): the OpenAI API judge, gpt-6-luna, scored by vote share.
 
-The prompt is `atlas.judge.messages` (frozen, the same as the local judge). The score is the
-log-odds of "same entity" at the answer token: log-sum-exp of the Yes variants minus that of the
-No variants, from the answer token's top logprobs. No sampling and no verbalised confidence.
+The prompt is `atlas.judge.messages` (frozen, the same as the local judge). Each pair gets k
+samples at the model's default temperature in one request (`n=k`); the pair score is the share of
+samples that answer Yes (k + 1 values). Unparseable samples count as No and are reported.
 """
 
 import asyncio
-import math
 
 import httpx
 
 from atlas.judge import messages
 
 OPENAI_URL = "https://api.openai.com/v1/chat/completions"
-YES = ("Yes", "YES", "yes", " Yes", " YES", " yes")
-NO = ("No", "NO", "no", " No", " NO", " no")
-# Third-party list price, not verified: the agent proxy blocks openai.com's pricing page.
+# Third-party list price, confirmed by the owner (openai.com is blocked by the proxy, so unchecked).
 PRICE_PER_MTOK = {"prompt": 0.10, "completion": 0.50}
 RETRY_STATUS = {429, 500, 502, 503, 504}
 ATTEMPTS = 5
 
 
-def _logsumexp(xs: list[float]) -> float:
-    m = max(xs)
-    return m + math.log(sum(math.exp(x - m) for x in xs))
+def is_yes(text: str) -> bool:
+    return text.strip().lower().rstrip(".!") == "yes"
 
 
-def api_score(top: list[dict]) -> float | None:
-    """Log-odds of Yes vs No from one answer token's top_logprobs (a list of {token, logprob}).
-
-    None when either side is missing from the list. Imputing a value would invent a score; the
-    runner reports these pairs instead.
-    """
-    lp = {t["token"]: t["logprob"] for t in top}
-    yes = [lp[t] for t in YES if t in lp]
-    no = [lp[t] for t in NO if t in lp]
-    if not yes or not no:
-        return None
-    return _logsumexp(yes) - _logsumexp(no)
+def is_parseable(text: str) -> bool:
+    return text.strip().lower().rstrip(".!") in ("yes", "no")
 
 
 def cost_usd(prompt_tokens: int, completion_tokens: int) -> float:
@@ -46,19 +32,15 @@ def cost_usd(prompt_tokens: int, completion_tokens: int) -> float:
     ) / 1_000_000
 
 
-async def api_answer(client: httpx.AsyncClient, model: str, query: str, listed: str) -> dict:
-    """One request: the answer token, its logprob, the top logprobs and the token counts.
-
-    Reasoning is off (lowest effort the model accepts). Temperature is not sent: the model only
-    accepts its default, and it does not change the logprobs of a one-token answer.
-    Retries 429 and 5xx with exponential backoff; anything else raises.
+async def api_votes(client: httpx.AsyncClient, model: str, query: str, listed: str, k: int) -> dict:
+    """k samples for one pair, in one request. Reasoning is off (the lowest effort the model
+    accepts). Retries 429 and 5xx with exponential backoff; other errors raise.
     """
     body = {
         "model": model,
         "messages": messages(query, listed),
-        "max_completion_tokens": 8,  # the reply is one token plus hidden tokens (checked)
-        "logprobs": True,
-        "top_logprobs": 5,  # the API maximum
+        "max_completion_tokens": 32,  # one sample hitting the cap fails the whole request (400)
+        "n": k,
         "reasoning_effort": "none",
     }
     for attempt in range(ATTEMPTS):
@@ -68,12 +50,11 @@ async def api_answer(client: httpx.AsyncClient, model: str, query: str, listed: 
             continue
         r.raise_for_status()
         d = r.json()
-        c = d["choices"][0]
-        first = c["logprobs"]["content"][0]
+        answers = [c["message"]["content"] or "" for c in d["choices"]]
         return {
-            "answer": first["token"],
-            "chosen_logprob": first["logprob"],
-            "top_logprobs": first["top_logprobs"],
+            "answers": answers,
+            "yes": sum(is_yes(a) for a in answers),
+            "unparseable": sum(not is_parseable(a) for a in answers),
             "served_model": d["model"],
             "prompt_tokens": d["usage"]["prompt_tokens"],
             "completion_tokens": d["usage"]["completion_tokens"],

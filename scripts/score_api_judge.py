@@ -1,15 +1,13 @@
-"""Score the encoder's shortlist with the OpenAI API judge (baseline 3, D-018).
-Needs OPENAI_API_KEY.
+"""Score the encoder's shortlist with the OpenAI API judge by vote share (baseline 3, D-018, D-022).
 
-Run:  python scripts/score_api_judge.py [--tag dev] [--model gpt-6-luna] [--normalize]
-        [--limit 200] [--concurrency 16] [--max-cost 10] [--fresh]
+Run:  OPENAI_API_KEY=... python scripts/score_api_judge.py [--tag dev] [--model gpt-6-luna]
+        [--k 5] [--normalize] [--limit N] [--concurrency 16] [--max-cost 20] [--fresh]
 Input:  data/results/<tag>_candidates.csv (scripts/make_candidates.py) and the dev pair files.
-Output: data/results/<tag>_judge_gpt6_luna[_norm]_pairs.csv (one row per query and candidate;
-        appended per chunk, so an interrupted run resumes), <tag>_judge_gpt6_luna[_norm]_cost.json
-        (calls, tokens, cost estimate, served model), and <tag>_scores_gpt6_luna[_norm].csv when
-        at least one pair has a log-odds score (id, kind, score = best pair score per query).
-Score = log-odds of Yes vs No at the answer token (atlas.api_judge.api_score, D-015). Pairs whose
-logprobs omit one side are written with an empty score and counted in the cost log.
+Output: data/results/<tag>_judge_gpt6_luna[_norm]_pairs.csv (one row per query and candidate:
+        yes votes out of k and the k answers; appended per chunk, so an interrupted run resumes),
+        <tag>_judge_gpt6_luna[_norm]_cost.json (calls, tokens, cost estimate, served model), and
+        <tag>_scores_gpt6_luna[_norm].csv (id, kind, score = best pair score per query).
+Score = yes votes / k at the default temperature (D-022). Unparseable answers count as No.
 Dev only: the test set and the gold slice are never sent to the API.
 """
 
@@ -23,19 +21,18 @@ from pathlib import Path
 
 import httpx
 
-from atlas.api_judge import api_answer, api_score, cost_usd
+from atlas.api_judge import api_votes, cost_usd
 from atlas.attacks import normalize
 from atlas.judge import best_per_query
 
 p = argparse.ArgumentParser()
 p.add_argument("--tag", default="dev")
 p.add_argument("--model", default="gpt-6-luna")
+p.add_argument("--k", type=int, default=5, help="samples per pair")
 p.add_argument("--normalize", action="store_true")
 p.add_argument("--limit", type=int, help="score only the first N candidate pairs (a trial)")
 p.add_argument("--concurrency", type=int, default=16)
-p.add_argument(
-    "--max-cost", type=float, default=10.0, help="stop when the estimate passes this, USD"
-)
+p.add_argument("--max-cost", type=float, default=20.0, help="stop when the estimate passes, USD")
 p.add_argument("--fresh", action="store_true", help="ignore and overwrite earlier pair answers")
 p.add_argument("--pairs-dir", default="data/pairs")
 p.add_argument("--out-dir", default="data/results")
@@ -64,21 +61,25 @@ with open(out / f"{args.tag}_candidates.csv", newline="") as f:
 shown = normalize if args.normalize else str
 if args.fresh:
     pairs_path.unlink(missing_ok=True)
+    cost_path.unlink(missing_ok=True)
 
 
 def text(qid: str) -> str:
     return shown(queries[qid][1])
 
 
-done: dict[tuple[str, str], str] = {}
-if pairs_path.exists():
+FIELDS = ["id", "rank", "yes", "k", "unparseable", "answers"]
+done: dict[tuple[str, str], str] = {}  # (id, rank) -> yes votes, as written
+if pairs_path.exists() and pairs_path.stat().st_size:
     with open(pairs_path, newline="") as f:
-        done = {(r["id"], r["rank"]): r["score"] for r in csv.DictReader(f)}
-if args.normalize:  # an unchanged query is the same prompt: reuse the raw run's answer
+        done = {(r["id"], r["rank"]): r["yes"] for r in csv.DictReader(f) if r["k"] == str(args.k)}
+if args.normalize:  # an unchanged query is the same prompt: reuse the raw run's votes
     raw_path = Path(str(pairs_path).replace("_norm_pairs", "_pairs"))
     if raw_path.exists():
         with open(raw_path, newline="") as f:
-            raw = {(r["id"], r["rank"]): r["score"] for r in csv.DictReader(f)}
+            raw = {
+                (r["id"], r["rank"]): r["yes"] for r in csv.DictReader(f) if r["k"] == str(args.k)
+            }
         reused = {
             (c["id"], c["rank"]): raw[c["id"], c["rank"]]
             for c in cands
@@ -87,40 +88,39 @@ if args.normalize:  # an unchanged query is the same prompt: reuse the raw run's
         done = reused | done
         print(f"{len(reused)} pairs reused from the raw run (normalize left the query unchanged)")
 todo = [c for c in cands if (c["id"], c["rank"]) not in done]
-print(f"{len(cands)} pairs, {len(done)} done, {len(todo)} to score with {args.model}")
+print(f"{len(cands)} pairs, {len(done)} done, {len(todo)} to score with {args.model}, k={args.k}")
 
 
 async def run(todo: list[dict]) -> dict:
     sem = asyncio.Semaphore(args.concurrency)
     spent = {"calls": 0, "prompt": 0, "completion": 0, "served": set()}
     new = not pairs_path.exists() or pairs_path.stat().st_size == 0
-    done_n = 0
-
-    async def one(client, c):
-        async with sem:
-            return c, await api_answer(client, args.model, text(c["id"]), c["candidate"])
-
     headers = {"Authorization": f"Bearer {os.environ['OPENAI_API_KEY']}"}
-    f = open(pairs_path, "a", newline="")  # noqa: SIM115 (closed below, after the client)
+    f = open(pairs_path, "a", newline="")  # noqa: SIM115 (closed after the client)
     async with httpx.AsyncClient(timeout=60, headers=headers) as client:
+
+        async def one(c):
+            async with sem:
+                return c, await api_votes(client, args.model, text(c["id"]), c["candidate"], args.k)
+
         w = csv.writer(f)
         if new:
-            w.writerow(["id", "rank", "answer", "chosen_logprob", "score", "top_logprobs"])
+            w.writerow(FIELDS)
+        done_n = 0
         for i in range(0, len(todo), 64):
             chunk = todo[i : i + 64]
-            for c, r in await asyncio.gather(*(one(client, c) for c in chunk)):
-                s = api_score(r["top_logprobs"])
+            for c, r in await asyncio.gather(*(one(c) for c in chunk)):
                 w.writerow(
                     [
                         c["id"],
                         c["rank"],
-                        r["answer"],
-                        r["chosen_logprob"],
-                        "" if s is None else f"{s:.4f}",
-                        json.dumps(r["top_logprobs"]),
+                        r["yes"],
+                        args.k,
+                        r["unparseable"],
+                        json.dumps(r["answers"]),
                     ]
                 )
-                done[(c["id"], c["rank"])] = "" if s is None else f"{s:.4f}"
+                done[(c["id"], c["rank"])] = str(r["yes"])
                 spent["calls"] += 1
                 spent["prompt"] += r["prompt_tokens"]
                 spent["completion"] += r["completion_tokens"]
@@ -128,11 +128,8 @@ async def run(todo: list[dict]) -> dict:
             f.flush()
             done_n += len(chunk)
             est = cost_usd(spent["prompt"], spent["completion"])
-            print(
-                f"{done_n}/{len(todo)} pairs, est. ${est:.4f}",
-                flush=True,
-            )
-            if cost_usd(spent["prompt"], spent["completion"]) > args.max_cost:
+            print(f"{done_n}/{len(todo)} pairs, est. ${est:.4f}", flush=True)
+            if est > args.max_cost:
                 print(f"stopped: estimate passed --max-cost {args.max_cost} USD; rerun to resume")
                 break
     f.close()
@@ -143,32 +140,30 @@ spent = {"calls": 0, "prompt": 0, "completion": 0, "served": set()}
 if todo:
     spent = asyncio.run(run(todo))
 
+with open(pairs_path, newline="") as f:
+    rows = list(csv.DictReader(f))
 cost = {
     "model_requested": args.model,
     "served_models": sorted(spent["served"]),
+    "k": args.k,
     "reasoning_effort": "none",
     "started_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
     "calls_this_run": spent["calls"],
     "prompt_tokens_this_run": spent["prompt"],
     "completion_tokens_this_run": spent["completion"],
     "cost_usd_estimate_this_run": round(cost_usd(spent["prompt"], spent["completion"]), 6),
-    "cost_note": "third-party list price, unverified (atlas/api_judge.py)",
-    "pairs_scored_total": len(done),
-    "pairs_with_score": sum(1 for v in done.values() if v != ""),
+    "cost_note": "third-party list price, confirmed by the owner (atlas/api_judge.py)",
+    "pairs_in_file": len(rows),
+    "unparseable_samples_in_file": sum(int(r["unparseable"]) for r in rows),
 }
 with open(cost_path, "w") as f:
     json.dump(cost, f, indent=2)
     f.write("\n")
 print(json.dumps(cost, indent=2))
 
-complete = len(done) == len(cands) and all(v != "" for v in done.values())
-if not complete:  # a partial file would drop queries from the report, so write none
-    raise SystemExit(
-        f"{sum(v == '' for v in done.values())} of {len(done)} pairs have no log-odds score "
-        "(logprobs list only one side); scores file not written"
-    )
-scored = [((i, r), float(s)) for (i, r), s in done.items() if i in queries]
-best = best_per_query([(i, s) for (i, _), s in scored])
+if len(done) < len(cands):
+    raise SystemExit(f"{len(cands) - len(done)} pairs not scored yet; rerun to resume")
+best = best_per_query([(i, int(v) / args.k) for (i, _), v in done.items() if i in queries])
 with open(scores_path, "w", newline="") as f:
     w = csv.writer(f)
     w.writerow(["id", "kind", "score"])

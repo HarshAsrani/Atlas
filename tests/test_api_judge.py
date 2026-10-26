@@ -1,101 +1,87 @@
 import asyncio
 import json
-import math
 
 import httpx
 import pytest
 
 from atlas import api_judge
-from atlas.api_judge import api_answer, api_score
+from atlas.api_judge import api_votes, cost_usd, is_parseable, is_yes
 
 
-def _top(*pairs):
-    return [{"token": t, "logprob": lp} for t, lp in pairs]
+@pytest.mark.parametrize(
+    ("text", "yes", "parseable"),
+    [
+        ("Yes", True, True),
+        (" yes. ", True, True),
+        ("No", False, True),
+        ("maybe", False, False),
+        ("", False, False),
+    ],
+)
+def test_answer_parsing(text, yes, parseable):
+    assert is_yes(text) is yes
+    assert is_parseable(text) is parseable
 
 
-def test_score_is_log_odds_of_yes_vs_no():
-    score = api_score(_top(("Yes", -0.1), ("No", -2.4)))
-    assert score == pytest.approx(-0.1 - -2.4)
+def test_cost_uses_per_million_prices():
+    assert cost_usd(1_000_000, 0) == pytest.approx(0.10)
+    assert cost_usd(0, 1_000_000) == pytest.approx(0.50)
 
 
-def test_score_sums_yes_variants_with_log_sum_exp():
-    score = api_score(_top((" Yes", math.log(0.3)), ("Yes", math.log(0.2)), ("No", math.log(0.1))))
-    assert score == pytest.approx(math.log(0.5 / 0.1))
-
-
-@pytest.mark.parametrize("top", [_top(("Yes", -0.0)), _top(("No", -1.0)), _top(("maybe", -1.0))])
-def test_score_is_none_when_one_side_is_missing(top):
-    assert api_score(top) is None
-
-
-def _reply(token, logprob=-0.01):
+def _reply(answers):
     return {
         "model": "gpt-6-luna",
-        "choices": [
-            {
-                "logprobs": {
-                    "content": [
-                        {
-                            "token": token,
-                            "logprob": logprob,
-                            "top_logprobs": [{"token": token, "logprob": logprob}],
-                        }
-                    ]
-                }
-            }
-        ],
-        "usage": {"prompt_tokens": 90, "completion_tokens": 4},
+        "choices": [{"message": {"content": a}} for a in answers],
+        "usage": {"prompt_tokens": 90, "completion_tokens": 4 * len(answers)},
     }
 
 
-def test_answer_sends_logprob_request_without_temperature(monkeypatch):
+def _call(handler):
+    async def go():
+        async with httpx.AsyncClient(transport=httpx.MockTransport(handler)) as c:
+            return await api_votes(c, "gpt-6-luna", "Mostafa Esbati", "Mustafa Esbati", 5)
+
+    return asyncio.run(go())
+
+
+def test_request_asks_for_k_samples_at_default_temperature():
     seen = {}
 
     def handler(request):
         seen["body"] = json.loads(request.content)
-        return httpx.Response(200, json=_reply("Yes"))
+        return httpx.Response(200, json=_reply(["Yes", "Yes", "No", "Yes", "No"]))
 
-    async def go():
-        async with httpx.AsyncClient(transport=httpx.MockTransport(handler)) as c:
-            return await api_answer(c, "gpt-6-luna", "Mostafa Esbati", "Mustafa Esbati")
-
-    out = asyncio.run(go())
+    out = _call(handler)
     body = seen["body"]
-    assert body["logprobs"] is True and body["top_logprobs"] == 5
-    assert body["reasoning_effort"] == "none" and "temperature" not in body
+    assert body["n"] == 5 and body["reasoning_effort"] == "none"
+    assert "temperature" not in body and "logprobs" not in body
     assert body["messages"][1]["content"].startswith("Screened name: Mostafa Esbati")
-    assert out["answer"] == "Yes" and out["prompt_tokens"] == 90
+    assert out["yes"] == 3 and out["unparseable"] == 0
+    assert out["prompt_tokens"] == 90 and out["completion_tokens"] == 20
 
 
-def test_answer_retries_rate_limit_then_succeeds(monkeypatch):
+def test_unparseable_samples_are_counted_and_not_yes():
+    out = _call(lambda r: httpx.Response(200, json=_reply(["Yes", "", "maybe", "No", "Yes"])))
+    assert out["yes"] == 2 and out["unparseable"] == 2
+
+
+def test_retries_rate_limit_then_succeeds(monkeypatch):
     calls = []
 
     def handler(request):
         calls.append(1)
         if len(calls) == 1:
             return httpx.Response(429, json={"error": "slow down"})
-        return httpx.Response(200, json=_reply("No"))
+        return httpx.Response(200, json=_reply(["No"] * 5))
 
     async def no_wait(_):
         return None
 
     monkeypatch.setattr(api_judge.asyncio, "sleep", no_wait)
-
-    async def go():
-        async with httpx.AsyncClient(transport=httpx.MockTransport(handler)) as c:
-            return await api_answer(c, "gpt-6-luna", "a", "b")
-
-    assert asyncio.run(go())["answer"] == "No"
+    assert _call(handler)["yes"] == 0
     assert len(calls) == 2
 
 
-def test_answer_raises_on_client_error(monkeypatch):
-    def handler(request):
-        return httpx.Response(400, json={"error": "bad"})
-
-    async def go():
-        async with httpx.AsyncClient(transport=httpx.MockTransport(handler)) as c:
-            return await api_answer(c, "gpt-6-luna", "a", "b")
-
+def test_client_error_raises():
     with pytest.raises(httpx.HTTPStatusError):
-        asyncio.run(go())
+        _call(lambda r: httpx.Response(400, json={"error": "bad"}))
