@@ -69,6 +69,18 @@ def run(normalize: bool, batch: int, limit: int, fresh: bool) -> dict[str, str]:
     return {p.name: p.read_text() for p in out.glob(f"dev_*{NAME}*.csv")}
 
 
+@app.function(
+    image=image,
+    gpu=GPU,
+    volumes={"/root/.cache/huggingface": hf_cache},
+    secrets=[modal.Secret.from_name("huggingface")],
+    timeout=60 * 30,
+)
+def profile():
+    """Where the time goes: `modal run scripts/modal_judge.py::profile` (output in the logs)."""
+    subprocess.run([sys.executable, "scripts/profile_judge.py"], cwd="/root", check=True)
+
+
 @app.local_entrypoint()
 def main(
     normalize: bool = False,
