@@ -48,7 +48,10 @@ neg_ids = [
 systems = sorted(f.name.split("_scores_")[1][:-4] for f in res.glob(f"{args.tag}_scores_*.csv"))
 order = [
     s
-    for s in ("jw", "jw_norm", "tokenset", "tokenset_norm", "encoder", "encoder_norm")
+    for s in (
+        *("jw", "jw_norm", "tokenset", "tokenset_norm", "encoder", "encoder_norm"),
+        *("qwen35_2b", "qwen35_2b_norm"),
+    )
     if s in systems
 ]
 S = {}
@@ -158,7 +161,7 @@ print(
     "\n## Normalization ablation: attacked pooled recall, normalize on minus off (paired, 95% CI)\n"
 )
 print("| system | off | on | difference (CI) |\n|---|---|---|---|")
-for base in ("jw", "tokenset", "encoder"):
+for base in ("jw", "tokenset", "encoder", "qwen35_2b"):
     if base in S and f"{base}_norm" in S:
         (_, a0, n0), (_, a1, n1) = pull(base), pull(f"{base}_norm")
         d = bootstrap_diff(a1, a0, att_ids, n1, n0, neg_ids, args.fpr, args.boot)

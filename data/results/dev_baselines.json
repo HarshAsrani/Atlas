@@ -18,6 +18,14 @@
       "off": 0.2245461147421932,
       "on": 0.338562091503268
     },
+    "qwen35_2b": {
+      "diff_ci": [
+        -0.02642185400806088,
+        -0.007899356348741948
+      ],
+      "off": 0.22381989832970225,
+      "on": 0.20421205519244734
+    },
     "tokenset": {
       "diff_ci": [
         0.0,
@@ -84,6 +92,34 @@
       "unicode_norm": 0.7731958762886598,
       "zero_width": 0.7954220314735336
     },
+    "qwen35_2b": {
+      "abbreviation": 0.2442622950819672,
+      "affix_strip": 0.09134615384615384,
+      "flooding": 0.2532188841201717,
+      "homoglyph": 0.23046092184368738,
+      "inversion": 0.28293413173652693,
+      "legal_suffix": 0.2088698140200286,
+      "middle_truncation": 0.13346228239845262,
+      "phonetic": 0.07399577167019028,
+      "reorder": 0.2754491017964072,
+      "translit_collapse": 0.13143872113676733,
+      "unicode_norm": 0.3006872852233677,
+      "zero_width": 0.2989985693848355
+    },
+    "qwen35_2b_norm": {
+      "abbreviation": 0.2442622950819672,
+      "affix_strip": 0.09134615384615384,
+      "flooding": 0.2532188841201717,
+      "homoglyph": 0.11022044088176353,
+      "inversion": 0.28293413173652693,
+      "legal_suffix": 0.2088698140200286,
+      "middle_truncation": 0.13346228239845262,
+      "phonetic": 0.07399577167019028,
+      "reorder": 0.2754491017964072,
+      "translit_collapse": 0.13143872113676733,
+      "unicode_norm": 0.19759450171821305,
+      "zero_width": 0.27753934191702434
+    },
     "tokenset": {
       "abbreviation": 0.0,
       "affix_strip": 0.0,
@@ -149,6 +185,24 @@
       "spelling_variant": 0.7373737373737373,
       "transliteration": 1.0,
       "typo": 0.74
+    },
+    "qwen35_2b": {
+      "alias": 0.08,
+      "exact": 0.19,
+      "native_alias": 0.67,
+      "partial": 0.09,
+      "spelling_variant": 0.12121212121212122,
+      "transliteration": 0.76,
+      "typo": 0.06
+    },
+    "qwen35_2b_norm": {
+      "alias": 0.08,
+      "exact": 0.19,
+      "native_alias": 0.67,
+      "partial": 0.09,
+      "spelling_variant": 0.12121212121212122,
+      "transliteration": 0.76,
+      "typo": 0.06
     },
     "tokenset": {
       "alias": 0.0,
@@ -245,6 +299,44 @@
       },
       "threshold": 0.95,
       "tied_negatives": 3
+    },
+    "qwen35_2b": {
+      "attacked": {
+        "ci": [
+          0.14090106007067138,
+          0.25533807829181493
+        ],
+        "randomized_ties": 0.2338235294117647,
+        "recall": 0.22381989832970225
+      },
+      "clean": {
+        "ci": [
+          0.1936416184971098,
+          0.32577903682719545
+        ],
+        "recall": 0.28183118741058655
+      },
+      "threshold": 1.75,
+      "tied_negatives": 16
+    },
+    "qwen35_2b_norm": {
+      "attacked": {
+        "ci": [
+          0.1299377803501664,
+          0.23568414707655214
+        ],
+        "randomized_ties": 0.21249092229484387,
+        "recall": 0.20421205519244734
+      },
+      "clean": {
+        "ci": [
+          0.1936416184971098,
+          0.32577903682719545
+        ],
+        "recall": 0.28183118741058655
+      },
+      "threshold": 1.75,
+      "tied_negatives": 16
     },
     "tokenset": {
       "attacked": {

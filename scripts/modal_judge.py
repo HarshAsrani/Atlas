@@ -81,6 +81,18 @@ def profile():
     subprocess.run([sys.executable, "scripts/profile_judge.py"], cwd="/root", check=True)
 
 
+@app.function(
+    image=image,
+    gpu=GPU,
+    volumes={"/root/.cache/huggingface": hf_cache},
+    secrets=[modal.Secret.from_name("huggingface")],
+    timeout=60 * 30,
+)
+def probe():
+    """What the judge answers: `modal run scripts/modal_judge.py::probe` (output in the logs)."""
+    subprocess.run([sys.executable, "scripts/probe_judge.py"], cwd="/root", check=True)
+
+
 @app.local_entrypoint()
 def main(
     normalize: bool = False,
