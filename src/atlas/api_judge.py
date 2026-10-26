@@ -44,7 +44,13 @@ async def api_votes(client: httpx.AsyncClient, model: str, query: str, listed: s
         "reasoning_effort": "none",
     }
     for attempt in range(ATTEMPTS):
-        r = await client.post(OPENAI_URL, json=body)
+        try:
+            r = await client.post(OPENAI_URL, json=body)
+        except httpx.TransportError:  # dropped connection or read timeout: same retry as 5xx
+            if attempt == ATTEMPTS - 1:
+                raise
+            await asyncio.sleep(2**attempt)
+            continue
         if r.status_code in RETRY_STATUS and attempt < ATTEMPTS - 1:
             await asyncio.sleep(2**attempt)
             continue
