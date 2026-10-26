@@ -3,7 +3,8 @@
 Run:  modal run scripts/modal_judge.py [--normalize] [--batch 64] [--limit 200]
 Needs `pip install -e ".[serve]"`, `modal setup` done once, a Modal secret named `huggingface`
 (`modal secret create huggingface HF_TOKEN=<a read-only token>`), and
-data/results/dev_candidates.csv (scripts/make_candidates.py). The first call downloads Qwen3.5-2B into a Modal volume.
+data/results/dev_candidates.csv (scripts/make_candidates.py). The first call downloads
+Qwen3.5-2B into a Modal volume.
 Scores go to a persistent volume, so an interrupted or timed-out run resumes where it stopped
 (rerun the same command); on success the two CSVs are also written to data/results/ here.
 Run the raw variant first: the --normalize run reuses its scores for unchanged queries.
