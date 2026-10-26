@@ -29,6 +29,8 @@ git add data/results/dev_scores_qwen35_2b*.csv data/results/dev_judge_qwen35_2b*
 git commit -m "Qwen3.5-2B judge: dev scores" && git push origin claude/exciting-gauss-ri8t02
 ```
 
+Note (2026-10-26): the scorer now computes the output layer for the last token only (`logits_to_keep=1`); before, it computed 248,000-word-vocabulary logits for every token of every prompt, a large waste of time and memory. Scores are unchanged (checked on a tiny model), but rescore trial rates.
+
 ## Faster: on a Modal GPU (same scripts, same scores file layout)
 
 If the laptop is too slow, `scripts/modal_judge.py` runs `score_judge.py` on an L4 GPU. It needs the shortlist (`data/results/dev_candidates.csv`, already pushed), `pip install -e ".[serve]"` and a one-time `modal setup`. Create a Hugging Face read token (huggingface.co/settings/tokens) and store it once in your own terminal, never in chat: `modal secret create huggingface HF_TOKEN=<token>`. It makes downloads authenticated and faster. The GPU runs only while the command runs (D-001).
@@ -36,7 +38,7 @@ If the laptop is too slow, `scripts/modal_judge.py` runs `score_judge.py` on an 
 ```
 git pull --no-rebase origin claude/exciting-gauss-ri8t02
 modal run scripts/modal_judge.py --limit 200 --fresh        # a trial: progress bar and rate; --fresh rescores
-modal run scripts/modal_judge.py --batch 64                 # raw variant, full
+modal run scripts/modal_judge.py --batch 128                # raw variant, full (GPU choice: ATLAS_GPU=A100-80GB modal run ...)
 modal run scripts/modal_judge.py --normalize --batch 64     # then the normalized variant
 git add data/results/dev_scores_qwen35_2b*.csv data/results/dev_judge_qwen35_2b*_pairs.csv
 git commit -m "Qwen3.5-2B judge: dev scores (Modal L4)" && git push origin claude/exciting-gauss-ri8t02

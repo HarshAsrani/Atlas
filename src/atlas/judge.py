@@ -83,6 +83,8 @@ def local_scores(pairs: list[tuple[str, str]], tok, model, device: str, batch: i
         ]
         enc = tok(texts, return_tensors="pt", padding=True).to(device)
         with torch.no_grad():
-            logits = model(**enc).logits[:, -1, :].float()
+            logits = (
+                model(**enc, logits_to_keep=1).logits[:, -1, :].float()
+            )  # head on the last token only
         out += (logits[:, yes] - logits[:, no]).tolist()
     return out

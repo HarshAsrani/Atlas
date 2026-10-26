@@ -1,6 +1,7 @@
 """Run scripts/score_judge.py on a Modal GPU instead of the laptop (baseline 2, D-019).
 
-Run:  modal run scripts/modal_judge.py [--normalize] [--batch 64] [--limit 200] [--fresh]
+Run:  [ATLAS_GPU=A100-80GB] modal run scripts/modal_judge.py [--normalize] [--batch 128]
+        [--limit 200] [--fresh]
 Needs `pip install -e ".[serve]"`, `modal setup` done once, a Modal secret named `huggingface`
 (`modal secret create huggingface HF_TOKEN=<a read-only token>`), and
 data/results/dev_candidates.csv (scripts/make_candidates.py). The first call downloads
@@ -12,6 +13,7 @@ Run the raw variant first: the --normalize run reuses its scores for unchanged q
 The GPU container exists only while this command runs (D-001); log the hours in the ledger.
 """
 
+import os
 import subprocess
 import sys
 import time
@@ -19,7 +21,7 @@ from pathlib import Path
 
 import modal
 
-GPU = "L4"  # 24 GB, bfloat16; enough for a 2B model at batch 64
+GPU = os.environ.get("ATLAS_GPU", "L4")  # e.g. ATLAS_GPU=A100-80GB modal run ...
 NAME = "qwen35_2b"
 
 app = modal.App("atlas-judge")
