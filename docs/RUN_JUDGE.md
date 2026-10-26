@@ -28,3 +28,21 @@ python scripts/score_judge.py --normalize
 git add data/results/dev_scores_qwen35_2b*.csv data/results/dev_judge_qwen35_2b*_pairs.csv
 git commit -m "Qwen3.5-2B judge: dev scores" && git push origin claude/exciting-gauss-ri8t02
 ```
+
+## Faster: on a Modal GPU (same scripts, same scores file layout)
+
+If the laptop is too slow, `scripts/modal_judge.py` runs `score_judge.py` on an L4 GPU. It needs the shortlist (`data/results/dev_candidates.csv`, already pushed), `pip install -e ".[serve]"` and a one-time `modal setup`. No Hugging Face token is needed (the model is public). The GPU runs only while the command runs (D-001).
+
+```
+git pull --no-rebase origin claude/exciting-gauss-ri8t02
+modal run scripts/modal_judge.py --limit 200                # a trial: prints the progress bar and rate
+modal run scripts/modal_judge.py --batch 64                 # raw variant, full
+modal run scripts/modal_judge.py --normalize --batch 64     # then the normalized variant
+git add data/results/dev_scores_qwen35_2b*.csv data/results/dev_judge_qwen35_2b*_pairs.csv
+git commit -m "Qwen3.5-2B judge: dev scores (Modal L4)" && git push origin claude/exciting-gauss-ri8t02
+```
+
+- Results are saved to a Modal volume every two minutes, so a timeout or a stopped run resumes when you repeat the command; the two CSVs are copied into `data/results/` when a run finishes.
+- Use one machine per variant: do not mix scores from the Mac and from Modal in one file (the GPUs differ slightly in rounding). If you have partial Mac results, ignore them and run the raw variant on Modal from the start. The 200-pair trial is stored in the same volume and reused.
+- The Linux GPU image installs `flash-linear-attention`, so the plain-PyTorch warning for the linear attention goes away; the `causal_conv1d` warning stays (it needs a compiler) and costs little.
+- I have not run this: I could not test Modal or the L4 speed from my sandbox. Do the 200-pair trial first and read the pairs/s and the sanity line. Cost = GPU hours x the L4 price on your Modal dashboard; note it in the ledger (PROJECT_PLAN §5).
