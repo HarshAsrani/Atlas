@@ -1,0 +1,52 @@
+{
+  "code_sha256": {
+    "pairs": "4eea006549471294c1b1349d4c45a1947dad06962d509c2c866ae09ca8fbb6d3",
+    "perturb": "f4b6e2f886036dfb3729427087f7904906fe32cd3d051611c1333aeed65758ee",
+    "seeds": "f9bae76f01a687a092327d6b73cb3487b9e0b1d36a89114de4429dbf39c247a3",
+    "split": "c0a36f9e73dbc6f911ba0b58eef1781c4440d1de241f8ca3335eeb57b5f1853a"
+  },
+  "collisions": {
+    "panel": 1,
+    "recall": 1,
+    "weak": 3
+  },
+  "edge_cases_recall": {
+    "8_plus_tokens": 8,
+    "single_token": 6,
+    "under_5_chars": 3
+  },
+  "near_duplicates_recall_jw97": 0,
+  "output_sha256": {
+    "dev_proto_ambiguous.csv": "2751cddbe69f4108828312793d9a4077a6f7b28c7ac301af7848e7006f97daa9",
+    "dev_proto_panel.csv": "a644baac37a141b6ab95466cfba49a664a31b1dcbcf9629f3821052dc24839c2",
+    "dev_proto_recall.csv": "1c48b37306d61229f0bcb07cd9269c1147cc9e420fe7d2bd090da8cdefc18921",
+    "dev_proto_weak.csv": "5a1910fdf0c485efebb628e7933ad79ef92a2e07b87431ac11c4955a921653b9"
+  },
+  "panel_by_kind": {
+    "control_org": 300,
+    "control_person": 300,
+    "given_hard": 100,
+    "org_form_hard": 150,
+    "surname_hard": 150
+  },
+  "recall_by_category": {
+    "alias": 29,
+    "exact": 29,
+    "native_alias": 28,
+    "partial": 28,
+    "spelling_variant": 29,
+    "transliteration": 29,
+    "typo": 28
+  },
+  "requested": {
+    "panel": 1000,
+    "recall": 200,
+    "weak": 100
+  },
+  "seed": 0,
+  "split": "dev",
+  "split_entities": 2634,
+  "split_sha256": "fbdddc58c7a9f699295c84f54edf36c4a430f171832deb8eb4a20312ec2736bf",
+  "weak_pairs": 100,
+  "xml_sha256": "50eab89b83c0c9dc2e8344792562f77bfe69c88a212b571d7ce43443de456fe1"
+}

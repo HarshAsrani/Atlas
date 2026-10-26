@@ -15,11 +15,11 @@ Gates are **go / pivot** checkpoints. Gate 2 is **pre-registered**: its rules be
 
 **Deliverables**
 - Dev and test recall sets (700 pairs each), negatives panels (3,000 names each, incl. hard negatives), 50-pair gold slice labeled by the owner, 12 attacks implemented and unit-tested, datasheet complete, one-command eval.
-- Baselines on clean and attacked **dev**: (0) Jaro-Winkler/token-set, (1) fine-tuned encoder, (2) 1.5B zero-shot, (3) frontier API (model version and date pinned).
+- Baselines on clean and attacked **dev**: (0) Jaro-Winkler/token-set, (1) fine-tuned encoder, (2) Qwen3.5-2B zero-shot, (3) frontier API (model version and date pinned).
 
 **Metric.** Recall at a fixed 1% false-positive rate, measured on the negatives panel (so the FPR denominator has at least 3,000 names). Differences between systems use a paired cluster bootstrap on the same resamples.
 
-**Primary comparison (the only confirmatory test).** The best judge variant against the better of {Jaro-Winkler, encoder}, pooled over all attacked dev positives. At most 3 judge variants are allowed: 1.5B zero-shot, frontier API, final SFT.
+**Primary comparison (the only confirmatory test).** The best judge variant against the better of {Jaro-Winkler, encoder}, pooled over all attacked dev positives. At most 3 judge variants are allowed: 2B zero-shot, frontier API, final SFT.
 
 | Outcome | Rule | What happens |
 |---|---|---|
@@ -28,6 +28,18 @@ Gates are **go / pivot** checkpoints. Gate 2 is **pre-registered**: its rules be
 | **Gray zone** | Anything else | One pre-registered pilot: 500 examples, LoRA, ~3 h, run once, then apply the table again |
 
 **Power check (Day 14).** Simulate the design on the dev prototype. If the smallest detectable effect is above 5 points, the Case A threshold becomes that value (and the Case B 3-point rule scales with it). Log the change in D-008. This is the only permitted change.
+
+**Power check result (Day 14, redone after D-015, 2026-10-23): no change.** Simulated at the planned size (700 positives, 3,000 negatives, recall at 1% FPR, paired cluster bootstrap, 95% interval above 0, 80% power) from the 199-pair dev prototype scored with Jaro-Winkler against the alias-aware list (recall 79.4%). The two string matchers disagree on 11.1% of positives. The smallest detectable gain is **4 points** (3 at half that disagreement; **6 at double**, where power at 5 points is only 78%). The first run, on the primary-names list (recall 35.2%, disagreement 11.6%), gave 4 / 3 / 5 and is superseded by this one. It is not above 5, so Case A stays at 5 points and Case B at 3 points / upper bound 5, as pre-registered (D-008). Read with care: the Case B "difference below 3" band sits under the detectable effect (a true 3-point gain is detected in 60% of studies), so a small real gain can land in it; it is reported as is. If the real encoder and judge disagree on more than about twice as many positives as these two matchers do, the smallest detectable gain exceeds 5 and the D-008 rule will move the Case A threshold: rerun this check with the real systems and with attacked queries before Gate 2 is read. (Day 19 interim, two string systems on attacked dev queries: 4 points at the measured 13.7% disagreement, 3 at half, 6 at double; same conclusion. `docs/week3/DAY19_BASELINES.md`.) (Day 19, real encoder, attacked queries: Jaro-Winkler + normalize vs encoder + normalize disagree on 35.7% and the smallest detectable gain is **6 points**, above 5; a proxy pair, so D-008 is applied on Day 21 with encoder vs the best judge. `docs/week3/DAY19_BASELINES.md`.) Limits: clean queries only (the gate pools attacked queries, whose recall will be lower); a 199-pair pilot; Jaro-Winkler stands in for "the better of {Jaro-Winkler, encoder}", and a stronger encoder changes both recall and disagreement; each simulated pair is its own cluster. Reproduce: `python scripts/power_check.py` (`data/pairs/dev_proto_power.json`).
+
+**Locked on Day 14 (changes need a DECISIONS.md entry):**
+- *Recall set (dev, 700 pairs):* 100 per category over the seven positive categories (exact, transliteration, spelling_variant, alias, native_alias, typo, partial; D-013). Collision pairs are held out of headline numbers and reported separately.
+- *Negatives panel (dev, 3,000 names):* 15% surname_hard, 10% given_hard, 15% org_form_hard, 30% control_person, 30% control_org; controls recombined from the split's own OFAC tokens (D-014).
+- *Data:* `data/splits/split_v1.csv`, seed 0, XML as of 2026-10-15; hashes in each manifest. The test set is built once, the same way, and scored once.
+- *Scoring:* a query is screened against the whole list's primary names plus strong aliases and native-script names (D-015; weak aliases out); its score is the best match; every system uses the same list. Baseline 0 is Jaro-Winkler; its token-set variant is added in Week 3. The primary-names-only list is a labelled ablation, not the gate.
+- *Power rerun (D-015):* before Gate 2 is read, `scripts/power_check.py` is rerun on attacked dev queries with the real encoder (Week 3, Day 19); if the smallest detectable gain is above 5 points the D-008 rule is applied first.
+- *Judge score (D-015):* log-odds of "same entity" at the answer token (logprobs for API models where offered, otherwise vote share over k samples; verbalised confidence only as a labelled last resort, D-015); ties at the threshold are reported with best- and worst-case recall.
+- *Pre-declared sensitivity (D-015):* the primary comparison is also reported on spelling_variant, typo and partial only. It is not a gate input.
+- *Metric and intervals:* recall at 1% FPR (flagged = score strictly above the threshold); cluster bootstrap over entities, 2,000 replicates, 95% percentile interval; differences are paired on the same resamples.
 
 **Categories are descriptive.** Per-category and per-attack results are reported with CIs, no significance stars, and are not gate conditions. Any category claim needs at least 100 pairs for that category; for highlighted cells use Benjamini-Hochberg.
 

@@ -1,4 +1,4 @@
-# Perturbation Taxonomy v1.1 (7 categories, approved Day 9; amended Day 9 after design councils)
+# Perturbation Taxonomy v1.2 (8 categories; v1.1 approved Day 9; `native_alias` added Day 12, D-013)
 
 Each eval pair is `(query_name, list_name, label)`. `list_name` is a sanctions-list entry (seeds: Treasury `sdn_enhanced.xml`, Person and Organization only; D-006). Pairs come from one entity-level split (D-007). `label` = 1 if the query refers to the same entity, 0 otherwise. Examples use real list names.
 
@@ -11,6 +11,7 @@ Each eval pair is `(query_name, list_name, label)`. `list_name` is a sanctions-l
 | 5 | typo | Small character-level errors | 1 |
 | 6 | partial | Name with parts dropped or reordered | 1 |
 | 7 | spelling_variant | Same name, plausible alternate Latin spelling | 1 |
+| 8 | native_alias | A listed alias written in another script (OFAC files it apart from the primary name) | 1 |
 
 ## 1. exact (label 1)
 Query equals the primary name, ignoring case and whitespace only.
@@ -18,7 +19,7 @@ Query equals the primary name, ignoring case and whitespace only.
 - `Arsang Safe Trading Co.` vs `ARSANG SAFE TRADING CO.`
 
 ## 2. transliteration (label 1)
-Query is the same name in a **different script** (Cyrillic, Arabic, Chinese, etc.), taken from the entry's own native-script translations in the Treasury XML, as the query against the Latin primary name. Latin-to-Latin respellings are NOT transliteration; they are spelling_variant (category 7).
+Query is the same name in a **different script** (Cyrillic, Arabic, Chinese, etc.), taken from the translations the Treasury XML files **under the primary name itself** (`native_names`), as the query against the Latin primary name. A non-Latin alias filed under a different `<name>` is `native_alias` (category 8), not this one. For organizations the native form is often a translation of meaning, not letter-for-letter (D-013). Latin-to-Latin respellings are NOT transliteration; they are spelling_variant (category 7).
 - `Сергей Иванович Неверов` vs `Sergey Ivanovich NEVEROV`
 - `علی اکبر رشیدی بارجینی` vs `Aliakbar Rashidi-Barjini`
 - `上海驰顺精细化工有限公司` vs `Shanghai Cishun Fine Chemical CO, LTD.`
@@ -59,6 +60,12 @@ Query is a different but legitimate Latin-script spelling of the same name, the 
 - `Rama Sharma` vs `Ram Sharma`
 - `Valeria Smith` vs `Valerie Smith`
 - `Mohammed Al-Khatib` vs `Muhammad Alkhatib`
+
+## 8. native_alias (label 1)
+Query is a listed **strong** alias in a non-Latin script that OFAC files under a different `<name>` than the primary name, against the Latin primary name. It can be a different given name or a trade name, so unlike transliteration the label is only "OFAC lists this alias for the entity". Weak (`isLowQuality`) aliases are excluded (D-007). Reported with persons and organizations apart; about 80% Cyrillic.
+- `Aliaksandr Mikhajlavich LASIAKIN` vs `Александр Михайлович ЛОСЯКИН`
+- `PUBLIC JOINT STOCK COMPANY AMURSKY SHIPBUILDING PLANT` vs `ПАО АМУРСКИЙ СУДОСТРОИТЕЛЬНЫЙ ЗАВОД`
+- `Mohammad Mahdi ZAKER HOSSEIN` vs `حامد ذاکر حسین` (the Arabic of the separate alias `Hamed ZAKER HOSSEIN`)
 
 ## Collisions (decided)
 If a typo, partial or common_name_fp query matches more than one listed entity, the pair is kept and flagged `collision=true` with the ids of all colliding entries. Collision pairs are held out of the headline 700-pair metrics and form a separate "ambiguous identity" test set, reserved for the later enrichment experiment (adding DOB, country, identifiers to disambiguate).

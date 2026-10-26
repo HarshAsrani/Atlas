@@ -37,16 +37,36 @@ def exact(seed: dict, rng) -> tuple[str, str]:
 
 
 def transliteration(seed: dict, rng) -> tuple[str, str] | None:
-    """A listed alias written in a different script (Cyrillic, Arabic, CJK...) than the Latin name.
+    """The primary name written in another script (Cyrillic, Arabic, CJK...), as OFAC lists it.
 
-    Mixed-script aliases are skipped: in the source they are homoglyph noise (Day 10 review).
-    shortcut: only uses aliases the list already contains (no generated transliterations)
+    Only translations OFAC files under the primary name count (`native_names`), so the pair is
+    the same name by the list's own grouping. A native-script alias of a different name is
+    `native_alias`. For organizations this is often a translation of meaning (legal-form words),
+    not letter-for-letter: report persons and organizations separately.
+    Mixed-script strings are skipped: in the source they are homoglyph noise (Day 10 review).
+    shortcut: only uses names the list already contains (no generated transliterations)
     and only the non-Latin -> Latin-name direction; upgrade if too few entries qualify.
     """
     if not is_latin(seed["name"]):
         return None  # the list-side name must be Latin for a script change to mean anything
-    options = sorted(a for a in seed["aliases"] if not is_latin(a) and _one_script(a))
-    return (rng.choice(options), "listed non-Latin alias") if options else None
+    options = sorted(a for a in seed["native_names"] if _one_script(a))
+    return (rng.choice(options), "primary name in another script") if options else None
+
+
+def native_alias(seed: dict, rng) -> tuple[str, str] | None:
+    """A listed strong alias in another script that OFAC files apart from the primary name.
+
+    Unlike `transliteration`, the alias can be a different name (another given name, a trade
+    name): the label is "listed alias of this entity", nothing about spelling. Weak aliases
+    are left out (D-007).
+    """
+    if not is_latin(seed["name"]):
+        return None
+    own = set(seed["native_names"])
+    options = sorted(
+        a for a in seed["aliases"] if not is_latin(a) and _one_script(a) and a not in own
+    )
+    return (rng.choice(options), "listed alias in another script") if options else None
 
 
 # --- legal forms (organizations) --------------------------------------------------------------
@@ -366,6 +386,7 @@ CATEGORIES = {
     "transliteration": transliteration,
     "spelling_variant": spelling_variant,
     "alias": alias,
+    "native_alias": native_alias,
     "typo": typo,
     "partial": partial,
 }
