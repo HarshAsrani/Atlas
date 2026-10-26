@@ -5,12 +5,12 @@
   ],
   "k": 5,
   "reasoning_effort": "none",
-  "started_utc": "2026-10-26T22:32:29+00:00",
-  "calls_this_run": 200,
-  "prompt_tokens_this_run": 25223,
-  "completion_tokens_this_run": 4006,
-  "cost_usd_estimate_this_run": 0.004525,
+  "started_utc": "2026-10-26T23:46:39+00:00",
+  "calls_this_run": 5745,
+  "prompt_tokens_this_run": 715157,
+  "completion_tokens_this_run": 114912,
+  "cost_usd_estimate_this_run": 0.128972,
   "cost_note": "third-party list price, confirmed by the owner (atlas/api_judge.py)",
-  "pairs_in_file": 200,
+  "pairs_in_file": 52985,
   "unparseable_samples_in_file": 0
 }
