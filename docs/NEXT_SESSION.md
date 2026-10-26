@@ -25,8 +25,10 @@ Baseline 2 (1.5B zero-shot judge) and baseline 3 (frontier API; pin the model ve
 - Nothing may be tuned on the test set or the gold slice (D-007).
 - The API needs network access: the owner said huggingface.co is allowed; the frontier API host and key (environment secret) are still to be settled.
 
+- **Encoder done (D-017):** trained (batch 32), scored lowercased. Encoder + normalize attacked 52.6% vs Jaro-Winkler + normalize 33.9%; it is the comparator. Weak spots: typos (39% clean), middle_truncation, phonetic, flooding. Power rerun (proxy pair): smallest detectable gain 6 points; redo on Day 21 with encoder vs the best judge, then apply D-008.
+
 ## Waiting on the owner
-1. **Train the encoder on your Mac** (`docs/TRAIN_ENCODER.md`), push `data/results/dev_scores_encoder*.csv` and `models/encoder_v1/train_log.json`. Then I run `report_baselines.py` and the real `power_check.py --systems <best baseline>,encoder`, a Gate 2 prerequisite.
+1. **Retrain with lowercase training texts?** Optional (the scoring-time fold already works); only if typos matter. Decide after Day 20.
 2. **Label `data/gold/gold_slice.csv`** alone (50 pairs, 30-60 min; `data/gold/LABELING.md`; do not look at the categories), then `python scripts/gold_report.py`. Also confirm D-016 item 6: gold results diagnose the similarity filter, any change is chosen on dev.
 3. **D-016 item 14:** confirm that the Gate 2 comparator is each baseline at its better of `normalize` off/on (chosen on dev).
 4. **Weights route:** Hugging Face Hub (recommended; private repo needs `HF_TOKEN` as an environment secret), see `docs/TRAIN_ENCODER.md`.

@@ -7,7 +7,7 @@ python scripts/score_systems.py --tag dev      # about 14 minutes (token-set is 
 python scripts/report_baselines.py --tag dev   # about 5 minutes
 ```
 
-The encoder (baseline 1) is not in these tables: it is trained on the owner's Mac (`docs/TRAIN_ENCODER.md`) and added when its scores arrive.
+The encoder (baseline 1) was trained on the owner's Mac (`docs/TRAIN_ENCODER.md`; batch 32, 2 epochs, 14.8 min) and scored with queries and list lowercased (D-017). Its rows are in the tables below.
 
 ## Overall: recall at 1% FPR
 
@@ -17,6 +17,8 @@ The encoder (baseline 1) is not in these tables: it is trained on the owner's Ma
 | Jaro-Winkler + normalize | 81.1 (77.9-84.5) | 33.9 (31.8-37.0) | 0.9500 | 3 | 34.3 |
 | token-set | 0.0 (0.0-0.0) | 0.0 (0.0-0.0) | 1.0000 | 186 | 5.9 |
 | token-set + normalize | 0.0 (0.0-0.0) | 0.0 (0.0-0.0) | 1.0000 | 186 | 8.6 |
+| encoder | 84.4 (81.6-87.4) | 41.8 (38.8-45.1) | 0.8723 | 1 | 41.8 |
+| encoder + normalize | 84.4 (81.6-87.4) | 52.6 (49.7-56.1) | 0.8723 | 1 | 52.6 |
 
 ## What it says
 
@@ -78,3 +80,22 @@ Same conclusion as the clean-query check (D-008): not above 5 at the measured di
 - The threshold comes from the **clean** panel; false positives under attack are not measured (a Week 9 item).
 - Pooled attacked recall weights attacks by coverage (affix_strip has 208 rows, zero_width 699). The Gate 2 comparison pools this way, as pre-registered; the per-attack and spelling/typo/partial views are descriptive (D-015).
 - No encoder, no 1.5B model, no frontier API yet (Day 20), and no gold labels.
+
+## Encoder (baseline 1), added after the owner's Mac run
+
+Lowercased scoring (D-017). The first, unfolded scoring had exact recall 57% (case-only differences missed) and is superseded.
+
+- **The Gate 2 comparator is the encoder with `normalize`: 52.6% attacked (49.7-56.1)**, about 19 points above Jaro-Winkler with `normalize` (33.9%). `normalize` adds +10.8 (+10.2 to +11.5) for the encoder.
+- **Strong on structure:** reorder 79, inversion 76, affix_strip 62, abbreviation 41, partial names 75% (Jaro-Winkler 20). **Weak:** typo 39% on clean queries (Jaro-Winkler 74), middle_truncation 16, phonetic* 23, flooding* 3, legal_suffix 54 (about equal to Jaro-Winkler's 51).
+- **Held-out attacks:** 15.0% raw / 31.2% normalized against 50.4 / 59.4 on the trained-on attacks. The encoder learned the attacks it saw; `normalize` rescues the homoglyph part only.
+- Exact, transliteration, alias, native_alias: 100% (strings on the list). Spelling variants 76.8 (Jaro-Winkler 73.7).
+
+### Power rerun with the real encoder (`python scripts/power_check.py --tag dev --systems jw_norm,encoder_norm`)
+
+| disagreement | smallest detectable gain | power at the gains tried |
+|---|---|---|
+| half, 17.8% | 5 points | 52% at 3, 71% at 4, 87% at 5 |
+| measured, 35.7% | **6 points** | 64% at 5, 90% at 6 |
+| double, 71.3% | 8 points | 65% at 7, 86% at 8 |
+
+The two systems disagree on 35.7% of attacked positives and the smallest detectable gain is 6 points, **above 5**. This is a proxy: the pilot is Jaro-Winkler vs encoder, not encoder vs a judge, which does not exist yet. The D-008 rule is therefore **not applied yet**; it is applied on Day 21 with the pair that matters (encoder with `normalize` as the pilot, the best judge variant as the second system). If that run also says more than 5, Case A becomes that value and Case B scales with it. Until then, plan on 6 as the likely Case A bar.
