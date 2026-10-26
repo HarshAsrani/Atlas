@@ -15,8 +15,9 @@ how it resumes); --fresh rescores them.
 
 import argparse
 import csv
-import time
 from pathlib import Path
+
+from tqdm import tqdm
 
 from atlas.attacks import normalize
 from atlas.judge import best_per_query, load_local, local_scores
@@ -82,12 +83,12 @@ if todo:
     if sane[0] <= sane[1]:
         raise SystemExit("sanity check failed: the model did not load properly or ignores the task")
     new = not pairs_path.exists()
-    start = time.time()
+    bar = tqdm(total=len(todo), unit="pair", smoothing=0.05)  # rate and time left
     with open(pairs_path, "a", newline="") as f:
         w = csv.writer(f)
         if new:
             w.writerow(["id", "rank", "score"])
-        step = args.batch * 20
+        step = args.batch * 4
         for i in range(0, len(todo), step):
             chunk = todo[i : i + step]
             pairs = [(shown(queries[c["id"]][1]), c["candidate"]) for c in chunk]
@@ -97,8 +98,8 @@ if todo:
             )
             f.flush()
             done |= {(c["id"], c["rank"]): s for c, s in zip(chunk, scores, strict=True)}
-            rate = (i + len(chunk)) / (time.time() - start)
-            print(f"  {i + len(chunk)}/{len(todo)} pairs, {rate:.1f} pairs/s", flush=True)
+            bar.update(len(chunk))
+    bar.close()
 
 best = best_per_query([(i, s) for (i, _), s in done.items()])
 scores_path = out / f"{args.tag}_scores_{name}.csv"
