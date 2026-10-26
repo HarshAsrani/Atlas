@@ -95,7 +95,9 @@ def local_scores(pairs: list[tuple[str, str]], tok, model, device: str, batch: i
             [texts[j] for j in idx], return_tensors="pt", padding=True, pad_to_multiple_of=16
         ).to(device)
         with torch.no_grad():
-            logits = model(**enc, logits_to_keep=1).logits[:, -1, :].float()  # last token only
-        for j, v in zip(idx, (logits[:, yes] - logits[:, no]).tolist(), strict=True):
+            h = model.model(**enc).last_hidden_state[:, -1].float()  # last token only
+            w = model.lm_head.weight[[yes, no]].float()  # fp32 dot: bf16 logits sit on a 0.125 grid
+            logits = h @ w.T
+        for j, v in zip(idx, (logits[:, 0] - logits[:, 1]).tolist(), strict=True):
             out[j] = v
     return out
