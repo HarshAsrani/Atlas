@@ -7,7 +7,8 @@ so the slice and its key never need to be stored together. Never used for tuning
 
 from atlas.seeds import rng_for
 
-LABELS = {"same": 1, "different": 0}  # anything else (e.g. "unsure") is left out of agreement
+# "1"/"0" are accepted as same/different; anything else (e.g. "unsure") is left out of agreement
+LABELS = {"same": 1, "different": 0, "1": 1, "0": 0}
 
 
 def build_gold(
