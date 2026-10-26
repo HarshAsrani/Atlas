@@ -1,12 +1,13 @@
 """Run scripts/score_judge.py on a Modal GPU instead of the laptop (baseline 2, D-019).
 
-Run:  modal run scripts/modal_judge.py [--normalize] [--batch 64] [--limit 200]
+Run:  modal run scripts/modal_judge.py [--normalize] [--batch 64] [--limit 200] [--fresh]
 Needs `pip install -e ".[serve]"`, `modal setup` done once, a Modal secret named `huggingface`
 (`modal secret create huggingface HF_TOKEN=<a read-only token>`), and
 data/results/dev_candidates.csv (scripts/make_candidates.py). The first call downloads
 Qwen3.5-2B into a Modal volume.
 Scores go to a persistent volume, so an interrupted or timed-out run resumes where it stopped
-(rerun the same command); on success the two CSVs are also written to data/results/ here.
+(rerun the same command; --fresh discards the saved pairs and rescores). On success the two
+CSVs are also written to data/results/ here.
 Run the raw variant first: the --normalize run reuses its scores for unchanged queries.
 The GPU container exists only while this command runs (D-001); log the hours in the ledger.
 """
@@ -44,7 +45,7 @@ image = (
     secrets=[modal.Secret.from_name("huggingface")],  # HF_TOKEN: faster, authenticated downloads
     timeout=60 * 60 * 4,
 )
-def run(normalize: bool, batch: int, limit: int) -> dict[str, str]:
+def run(normalize: bool, batch: int, limit: int, fresh: bool) -> dict[str, str]:
     out = Path("/out")
     (out / "dev_candidates.csv").write_bytes(
         Path("/root/data/results/dev_candidates.csv").read_bytes()
@@ -55,6 +56,7 @@ def run(normalize: bool, batch: int, limit: int) -> dict[str, str]:
     ]  # fmt: skip
     cmd += ["--normalize"] if normalize else []
     cmd += ["--limit", str(limit)] if limit else []
+    cmd += ["--fresh"] if fresh else []
     proc = subprocess.Popen(cmd, cwd="/root")
     while proc.poll() is None:
         time.sleep(120)
@@ -66,7 +68,13 @@ def run(normalize: bool, batch: int, limit: int) -> dict[str, str]:
 
 
 @app.local_entrypoint()
-def main(normalize: bool = False, batch: int = 64, limit: int = 0, out_dir: str = "data/results"):
-    for name, text in run.remote(normalize, batch, limit).items():
+def main(
+    normalize: bool = False,
+    batch: int = 64,
+    limit: int = 0,
+    fresh: bool = False,
+    out_dir: str = "data/results",
+):
+    for name, text in run.remote(normalize, batch, limit, fresh).items():
         (Path(out_dir) / name).write_text(text)
         print(f"wrote {Path(out_dir) / name}")

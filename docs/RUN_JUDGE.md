@@ -35,7 +35,7 @@ If the laptop is too slow, `scripts/modal_judge.py` runs `score_judge.py` on an 
 
 ```
 git pull --no-rebase origin claude/exciting-gauss-ri8t02
-modal run scripts/modal_judge.py --limit 200                # a trial: prints the progress bar and rate
+modal run scripts/modal_judge.py --limit 200 --fresh        # a trial: progress bar and rate; --fresh rescores
 modal run scripts/modal_judge.py --batch 64                 # raw variant, full
 modal run scripts/modal_judge.py --normalize --batch 64     # then the normalized variant
 git add data/results/dev_scores_qwen35_2b*.csv data/results/dev_judge_qwen35_2b*_pairs.csv
