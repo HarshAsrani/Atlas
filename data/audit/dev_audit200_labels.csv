@@ -1,0 +1,201 @@
+audit_id,same_entity,confidence,source,reason
+B001,no,high,"model draft, accepted by owner","shares a name part, but the given names differ"
+B002,no,high,"model draft, NOT reviewed by owner","shares a name part, but another material word differs"
+B003,yes,high,"model draft, accepted by owner",Aleksejs is a spelling of Alexei/Alexey; same surname DYUMIN
+B004,no,high,"model draft, accepted by owner","shares a name part, but the given names differ"
+B005,no,high,"model draft, accepted by owner","shares a name part, but the given names differ"
+B006,no,high,"model draft, accepted by owner","shares a name part, but another material word differs"
+B007,no,high,"model draft, NOT reviewed by owner","shares a name part, but the given names differ"
+B008,no,high,"model draft, accepted by owner","shares a name part, but the given names differ"
+B009,yes,high,"model draft, NOT reviewed by owner",OBSHCHESTVO S OGRANICHENNOI OTVETSTVENNOSTYU is the Russian long form of LLC
+B010,no,high,"model draft, accepted by owner","shares a name part, but the given names differ"
+B011,no,high,"model draft, accepted by owner","shares a name part, but the given names differ"
+B012,no,high,"model draft, accepted by owner","shares a name part, but the given names differ"
+B013,no,high,"model draft, NOT reviewed by owner","shares a name part, but another material word differs"
+B014,yes,high,"model draft, accepted by owner",Mohammad Hossein ~ Mohammed; same surname
+B015,no,high,"model draft, accepted by owner","shares a name part, but the given names differ"
+B016,no,high,"model draft, accepted by owner","shares a name part, but another material word differs"
+B017,no,high,"model draft, accepted by owner","shares a name part, but the given names differ"
+B018,no,high,"model draft, accepted by owner","shares a name part, but the given names differ"
+B019,yes,high,"model draft, NOT reviewed by owner",same core PETROLIANCE; only legal form and TRADING differ
+B020,no,high,"model draft, NOT reviewed by owner","shares a name part, but the given names differ"
+B021,no,high,"model draft, accepted by owner","shares a name part, but another material word differs"
+B022,no,high,"model draft, accepted by owner","shares a name part, but the given names differ"
+B023,no,high,"model draft, accepted by owner","shares a name part, but another material word differs"
+B024,no,high,"model draft, accepted by owner","shares a name part, but the given names differ"
+B025,no,high,"model draft, accepted by owner","shares a name part, but the given names differ"
+B026,no,high,"model draft, accepted by owner",no meaningful overlap with any candidate
+B027,no,high,"model draft, accepted by owner","shares a name part, but the given names differ"
+B028,no,high,"model draft, accepted by owner","shares a name part, but another material word differs"
+B029,yes,low,"model draft, accepted by owner",Seyyed is an honorific; surname YAZBAK matches Muhammad YAZBAK/YAZBIK
+B030,no,high,"model draft, accepted by owner","shares a name part, but another material word differs"
+B031,no,high,"model draft, accepted by owner","shares a name part, but another material word differs"
+B032,no,high,"model draft, accepted by owner","shares a name part, but the given names differ"
+B033,yes,low,"model draft, accepted by owner","query adds a first name to Tay ZA; same core name, needs more information"
+B034,no,high,"model draft, accepted by owner","shares a name part, but another material word differs"
+B035,no,high,"model draft, accepted by owner","shares a name part, but another material word differs"
+B036,no,high,"model draft, accepted by owner","shares a name part, but the given names differ"
+B037,no,high,"model draft, accepted by owner",no meaningful overlap with any candidate
+B038,yes,high,"model draft, accepted by owner",same core SUPERCHIP; CONTRATISTAS (contractors) is a generic word
+B039,no,high,"model draft, accepted by owner","shares a name part, but another material word differs"
+B040,no,high,"model draft, accepted by owner","shares a name part, but the given names differ"
+B041,no,high,"model draft, NOT reviewed by owner","shares a name part, but another material word differs"
+B042,no,high,"model draft, NOT reviewed by owner","shares a name part, but the given names differ"
+B043,no,high,"model draft, accepted by owner","shares a name part, but another material word differs"
+B044,no,high,"model draft, accepted by owner","shares a name part, but the given names differ"
+B045,yes,high,"model draft, accepted by owner",same core NAFTAN; P and COMPANY are filler
+B046,no,high,"model draft, NOT reviewed by owner","shares a name part, but the given names differ"
+B047,no,high,"model draft, NOT reviewed by owner","shares a name part, but the given names differ"
+B048,no,high,"model draft, accepted by owner",no meaningful overlap with any candidate
+B049,no,high,"model draft, accepted by owner","shares a name part, but another material word differs"
+B050,yes,high,"model draft, accepted by owner",same core BYSTROBANK; only legal form differs
+B051,no,high,"model draft, accepted by owner","shares a name part, but the given names differ"
+B052,no,high,"model draft, NOT reviewed by owner","shares a name part, but another material word differs"
+B053,no,high,"model draft, accepted by owner","shares a name part, but another material word differs"
+B054,no,high,"model draft, accepted by owner","shares a name part, but the given names differ"
+B055,no,high,"model draft, accepted by owner","shares a name part, but the given names differ"
+B056,no,high,"model draft, accepted by owner","shares a name part, but another material word differs"
+B057,no,high,"model draft, accepted by owner",no meaningful overlap with any candidate
+B058,no,high,"model draft, accepted by owner","shares a name part, but another material word differs"
+B059,no,high,"model draft, accepted by owner","shares a name part, but the given names differ"
+B060,no,high,"model draft, accepted by owner","shares a name part, but the given names differ"
+B061,no,high,"model draft, accepted by owner","shares a name part, but another material word differs"
+B062,no,high,"model draft, accepted by owner","shares a name part, but the given names differ"
+B063,no,high,"model draft, accepted by owner","shares a name part, but the given names differ"
+B064,no,high,"model draft, NOT reviewed by owner","shares a name part, but the given names differ"
+B065,no,high,"model draft, accepted by owner","shares a name part, but the given names differ"
+B066,no,high,"model draft, accepted by owner","shares a name part, but another material word differs"
+B067,yes,low,"model draft, NOT reviewed by owner",same core BIZNES-STOLITSA; NOVYE (new) is a generic modifier
+B068,no,high,"model draft, accepted by owner","shares a name part, but the given names differ"
+B069,no,high,"model draft, accepted by owner","shares a name part, but another material word differs"
+B070,yes,low,"model draft, accepted by owner",same core MORION; DEFENSE is a descriptor
+B071,no,high,"model draft, accepted by owner",no meaningful overlap with any candidate
+B072,no,high,"model draft, accepted by owner","shares a name part, but the given names differ"
+B073,yes,low,"model draft, accepted by owner",same core EMSYSTECH; MATERIALS and FIELD are generic
+B074,no,high,"model draft, accepted by owner","shares a name part, but the given names differ"
+B075,no,high,"model draft, accepted by owner","shares a name part, but the given names differ"
+B076,no,high,"model draft, accepted by owner","shares a name part, but the given names differ"
+B077,no,high,"model draft, accepted by owner","shares a name part, but another material word differs"
+B078,no,high,"model draft, NOT reviewed by owner","shares a name part, but another material word differs"
+B079,no,high,"model draft, accepted by owner","shares a name part, but another material word differs"
+B080,no,high,"model draft, accepted by owner","shares a name part, but the given names differ"
+B081,no,high,"model draft, accepted by owner","shares a name part, but another material word differs"
+B082,no,high,"model draft, accepted by owner","shares a name part, but the given names differ"
+B083,no,high,"model draft, accepted by owner","shares a name part, but another material word differs"
+B084,yes,low,"model draft, accepted by owner",query adds a first name to Abdul BASEER; same core name
+B085,no,high,"model draft, accepted by owner","shares a name part, but the given names differ"
+B086,no,high,"model draft, accepted by owner","shares a name part, but another material word differs"
+B087,no,high,"model draft, NOT reviewed by owner","shares a name part, but another material word differs"
+B088,no,high,"model draft, accepted by owner","shares a name part, but the given names differ"
+B089,no,high,"model draft, accepted by owner","shares a name part, but another material word differs"
+B090,no,high,"model draft, accepted by owner","shares a name part, but the given names differ"
+B091,no,high,"model draft, accepted by owner","shares a name part, but the given names differ"
+B092,no,high,"model draft, NOT reviewed by owner","shares a name part, but another material word differs"
+B093,no,high,"model draft, accepted by owner","shares a name part, but another material word differs"
+B094,no,high,"model draft, accepted by owner","shares a name part, but another material word differs"
+B095,no,high,"model draft, accepted by owner","shares a name part, but the given names differ"
+B096,no,high,"model draft, NOT reviewed by owner","shares a name part, but the given names differ"
+B097,no,high,"model draft, accepted by owner","shares a name part, but another material word differs"
+B098,no,high,"model draft, NOT reviewed by owner","shares a name part, but the given names differ"
+B099,no,high,"model draft, accepted by owner","shares a name part, but the given names differ"
+B100,no,high,"model draft, NOT reviewed by owner","shares a name part, but another material word differs"
+B101,no,high,"model draft, accepted by owner","shares a name part, but the given names differ"
+B102,no,high,"model draft, accepted by owner","shares a name part, but the given names differ"
+B103,no,high,"model draft, accepted by owner","shares a name part, but the given names differ"
+B104,no,high,"model draft, accepted by owner","shares a name part, but the given names differ"
+B105,no,high,"model draft, NOT reviewed by owner",no meaningful overlap with any candidate
+B106,no,high,"model draft, accepted by owner","shares a name part, but another material word differs"
+B107,no,high,"model draft, accepted by owner","shares a name part, but the given names differ"
+B108,no,high,"model draft, NOT reviewed by owner","shares a name part, but the given names differ"
+B109,no,high,"model draft, accepted by owner","shares a name part, but another material word differs"
+B110,no,high,"model draft, NOT reviewed by owner","shares a name part, but the given names differ"
+B111,no,high,"model draft, NOT reviewed by owner","shares a name part, but another material word differs"
+B112,no,high,"model draft, accepted by owner","shares a name part, but another material word differs"
+B113,no,high,"model draft, accepted by owner","shares a name part, but another material word differs"
+B114,no,high,"model draft, NOT reviewed by owner","shares a name part, but the given names differ"
+B115,no,high,"model draft, accepted by owner","shares a name part, but another material word differs"
+B116,no,high,"model draft, accepted by owner","shares a name part, but another material word differs"
+B117,no,high,"model draft, NOT reviewed by owner","shares a name part, but another material word differs"
+B118,no,high,"model draft, accepted by owner","shares a name part, but another material word differs"
+B119,no,high,"model draft, NOT reviewed by owner","shares a name part, but the given names differ"
+B120,no,high,"model draft, accepted by owner","shares a name part, but the given names differ"
+B121,no,high,"model draft, accepted by owner","shares a name part, but another material word differs"
+B122,no,high,"model draft, accepted by owner","shares a name part, but another material word differs"
+B123,yes,high,"model draft, NOT reviewed by owner",same core IMPAN-COL; PROEKTY (projects) is generic
+B124,no,high,"model draft, accepted by owner","shares a name part, but another material word differs"
+B125,no,high,"model draft, NOT reviewed by owner","shares a name part, but the given names differ"
+B126,no,high,"model draft, accepted by owner","shares a name part, but another material word differs"
+B127,yes,low,"model draft, accepted by owner",same core AL-AQSA; STANKOZAVOD (machine-tool plant) is a descriptor
+B128,no,high,"model draft, accepted by owner","shares a name part, but another material word differs"
+B129,no,high,"model draft, accepted by owner","shares a name part, but the given names differ"
+B130,no,high,"model draft, accepted by owner","shares a name part, but another material word differs"
+B131,no,high,"model draft, accepted by owner","shares a name part, but the given names differ"
+B132,no,high,"model draft, accepted by owner","shares a name part, but another material word differs"
+B133,no,high,"model draft, accepted by owner","shares a name part, but the given names differ"
+B134,yes,low,"model draft, accepted by owner",same core PETROPARS; OVERSEAS PROFIT YATIRIM are generic
+B135,yes,low,"model draft, NOT reviewed by owner",same core NAMCHONGANG; TRADING and LOUNGE are generic
+B136,yes,high,"model draft, accepted by owner",same core BYSTROBANK; EMPRESARIAL is generic
+B137,no,high,"model draft, NOT reviewed by owner","shares a name part, but the given names differ"
+B138,no,high,"model draft, accepted by owner","shares a name part, but the given names differ"
+B139,no,high,"model draft, NOT reviewed by owner","shares a name part, but another material word differs"
+B140,no,high,"model draft, NOT reviewed by owner",no meaningful overlap with any candidate
+B141,no,high,"model draft, accepted by owner","shares a name part, but the given names differ"
+B142,no,high,"model draft, accepted by owner","shares a name part, but the given names differ"
+B143,no,high,"model draft, accepted by owner","shares a name part, but another material word differs"
+B144,no,high,"model draft, accepted by owner","shares a name part, but another material word differs"
+B145,yes,low,"model draft, NOT reviewed by owner",same core DENKARS; PARS is a common prefix
+B146,no,high,"model draft, accepted by owner","shares a name part, but another material word differs"
+B147,no,high,"model draft, accepted by owner","shares a name part, but the given names differ"
+B148,no,high,"model draft, accepted by owner","shares a name part, but the given names differ"
+B149,no,high,"model draft, NOT reviewed by owner","shares a name part, but the given names differ"
+B150,no,high,"model draft, accepted by owner","shares a name part, but the given names differ"
+B151,no,high,"model draft, accepted by owner","shares a name part, but another material word differs"
+B152,no,high,"model draft, accepted by owner","shares a name part, but the given names differ"
+B153,no,high,"model draft, accepted by owner",no meaningful overlap with any candidate
+B154,no,high,"model draft, accepted by owner","shares a name part, but the given names differ"
+B155,no,high,"model draft, accepted by owner","shares a name part, but the given names differ"
+B156,no,high,"model draft, accepted by owner","shares a name part, but the given names differ"
+B157,yes,low,"model draft, accepted by owner",query adds a first name to Abdul BASEER; same core name
+B158,no,high,"model draft, accepted by owner","shares a name part, but another material word differs"
+B159,no,high,"model draft, accepted by owner","shares a name part, but the given names differ"
+B160,no,high,"model draft, accepted by owner","shares a name part, but the given names differ"
+B161,yes,high,"model draft, accepted by owner",same core OPTRON; only legal form differs
+B162,no,high,"model draft, NOT reviewed by owner","shares a name part, but the given names differ"
+B163,no,high,"model draft, accepted by owner","shares a name part, but the given names differ"
+B164,no,high,"model draft, accepted by owner","shares a name part, but the given names differ"
+B165,no,high,"model draft, NOT reviewed by owner","shares a name part, but the given names differ"
+B166,no,high,"model draft, accepted by owner",no meaningful overlap with any candidate
+B167,no,high,"model draft, NOT reviewed by owner","shares a name part, but the given names differ"
+B168,no,high,"model draft, accepted by owner","shares a name part, but another material word differs"
+B169,no,high,"model draft, accepted by owner","shares a name part, but the given names differ"
+B170,no,high,"model draft, accepted by owner","shares a name part, but another material word differs"
+B171,yes,low,"model draft, NOT reviewed by owner",same core STRELA; UNIVERSAL is a generic modifier
+B172,no,high,"model draft, accepted by owner","shares a name part, but another material word differs"
+B173,no,high,"model draft, accepted by owner","shares a name part, but another material word differs"
+B174,no,high,"model draft, accepted by owner","shares a name part, but the given names differ"
+B175,yes,high,"model draft, accepted by owner",same core ADDITIVE; TECHNOLOGY is generic
+B176,yes,low,"model draft, accepted by owner",core DIGITAL is a generic word; many candidates share it
+B177,no,high,"model draft, accepted by owner","shares a name part, but the given names differ"
+B178,no,high,"model draft, accepted by owner","shares a name part, but the given names differ"
+B179,no,high,"model draft, accepted by owner","shares a name part, but the given names differ"
+B180,no,high,"model draft, accepted by owner","shares a name part, but the given names differ"
+B181,no,high,"model draft, accepted by owner","shares a name part, but the given names differ"
+B182,no,high,"model draft, NOT reviewed by owner","shares a name part, but the given names differ"
+B183,no,high,"model draft, accepted by owner","shares a name part, but the given names differ"
+B184,no,high,"model draft, accepted by owner","shares a name part, but another material word differs"
+B185,yes,low,"model draft, accepted by owner",same core KHEDMATI; GRADNJA (construction) is generic
+B186,no,high,"model draft, accepted by owner",no meaningful overlap with any candidate
+B187,no,high,"model draft, accepted by owner","shares a name part, but the given names differ"
+B188,yes,high,"model draft, accepted by owner",same core ANKA; SANAYI (industry) and ELECTRICITY ~ ENERJI are generic
+B189,no,high,"model draft, accepted by owner","shares a name part, but the given names differ"
+B190,yes,high,"model draft, accepted by owner",same core GAVIOTAS; OTVETSTVENNOSTIU (liability) is a legal-form word
+B191,no,high,"model draft, accepted by owner","shares a name part, but another material word differs"
+B192,yes,high,"model draft, accepted by owner",same core KODO-KAI; CAPITAL is generic
+B193,no,high,"model draft, accepted by owner",no meaningful overlap with any candidate
+B194,no,high,"model draft, accepted by owner","shares a name part, but the given names differ"
+B195,no,high,"model draft, accepted by owner","shares a name part, but another material word differs"
+B196,no,high,"model draft, accepted by owner","shares a name part, but the given names differ"
+B197,yes,high,"model draft, NOT reviewed by owner",same core KHEDMATI; INDUSTRIES is generic
+B198,yes,low,"model draft, accepted by owner",same core ELFARO; RECONNAISSANCE is a descriptor
+B199,no,high,"model draft, accepted by owner","shares a name part, but the given names differ"
+B200,no,high,"model draft, accepted by owner","shares a name part, but the given names differ"
