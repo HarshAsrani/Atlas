@@ -9,12 +9,12 @@ The threshold is set on the CLEAN negatives panel (D-016); the attacked pooled r
 """
 
 import argparse
-import csv
 import json
 from collections import defaultdict
 from pathlib import Path
 
 from atlas.attacks import HELD_OUT
+from atlas.evalio import dropped_negatives, load_scores, read_rows
 from atlas.stats import (
     bootstrap_diff,
     bootstrap_recall,
@@ -32,26 +32,16 @@ p.add_argument("--results-dir", default="data/results")
 p.add_argument(
     "--panel-labels", help="D-023: CSV of audited negatives; those labelled yes are dropped"
 )
-p.add_argument("--drop", choices=["all", "high"], default="all", help="which yes labels to drop")
+p.add_argument("--drop", choices=["all", "high"], default="high", help="which yes labels to drop")
 args = p.parse_args()
 pairs, res = Path(args.pairs_dir), Path(args.results_dir)
 
 
-def rows(path: Path) -> list[dict]:
-    with open(path, newline="") as f:
-        return list(csv.DictReader(f))
-
-
-recall = [r for r in rows(pairs / f"{args.tag}_recall.csv") if r["collision"] == "False"]
-attacked = [r for r in rows(pairs / f"{args.tag}_attacked.csv") if r["collision"] == "False"]
-panel = [r for r in rows(pairs / f"{args.tag}_panel.csv") if r["collision"] == "False"]
+recall = [r for r in read_rows(pairs / f"{args.tag}_recall.csv") if r["collision"] == "False"]
+attacked = [r for r in read_rows(pairs / f"{args.tag}_attacked.csv") if r["collision"] == "False"]
+panel = [r for r in read_rows(pairs / f"{args.tag}_panel.csv") if r["collision"] == "False"]
 if args.panel_labels:  # corrected panel: confirmed near-matches are not negatives (D-023)
-    sure = ("high", "owner") if args.drop == "high" else ("high", "owner", "low")
-    dropped = {
-        r["name_id"]
-        for r in rows(Path(args.panel_labels))
-        if r["same_entity"] == "yes" and r["confidence"] in sure
-    }
+    dropped = dropped_negatives(args.panel_labels, args.drop)
     panel = [r for r in panel if r["name_id"] not in dropped]
     print(f"corrected panel (D-023, drop={args.drop}): {len(dropped)} negatives removed\n")
 clean_ids, att_ids = [r["seed_id"] for r in recall], [r["seed_id"] for r in attacked]
@@ -71,8 +61,7 @@ order = [
 ]
 S = {}
 for s in order:
-    with open(res / f"{args.tag}_scores_{s}.csv", newline="") as f:
-        S[s] = {r["id"]: float(r["score"]) for r in csv.DictReader(f)}
+    S[s] = load_scores(res, args.tag, s)
 
 pct = lambda x: f"{100 * x:.1f}"  # noqa: E731
 

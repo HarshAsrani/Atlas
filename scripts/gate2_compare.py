@@ -12,10 +12,10 @@ Writes data/results/<tag>_gate2_compare.json. Collision rows are held out.
 """
 
 import argparse
-import csv
 import json
 from pathlib import Path
 
+from atlas.evalio import dropped_negatives, load_scores, read_rows
 from atlas.stats import bootstrap_diff, ci, recall_at_fpr, recall_at_fpr_ties
 
 p = argparse.ArgumentParser()
@@ -36,29 +36,18 @@ JUDGES = ["qwen35_2b", "qwen35_2b_norm", "gpt6_luna", "gpt6_luna_norm"]
 SENSITIVITY = {"spelling_variant", "typo", "partial"}
 
 
-def rows(path: Path) -> list[dict]:
-    with open(path, newline="") as f:
-        return list(csv.DictReader(f))
-
-
-attacked = [r for r in rows(pairs / f"{args.tag}_attacked.csv") if r["collision"] == "False"]
-panel0 = [r for r in rows(pairs / f"{args.tag}_panel.csv") if r["collision"] == "False"]
-labels = rows(Path(args.panel_labels))
-
-
-def dropped(sure: tuple) -> set:
-    return {r["name_id"] for r in labels if r["same_entity"] == "yes" and r["confidence"] in sure}
+attacked = [r for r in read_rows(pairs / f"{args.tag}_attacked.csv") if r["collision"] == "False"]
+panel0 = [r for r in read_rows(pairs / f"{args.tag}_panel.csv") if r["collision"] == "False"]
 
 
 PANELS = {
-    "gate (drop high)": dropped(("high", "owner")),
-    "original": set(),
-    "drop all flagged": dropped(("high", "owner", "low")),
+    "gate (drop high)": dropped_negatives(args.panel_labels, "high"),
+    "original": dropped_negatives(args.panel_labels, "none"),
+    "drop all flagged": dropped_negatives(args.panel_labels, "all"),
 }
 S = {}
 for s in BASELINES + JUDGES:
-    with open(res / f"{args.tag}_scores_{s}.csv", newline="") as f:
-        S[s] = {r["id"]: float(r["score"]) for r in csv.DictReader(f)}
+    S[s] = load_scores(res, args.tag, s)
 
 pct = lambda x: f"{100 * x:.1f}"  # noqa: E731
 

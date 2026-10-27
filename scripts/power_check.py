@@ -19,12 +19,12 @@ Writes data/pairs/<tag>_power_<A>_<B>.json.
 """
 
 import argparse
-import csv
 import hashlib
 import json
 from pathlib import Path
 
 from atlas.baselines import jaro_winkler_scores, levenshtein_scores, screening_list
+from atlas.evalio import dropped_negatives, load_scores, read_rows
 from atlas.power import minimum_detectable_effect
 from atlas.seeds import DEFAULT_XML, load_seeds
 from atlas.stats import recall_at_fpr, threshold_at_fpr
@@ -53,27 +53,19 @@ d = Path(args.pairs_dir)
 
 
 def rows(name: str) -> list[dict]:
-    with open(d / f"{args.tag}_{name}.csv", newline="") as f:
-        return [r for r in csv.DictReader(f) if r["collision"] == "False"]
+    return [r for r in read_rows(d / f"{args.tag}_{name}.csv") if r["collision"] == "False"]
 
 
 recall, panel = rows("recall"), rows("panel")
 if args.panel_labels:  # corrected panel (D-023); the gate input drops the high-confidence labels
-    sure = ("high", "owner") if args.drop == "high" else ("high", "owner", "low")
-    with open(args.panel_labels, newline="") as f:
-        dropped = {
-            r["name_id"]
-            for r in csv.DictReader(f)
-            if r["same_entity"] == "yes" and r["confidence"] in sure
-        }
+    dropped = dropped_negatives(args.panel_labels, args.drop)
     panel = [r for r in panel if r["name_id"] not in dropped]
 if args.systems:
     sys_a, sys_b = args.systems.split(",")
     attacked = rows("attacked")
 
     def scored(system: str, ids: list[str]) -> list[float]:
-        with open(Path(args.results_dir) / f"{args.tag}_scores_{system}.csv", newline="") as f:
-            sc = {r["id"]: float(r["score"]) for r in csv.DictReader(f)}
+        sc = load_scores(args.results_dir, args.tag, system)
         return [sc[i] for i in ids]
 
     pos_ids, neg_ids = [r["attacked_id"] for r in attacked], [r["name_id"] for r in panel]

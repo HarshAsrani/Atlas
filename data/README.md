@@ -63,6 +63,21 @@ Eval and training data, generated from one public source: the US Treasury OFAC S
 
 Control names are recombined from OFAC tokens, so they are sanctions-flavoured, not real customers (D-014). Baselines screen against primary names plus strong aliases and native names (D-015). Datasheet skeleton: `docs/DATASHEET.md`.
 
+## Dev scores, reports and the panel audit (Days 19-21)
+
+Dev only; the test set is not scored. How each file is made: [../docs/REPRODUCE.md](../docs/REPRODUCE.md).
+
+| Path | Content |
+|---|---|
+| `pairs/dev_attacked.csv` | the 700 recall pairs under the 12 attacks (6,897 rows), `_attacked_manifest.json` |
+| `results/dev_scores_<system>.csv` | `id, kind, score` per query for jw, tokenset, encoder, qwen35_2b, gpt6_luna, each also `_norm` (normalized query) |
+| `results/dev_candidates.csv` | the encoder's top 5 listed names per query; both judges score these pairs |
+| `results/dev_judge_<system>_pairs.csv` | per (query, candidate) judge output; `gpt6_luna` has `yes`, `k`, `answers`, `_cost.json` |
+| `results/dev_baselines*.json`, `dev_gate2_compare.json` | metrics on the original panel, the corrected panels (`_corrected_high` is the gate input, `_corrected_all` the sensitivity) and the Gate 2 comparison |
+| `audit/` | the negatives-panel audit (D-023): blind sheets (`*_blind.csv`), keys (`*_key.csv`), labels (`*_labels.csv`) and the merged `dev_panel_labels.csv` (553 rows: `name_id, same_entity, confidence, source, reason`) |
+
+**Panel labels.** The panel is negative by construction, so near-spellings of listed names slipped in: about 235 of 2,997 non-collision negatives (7.8%, `scripts/audit_estimate.py`). The corrected panel removes the confirmed ones (64 high-confidence or owner labels for the gate; 126 if every flagged one goes). The first 30 labels are the owner's; the rest are model drafts, 160 accepted by the owner and 40 never reviewed (`source` column). They are not independent human labels.
+
 ## Seed audit (Day 10)
 
 `python scripts/seed_audit.py` (read-only). Results for the 2026-10-15 file:

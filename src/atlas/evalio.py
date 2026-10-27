@@ -1,0 +1,32 @@
+"""Shared readers for the eval scripts: CSV rows, scored files, and the D-023 corrected panel."""
+
+import csv
+from pathlib import Path
+
+CONFIDENT = ("high", "owner")  # label confidences that remove a negative from the gate panel
+
+
+def read_rows(path) -> list[dict]:
+    with open(path, newline="") as f:
+        return list(csv.DictReader(f))
+
+
+def load_scores(results_dir, tag: str, system: str) -> dict[str, float]:
+    path = Path(results_dir) / f"{tag}_scores_{system}.csv"
+    return {r["id"]: float(r["score"]) for r in read_rows(path)}
+
+
+def dropped_negatives(labels_path, drop: str = "high") -> set[str]:
+    """name_ids of panel negatives the audit labelled as the same entity (D-023).
+
+    drop="high" removes high-confidence and owner labels (the gate input); "all" also removes the
+    low-confidence ones; "none" removes nothing (the original panel).
+    """
+    if drop == "none":
+        return set()
+    sure = CONFIDENT + (("low",) if drop == "all" else ())
+    return {
+        r["name_id"]
+        for r in read_rows(labels_path)
+        if r["same_entity"] == "yes" and r["confidence"] in sure
+    }

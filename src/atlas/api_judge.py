@@ -18,12 +18,16 @@ RETRY_STATUS = {429, 500, 502, 503, 504, 520}  # 520: transient upstream error s
 ATTEMPTS = 5
 
 
+def _word(text: str) -> str:
+    return text.strip().lower().rstrip(".!")
+
+
 def is_yes(text: str) -> bool:
-    return text.strip().lower().rstrip(".!") == "yes"
+    return _word(text) == "yes"
 
 
 def is_parseable(text: str) -> bool:
-    return text.strip().lower().rstrip(".!") in ("yes", "no")
+    return _word(text) in ("yes", "no")
 
 
 def cost_usd(prompt_tokens: int, completion_tokens: int) -> float:

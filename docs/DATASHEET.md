@@ -21,8 +21,8 @@ Status: **draft (Day 16)**. Facts below are true of the dev prototype (`data/pai
 ## 3. Collection and generation
 - **Source:** one source, the US Treasury OFAC enhanced SDN XML, data as of 2026-10-15, retrieved 2026-10-16 (D-006). Public domain as a US government reference publication; not legal advice. SHA-256 of the file is in `data/README.md` and every manifest.
 - **Seeds:** `atlas.seeds.load_seeds` (Person and Organization entities; bidi-control characters stripped).
-- **Queries:** programmatic, from `atlas.perturb` with a per-(seed, entity, category) random stream (`rng_for`), so any run is repeatable. No human labeling. A 50-pair gold slice (35 positives, 5 per category, and 15 negatives, 3 per panel kind), drawn from the test set and labelled by the owner alone, measures label noise; it is never used for tuning (D-007). It is built and waiting for labels (`data/gold/`); results are TODO.
-- **Reproduce:** `make pairs` (prototype) or `python scripts/make_pairs.py --recall 700 --panel 3000 --tag dev`. The manifest records seed, counts, and SHA-256 of the XML, the split file, the code files and the outputs.
+- **Queries:** programmatic, from `atlas.perturb` with a per-(seed, entity, category) random stream (`rng_for`), so any run is repeatable. No human labeling. A 50-pair gold slice (35 positives, 5 per category, and 15 negatives, 3 per panel kind), drawn from the test set and labelled by the owner alone, measures label noise; it is never used for tuning (D-007). It is labelled and reported in `docs/week3/GOLD_REPORT.md`.
+- **Reproduce:** `make pairs` (full-size dev) and `make verify`; the full recipe is `docs/REPRODUCE.md`. The manifest records seed, counts, and SHA-256 of the XML, the split file, the code files and the outputs.
 
 ## 4. Preprocessing
 Bidi controls removed; names matched case-, punctuation- and spacing-insensitively (`norm_key`); aliases de-duplicated case-insensitively; native-script translations kept in two roles (`native_names` for the primary name's own translation, otherwise `native_alias`, D-013).
@@ -36,7 +36,8 @@ Bidi controls removed; names matched case-, punctuation- and spacing-insensitive
 - Seven of the eight categories are strings OFAC itself filed or simple rewrites of them, so clean-query results say little about disguised names; attacked queries (Week 3) are the adversarial part. Until then, interim results say "perturbed forms of listed names".
 - For organizations the primary-name translation is often a translation of meaning, not letter-for-letter (D-013): report persons and organizations apart. `native_alias` is about 80% Cyrillic.
 - Perturbations are rule-based and hand-written; some produce names a real person would not write. Defect reviews: `docs/week2/DAY10_DEFECT_REVIEW.md`, `DAY11_REVIEW.md`. Organization alias vs spelling_variant can overlap for legal-form-only differences.
-- Label noise is unmeasured until the gold slice is labeled; with 50 pairs the overall interval is about 14 points wide, so it is a sanity check, not validation.
+- **Panel negatives are not all negatives** (D-023): the panel is negative by construction, and an audit of the dev panel estimates about 7.8% of its non-collision negatives are near-spellings of listed names. The release carries the audit labels and a corrected-panel option; the labels are model drafts accepted by the owner, not independent human labels. The test panel is audited after the single scoring pass.
+- Label noise: the 50-pair gold slice is labelled (43 of 50 agree with the generator, `docs/week3/GOLD_REPORT.md`); with 50 pairs the overall interval is about 19 points wide, so it is a sanity check, not validation.
 
 ## 7. Distribution and maintenance
 - **License:** derived data from public-domain sources, to be released under a permissive licence; code licence undecided (D-012). TODO: choose, add the retrieval date and "not for compliance use" notice to every release file.

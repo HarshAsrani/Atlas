@@ -1,7 +1,10 @@
 # Day 20: baseline 3, the OpenAI API judge (`gpt-6-luna`): trial record
 
-Status: **trial only, no full run.** The trial found that the API does not return the scores the
-D-015 rule needs. Owner decision needed (see the end).
+Status: **done on dev.** The 200-pair trial found that the API does not return the scores the
+D-015 rule needs; the owner chose vote share over k = 5 samples (D-022, option 1 below) and the
+full runs and sanity controls followed. The trial sections describe the first design (logprobs);
+the code now uses `n=5` samples and `max_completion_tokens: 32` (`atlas/api_judge.py`). What
+happened next: [DAY21_GATE2.md](DAY21_GATE2.md). Reproduce: [../REPRODUCE.md](../REPRODUCE.md).
 
 ## Model and settings
 
@@ -48,7 +51,7 @@ on 40 targets, so it says nothing about recall at 1% FPR.
 - Imputing a value for a missing side would invent a score, so `atlas.api_judge.api_score`
   returns `None` for it.
 
-## Options for the owner (D-015 item 6 and Task 1, step 3)
+## Options that were put to the owner (D-015 item 6 and Task 1, step 3); option 1 was chosen (D-022)
 
 1. **Vote share over k samples** at the default temperature (k = 5 start, about 5x the cost; a
    D-008 note, because it changes how the judge is scored). This gives k + 1 distinct values.
@@ -58,9 +61,7 @@ on 40 targets, so it says nothing about recall at 1% FPR.
 3. **Verbalised confidence**, labelled "ordinal, uncalibrated", with the D-015 item 6 checks
    (at least 10 distinct values, rewording rank correlation of at least 0.8, AUROC above 0.5).
 
-No option is chosen here. The full run (about 53,000 pairs: about $0.5 at the list price, about
-$5 at ten times) would produce only hard answers under the current scorer. It is not run until the
-owner chooses.
+Option 1 was chosen, the full run cost about $0.5 at the list price.
 
 ## Full dev results (vote share, k = 5; `scripts/report_baselines.py --tag dev`, 2026-10-27)
 
