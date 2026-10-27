@@ -10,7 +10,7 @@ Rules that apply to every step: the test set is built once and scored once (D-00
 git lfs pull                                  # data/raw/treasury/sdn_enhanced.xml is Git LFS (110 MB)
 pip install -e ".[dev,analysis]"              # CPU steps; add ",encoder" to train or score the encoder
 make check                                    # ruff + pytest
-make verify                                   # rebuilds steps 1-3 and 5 (CPU, a few minutes) and compares with the committed files
+make verify                                   # rebuilds steps 1, 2 and 5 (CPU, about 15 minutes; token-set scoring dominates) and compares with the committed files
 ```
 
 `make verify` is the one-command proof that the deterministic half reproduces. It writes to `/tmp/atlas_verify` and never touches `data/`.
@@ -71,6 +71,6 @@ Run on **dev only**: steps 1-2, 4-11, 13-16 and the audit. Built but never score
 
 ## 5. If a rerun differs
 
-- Step 5, 11, 13, 15, `make verify`: must match byte for byte. If not, check the XML hash against `data/README.md` and the Python and `rapidfuzz` versions.
+- Steps 1, 2, 5, 11, 13, 15 and `make verify`: must match byte for byte. If not, check the XML hash against `data/README.md` and the Python and `rapidfuzz` versions.
 - GPU and API steps (6-10): small differences are expected (hardware rounding, model updates). Qwen scores must be read in fp32 (the 0.125-grid symptom means a bf16 readout, D-021). The OpenAI model can change under the same name; `served_model` is recorded in the `_pairs.csv`.
 - A step that would overwrite data (`--fresh`, rebuilding the test set) is deliberate: the scripts refuse or ask for the flag.

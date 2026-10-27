@@ -6,7 +6,7 @@ Branch: `claude/serene-wright-hj8g4y`. Read, in order: `CLAUDE.md` (auto-loaded)
 ```
 git pull origin claude/serene-wright-hj8g4y && git lfs pull      # sdn_enhanced.xml is Git LFS (110 MB)
 pip install -e ".[dev,analysis]" && make check                   # ruff + pytest, expect all green
-make verify                                                      # rebuilds the deterministic dev files and compares them (a few minutes)
+make verify                                                      # rebuilds the deterministic dev files and compares them (about 15 minutes, CPU)
 ```
 Nothing here needs an API key or a GPU. Never print or commit `OPENAI_API_KEY`.
 
