@@ -13,6 +13,8 @@ make check                                    # ruff + pytest
 make verify                                   # rebuilds steps 1, 2 and 5 (CPU, about 15 minutes; token-set scoring dominates) and compares with the committed files
 ```
 
+**Dependencies.** Every import in `src/`, `scripts/` and `tests/` is covered by `pyproject.toml`: core (`httpx`, `rapidfuzz`), `dev`, `serve` (`modal`), `analysis` (`unidecode`), `encoder` (`torch`, `transformers`, `tqdm`; `make install-encoder`). Nothing is installed by hand. The GPU steps ran with torch 2.14.1 and transformers 5.20.2 (recorded in `models/encoder_v1/train_log.json`; the Modal image in `scripts/modal_judge.py` pins its own list), so the `encoder` extra pins those. Python 3.12 in CI and Modal; the CPU steps also ran on 3.13.
+
 `make verify` is the one-command proof that the deterministic half reproduces. It writes to `/tmp/atlas_verify` and never touches `data/`.
 
 ## 1. The pipeline, step by step

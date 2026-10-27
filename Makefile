@@ -1,8 +1,10 @@
-.PHONY: install lint format test check deploy smoke pairs verify report gate2 tables
+.PHONY: install install-encoder lint format test check deploy smoke pairs verify report gate2 tables
 V := /tmp/atlas_verify
 
 install:
 	pip install -e ".[dev,serve,analysis]"
+install-encoder:  # training and local scoring of the encoder and the Qwen judge
+	pip install -e ".[dev,encoder]"
 lint:
 	ruff check .
 format:
