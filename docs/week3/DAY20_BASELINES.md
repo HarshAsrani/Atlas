@@ -102,3 +102,19 @@ Reporting the operating point (TPR and FPR at the strict rule, 0% at 1% FPR) is 
 summary; the curves are not meaningful for this scorer. A log-odds scorer, which the API would
 not return (see above), or a prompt change would be needed for a ranking, and a prompt change is
 a new frozen prompt that needs its own decision (no tuning on dev, D-021).
+
+## Sanity controls (`scripts/judge_sanity.py`, dev only, k = 5, 600 calls, about 0.01 USD at the list price)
+
+| control | n | 5/5 Yes | at least one Yes | mean Yes votes |
+|---|---|---|---|---|
+| identical name, same name on both sides | 100 | 100.0% | 100.0% | 5.00 |
+| unrelated: different entities, no shared word | 100 | 0.0% | 0.0% | 0.00 |
+| swap, original roles (real recall pairs) | 200 | 90.5% | 93.5% | 4.62 |
+| swap, reversed roles | 200 | 92.0% | 95.0% | 4.66 |
+
+The pipeline responds to its input: identical names are Yes and unrelated names are No. The
+13% Yes rate on panel negatives therefore does not come from a broken pipeline. It comes from
+panel negatives that share words with their candidate. Role swap barely changes the answers.
+
+Blinded audit sheet for the 30 of 404 5/5-Yes negatives: `data/audit/dev_audit_blind.csv`.
+The key (kind and score) is kept outside the repo until the owner has labelled it.
