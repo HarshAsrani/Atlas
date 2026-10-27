@@ -47,6 +47,9 @@ Gates are **go / pivot** checkpoints. Gate 2 is **pre-registered**: its rules be
 - Case A: "A routed encoder + judge system catches [X] of 100 disguised sanctioned names while wrongly flagging [Y] of 1,000 innocent ones; the judge adds +[Z] points on the cases the encoder is unsure about."
 - Case B: "A hardened fine-tuned encoder catches [X] of 100 disguised sanctioned names while wrongly flagging [Y] of 1,000 innocent ones; a 1-3B LLM judge adds only [Z]."
 
+## Gate 2 result (2026-10-27): Case B (D-024)
+Better baseline encoder + normalize 54.7%; best judge variant Qwen3.5-2B zero-shot 24.7%; difference -30.0 points (95% CI -35.8 to -22.3) at 1% FPR on attacked dev positives, corrected panel (D-023). T = 7 points after the power rerun (D-008 note). The OpenAI judge cannot be assessed at 1% (six-level score; lowest usable FPR about 10%); the owner will revisit with n = 20 samples (open, needs its own entry).
+
 ## Cross-cutting checks (every gate)
 - GPU spend and hours to date vs the ledger in [PROJECT_PLAN.md](PROJECT_PLAN.md) (no hard cap, D-005)
 - CI green; coverage ≥80% on core modules
