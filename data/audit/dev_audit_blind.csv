@@ -1,31 +1,31 @@
 audit_id,query,listed,same_entity (yes/no),note
-A01,Evgeniy al-Ghandour,Abu Anas AL-GHANDOUR,,
-A02,Elyas ZOLQADR,Mohammad Baqer ZOLQADR,,
-A03,Baltazar PODLINEU,Raman Leanidavich PODLINEU,,
-A04,Murat KHALIL,Khaled Muhammad KHALIL,,
-A05,Eugene ALI ALI ABKAR,Alihasan ALI ALI ABKAR,,
-A06,Chanchira KO,Boochuea CHANCHIRA,,
-A07,EXITON VORKUTAUGOL TAMAYOZ SRL,JSC VORKUTAUGOL,,
-A08,Ruslan DOCKRAT,Junaid Ismail DOCKRAT,,
-A09,Mohammad Khan,Mohammed KHAN,,
-A10,MULTI PRESON S.A. DE C.V.,INMOBILIARIA EL PRESON S.A. DE C.V.,,
-A11,HORMOZ S.A.,HORMOZ OIL REFINING COMPANY,,
-A12,Sergey ZAYTSEV,Aleksey Alekseyevich ZAYTSEV,,
-A13,INNOVATIONS BRANCH PURELOGIC S.A.L.,PURELOGIC,,
-A14,Darya GELOWICZ,Fritz Martin Abdullah GELOWICZ,,
-A15,KUDO-KAI ZORSECURITY REPAIR B.V.,KUDO-KAI,,
-A16,ZR NIIGRAFIT PERFORMANCE DE C.V.,JSC NIIGRAFIT,,
-A17,Mustafa YARZA,Aitzol Iriondo YARZA,,
-A18,TICARET INNODRIVE,INNODRIVE LIMITED LIABILITY COMPANY,,
-A19,Yahya O,Yahya JAMMEH,,
-A20,Francisco de Fatima Frederico SHEKA,Lucio Francisco de Fatima BARROS FREDERICO,,
-A21,LIMMT &,"LIMMT ECONOMIC AND TRADE COMPANY, LTD.",,
-A22,GONVER INVEST COMPANY,JJ GONVER S. DE R.L. DE C.V.,,
-A23,Hossein Ali SHAMIL,Hussain SHAMIL,,
-A24,Umar MAHRI,Mohamed Ben Ahmed MAHRI,,
-A25,KSIAN KAIDA JUHANG ZORSECURITY,ZORSECURITY,,
-A26,Boyu MATUQ,Matuq Muhammad MATUQ,,
-A27,Seyed Mirzai Kondori,Kazem MIRZAI KONDORI,,
-A28,ASHQUI S.A. DE C.V.,MICRO EMPRESA ASHQUI,,
-A29,OBEDIENT SNABINTER LIMITED,SNABINTER,,
-A30,CONSTRUCTORA WARRIORS VORKUTAUGOL LIMITED,JSC VORKUTAUGOL,,
+A01,Evgeniy al-Ghandour,Abu Anas AL-GHANDOUR,no,significantly different first names
+A02,Elyas ZOLQADR,Mohammad Baqer ZOLQADR,no,significantly different first names
+A03,Baltazar PODLINEU,Raman Leanidavich PODLINEU,no,significantly different first names
+A04,Murat KHALIL,Khaled Muhammad KHALIL,no,significantly different first names
+A05,Eugene ALI ALI ABKAR,Alihasan ALI ALI ABKAR,no,significantly different first names
+A06,Chanchira KO,Boochuea CHANCHIRA,yes,different first names but additional information might be needed
+A07,EXITON VORKUTAUGOL TAMAYOZ SRL,JSC VORKUTAUGOL,no,significantly different first names
+A08,Ruslan DOCKRAT,Junaid Ismail DOCKRAT,no,significantly different first names
+A09,Mohammad Khan,Mohammed KHAN,yes,same name with different spelling
+A10,MULTI PRESON S.A. DE C.V.,INMOBILIARIA EL PRESON S.A. DE C.V.,yes,similar enough to investigate
+A11,HORMOZ S.A.,HORMOZ OIL REFINING COMPANY,yes,the material part hormoz is similar with the rest being filler words for companies on both
+A12,Sergey ZAYTSEV,Aleksey Alekseyevich ZAYTSEV,no,significantly different first names
+A13,INNOVATIONS BRANCH PURELOGIC S.A.L.,PURELOGIC,yes,the material part is similar with rest being filler company words
+A14,Darya GELOWICZ,Fritz Martin Abdullah GELOWICZ,no,significantly different first names
+A15,KUDO-KAI ZORSECURITY REPAIR B.V.,KUDO-KAI,no,several names differ
+A16,ZR NIIGRAFIT PERFORMANCE DE C.V.,JSC NIIGRAFIT,no,several names differ
+A17,Mustafa YARZA,Aitzol Iriondo YARZA,no,significantly different first names
+A18,TICARET INNODRIVE,INNODRIVE LIMITED LIABILITY COMPANY,yes,ticaret means trading which could lead to it being materially similar
+A19,Yahya O,Yahya JAMMEH,yes,different first names but additional information might be needed
+A20,Francisco de Fatima Frederico SHEKA,Lucio Francisco de Fatima BARROS FREDERICO,no,significantly different names
+A21,LIMMT &,"LIMMT ECONOMIC AND TRADE COMPANY, LTD.",yes,immaterial company names are the difference need additional information
+A22,GONVER INVEST COMPANY,JJ GONVER S. DE R.L. DE C.V.,yes,similar material name need additional information
+A23,Hossein Ali SHAMIL,Hussain SHAMIL,yes,similar first and last name with only middle name different
+A24,Umar MAHRI,Mohamed Ben Ahmed MAHRI,no,significantly different first names
+A25,KSIAN KAIDA JUHANG ZORSECURITY,ZORSECURITY,no,several names differ
+A26,Boyu MATUQ,Matuq Muhammad MATUQ,yes,not enough difference Muhammad could be immaterial part of name and a significantly different first name is missing
+A27,Seyed Mirzai Kondori,Kazem MIRZAI KONDORI,no,significantly different first names
+A28,ASHQUI S.A. DE C.V.,MICRO EMPRESA ASHQUI,yes,immaterial company names differ
+A29,OBEDIENT SNABINTER LIMITED,SNABINTER,no,OBEDIENT is a material difference
+A30,CONSTRUCTORA WARRIORS VORKUTAUGOL LIMITED,JSC VORKUTAUGOL,no,warriors is a material difference for companies
