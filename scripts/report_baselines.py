@@ -3,6 +3,7 @@
 Run:  python scripts/report_baselines.py [--tag dev] [--boot 2000]
 Reads data/pairs/<tag>_{recall,attacked,panel}.csv and data/results/<tag>_scores_*.csv; prints
 markdown tables and writes data/results/<tag>_baselines.json. Collision rows are held out.
+--panel-labels FILE [--drop all|high] reports on the corrected panel (D-023) to *_corrected_*.json.
 The threshold is set on the CLEAN negatives panel (D-016); the attacked pooled recall pools every
 (pair, attack) row (Gate 2). Intervals: cluster bootstrap over entities, `--boot` replicates.
 """
@@ -28,6 +29,10 @@ p.add_argument("--boot", type=int, default=2000)
 p.add_argument("--fpr", type=float, default=0.01)
 p.add_argument("--pairs-dir", default="data/pairs")
 p.add_argument("--results-dir", default="data/results")
+p.add_argument(
+    "--panel-labels", help="D-023: CSV of audited negatives; those labelled yes are dropped"
+)
+p.add_argument("--drop", choices=["all", "high"], default="all", help="which yes labels to drop")
 args = p.parse_args()
 pairs, res = Path(args.pairs_dir), Path(args.results_dir)
 
@@ -40,6 +45,15 @@ def rows(path: Path) -> list[dict]:
 recall = [r for r in rows(pairs / f"{args.tag}_recall.csv") if r["collision"] == "False"]
 attacked = [r for r in rows(pairs / f"{args.tag}_attacked.csv") if r["collision"] == "False"]
 panel = [r for r in rows(pairs / f"{args.tag}_panel.csv") if r["collision"] == "False"]
+if args.panel_labels:  # corrected panel: confirmed near-matches are not negatives (D-023)
+    sure = ("high", "owner") if args.drop == "high" else ("high", "owner", "low")
+    dropped = {
+        r["name_id"]
+        for r in rows(Path(args.panel_labels))
+        if r["same_entity"] == "yes" and r["confidence"] in sure
+    }
+    panel = [r for r in panel if r["name_id"] not in dropped]
+    print(f"corrected panel (D-023, drop={args.drop}): {len(dropped)} negatives removed\n")
 clean_ids, att_ids = [r["seed_id"] for r in recall], [r["seed_id"] for r in attacked]
 neg_ids = [
     r["target_id"] or r["name_id"] for r in panel
@@ -175,4 +189,7 @@ for base in ("jw", "tokenset", "encoder", "qwen35_2b", "gpt6_luna"):
             f"({100 * lo:+.1f} to {100 * hi:+.1f}) |"
         )
 
-(res / f"{args.tag}_baselines.json").write_text(json.dumps(out, indent=2, sort_keys=True) + "\n")
+suffix = f"_corrected_{args.drop}" if args.panel_labels else ""
+(res / f"{args.tag}_baselines{suffix}.json").write_text(
+    json.dumps(out, indent=2, sort_keys=True) + "\n"
+)
