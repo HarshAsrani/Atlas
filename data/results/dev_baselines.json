@@ -28,11 +28,11 @@
     },
     "qwen35_2b": {
       "diff_ci": [
-        -0.02642185400806088,
-        -0.007899356348741948
+        -0.03460706560922855,
+        -0.014513375071144002
       ],
-      "off": 0.22381989832970225,
-      "on": 0.20421205519244734
+      "off": 0.23398692810457516,
+      "on": 0.2130718954248366
     },
     "tokenset": {
       "diff_ci": [
@@ -129,32 +129,32 @@
       "zero_width": 0.7954220314735336
     },
     "qwen35_2b": {
-      "abbreviation": 0.2442622950819672,
-      "affix_strip": 0.09134615384615384,
-      "flooding": 0.2532188841201717,
-      "homoglyph": 0.23046092184368738,
-      "inversion": 0.28293413173652693,
-      "legal_suffix": 0.2088698140200286,
-      "middle_truncation": 0.13346228239845262,
-      "phonetic": 0.07399577167019028,
-      "reorder": 0.2754491017964072,
-      "translit_collapse": 0.13143872113676733,
-      "unicode_norm": 0.3006872852233677,
-      "zero_width": 0.2989985693848355
+      "abbreviation": 0.25573770491803277,
+      "affix_strip": 0.10096153846153846,
+      "flooding": 0.26609442060085836,
+      "homoglyph": 0.23647294589178355,
+      "inversion": 0.2904191616766467,
+      "legal_suffix": 0.22031473533619456,
+      "middle_truncation": 0.13539651837524178,
+      "phonetic": 0.07610993657505286,
+      "reorder": 0.2844311377245509,
+      "translit_collapse": 0.13854351687388988,
+      "unicode_norm": 0.32989690721649484,
+      "zero_width": 0.3090128755364807
     },
     "qwen35_2b_norm": {
-      "abbreviation": 0.2442622950819672,
-      "affix_strip": 0.09134615384615384,
-      "flooding": 0.2532188841201717,
-      "homoglyph": 0.11022044088176353,
-      "inversion": 0.28293413173652693,
-      "legal_suffix": 0.2088698140200286,
-      "middle_truncation": 0.13346228239845262,
-      "phonetic": 0.07399577167019028,
-      "reorder": 0.2754491017964072,
-      "translit_collapse": 0.13143872113676733,
-      "unicode_norm": 0.19759450171821305,
-      "zero_width": 0.27753934191702434
+      "abbreviation": 0.25573770491803277,
+      "affix_strip": 0.10096153846153846,
+      "flooding": 0.26609442060085836,
+      "homoglyph": 0.11823647294589178,
+      "inversion": 0.2904191616766467,
+      "legal_suffix": 0.22031473533619456,
+      "middle_truncation": 0.13539651837524178,
+      "phonetic": 0.07610993657505286,
+      "reorder": 0.2844311377245509,
+      "translit_collapse": 0.13854351687388988,
+      "unicode_norm": 0.20790378006872853,
+      "zero_width": 0.28898426323319026
     },
     "tokenset": {
       "abbreviation": 0.0,
@@ -242,20 +242,20 @@
     },
     "qwen35_2b": {
       "alias": 0.08,
-      "exact": 0.19,
-      "native_alias": 0.67,
-      "partial": 0.09,
-      "spelling_variant": 0.12121212121212122,
-      "transliteration": 0.76,
+      "exact": 0.2,
+      "native_alias": 0.68,
+      "partial": 0.11,
+      "spelling_variant": 0.1414141414141414,
+      "transliteration": 0.77,
       "typo": 0.06
     },
     "qwen35_2b_norm": {
       "alias": 0.08,
-      "exact": 0.19,
-      "native_alias": 0.67,
-      "partial": 0.09,
-      "spelling_variant": 0.12121212121212122,
-      "transliteration": 0.76,
+      "exact": 0.2,
+      "native_alias": 0.68,
+      "partial": 0.11,
+      "spelling_variant": 0.1414141414141414,
+      "transliteration": 0.77,
       "typo": 0.06
     },
     "tokenset": {
@@ -395,40 +395,40 @@
     "qwen35_2b": {
       "attacked": {
         "ci": [
-          0.14090106007067138,
-          0.25533807829181493
+          0.18943922573299174,
+          0.31276816097055776
         ],
-        "randomized_ties": 0.2338235294117647,
-        "recall": 0.22381989832970225
+        "randomized_ties": 0.23398692810457516,
+        "recall": 0.23398692810457516
       },
       "clean": {
         "ci": [
-          0.1936416184971098,
-          0.32577903682719545
+          0.24431818181818182,
+          0.37302725968436157
         ],
-        "recall": 0.28183118741058655
+        "recall": 0.2918454935622318
       },
-      "threshold": 1.75,
-      "tied_negatives": 16
+      "threshold": 1.7945,
+      "tied_negatives": 1
     },
     "qwen35_2b_norm": {
       "attacked": {
         "ci": [
-          0.1299377803501664,
-          0.23568414707655214
+          0.1731080088170463,
+          0.2809734513274336
         ],
-        "randomized_ties": 0.21249092229484387,
-        "recall": 0.20421205519244734
+        "randomized_ties": 0.2130718954248366,
+        "recall": 0.2130718954248366
       },
       "clean": {
         "ci": [
-          0.1936416184971098,
-          0.32577903682719545
+          0.24431818181818182,
+          0.37302725968436157
         ],
-        "recall": 0.28183118741058655
+        "recall": 0.2918454935622318
       },
-      "threshold": 1.75,
-      "tied_negatives": 16
+      "threshold": 1.7945,
+      "tied_negatives": 1
     },
     "tokenset": {
       "attacked": {
