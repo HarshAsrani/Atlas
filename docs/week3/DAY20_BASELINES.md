@@ -71,8 +71,12 @@ owner chooses.
 | encoder | 84.4 | 41.8 | 0.87 | 1 | 41.8 |
 | encoder_norm | 84.4 | 52.6 | 0.87 | 1 | 52.6 |
 | qwen35_2b (zero-shot, local) | 28.2 | 22.4 | 1.75 | 16 | 23.4 |
-| **gpt6_luna (vote share)** | **0.0** | **0.0** | **1.00** | **401** | **6.8** |
-| gpt6_luna_norm | 0.0 | 0.0 | 1.00 | 401 | 6.8 |
+| **gpt6_luna (vote share)** | **0.0 (0.0-0.0)** | **0.0 (0.0-0.0)** | **1.00** | **401** | **6.8** |
+| gpt6_luna_norm | 0.0 (0.0-0.0) | 0.0 (0.0-0.0) | 1.00 | 401 | 6.8 |
+
+Intervals are 95% cluster bootstrap (resampling entities). Tie counts: 401 negatives sit at the threshold; the randomized-tie figure is attacked recall only (the report does not give a randomized clean figure).
+
+Normalize ablation for gpt6_luna (attacked pooled recall, on minus off, paired 95% CI): +0.0 (+0.0 to +0.0).
 
 Score distribution (share of 5 samples answering Yes):
 
