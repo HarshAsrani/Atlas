@@ -1,0 +1,59 @@
+{
+  "design": {
+    "boot": 200,
+    "ci": 0.95,
+    "fpr": 0.01,
+    "n_neg": 2933,
+    "n_pos": 700,
+    "pilot": "attacked dev positives, system encoder_norm (second system gpt6_luna)",
+    "power": 0.8,
+    "screening_list": "primary + aliases",
+    "sims": 100
+  },
+  "pilot": {
+    "baseline_recall": 0.5471314451706608,
+    "names": 2933,
+    "pairs": 699,
+    "panel_sha256": "87601e03d0e566cd2407932ab4be216d46941ce9aaf5b1e450945fd5a6046897",
+    "positive_rows": 6885,
+    "recall_sha256": "ed5c10c07f6a881c0785db557fe42daeacad1394e6d2c2bd8d0151bbd51004c2"
+  },
+  "results": {
+    "double": {
+      "discordant": 1.0,
+      "mde_points": 27,
+      "power_tried": {
+        "15": 0.05,
+        "22": 0.48,
+        "26": 0.74,
+        "27": 0.88,
+        "28": 0.8,
+        "30": 0.87
+      }
+    },
+    "estimated": {
+      "discordant": 0.5471,
+      "mde_points": 8,
+      "power_tried": {
+        "7": 0.73,
+        "8": 0.88,
+        "9": 0.97,
+        "11": 1.0,
+        "15": 1.0,
+        "30": 1.0
+      }
+    },
+    "half": {
+      "discordant": 0.2736,
+      "mde_points": 6,
+      "power_tried": {
+        "3": 0.27,
+        "5": 0.77,
+        "6": 0.89,
+        "7": 0.92,
+        "15": 1.0,
+        "30": 1.0
+      }
+    }
+  }
+}

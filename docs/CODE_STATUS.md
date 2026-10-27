@@ -2,7 +2,7 @@
 
 What the code on this branch does today, what it can do, and what it cannot yet do. It describes the code, not the plan (for the plan see [PROJECT_PLAN.md](PROJECT_PLAN.md)).
 
-**Last verified:** Day 19 working tree on branch `claude/exciting-gauss-ri8t02` (2026-10-23). 104 tests pass; `ruff check` and `ruff format --check` pass; `scripts/perturb_coverage.py --seed 0` prints 17,556 seeds.
+**Last verified:** Day 21 working tree on branch `claude/serene-wright-hj8g4y` (2026-10-27). `ruff check`, `ruff format --check` and `pytest` pass; `make verify` rebuilds the deterministic dev files and matches the committed ones. Step-by-step recipe: [REPRODUCE.md](REPRODUCE.md).
 
 **Keep this file current:** when a function, script, input or output changes, update its row and its flowchart here in the same commit.
 
@@ -12,7 +12,7 @@ What the code on this branch does today, what it can do, and what it cannot yet 
 
 It reads the US Treasury OFAC enhanced SDN XML, turns each listed Person or Organization into a seed record, and can generate seven kinds of perturbed query names (plus `common_name_fp`) from each seed. It splits the seeds into train, dev and test by entity, and can send a prompt to a vLLM endpoint on Modal and check its latency.
 
-It builds a dev **prototype** recall set (200 pairs) and negatives panel (1,000 names), scores them with a Jaro-Winkler baseline, and has the statistics (recall at fixed FPR, cluster bootstrap, paired difference) and the power-check code for Gate 2. It does **not** yet build the full-size sets or any test set, run the other baselines (encoder, Qwen3.5-2B, frontier API), or make a screening decision.
+It builds the full-size dev recall set (700 pairs), attacked set (12 attacks, 6,897 rows) and negatives panel (3,000), and the test set (built once, not scored). It scores five baselines on dev (Jaro-Winkler and token-set, a fine-tuned MiniLM encoder, the Qwen3.5-2B zero-shot judge, the OpenAI `gpt-6-luna` judge), each raw and normalized, reports recall at 1% FPR with cluster-bootstrap intervals, audits the negatives panel (D-023), runs the power check and the Gate 2 paired comparison (outcome Case B, D-024). It does **not** score the test set, train the Week 4 hardened encoder, or serve a screening decision.
 
 ```mermaid
 flowchart LR
@@ -415,14 +415,26 @@ Contract: `attack(text, rng) -> (attacked, detail) | None`. Registry `ATTACKS` (
 
 `stats.wilson(k, n)` gives the 95% interval used for the agreement.
 
-### `smoke.py`: Gate 1 endpoint check
+### `evalio.py`: shared readers for the eval scripts (Day 21 cleanup)
 
 | Function | Inputs | Outputs | Notes |
 |---|---|---|---|
-| `query(base_url, model, prompt, timeout_s=300)` | URL, model name, prompt | `(status_code, elapsed_s, text)` | One POST to `/v1/chat/completions`, `max_tokens=32`, `temperature=0`. Text is empty unless HTTP 200. Does **not** follow redirects (see section 6). |
-| `evaluate(status_code, elapsed_s, text, limit_s)` | numbers and text | `SmokeResult(ok, status_code, elapsed_s, text, reason)` | Pure pass/fail: fails on non-200, empty text, or elapsed over `limit_s`. |
-| `SmokeResult` | | frozen dataclass | |
-| `MAX_RESPONSE_SECONDS = 2.0` | | | Gate 1 limit for a warm request |
+| `read_rows(path)` | CSV path | list of dicts | Used by `report_baselines`, `gate2_compare`, `power_check`, `fpr_table`, `audit_estimate`. |
+| `load_scores(results_dir, tag, system)` | | `{id: score}` | Reads `<tag>_scores_<system>.csv`. |
+| `dropped_negatives(labels_path, drop)` | audit labels CSV; `drop` in `none`, `high`, `all` | set of `name_id` | `high` = `same_entity=yes` with confidence `high` or `owner` (the gate input, D-023 item 7); `all` adds `low`; `none` is the original panel. One definition for every script. |
+
+### `api_judge.py`: baseline 3, the OpenAI API judge (D-018, D-022)
+
+| Function | Inputs | Outputs | Notes |
+|---|---|---|---|
+| `api_votes(client, model, query, listed, k)` | async httpx client, names | dict: `answers`, `yes`, `unparseable`, `served_model`, token counts | One request with the frozen `atlas.judge.messages`, `n=k` samples at the default temperature, `reasoning_effort: none`, `max_completion_tokens: 32`. The pair score is `yes / k`. Retries 429, 5xx and dropped connections with backoff (5 attempts); other errors raise. |
+| `is_yes(text)`, `is_parseable(text)` | one sample | bool | Case and trailing `.!` ignored. An unparseable sample counts as No and is reported. |
+| `cost_usd(prompt, completion)` | token counts | float | Third-party list price, confirmed by the owner; not checked against openai.com (the proxy blocks it). |
+
+### `scripts/score_api_judge.py` (Day 20-21)
+
+Run: `OPENAI_API_KEY=... python scripts/score_api_judge.py [--tag dev] [--k 5] [--normalize] [--limit N] [--concurrency 16] [--max-cost 20] [--fresh]`.
+Reads the encoder shortlist `data/results/<tag>_candidates.csv`. Resumable (finished pairs are skipped on rerun). Writes `data/results/<tag>_judge_gpt6_luna[_norm]_pairs.csv` (per pair: `yes`, `k`, `unparseable`, `answers`), `_cost.json`, and `<tag>_scores_gpt6_luna[_norm].csv` (best pair vote share per query). The normalized run reuses the raw votes for queries `normalize` leaves unchanged. `scripts/judge_sanity.py` runs the identical, unrelated and role-swap controls. Records: `docs/week3/DAY20_BASELINES.md`, `docs/week3/DAY21_GATE2.md`.
 
 ### `serving/modal_app.py`: vLLM on Modal (Gate 1)
 
@@ -450,10 +462,10 @@ Contract: `attack(text, rng) -> (attacked, detail) | None`. Registry `ATTACKS` (
 | `seed_audit.py` | `python scripts/seed_audit.py` | XML, split CSV, `--examples` | Read-only report: duplicate ids, shared names, odd names, entities with no aliases, per-split counts | Works. Numbers are in `data/README.md` |
 | `make_pairs.py` | `make pairs` or `python scripts/make_pairs.py [--split dev\|test] [--seed 0] [--recall 200] [--panel 1000] [--weak 100] [--tag dev_proto]` | XML, split file | `data/pairs/<tag>_recall.csv`, `_panel.csv`, `_weak.csv`, `_ambiguous.csv`, `_manifest.json` (seed, counts, collisions, edge cases, near-duplicates, SHA-256 of XML, split, code and outputs). Stops if a query repeats or a panel name equals a recall query. Refuses to overwrite a test set (built once). Rerun is byte-identical | Works. Full size: `--recall 700 --panel 3000 --tag dev` and `--split test --tag test` (both built) |
 | `score_systems.py` | `python scripts/score_systems.py [--tag dev] [--systems jw,jw_norm,tokenset,tokenset_norm] [--encoder PATH]` | the recall, attacked and panel CSVs; XML | one `data/results/<tag>_scores_<system>.csv` per system (id, kind, score) for clean, attacked and negative queries. `_norm` systems run `normalize` first. About 1 minute per Jaro-Winkler or Levenshtein system, 6 for token-set | Works (dev: jw, jw_norm, tokenset, tokenset_norm, lev_norm) |
-| `report_baselines.py` | `python scripts/report_baselines.py [--tag dev] [--boot 2000]` | the pair CSVs and score files | markdown tables (overall with CIs, per attack, per category, tie check, normalize on/off paired) and `data/results/<tag>_baselines.json`. About 5 minutes | Works |
+| `report_baselines.py` | `python scripts/report_baselines.py [--tag dev] [--boot 2000] [--panel-labels FILE --drop high\|all]` | the pair CSVs and score files | markdown tables (overall with CIs, per attack, per category, tie check, normalize on/off paired) and `data/results/<tag>_baselines.json`. About 5 minutes | Works. Includes the OpenAI judge (`gpt6_luna`, vote share, D-022); at 1% FPR its strict recall is 0 (it answers Yes to 404 of 3,000 negatives with 5 of 5 votes); see `docs/week3/DAY20_BASELINES.md` |
 | `make_train_pairs.py` | `python scripts/make_train_pairs.py` | XML, split file | `data/train/encoder_triplets.csv` (36,851 rows) and its manifest. Byte-identical on rerun | Works (built, committed) |
 | `train_encoder.py` | `python scripts/train_encoder.py [--half] [--out models/encoder_v1]` | the triplets; base model from Hugging Face | model + tokenizer + `train_log.json`. Run on a laptop; see `docs/TRAIN_ENCODER.md` | Written and tested on a tiny model; **not yet run on the real model** |
-| `power_check.py` | `python scripts/power_check.py [--n-pos 700] [--n-neg 3000] [--primary-only] [--systems A,B]` | the dev prototype files, XML | Prints and writes `data/pairs/dev_proto_power.json`: baseline recall, measured disagreement, smallest detectable gain at three disagreement levels. About 10 minutes | Works |
+| `power_check.py` | `python scripts/power_check.py [--n-pos 700] [--n-neg 3000] [--primary-only] [--systems A,B] [--panel-labels FILE]` | the dev prototype files, XML | Prints and writes `data/pairs/dev_proto_power.json`: baseline recall, measured disagreement, smallest detectable gain at three disagreement levels. About 10 minutes | Works |
 | `make_attacked.py` | `python scripts/make_attacked.py [--tag dev]` | `data/pairs/<tag>_recall.csv` | `<tag>_attacked.csv` (one row per applicable pair and attack: 6,897 for dev) and `<tag>_attacked_manifest.json` (per-attack coverage, SHA-256 of input, attack code, output). The panel is not attacked. The attacked test set is built once. Rerun is byte-identical | Works (dev built) |
 | `make_gold.py` | `python scripts/make_gold.py` | the built test set, XML | `data/gold/gold_slice.csv` with blank labels; refuses to overwrite | Works. Waiting for the owner's labels (`data/gold/LABELING.md`) |
 | `gold_report.py` | `python scripts/gold_report.py` | the labelled slice, the test set | per-group agreement with the generator with Wilson intervals, and every disagreement. Diagnostic only | Works (checked on a fake-labelled scratch copy); needs real labels |
@@ -462,7 +474,14 @@ Contract: `attack(text, rng) -> (attacked, detail) | None`. Registry `ATTACKS` (
 | `make_candidates.py` | `python scripts/make_candidates.py --encoder models/encoder_v1 [--k 5]` | pair files, XML, trained encoder | `data/results/<tag>_candidates.csv`: the encoder's k best listed strings per query (id, kind, rank, candidate, cosine); queries normalized and lowercased | Written Day 20; needs the weights (Mac); not yet run |
 | `score_judge.py` | `python scripts/score_judge.py [--model Qwen/Qwen3.5-2B] [--normalize] [--limit N]` | candidates file, pair files | `<tag>_judge_<name>_pairs.csv` (resumable) and `<tag>_scores_<name>.csv` (best pair score per query = logit Yes - logit No, thinking off); sanity-checks the model first | Written Day 20; mechanics checked on a tiny random Qwen3.5 model; real weights not run |
 | `modal_judge.py` | `modal run scripts/modal_judge.py [--normalize] [--batch 64] [--limit N]` | `dev_candidates.csv`, pair files | Runs `score_judge.py` on a Modal L4 and writes the same two CSVs to `data/results/`; progress saved on a Modal volume (resumable) | Written Day 20; not run (no Modal in the sandbox) |
-| `Makefile` | `make install / lint / format / test / check / deploy / smoke / pairs` | `ATLAS_URL` for `smoke` | | Works |
+| `score_api_judge.py` | `OPENAI_API_KEY=... python scripts/score_api_judge.py [--normalize]` | candidates file, pair files, API key | pairs, cost and scores files for `gpt6_luna[_norm]` (vote share of k = 5) | Works, run on dev (D-022) |
+| `judge_sanity.py` | `OPENAI_API_KEY=... python scripts/judge_sanity.py` | candidates, recall pairs | `data/results/dev_judge_sanity.csv` and a printed summary of the identical / unrelated / swap controls | Works, run on dev |
+| `make_audit_sample.py` | `python scripts/make_audit_sample.py --n 200 --prefix B --exclude-key K --key-out K2` | panel, `gpt6_luna` scores, candidates | blind sheet `data/audit/dev_audit<N>_blind.csv` and a key | Works (D-023) |
+| `make_pool_review.py` | `python scripts/make_pool_review.py --labelled-key K [K ...] --key-out POOL_KEY` | scores of the headline systems, labelled keys | blind review sheet `dev_pool_review_blind.csv` and a key | Works (D-023 item 4) |
+| `audit_estimate.py` | `python scripts/audit_estimate.py` | audit labels and keys, panel, `gpt6_luna` scores | prints the stratified estimate of real matches among the negatives (about 235, 7.8%) | Works |
+| `fpr_table.py` | `python scripts/fpr_table.py --panel-labels data/audit/dev_panel_labels.csv` | pair files, score files, labels | markdown table: attacked recall at 1-20% FPR (`>=` operating points) | Works |
+| `gate2_compare.py` | `python scripts/gate2_compare.py --panel-labels data/audit/dev_panel_labels.csv --mde 7` | pair files, score files, labels | `data/results/dev_gate2_compare.json`: best judge vs better baseline on three panels, Case A / B / gray (D-008, D-024) | Works; result Case B |
+| `Makefile` | `make install / lint / format / test / check / deploy / smoke / pairs / verify / report / gate2 / tables` | `ATLAS_URL` for `smoke` | | Works |
 
 ---
 
@@ -482,12 +501,19 @@ Contract: `attack(text, rng) -> (attacked, detail) | None`. Registry `ATTACKS` (
 | `data/pairs/dev_*.csv`, `test_*.csv`, `*_manifest.json` | full-size dev and test: 700 recall pairs, 3,000 panel names, 100 weak pairs, ambiguous rows | `make_pairs.py --split dev\|test` | Git |
 | `data/pairs/dev_proto_manifest.json` | seed, counts, SHA-256 of XML, split, code and outputs | `make pairs` | Git |
 | `data/pairs/dev_proto_power.json` | power-check inputs and results | `power_check.py` | Git |
+| `data/pairs/dev_{recall,panel,weak,ambiguous}.csv` | full-size dev set | `make_pairs.py --split dev` | Git |
+| `data/results/dev_candidates.csv` | encoder top-5 shortlist per dev query (both judges read it) | `make_candidates.py` | Git |
+| `data/results/dev_judge_*_pairs.csv`, `dev_scores_{qwen35_2b,gpt6_luna}[_norm].csv`, `dev_judge_gpt6_luna*_cost.json`, `dev_judge_sanity.csv` | judge answers per pair, scores per query, API cost, controls | `modal_judge.py`, `score_api_judge.py`, `judge_sanity.py` | Git |
+| `data/results/dev_baselines{,_corrected_high,_corrected_all}.json` | metrics on the original, gate and all-flagged-removed panels | `report_baselines.py` | Git |
+| `data/results/dev_gate2_compare.json` | Gate 2 paired comparison (Case B) | `gate2_compare.py` | Git |
+| `data/pairs/dev_power_*_corrected_high.json` | power check with Qwen and with gpt6_luna on the gate panel | `power_check.py` | Git |
+| `data/audit/` | blind sheets, keys, labels for the panel audit; `dev_panel_labels.csv` is the merged label file (553 rows) | `make_audit_sample.py`, `make_pool_review.py`, labelling | Git |
 
 The split file is unchanged since Day 10. Hashes of the current files are in `data/README.md` and the manifest.
 
 ---
 
-## 6. Tests (`tests/`, 104 pass, about 2 min; the 5 encoder tests dominate and are skipped where `torch` is not installed, e.g. CI)
+## 6. Tests (`tests/`, 112 tests in 13 files; the 5 encoder tests are skipped where `torch` is not installed, e.g. CI)
 
 | File | Covers |
 |---|---|
@@ -500,9 +526,12 @@ The split file is unchanged since Day 10. Hashes of the current files are in `da
 | `test_attacks.py` (21 tests) | 12 attacks and 3 held out; every attack changes its output, is deterministic and applies somewhere; `None` when there is nothing to attack; per-attack properties (homoglyph uses Cyrillic or Greek, zero-width adds only invisible characters, structure and word attacks, lossy transliteration, phonetic); `normalize` undoes zero_width, unicode_norm and homoglyph and leaves genuine Persian, Russian and mixed text alone |
 | `test_gold.py` (4 tests) | gold slice stratified with collisions left out; blank rows hide category and label; deterministic and shuffled; Wilson interval |
 | `test_encoder.py` (5 tests) | on a tiny random BERT, no downloads: embeddings unit length and independent of batch size; `best_cosine` equals brute force; training lowers the loss and pulls each perturbed name to its listed name; duplicate positives in a batch are masked; fp16 save and reload |
+| `test_evalio.py` (2 tests) | the three panels from the audit labels (`none`, `high`, `all`) and the score-file reader |
+| `test_judge.py` (3 tests) | the frozen prompt carries both names and asks for one word; best pair score per query; top-k shortlist order |
+| `test_api_judge.py` (6 tests) | Yes/No parsing; cost from per-million prices; request asks for k samples at the default temperature; unparseable samples counted as No; retry on 429; client errors raise |
 | `test_power.py` (4 tests) | power rises with the gain and falls with disagreement; net gain stays the asked gain when hits are scarce; the minimum detectable effect is the first gain reaching 80% (about 10 s) |
 
-Tests use synthetic data, so they run without Git LFS. Coverage of `src/atlas` is about 97%. `modal_app.py` is excluded in `pyproject.toml`.
+Tests use synthetic data, so they run without Git LFS. Coverage of `src/atlas` is above the 80% target (see `pytest` output). `modal_app.py` is excluded in `pyproject.toml`.
 
 CI (`.github/workflows/ci.yml`): `pip install -e ".[dev]"`, `ruff check .`, `ruff format --check .`, `pytest`.
 
@@ -525,8 +554,11 @@ CI (`.github/workflows/ci.yml`): `pip install -e ".[dev]"`, `ruff check .`, `ruf
 3. `common_name_fp` gives person queries only (organization generic-word queries are not written yet).
 4. `typo` uses row neighbours only (no staggered rows) and Latin names only.
 5. **Token-set cannot operate at 1% FPR on the dev panel.** 6.2% of negatives (186 of 2,997) score exactly 1.0, because the panel's names are built from words of listed names and token-set scores any subset as a perfect match. Strict recall is 0%; with ties split at random it is 5.9% (8.6% normalized). It is reported, not used as a comparator.
-6. **The encoder is not trained yet.** The code and the 36,851 training triplets exist and the training loop is tested on a tiny model; the real run happens on the owner's Mac. The power rerun that counts, and the Gate 2 comparator, wait for it.
-7. **The gold slice has no labels yet**, so label noise is unmeasured and the similarity-filter diagnosis is blocked (D-016 item 6).
+6. ~~The encoder is not trained yet~~ trained and scored on dev (Day 19, D-016). It is the better baseline in Gate 2.
+7. ~~The gold slice has no labels yet~~ labelled by the owner on Day 20: 43 of 50 agree with the generator ([week3/GOLD_REPORT.md](week3/GOLD_REPORT.md)).
+8. **The dev negatives panel contains real matches** (about 235 of 2,997, D-023). The corrected panel (labels in `data/audit/dev_panel_labels.csv`) is the gate input; the labels are model drafts the owner accepted, not independent human labels. The test panel is audited only after the single scoring pass (D-023 item 6).
+9. **`gpt6_luna` has six score levels**, so recall at 1% FPR is a resolution floor (0.0), not a measurement (D-024). The n = 20 revisit is open.
+10. **Two threshold conventions.** `report_baselines.py` and `gate2_compare.py` use strict `>`; `fpr_table.py` uses `>=` and prints the actual FPR. See [REPRODUCE.md](REPRODUCE.md) section 3.
 
 **Known shortcuts in the code** (marked `shortcut:` in the source): transliteration uses only aliases the list already has; given-name rules come from name parts, so a name with no First Name part falls back to its first token (wrong for Chinese and Korean order); legal-form groups are hand-picked.
 
@@ -550,14 +582,13 @@ Not ported from that branch: the Makefile `PYTHON` variable and the old Gate 1 d
 - Score queries with Jaro-Winkler against the whole list, compute recall at a fixed false-positive rate, precision at a prevalence, cluster-bootstrap and paired intervals, and latency intervals.
 - Run the power check for the Gate 2 primary comparison.
 - Query an OpenAI-compatible endpoint, time it, and pass or fail it against 2 s.
+- Apply the 12 attacks and `normalize`; train and score the encoder; score the Qwen and OpenAI judges on the encoder shortlist (resumable, with cost caps); report recall at 1% FPR with cluster-bootstrap intervals on the original and corrected panels; run the power check and the Gate 2 paired comparison; and rebuild every deterministic dev file with `make verify`.
 
 **Cannot do yet**
 - Score the test set (built, hashed, deliberately not scored; D-007). Full-size dev and test sets exist in `data/pairs/`.
-- Run any attacker strategy (0 of 12).
-- Score the encoder (not trained yet), the Qwen3.5-2B zero-shot model or the frontier API (Day 20). Jaro-Winkler and token-set are scored on clean and attacked dev, with `normalize` off and on.
-- Train or run any model. The only model call in the repo is the Qwen smoke test.
+- Anything on the test set, anything Week 4 (tokenization study, encoder hardening), and the n = 20 API-judge revisit.
 - Make a screening decision, or serve the three-layer system.
-- Produce a finished datasheet (a skeleton exists, `docs/DATASHEET.md`) or a dataset release.
+- Produce a finished datasheet (a draft exists, `docs/DATASHEET.md`) or a dataset release.
 
 ---
 

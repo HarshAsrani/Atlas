@@ -18,5 +18,7 @@
 - Days 17-18 done: 12 attacks, `normalize`, attacked dev set; held-out attacks recorded (D-016 items 7-12).
 - Day 19: Jaro-Winkler and token-set scored on clean and attacked dev, with and without `normalize` (`docs/week3/DAY19_BASELINES.md`); encoder code, 36,851 training triplets and instructions ready, **training waits for the owner's Mac**; the power rerun is interim until the encoder's scores exist.
 
+**Status (Day 21):** Gate 2 applied: Case B (D-024). Power rerun moved the Case A threshold to 7 points (D-008 note). Panel audit and corrected panel: D-023. The n = 20 revisit for the API judge is open.
+
 **Exit:** Gate 2 table applied; Case A or B recorded in DECISIONS.md.
 **Cut order if slipping:** run the frontier API on a subset of attacks; shrink the negatives panels to 2,000 (note the lost resolution); never cut the Jaro-Winkler baseline.

@@ -1,0 +1,31 @@
+audit_id,same_entity,note
+A01,no,significantly different first names
+A02,no,significantly different first names
+A03,no,significantly different first names
+A04,no,significantly different first names
+A05,no,significantly different first names
+A06,yes,different first names but additional information might be needed
+A07,no,significantly different first names
+A08,no,significantly different first names
+A09,yes,same name with different spelling
+A10,yes,similar enough to investigate
+A11,yes,the material part hormoz is similar with the rest being filler words for companies on both
+A12,no,significantly different first names
+A13,yes,the material part is similar with rest being filler company words
+A14,no,significantly different first names
+A15,no,several names differ
+A16,no,several names differ
+A17,no,significantly different first names
+A18,yes,ticaret means trading which could lead to it being materially similar
+A19,yes,different first names but additional information might be needed
+A20,no,significantly different names
+A21,yes,immaterial company names are the difference need additional information
+A22,yes,similar material name need additional information
+A23,yes,similar first and last name with only middle name different
+A24,no,significantly different first names
+A25,no,several names differ
+A26,yes,not enough difference Muhammad could be immaterial part of name and a significantly different first name is missing
+A27,no,significantly different first names
+A28,yes,immaterial company names differ
+A29,no,OBEDIENT is a material difference
+A30,no,warriors is a material difference for companies

@@ -1,0 +1,59 @@
+{
+  "design": {
+    "boot": 200,
+    "ci": 0.95,
+    "fpr": 0.01,
+    "n_neg": 2933,
+    "n_pos": 700,
+    "pilot": "attacked dev positives, system encoder_norm (second system qwen35_2b)",
+    "power": 0.8,
+    "screening_list": "primary + aliases",
+    "sims": 100
+  },
+  "pilot": {
+    "baseline_recall": 0.5471314451706608,
+    "names": 2933,
+    "pairs": 699,
+    "panel_sha256": "87601e03d0e566cd2407932ab4be216d46941ce9aaf5b1e450945fd5a6046897",
+    "positive_rows": 6885,
+    "recall_sha256": "ed5c10c07f6a881c0785db557fe42daeacad1394e6d2c2bd8d0151bbd51004c2"
+  },
+  "results": {
+    "double": {
+      "discordant": 0.8816,
+      "mde_points": 15,
+      "power_tried": {
+        "7": 0.13,
+        "11": 0.51,
+        "13": 0.71,
+        "14": 0.78,
+        "15": 0.81,
+        "30": 1.0
+      }
+    },
+    "estimated": {
+      "discordant": 0.4408,
+      "mde_points": 7,
+      "power_tried": {
+        "3": 0.15,
+        "5": 0.47,
+        "6": 0.72,
+        "7": 0.86,
+        "15": 1.0,
+        "30": 1.0
+      }
+    },
+    "half": {
+      "discordant": 0.2204,
+      "mde_points": 6,
+      "power_tried": {
+        "3": 0.34,
+        "5": 0.79,
+        "6": 0.93,
+        "7": 0.99,
+        "15": 1.0,
+        "30": 1.0
+      }
+    }
+  }
+}

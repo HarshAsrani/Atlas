@@ -15,15 +15,16 @@ disagreement is measured between A and B (the better baseline and the second sys
 encoder). Each of the 700 simulated units draws one random attacked row, which keeps the full
 within-pair noise: conservative, it can overstate the smallest detectable gain, not understate it.
 Writes data/pairs/<tag>_power_<A>_<B>.json.
+--panel-labels FILE [--drop high|all]: corrected panel (D-023); suffix _corrected_<drop>.
 """
 
 import argparse
-import csv
 import hashlib
 import json
 from pathlib import Path
 
 from atlas.baselines import jaro_winkler_scores, levenshtein_scores, screening_list
+from atlas.evalio import dropped_negatives, load_scores, read_rows
 from atlas.power import minimum_detectable_effect
 from atlas.seeds import DEFAULT_XML, load_seeds
 from atlas.stats import recall_at_fpr, threshold_at_fpr
@@ -42,24 +43,29 @@ p.add_argument(
 )
 p.add_argument("--systems", help="A,B: Day 19 mode, read scored files from --results-dir")
 p.add_argument("--results-dir", default="data/results")
+p.add_argument(
+    "--panel-labels", help="D-023: CSV of audited negatives; those labelled yes are dropped"
+)
+p.add_argument("--drop", choices=["all", "high"], default="high", help="which yes labels to drop")
 args = p.parse_args()
 
 d = Path(args.pairs_dir)
 
 
 def rows(name: str) -> list[dict]:
-    with open(d / f"{args.tag}_{name}.csv", newline="") as f:
-        return [r for r in csv.DictReader(f) if r["collision"] == "False"]
+    return [r for r in read_rows(d / f"{args.tag}_{name}.csv") if r["collision"] == "False"]
 
 
 recall, panel = rows("recall"), rows("panel")
+if args.panel_labels:  # corrected panel (D-023); the gate input drops the high-confidence labels
+    dropped = dropped_negatives(args.panel_labels, args.drop)
+    panel = [r for r in panel if r["name_id"] not in dropped]
 if args.systems:
     sys_a, sys_b = args.systems.split(",")
     attacked = rows("attacked")
 
     def scored(system: str, ids: list[str]) -> list[float]:
-        with open(Path(args.results_dir) / f"{args.tag}_scores_{system}.csv", newline="") as f:
-            sc = {r["id"]: float(r["score"]) for r in csv.DictReader(f)}
+        sc = load_scores(args.results_dir, args.tag, system)
         return [sc[i] for i in ids]
 
     pos_ids, neg_ids = [r["attacked_id"] for r in attacked], [r["name_id"] for r in panel]
@@ -130,4 +136,5 @@ if args.systems:
     suffix = f"_{sys_a}_{sys_b}"
 else:
     suffix = "_primary_only" if args.primary_only else ""
+suffix += f"_corrected_{args.drop}" if args.panel_labels else ""
 (d / f"{args.tag}_power{suffix}.json").write_text(json.dumps(out, indent=2, sort_keys=True) + "\n")

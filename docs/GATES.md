@@ -33,7 +33,7 @@ Gates are **go / pivot** checkpoints. Gate 2 is **pre-registered**: its rules be
 
 **Locked on Day 14 (changes need a DECISIONS.md entry):**
 - *Recall set (dev, 700 pairs):* 100 per category over the seven positive categories (exact, transliteration, spelling_variant, alias, native_alias, typo, partial; D-013). Collision pairs are held out of headline numbers and reported separately.
-- *Negatives panel (dev, 3,000 names):* 15% surname_hard, 10% given_hard, 15% org_form_hard, 30% control_person, 30% control_org; controls recombined from the split's own OFAC tokens (D-014).
+- *Negatives panel (dev, 3,000 names):* 15% surname_hard, 10% given_hard, 15% org_form_hard, 30% control_person, 30% control_org; controls recombined from the split's own OFAC tokens (D-014). **Changed by D-023 (2026-10-27):** the gate input is the corrected panel (high-confidence and owner-labelled near-matches removed), with the original and the all-flagged-removed panels reported beside it; the thresholds and the Gate 2 table are unchanged.
 - *Data:* `data/splits/split_v1.csv`, seed 0, XML as of 2026-10-15; hashes in each manifest. The test set is built once, the same way, and scored once.
 - *Scoring:* a query is screened against the whole list's primary names plus strong aliases and native-script names (D-015; weak aliases out); its score is the best match; every system uses the same list. Baseline 0 is Jaro-Winkler; its token-set variant is added in Week 3. The primary-names-only list is a labelled ablation, not the gate.
 - *Power rerun (D-015):* before Gate 2 is read, `scripts/power_check.py` is rerun on attacked dev queries with the real encoder (Week 3, Day 19); if the smallest detectable gain is above 5 points the D-008 rule is applied first.
@@ -46,6 +46,9 @@ Gates are **go / pivot** checkpoints. Gate 2 is **pre-registered**: its rules be
 **Pre-registered headlines**
 - Case A: "A routed encoder + judge system catches [X] of 100 disguised sanctioned names while wrongly flagging [Y] of 1,000 innocent ones; the judge adds +[Z] points on the cases the encoder is unsure about."
 - Case B: "A hardened fine-tuned encoder catches [X] of 100 disguised sanctioned names while wrongly flagging [Y] of 1,000 innocent ones; a 1-3B LLM judge adds only [Z]."
+
+## Gate 2 result (2026-10-27): Case B (D-024)
+Better baseline encoder + normalize 54.7%; best judge variant Qwen3.5-2B zero-shot 24.7%; difference -30.0 points (95% CI -35.8 to -22.3) at 1% FPR on attacked dev positives, corrected panel (D-023). T = 7 points after the power rerun (D-008 note). The OpenAI judge cannot be assessed at 1% (six-level score; lowest usable FPR about 10%); the owner will revisit with n = 20 samples (open, needs its own entry).
 
 ## Cross-cutting checks (every gate)
 - GPU spend and hours to date vs the ledger in [PROJECT_PLAN.md](PROJECT_PLAN.md) (no hard cap, D-005)

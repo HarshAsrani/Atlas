@@ -3,17 +3,18 @@
 Run:  python scripts/report_baselines.py [--tag dev] [--boot 2000]
 Reads data/pairs/<tag>_{recall,attacked,panel}.csv and data/results/<tag>_scores_*.csv; prints
 markdown tables and writes data/results/<tag>_baselines.json. Collision rows are held out.
+--panel-labels FILE [--drop all|high] reports on the corrected panel (D-023) to *_corrected_*.json.
 The threshold is set on the CLEAN negatives panel (D-016); the attacked pooled recall pools every
 (pair, attack) row (Gate 2). Intervals: cluster bootstrap over entities, `--boot` replicates.
 """
 
 import argparse
-import csv
 import json
 from collections import defaultdict
 from pathlib import Path
 
 from atlas.attacks import HELD_OUT
+from atlas.evalio import dropped_negatives, load_scores, read_rows
 from atlas.stats import (
     bootstrap_diff,
     bootstrap_recall,
@@ -28,18 +29,21 @@ p.add_argument("--boot", type=int, default=2000)
 p.add_argument("--fpr", type=float, default=0.01)
 p.add_argument("--pairs-dir", default="data/pairs")
 p.add_argument("--results-dir", default="data/results")
+p.add_argument(
+    "--panel-labels", help="D-023: CSV of audited negatives; those labelled yes are dropped"
+)
+p.add_argument("--drop", choices=["all", "high"], default="high", help="which yes labels to drop")
 args = p.parse_args()
 pairs, res = Path(args.pairs_dir), Path(args.results_dir)
 
 
-def rows(path: Path) -> list[dict]:
-    with open(path, newline="") as f:
-        return list(csv.DictReader(f))
-
-
-recall = [r for r in rows(pairs / f"{args.tag}_recall.csv") if r["collision"] == "False"]
-attacked = [r for r in rows(pairs / f"{args.tag}_attacked.csv") if r["collision"] == "False"]
-panel = [r for r in rows(pairs / f"{args.tag}_panel.csv") if r["collision"] == "False"]
+recall = [r for r in read_rows(pairs / f"{args.tag}_recall.csv") if r["collision"] == "False"]
+attacked = [r for r in read_rows(pairs / f"{args.tag}_attacked.csv") if r["collision"] == "False"]
+panel = [r for r in read_rows(pairs / f"{args.tag}_panel.csv") if r["collision"] == "False"]
+if args.panel_labels:  # corrected panel: confirmed near-matches are not negatives (D-023)
+    dropped = dropped_negatives(args.panel_labels, args.drop)
+    panel = [r for r in panel if r["name_id"] not in dropped]
+    print(f"corrected panel (D-023, drop={args.drop}): {len(dropped)} negatives removed\n")
 clean_ids, att_ids = [r["seed_id"] for r in recall], [r["seed_id"] for r in attacked]
 neg_ids = [
     r["target_id"] or r["name_id"] for r in panel
@@ -51,13 +55,13 @@ order = [
     for s in (
         *("jw", "jw_norm", "tokenset", "tokenset_norm", "encoder", "encoder_norm"),
         *("qwen35_2b", "qwen35_2b_norm"),
+        *("gpt6_luna", "gpt6_luna_norm"),
     )
     if s in systems
 ]
 S = {}
 for s in order:
-    with open(res / f"{args.tag}_scores_{s}.csv", newline="") as f:
-        S[s] = {r["id"]: float(r["score"]) for r in csv.DictReader(f)}
+    S[s] = load_scores(res, args.tag, s)
 
 pct = lambda x: f"{100 * x:.1f}"  # noqa: E731
 
@@ -161,7 +165,7 @@ print(
     "\n## Normalization ablation: attacked pooled recall, normalize on minus off (paired, 95% CI)\n"
 )
 print("| system | off | on | difference (CI) |\n|---|---|---|---|")
-for base in ("jw", "tokenset", "encoder", "qwen35_2b"):
+for base in ("jw", "tokenset", "encoder", "qwen35_2b", "gpt6_luna"):
     if base in S and f"{base}_norm" in S:
         (_, a0, n0), (_, a1, n1) = pull(base), pull(f"{base}_norm")
         d = bootstrap_diff(a1, a0, att_ids, n1, n0, neg_ids, args.fpr, args.boot)
@@ -174,4 +178,7 @@ for base in ("jw", "tokenset", "encoder", "qwen35_2b"):
             f"({100 * lo:+.1f} to {100 * hi:+.1f}) |"
         )
 
-(res / f"{args.tag}_baselines.json").write_text(json.dumps(out, indent=2, sort_keys=True) + "\n")
+suffix = f"_corrected_{args.drop}" if args.panel_labels else ""
+(res / f"{args.tag}_baselines{suffix}.json").write_text(
+    json.dumps(out, indent=2, sort_keys=True) + "\n"
+)
