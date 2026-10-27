@@ -1,0 +1,473 @@
+{
+  "boot": 2000,
+  "fpr": 0.01,
+  "normalize_ablation": {
+    "encoder": {
+      "diff_ci": [
+        0.10130863108366417,
+        0.11498653055437402
+      ],
+      "off": 0.4387799564270152,
+      "on": 0.5471314451706608
+    },
+    "gpt6_luna": {
+      "diff_ci": [
+        0.0,
+        0.0
+      ],
+      "off": 0.0,
+      "on": 0.0
+    },
+    "jw": {
+      "diff_ci": [
+        0.10062801226814666,
+        0.12047302291204728
+      ],
+      "off": 0.24923747276688454,
+      "on": 0.3581699346405229
+    },
+    "qwen35_2b": {
+      "diff_ci": [
+        -0.03582531458179128,
+        -0.014220788740653856
+      ],
+      "off": 0.24720406681190996,
+      "on": 0.22367465504720407
+    },
+    "tokenset": {
+      "diff_ci": [
+        0.0,
+        0.0
+      ],
+      "off": 0.0,
+      "on": 0.0
+    }
+  },
+  "per_attack": {
+    "encoder": {
+      "abbreviation": 0.4459016393442623,
+      "affix_strip": 0.6586538461538461,
+      "flooding": 0.04721030042918455,
+      "homoglyph": 0.2565130260521042,
+      "inversion": 0.7799401197604791,
+      "legal_suffix": 0.5722460658082976,
+      "middle_truncation": 0.17794970986460348,
+      "phonetic": 0.23678646934460887,
+      "reorder": 0.8098802395209581,
+      "translit_collapse": 0.35346358792184723,
+      "unicode_norm": 0.6391752577319587,
+      "zero_width": 0.3061516452074392
+    },
+    "encoder_norm": {
+      "abbreviation": 0.4459016393442623,
+      "affix_strip": 0.6586538461538461,
+      "flooding": 0.04721030042918455,
+      "homoglyph": 0.7975951903807615,
+      "inversion": 0.7799401197604791,
+      "legal_suffix": 0.5722460658082976,
+      "middle_truncation": 0.17794970986460348,
+      "phonetic": 0.23678646934460887,
+      "reorder": 0.8098802395209581,
+      "translit_collapse": 0.35879218472468916,
+      "unicode_norm": 0.8264604810996563,
+      "zero_width": 0.82689556509299
+    },
+    "gpt6_luna": {
+      "abbreviation": 0.0,
+      "affix_strip": 0.0,
+      "flooding": 0.0,
+      "homoglyph": 0.0,
+      "inversion": 0.0,
+      "legal_suffix": 0.0,
+      "middle_truncation": 0.0,
+      "phonetic": 0.0,
+      "reorder": 0.0,
+      "translit_collapse": 0.0,
+      "unicode_norm": 0.0,
+      "zero_width": 0.0
+    },
+    "gpt6_luna_norm": {
+      "abbreviation": 0.0,
+      "affix_strip": 0.0,
+      "flooding": 0.0,
+      "homoglyph": 0.0,
+      "inversion": 0.0,
+      "legal_suffix": 0.0,
+      "middle_truncation": 0.0,
+      "phonetic": 0.0,
+      "reorder": 0.0,
+      "translit_collapse": 0.0,
+      "unicode_norm": 0.0,
+      "zero_width": 0.0
+    },
+    "jw": {
+      "abbreviation": 0.13114754098360656,
+      "affix_strip": 0.41346153846153844,
+      "flooding": 0.0357653791130186,
+      "homoglyph": 0.2665330661322645,
+      "inversion": 0.03293413173652695,
+      "legal_suffix": 0.5708154506437768,
+      "middle_truncation": 0.061895551257253385,
+      "phonetic": 0.3784355179704017,
+      "reorder": 0.04341317365269461,
+      "translit_collapse": 0.3872113676731794,
+      "unicode_norm": 0.3024054982817869,
+      "zero_width": 0.4821173104434907
+    },
+    "jw_norm": {
+      "abbreviation": 0.13114754098360656,
+      "affix_strip": 0.41346153846153844,
+      "flooding": 0.0357653791130186,
+      "homoglyph": 0.7454909819639278,
+      "inversion": 0.03293413173652695,
+      "legal_suffix": 0.5708154506437768,
+      "middle_truncation": 0.061895551257253385,
+      "phonetic": 0.3784355179704017,
+      "reorder": 0.04341317365269461,
+      "translit_collapse": 0.3925399644760213,
+      "unicode_norm": 0.7852233676975945,
+      "zero_width": 0.8068669527896996
+    },
+    "qwen35_2b": {
+      "abbreviation": 0.27049180327868855,
+      "affix_strip": 0.10576923076923077,
+      "flooding": 0.28469241773962806,
+      "homoglyph": 0.2625250501002004,
+      "inversion": 0.3008982035928144,
+      "legal_suffix": 0.23032904148783978,
+      "middle_truncation": 0.1450676982591876,
+      "phonetic": 0.07822410147991543,
+      "reorder": 0.29790419161676646,
+      "translit_collapse": 0.1438721136767318,
+      "unicode_norm": 0.3470790378006873,
+      "zero_width": 0.32761087267525035
+    },
+    "qwen35_2b_norm": {
+      "abbreviation": 0.27049180327868855,
+      "affix_strip": 0.10576923076923077,
+      "flooding": 0.28469241773962806,
+      "homoglyph": 0.12625250501002003,
+      "inversion": 0.3008982035928144,
+      "legal_suffix": 0.23032904148783978,
+      "middle_truncation": 0.1450676982591876,
+      "phonetic": 0.07822410147991543,
+      "reorder": 0.29790419161676646,
+      "translit_collapse": 0.1438721136767318,
+      "unicode_norm": 0.21477663230240548,
+      "zero_width": 0.3032904148783977
+    },
+    "tokenset": {
+      "abbreviation": 0.0,
+      "affix_strip": 0.0,
+      "flooding": 0.0,
+      "homoglyph": 0.0,
+      "inversion": 0.0,
+      "legal_suffix": 0.0,
+      "middle_truncation": 0.0,
+      "phonetic": 0.0,
+      "reorder": 0.0,
+      "translit_collapse": 0.0,
+      "unicode_norm": 0.0,
+      "zero_width": 0.0
+    },
+    "tokenset_norm": {
+      "abbreviation": 0.0,
+      "affix_strip": 0.0,
+      "flooding": 0.0,
+      "homoglyph": 0.0,
+      "inversion": 0.0,
+      "legal_suffix": 0.0,
+      "middle_truncation": 0.0,
+      "phonetic": 0.0,
+      "reorder": 0.0,
+      "translit_collapse": 0.0,
+      "unicode_norm": 0.0,
+      "zero_width": 0.0
+    }
+  },
+  "per_category": {
+    "encoder": {
+      "alias": 1.0,
+      "exact": 1.0,
+      "native_alias": 1.0,
+      "partial": 0.77,
+      "spelling_variant": 0.7878787878787878,
+      "transliteration": 1.0,
+      "typo": 0.43
+    },
+    "encoder_norm": {
+      "alias": 1.0,
+      "exact": 1.0,
+      "native_alias": 1.0,
+      "partial": 0.77,
+      "spelling_variant": 0.7878787878787878,
+      "transliteration": 1.0,
+      "typo": 0.43
+    },
+    "gpt6_luna": {
+      "alias": 0.0,
+      "exact": 0.0,
+      "native_alias": 0.0,
+      "partial": 0.0,
+      "spelling_variant": 0.0,
+      "transliteration": 0.0,
+      "typo": 0.0
+    },
+    "gpt6_luna_norm": {
+      "alias": 0.0,
+      "exact": 0.0,
+      "native_alias": 0.0,
+      "partial": 0.0,
+      "spelling_variant": 0.0,
+      "transliteration": 0.0,
+      "typo": 0.0
+    },
+    "jw": {
+      "alias": 1.0,
+      "exact": 1.0,
+      "native_alias": 1.0,
+      "partial": 0.22,
+      "spelling_variant": 0.7373737373737373,
+      "transliteration": 1.0,
+      "typo": 0.79
+    },
+    "jw_norm": {
+      "alias": 1.0,
+      "exact": 1.0,
+      "native_alias": 1.0,
+      "partial": 0.22,
+      "spelling_variant": 0.7373737373737373,
+      "transliteration": 1.0,
+      "typo": 0.79
+    },
+    "qwen35_2b": {
+      "alias": 0.09,
+      "exact": 0.22,
+      "native_alias": 0.73,
+      "partial": 0.12,
+      "spelling_variant": 0.1414141414141414,
+      "transliteration": 0.79,
+      "typo": 0.06
+    },
+    "qwen35_2b_norm": {
+      "alias": 0.09,
+      "exact": 0.22,
+      "native_alias": 0.73,
+      "partial": 0.12,
+      "spelling_variant": 0.1414141414141414,
+      "transliteration": 0.79,
+      "typo": 0.06
+    },
+    "tokenset": {
+      "alias": 0.0,
+      "exact": 0.0,
+      "native_alias": 0.0,
+      "partial": 0.0,
+      "spelling_variant": 0.0,
+      "transliteration": 0.0,
+      "typo": 0.0
+    },
+    "tokenset_norm": {
+      "alias": 0.0,
+      "exact": 0.0,
+      "native_alias": 0.0,
+      "partial": 0.0,
+      "spelling_variant": 0.0,
+      "transliteration": 0.0,
+      "typo": 0.0
+    }
+  },
+  "systems": {
+    "encoder": {
+      "attacked": {
+        "ci": [
+          0.40291623270346677,
+          0.4593650311408173
+        ],
+        "randomized_ties": 0.4387799564270152,
+        "recall": 0.4387799564270152
+      },
+      "clean": {
+        "ci": [
+          0.8243626062322946,
+          0.879136690647482
+        ],
+        "recall": 0.8555078683834049
+      },
+      "threshold": 0.863673,
+      "tied_negatives": 1
+    },
+    "encoder_norm": {
+      "attacked": {
+        "ci": [
+          0.5108962332226873,
+          0.5689453695588665
+        ],
+        "randomized_ties": 0.5471314451706608,
+        "recall": 0.5471314451706608
+      },
+      "clean": {
+        "ci": [
+          0.8243626062322946,
+          0.879136690647482
+        ],
+        "recall": 0.8555078683834049
+      },
+      "threshold": 0.863673,
+      "tied_negatives": 1
+    },
+    "gpt6_luna": {
+      "attacked": {
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "randomized_ties": 0.07970695031825366,
+        "recall": 0.0
+      },
+      "clean": {
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "recall": 0.0
+      },
+      "threshold": 1.0,
+      "tied_negatives": 340
+    },
+    "gpt6_luna_norm": {
+      "attacked": {
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "randomized_ties": 0.07970695031825366,
+        "recall": 0.0
+      },
+      "clean": {
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "recall": 0.0
+      },
+      "threshold": 1.0,
+      "tied_negatives": 340
+    },
+    "jw": {
+      "attacked": {
+        "ci": [
+          0.20756848347924314,
+          0.26715945089757126
+        ],
+        "randomized_ties": 0.24923747276688454,
+        "recall": 0.24923747276688454
+      },
+      "clean": {
+        "ci": [
+          0.7850877192982456,
+          0.8480463096960926
+        ],
+        "recall": 0.821173104434907
+      },
+      "threshold": 0.946199,
+      "tied_negatives": 1
+    },
+    "jw_norm": {
+      "attacked": {
+        "ci": [
+          0.3230769230769231,
+          0.3750181343391847
+        ],
+        "randomized_ties": 0.3581699346405229,
+        "recall": 0.3581699346405229
+      },
+      "clean": {
+        "ci": [
+          0.7850877192982456,
+          0.8480463096960926
+        ],
+        "recall": 0.821173104434907
+      },
+      "threshold": 0.946199,
+      "tied_negatives": 1
+    },
+    "qwen35_2b": {
+      "attacked": {
+        "ci": [
+          0.18943506969919297,
+          0.31755542240862794
+        ],
+        "randomized_ties": 0.24720406681190996,
+        "recall": 0.24720406681190996
+      },
+      "clean": {
+        "ci": [
+          0.24324324324324326,
+          0.37339055793991416
+        ],
+        "recall": 0.30758226037195996
+      },
+      "threshold": 1.772,
+      "tied_negatives": 1
+    },
+    "qwen35_2b_norm": {
+      "attacked": {
+        "ci": [
+          0.1715333822450477,
+          0.2843636363636364
+        ],
+        "randomized_ties": 0.22367465504720407,
+        "recall": 0.22367465504720407
+      },
+      "clean": {
+        "ci": [
+          0.24324324324324326,
+          0.37339055793991416
+        ],
+        "recall": 0.30758226037195996
+      },
+      "threshold": 1.772,
+      "tied_negatives": 1
+    },
+    "tokenset": {
+      "attacked": {
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "randomized_ties": 0.0670610241852072,
+        "recall": 0.0
+      },
+      "clean": {
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "recall": 0.0
+      },
+      "threshold": 1.0,
+      "tied_negatives": 165
+    },
+    "tokenset_norm": {
+      "attacked": {
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "randomized_ties": 0.09641777249620385,
+        "recall": 0.0
+      },
+      "clean": {
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "recall": 0.0
+      },
+      "threshold": 1.0,
+      "tied_negatives": 165
+    }
+  },
+  "tag": "dev"
+}
