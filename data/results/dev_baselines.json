@@ -10,6 +10,14 @@
       "off": 0.41771968046477853,
       "on": 0.5259259259259259
     },
+    "gpt6_luna": {
+      "diff_ci": [
+        0.0,
+        0.0
+      ],
+      "off": 0.0,
+      "on": 0.0
+    },
     "jw": {
       "diff_ci": [
         0.10193271295633505,
@@ -63,6 +71,34 @@
       "translit_collapse": 0.33747779751332146,
       "unicode_norm": 0.8127147766323024,
       "zero_width": 0.8140200286123033
+    },
+    "gpt6_luna": {
+      "abbreviation": 0.0,
+      "affix_strip": 0.0,
+      "flooding": 0.0,
+      "homoglyph": 0.0,
+      "inversion": 0.0,
+      "legal_suffix": 0.0,
+      "middle_truncation": 0.0,
+      "phonetic": 0.0,
+      "reorder": 0.0,
+      "translit_collapse": 0.0,
+      "unicode_norm": 0.0,
+      "zero_width": 0.0
+    },
+    "gpt6_luna_norm": {
+      "abbreviation": 0.0,
+      "affix_strip": 0.0,
+      "flooding": 0.0,
+      "homoglyph": 0.0,
+      "inversion": 0.0,
+      "legal_suffix": 0.0,
+      "middle_truncation": 0.0,
+      "phonetic": 0.0,
+      "reorder": 0.0,
+      "translit_collapse": 0.0,
+      "unicode_norm": 0.0,
+      "zero_width": 0.0
     },
     "jw": {
       "abbreviation": 0.12622950819672132,
@@ -168,6 +204,24 @@
       "transliteration": 1.0,
       "typo": 0.39
     },
+    "gpt6_luna": {
+      "alias": 0.0,
+      "exact": 0.0,
+      "native_alias": 0.0,
+      "partial": 0.0,
+      "spelling_variant": 0.0,
+      "transliteration": 0.0,
+      "typo": 0.0
+    },
+    "gpt6_luna_norm": {
+      "alias": 0.0,
+      "exact": 0.0,
+      "native_alias": 0.0,
+      "partial": 0.0,
+      "spelling_variant": 0.0,
+      "transliteration": 0.0,
+      "typo": 0.0
+    },
     "jw": {
       "alias": 1.0,
       "exact": 1.0,
@@ -261,6 +315,44 @@
       },
       "threshold": 0.872345,
       "tied_negatives": 1
+    },
+    "gpt6_luna": {
+      "attacked": {
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "randomized_ties": 0.06758195288829488,
+        "recall": 0.0
+      },
+      "clean": {
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "recall": 0.0
+      },
+      "threshold": 1.0,
+      "tied_negatives": 401
+    },
+    "gpt6_luna_norm": {
+      "attacked": {
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "randomized_ties": 0.06758195288829488,
+        "recall": 0.0
+      },
+      "clean": {
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "recall": 0.0
+      },
+      "threshold": 1.0,
+      "tied_negatives": 401
     },
     "jw": {
       "attacked": {
