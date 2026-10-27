@@ -15,6 +15,7 @@ disagreement is measured between A and B (the better baseline and the second sys
 encoder). Each of the 700 simulated units draws one random attacked row, which keeps the full
 within-pair noise: conservative, it can overstate the smallest detectable gain, not understate it.
 Writes data/pairs/<tag>_power_<A>_<B>.json.
+--panel-labels FILE [--drop high|all]: corrected panel (D-023); suffix _corrected_<drop>.
 """
 
 import argparse
@@ -42,6 +43,10 @@ p.add_argument(
 )
 p.add_argument("--systems", help="A,B: Day 19 mode, read scored files from --results-dir")
 p.add_argument("--results-dir", default="data/results")
+p.add_argument(
+    "--panel-labels", help="D-023: CSV of audited negatives; those labelled yes are dropped"
+)
+p.add_argument("--drop", choices=["all", "high"], default="high", help="which yes labels to drop")
 args = p.parse_args()
 
 d = Path(args.pairs_dir)
@@ -53,6 +58,15 @@ def rows(name: str) -> list[dict]:
 
 
 recall, panel = rows("recall"), rows("panel")
+if args.panel_labels:  # corrected panel (D-023); the gate input drops the high-confidence labels
+    sure = ("high", "owner") if args.drop == "high" else ("high", "owner", "low")
+    with open(args.panel_labels, newline="") as f:
+        dropped = {
+            r["name_id"]
+            for r in csv.DictReader(f)
+            if r["same_entity"] == "yes" and r["confidence"] in sure
+        }
+    panel = [r for r in panel if r["name_id"] not in dropped]
 if args.systems:
     sys_a, sys_b = args.systems.split(",")
     attacked = rows("attacked")
@@ -130,4 +144,5 @@ if args.systems:
     suffix = f"_{sys_a}_{sys_b}"
 else:
     suffix = "_primary_only" if args.primary_only else ""
+suffix += f"_corrected_{args.drop}" if args.panel_labels else ""
 (d / f"{args.tag}_power{suffix}.json").write_text(json.dumps(out, indent=2, sort_keys=True) + "\n")
