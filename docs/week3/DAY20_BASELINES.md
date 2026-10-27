@@ -61,3 +61,40 @@ on 40 targets, so it says nothing about recall at 1% FPR.
 No option is chosen here. The full run (about 53,000 pairs: about $0.5 at the list price, about
 $5 at ten times) would produce only hard answers under the current scorer. It is not run until the
 owner chooses.
+
+## Full dev results (vote share, k = 5; `scripts/report_baselines.py --tag dev`, 2026-10-27)
+
+| system | clean recall at 1% FPR | attacked pooled recall | threshold | negatives tied at it | attacked recall, ties split at random |
+|---|---|---|---|---|---|
+| jw | 81.1 | 22.5 | 0.95 | 3 | 22.9 |
+| jw_norm | 81.1 | 33.9 | 0.95 | 3 | 34.3 |
+| encoder | 84.4 | 41.8 | 0.87 | 1 | 41.8 |
+| encoder_norm | 84.4 | 52.6 | 0.87 | 1 | 52.6 |
+| qwen35_2b (zero-shot, local) | 28.2 | 22.4 | 1.75 | 16 | 23.4 |
+| **gpt6_luna (vote share)** | **0.0** | **0.0** | **1.00** | **401** | **6.8** |
+| gpt6_luna_norm | 0.0 | 0.0 | 1.00 | 401 | 6.8 |
+
+Score distribution (share of 5 samples answering Yes):
+
+| query kind | 0.0 | 0.2 | 0.4 | 0.6 | 0.8 | 1.0 |
+|---|---|---|---|---|---|---|
+| clean positives (700) | 3 | 0 | 0 | 0 | 0 | 697 |
+| attacked positives (6,897) | 230 | 47 | 39 | 41 | 94 | 6,446 |
+| negatives (3,000) | 2,018 | 207 | 121 | 110 | 140 | 404 |
+
+**Reading.** The judge answers Yes to almost every clean positive, and to all five samples for
+13.5% of negatives. At a 1% FPR the threshold has to sit at 1.0, where 401 negatives tie. Strict
+recall is therefore 0 on clean and attacked queries. The 6.8% randomized-tie figure is a tie
+artefact, not a detection rate. This is the D-015 item 1 limit (ties at the extremes) in its
+extreme form. It is a finding about this prompt and this model, not a scoring error: the
+distribution above is the model's own output.
+
+Normalization does nothing for the API judge (the normalized and raw runs give the same
+recall, and the normalize ablation is 0 on both): the judge already reads the attacked forms as
+matches. The local Qwen judge was the other way round (normalize -2.0 points).
+
+**Vote-share limits (D-022).** Six values, heavy ties, and the threshold lands on the tie.
+Reporting the operating point (TPR and FPR at the strict rule, 0% at 1% FPR) is the honest
+summary; the curves are not meaningful for this scorer. A log-odds scorer, which the API would
+not return (see above), or a prompt change would be needed for a ranking, and a prompt change is
+a new frozen prompt that needs its own decision (no tuning on dev, D-021).
