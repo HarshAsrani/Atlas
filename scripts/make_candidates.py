@@ -13,6 +13,7 @@ from pathlib import Path
 from atlas.attacks import normalize
 from atlas.baselines import listed_strings
 from atlas.encoder import encode, load
+from atlas.evalio import query_items
 from atlas.judge import top_candidates
 from atlas.seeds import DEFAULT_XML, load_seeds
 
@@ -27,16 +28,7 @@ p.add_argument("--device", choices=["mps", "cuda", "cpu"])
 args = p.parse_args()
 
 
-def rows(name: str) -> list[dict]:
-    with open(Path(args.pairs_dir) / f"{args.tag}_{name}.csv", newline="") as f:
-        return list(csv.DictReader(f))
-
-
-items = (
-    [(r["pair_id"], "clean", r["query"]) for r in rows("recall")]
-    + [(r["attacked_id"], "attacked", r["query_attacked"]) for r in rows("attacked")]
-    + [(r["name_id"], "neg", r["query"]) for r in rows("panel")]
-)
+items = query_items(args.pairs_dir, args.tag)
 listed = listed_strings(load_seeds(args.xml))
 tok, model, device = load(args.encoder, args.device)
 fold = lambda t: normalize(t).casefold()  # noqa: E731

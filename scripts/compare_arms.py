@@ -28,6 +28,7 @@ p.add_argument("--fpr", type=float, default=0.01)
 p.add_argument("--max-clean-drop", type=float, default=2.0, help="points")
 p.add_argument("--pairs-dir", default="data/pairs")
 p.add_argument("--results-dir", default="data/results")
+p.add_argument("--out-name", default="hardening_compare", help="file stem under results-dir")
 args = p.parse_args()
 
 keep = lambda r: r["collision"] == "False"  # noqa: E731
@@ -99,6 +100,6 @@ ok = [a for a, v in out["arms"].items() if v["selectable"]]
 best = max(ok, key=lambda a: out["arms"][a]["attacked"], default=None)
 out["selected"] = best
 print(f"\nselected: {best or 'none (keep the baseline; hardening did not help)'}")
-Path(args.results_dir, f"{args.tag}_hardening_compare.json").write_text(
+Path(args.results_dir, f"{args.tag}_{args.out_name}.json").write_text(
     json.dumps(out, indent=2, sort_keys=True) + "\n"
 )

@@ -30,3 +30,16 @@ def dropped_negatives(labels_path, drop: str = "high") -> set[str]:
         for r in read_rows(labels_path)
         if r["same_entity"] == "yes" and r["confidence"] in sure
     }
+
+
+def query_items(pairs_dir, tag: str) -> list[tuple[str, str, str]]:
+    """(id, kind, query) for every clean positive, attacked positive and panel negative."""
+    d = Path(pairs_dir)
+    return (
+        [(r["pair_id"], "clean", r["query"]) for r in read_rows(d / f"{tag}_recall.csv")]
+        + [
+            (r["attacked_id"], "attacked", r["query_attacked"])
+            for r in read_rows(d / f"{tag}_attacked.csv")
+        ]
+        + [(r["name_id"], "neg", r["query"]) for r in read_rows(d / f"{tag}_panel.csv")]
+    )

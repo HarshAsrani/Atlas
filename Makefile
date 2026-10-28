@@ -1,4 +1,4 @@
-.PHONY: hardening arm-a1 arm-a2 compare-arms install install-encoder lint format test check deploy smoke pairs verify report gate2 tables
+.PHONY: hardening arm-a3 arm-a1 arm-a2 compare-arms install install-encoder lint format test check deploy smoke pairs verify report gate2 tables
 export PYTHONUNBUFFERED := 1  # show progress lines at once when piped to tee
 V := /tmp/atlas_verify
 
@@ -61,3 +61,7 @@ arm-a2:
 	python scripts/score_systems.py --tag dev --systems "" --encoder models/enc_a2 --encoder-name enc_a2
 compare-arms:
 	python scripts/compare_arms.py --baseline encoder_norm --arms enc_a1_norm,enc_a2_norm --panel-labels data/audit/dev_panel_labels.csv
+# D-027 arm A3 (fusion over the A2 encoder; scoring only, minutes). Baseline for the comparison is A2.
+arm-a3:
+	python scripts/score_fusion.py --encoder models/enc_a2 --weights 0,0.1,0.25,0.5 --name a3 --check-against enc_a2_norm
+	python scripts/compare_arms.py --baseline enc_a2_norm --arms a3w10_norm,a3w25_norm,a3w50_norm --panel-labels data/audit/dev_panel_labels.csv --out-name a3_compare

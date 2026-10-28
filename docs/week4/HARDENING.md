@@ -40,7 +40,14 @@ git add data/train/triplets_a*.csv data/train/triplets_a*_manifest.json \
 git commit -m "Encoder hardening arms A1 and A2 (D-027): dev scores and comparison" && git push origin claude/serene-wright-hj8g4y
 ```
 
-**Arm A3** (fusing the encoder score with a token-set score) is only built if flooding is still near zero after A1 and A2 (D-027). Say so after step 3 and I will add it.
+**Arm A3: fuse the A2 encoder with token-set (scoring only, no training; D-027).** Flooding stayed at 9.4% after A2, so the A3 condition is met. For every query and every listed name, `fused = (1 - w) x cosine + w x token-set`; the query's score is its best fused score. Weights 0.1, 0.25 and 0.5 (0.5 was fixed in advance as the primary), plus 0 as a plumbing check that must reproduce `enc_a2_norm`. About 10 minutes.
+```
+git pull origin claude/serene-wright-hj8g4y
+make arm-a3 2>&1 | tee hardening_a3.log
+git add data/results/dev_scores_a3w*_norm.csv data/results/dev_a3_compare.json
+git commit -m "Encoder hardening arm A3 (fusion weights 0.1, 0.25, 0.5): dev scores and comparison" && git push origin claude/serene-wright-hj8g4y
+```
+The log ends with `check: largest difference between w = 0 and enc_a2_norm: ...` (it must be about 0.0000), then the comparison table against A2 and the `selected:` line.
 
 **Same training settings as v1.** `encoder_v1` was trained with `--batch 32` (2,302 steps, 889 s on the Mac; see its `train_log.json`), so every arm uses `--batch 32` with the defaults for the rest (2 epochs, lr 2e-5, max length 48, seed 0, `--half`) and starts from the same base model, not from `encoder_v1`. Only the triplets differ. A larger batch (the script default is 128) changes the number of in-batch negatives and can swamp memory on a laptop, which makes the run slower and the comparison unfair.
 

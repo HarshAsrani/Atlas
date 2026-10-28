@@ -25,6 +25,7 @@ from atlas.baselines import (
     screening_list,
     token_set_scores,
 )
+from atlas.evalio import query_items
 from atlas.seeds import DEFAULT_XML, load_seeds
 
 STRING = {"jw": jaro_winkler_scores, "tokenset": token_set_scores, "lev": levenshtein_scores}
@@ -46,16 +47,7 @@ pairs, out = Path(args.pairs_dir), Path(args.out_dir)
 out.mkdir(parents=True, exist_ok=True)
 
 
-def rows(name: str) -> list[dict]:
-    with open(pairs / f"{args.tag}_{name}.csv", newline="") as f:
-        return list(csv.DictReader(f))
-
-
-items = (
-    [(r["pair_id"], "clean", r["query"]) for r in rows("recall")]
-    + [(r["attacked_id"], "attacked", r["query_attacked"]) for r in rows("attacked")]
-    + [(r["name_id"], "neg", r["query"]) for r in rows("panel")]
-)
+items = query_items(pairs, args.tag)
 queries = [q for _, _, q in items]
 seeds = load_seeds(args.xml)
 systems = [s for s in args.systems.split(",") if s]
