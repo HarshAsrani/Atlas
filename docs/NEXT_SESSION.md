@@ -20,7 +20,7 @@ Contamination probe done, no flag (D-025 result note). Tokenization study script
 1. **Week 4 start.** Tokenization study and encoder hardening (WEEK04). The owner said not to start Week 4 yet.
 2. **n = 20 revisit** of the API judge (continuous score). Needs a DECISIONS note with the rule stated before the run; dev only; cannot change D-024.
 3. **Test panel audit** (D-023 item 6): pool after the single test scoring pass, rule frozen first, owner reviews every row the draft marks yes or low confidence.
-4. **Label provenance.** The panel labels are model drafts the owner accepted; 40 never reviewed. Decide whether a second review is worth the time before the test set.
+4. **Label provenance.** Decided 2026-10-28: the 40 unreviewed draft labels are not reviewed and are used as they are (D-023 addendum).
 5. **Open choices** still in D-012: code licence, blog platform, OSS target.
 
 ## Rules that bite
