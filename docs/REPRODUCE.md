@@ -40,6 +40,13 @@ make verify                                   # rebuilds steps 1, 2 and 5 (CPU, 
 
 `make report`, `make gate2` and `make tables` run steps 11 and 13, 15, and 16 from the committed score files (no GPU, no key). The bootstrap in step 11 takes several minutes per run.
 
+**Week 4 (dev and train seeds only):**
+
+| Step | Command | Writes | Kind |
+|---|---|---|---|
+| Contamination probe (D-025): real vs fictional names, 17,016 pairs | `OPENAI_API_KEY=... python scripts/contamination_probe.py` (resumes from the votes file; about 25 minutes, 0.4 USD) | `data/results/dev_contamination{,_pairs}.csv/.json`, `_votes.jsonl` | API. Result: no flag (-0.25 points, CI -0.65 to +0.12) |
+| Tokenization study | `python scripts/tokenization_study.py` (needs `make install-encoder` and the tokenizer files from Hugging Face: allow `us.aws.cdn.hf.co`) | `data/results/tokenization.json` | CPU; **not yet run on the real tokenizers** (only smoke-tested with stand-ins) |
+
 Diagnostics that are not in the gate: `seed_audit.py`, `perturb_coverage.py`, `native_script_check.py` (data checks, results in `data/README.md` and `docs/week2/`), `probe_judge.py` and `profile_judge.py` (judge prompt and speed), `make_gold.py` and `gold_report.py` (the 50-pair gold slice on the **test** set: made once, a diagnostic, never used for tuning).
 
 ## 2. The panel audit (D-023), in the order it happened
@@ -69,7 +76,7 @@ The negatives panel is "negative by construction", so some negatives are near-sp
 
 ## 4. What was and was not run
 
-Run on **dev only**: steps 1-2, 4-11, 13-16 and the audit. Built but never scored: the test set (step 3). Not run: Week 4 (tokenization study, encoder hardening), the n=20 revisit of the API judge (D-024), pooling of the test panel. Next steps: [NEXT_SESSION.md](NEXT_SESSION.md).
+Run on **dev only**: steps 1-2, 4-11, 13-16, the audit and the contamination probe. Built but never scored: the test set (step 3). Not run: Week 4 (tokenization study, encoder hardening), the n=20 revisit of the API judge (D-024), pooling of the test panel. Next steps: [NEXT_SESSION.md](NEXT_SESSION.md).
 
 ## 5. If a rerun differs
 

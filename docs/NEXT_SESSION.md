@@ -13,6 +13,9 @@ Nothing here needs an API key or a GPU. Never print or commit `OPENAI_API_KEY`.
 ## Where we are
 Weeks 1-3 are done on **dev**. Gate 2 (D-024) is **Case B**: the best judge variant is far below the better baseline (encoder + normalize, 54.7% attacked recall at 1% FPR), so Weeks 4-7 harden the encoder and judge SFT becomes a time-boxed negative-result ablation. The test set is built, hashed and **not scored**.
 
+## Week 4 progress
+Contamination probe done, no flag (D-025 result note). Tokenization study script written, waiting on network access to `us.aws.cdn.hf.co` or a run on the Mac. Gate 2 write-up and blog platform pending the owner's pick.
+
 ## Open items (owner decisions; do not start without them)
 1. **Week 4 start.** Tokenization study and encoder hardening (WEEK04). The owner said not to start Week 4 yet.
 2. **n = 20 revisit** of the API judge (continuous score). Needs a DECISIONS note with the rule stated before the run; dev only; cannot change D-024.
