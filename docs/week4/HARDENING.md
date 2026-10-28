@@ -2,6 +2,8 @@
 
 Three training arms against the current encoder, selected on dev by a rule fixed in D-027. Arm A0 is the encoder you already trained (`models/encoder_v1`, scores in the repo as `encoder` / `encoder_norm`); nothing to rerun for it. Each arm trains in minutes to an hour on Apple silicon, as `encoder_v1` did. Weights stay out of git; the small `train_log.json` files are committed.
 
+**All at once (unattended, about an hour):** after step 0 below, run `caffeinate -i make hardening 2>&1 | tee hardening.log`. It does steps 1-3 in order and stops at the first error. Then do step 4.
+
 **0. Update and check**
 ```
 git pull origin claude/serene-wright-hj8g4y && git lfs pull
