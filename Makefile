@@ -63,5 +63,5 @@ compare-arms:
 	python scripts/compare_arms.py --baseline encoder_norm --arms enc_a1_norm,enc_a2_norm --panel-labels data/audit/dev_panel_labels.csv
 # D-027 arm A3 (fusion over the A2 encoder; scoring only, minutes). Baseline for the comparison is A2.
 arm-a3:
-	python scripts/score_fusion.py --encoder models/enc_a2 --weights 0,0.1,0.25,0.5 --name a3 --check-against enc_a2_norm
-	python scripts/compare_arms.py --baseline enc_a2_norm --arms a3w10_norm,a3w25_norm,a3w50_norm --panel-labels data/audit/dev_panel_labels.csv --out-name a3_compare
+	python scripts/score_fusion.py --encoder models/enc_a2 --weights 0,0.1,0.25,0.5,0.75 --name a3 --check-against enc_a2_norm
+	python scripts/compare_arms.py --baseline enc_a2_norm --arms a3w10_norm,a3w25_norm,a3w50_norm,a3w75_norm --panel-labels data/audit/dev_panel_labels.csv --out-name a3_compare
