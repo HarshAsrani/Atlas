@@ -16,6 +16,9 @@ Weeks 1-3 are done on **dev**. Gate 2 (D-024) is **Case B**: the best judge vari
 ## Week 4 progress
 Contamination probe done, no flag (D-025 result note). Tokenization study done (owner ran it on the Mac): token inflation does not explain the per-attack drops, `normalize` restores tokens exactly ([week4/TOKENIZATION.md](week4/TOKENIZATION.md)). Gate 2 write-up and blog platform pending the owner's pick.
 
+## Week 4 hardening
+D-027 arms run on the Mac: A2 selected (66.4% vs 54.7% attacked recall at 1% FPR, +11.7, CI +9.0 to +15.4). Next: decide on arm A3 (flooding is still 9.4%), then the 3-seed final config, frozen and hashed before the test set.
+
 ## Open items (owner decisions; do not start without them)
 1. **Encoder hardening (Week 4).** Design in D-027 (Proposed): confirm it, then code the round-2 hard-negative mining and the training mix, train arms on the Mac, select on dev. Blog platform is the Hugging Face blog (D-026); the first post waits for the test numbers.
 2. **n = 20 revisit** of the API judge (continuous score). Needs a DECISIONS note with the rule stated before the run; dev only; cannot change D-024.
