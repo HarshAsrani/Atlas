@@ -21,7 +21,7 @@ Public sanctions lists as seeds + programmatic perturbations + 50-pair hand-revi
 Markdown in `/docs`, version-controlled with the code.
 
 ## D-004: Timeline wording in Goal 1
-**Status:** Superseded by D-026 (Goal 1 reframed; the 16-week horizon stays as a soft target).
+**Status:** Superseded (Goal 1 now reads "publish reproducible findings"; the 16-week horizon stays as a soft target).
 
 ## D-005: Budget
 **Status:** Decided (Day 9)
@@ -71,7 +71,7 @@ One pre-registered primary comparison, a 5-point / CI-lower-bound-above-0 rule f
 - All scope extras are in, ordered by public hook and by reuse of work already underway (see the plan's hooks list). Defer order if time is short: OSS blog, HF model, dataset polish.
 - **OSS is skill-first:** 3 h/week of vLLM reading from Week 4 (during the serving smoke test), candidate decision on Day 56; if no worthwhile, reproducible contribution exists, write an investigation (profiling report or reproduction) instead of forcing a PR.
 - **Sharing:** README plus a blog (platform: open, decide by Week 5); eval rigor first. Write-ups are not counted as work hours beyond the planned write-up days.
-- The 16-week horizon of Goal 1 stands as a soft target (D-004, D-026).
+- The 16-week horizon of Goal 1 stands as a soft target (D-004).
 
 ## D-011: Headline wording
 **Status:** Decided
@@ -209,8 +209,3 @@ Status: Decided. Probe (`modal run scripts/modal_judge.py::probe`, six obvious p
 - **Limit (as written above).** Both groups sit at 99%, a ceiling, so the probe has little room to show a gap; it rules out a large memorisation effect on name matching of this difficulty, not a small one. It says nothing about the 1%-FPR operating point. Owner confirmed the design on 2026-10-28.
 
 **D-023 item 8 addendum (2026-10-28).** The owner will not review the 40 draft labels that were never reviewed. They stay in `dev_panel_labels.csv` as model drafts (`source` says so) and are used as they are; they are not independent human labels. Any claim built on the corrected panel must keep that provenance sentence.
-
-## D-026: The plan is framed as an open study, not a job-search project (2026-10-28)
-**Status:** Decided (owner request).
-- The plan, the decision log and the week files no longer name target companies or job-search steps. Goal 1 ("land interviews") is replaced by "publish reproducible findings" with three measurable items (PROJECT_PLAN §3); the positioning table is replaced by "who can use it"; the resume, profile and outreach items are removed from the scope; D-004 is superseded and D-010 is reworded (sharing instead of outreach).
-- Nothing technical changes: the gates, the data rules, the budget and the weekly work are as before. The earlier wording stays in git history.
