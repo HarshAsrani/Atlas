@@ -45,7 +45,7 @@ make verify                                   # rebuilds steps 1, 2 and 5 (CPU, 
 | Step | Command | Writes | Kind |
 |---|---|---|---|
 | Contamination probe (D-025): real vs fictional names, 17,016 pairs | `OPENAI_API_KEY=... python scripts/contamination_probe.py` (resumes from the votes file; about 25 minutes, 0.4 USD) | `data/results/dev_contamination{,_pairs}.csv/.json`, `_votes.jsonl` | API. Result: no flag (-0.25 points, CI -0.65 to +0.12) |
-| Tokenization study | `python scripts/tokenization_study.py` on the Mac, see [RUN_TOKENIZATION.md](RUN_TOKENIZATION.md) (the sandbox cannot download the tokenizer files) | `data/results/tokenization.json` | CPU; **to be run by the owner on the Mac** (smoke-tested only with stand-ins) |
+| Tokenization study | `python scripts/tokenization_study.py` on the Mac, see [RUN_TOKENIZATION.md](RUN_TOKENIZATION.md) (the sandbox cannot download the tokenizer files) | `data/results/tokenization.json` | CPU; run by the owner on the Mac; results in [week4/TOKENIZATION.md](week4/TOKENIZATION.md) |
 
 Diagnostics that are not in the gate: `seed_audit.py`, `perturb_coverage.py`, `native_script_check.py` (data checks, results in `data/README.md` and `docs/week2/`), `probe_judge.py` and `profile_judge.py` (judge prompt and speed), `make_gold.py` and `gold_report.py` (the 50-pair gold slice on the **test** set: made once, a diagnostic, never used for tuning).
 
