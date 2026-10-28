@@ -12,18 +12,18 @@ Related docs: [GATES.md](GATES.md) · [DECISIONS.md](DECISIONS.md) · [weekly fi
 ## 1. One-Pager
 
 ### What this project is
-Atlas is a publicly deployed, adversarially-evaluated detection system for high-stakes classification. It uses **sanctions name screening** as the first use case and demonstrates four skill clusters:
+Atlas is an open study of how well name-screening systems hold up when a name is deliberately disguised. It builds a public, adversarially evaluated detection system for high-stakes classification, with **sanctions name screening** as the first use case, and has four workstreams:
 
 - **Post-training:** SFT and optional GRPO with verifiable rewards
 - **Evaluation rigor:** entity-level train/dev/test split, perturbation taxonomy, cluster-bootstrap CIs, adversarial attacker suite, error taxonomy
 - **Production engineering:** three-layer system, observability, public deployment on Modal, tested code
 - **Open-source contribution:** a worthwhile contribution to vLLM or HF transformers, found by actually serving the judge (skill first, PR second)
 
-### Why now
-Strong applied-ML roles increasingly expect public evidence of (a) post-training work, (b) OSS contributions, and (c) shipped, inspectable demos. Atlas is built to produce all three in one artifact, with adversarial-ML thinking and low-latency real-time inference as the through-line.
+### Why this project
+Name screening is a widely deployed control, but public evidence on how it fails is thin: few open evaluations split by entity, report confidence intervals, and test against deliberate disguise (homoglyphs, invisible characters, transliteration, reordering). It is also unclear when a small language model adds anything over a well-trained encoder. Atlas puts all of this in one open, reproducible artifact, with adversarial robustness and low-latency inference as the through-line.
 
 ### What "done" looks like
-A reviewer can:
+A reader can:
 
 1. Land on the GitHub repo and read the headline claim in 10 seconds.
 2. Hit a public Modal URL and get a decision with confidence and decision trace (encoder-path p99 <500ms; judge-path and cold-start latency reported separately, see [D-001](DECISIONS.md#d-001-latency-slo-vs-llm-judge-cold-starts)).
@@ -31,13 +31,12 @@ A reviewer can:
 4. Find the OSS contribution (merged, in review, or a documented investigation, see D-010).
 5. Read a 1,500–2,000 word design doc framed as a customer case study.
 
-### Strategic positioning
-| Audience | What Atlas shows |
+### Who can use it
+| Audience | What Atlas offers |
 |---|---|
-| Stripe Radar | Fraud-style architecture (encoder + LLM judge + adversarial eval) on synthetic sanctions data; adversarial-ML thinking; low-latency inference |
-| Mistral / Perplexity | Post-training (SFT/GRPO), eval infrastructure, RL with verifiable rewards, OSS contribution |
-| Cohere | Statistical evaluation, robustness analysis, hand-reviewed data, error taxonomy, dataset documentation |
-| Modal | Public Modal deployment, customer-style write-up, engineering rigor |
+| Researchers on matching and robustness | An entity-split evaluation set, a 12-attack suite, baselines with confidence intervals, and a datasheet |
+| Practitioners building or buying screening tools | Measured failure modes per attack, a threshold and alert-volume view at a stated prevalence, and a cost/latency picture per path |
+| People training or serving small judges | A documented test of when an LLM judge helps over an encoder, a tokenization study, and a contamination probe |
 
 ### Headline claim (target)
 > "Atlas catches **[X] of 100** disguised sanctioned names while wrongly flagging **[Y] of 1,000** innocent ones, measured on a held-out, adversarially perturbed eval with entity-level confidence intervals. Encoder-path p99 is **[N] ms**; the LLM-judge path and cold start are reported separately. [If Gate 2 = Case A: a 1-3B judge adds +[Z] points on the cases the encoder is unsure about. If Case B: the judge adds only [Z], and a hardened encoder carries the system.] Reproducible with one command."
@@ -48,7 +47,7 @@ Latency and cost numbers always name their path (D-001). F1 appears only in the 
 
 ## 2. Executive Summary
 
-Atlas is a 12-week (floating end date), single-person, ~30-hours-a-week initiative to build and publicly ship a detection system that demonstrates production ML, post-training, evaluation rigor, and OSS engineering. The value proposition: turn private-style production ML experience into public, inspectable evidence, with adversarial evaluation, public deployment, and an OSS contribution. No target role asks for a benchmark in isolation; they want the combination.
+Atlas is a 12-week (floating end date), single-person, ~30-hours-a-week initiative to build and publicly ship a detection system together with the evaluation that tests it. The value proposition: open, inspectable evidence about how name-screening systems fail under disguise, with adversarial evaluation, a public deployment, and an open-source contribution as one reproducible whole, not a benchmark in isolation.
 
 Five phases:
 
@@ -59,7 +58,7 @@ Five phases:
 | 2 | 4–7 | Tokenization study, contamination probe, serving smoke test; then Case A (SFT judge, optional GRPO) or Case B (hardened encoder), decided at Gate 2 |
 | 3 | 8–9 | Three-layer system integration, adversarial evaluation campaign, observability |
 | 4 | 10–11 | Public Modal deployment, OSS contribution |
-| 5 | 12 | Design doc, demo video, final README (applications and outreach run alongside from Week 7, not counted as work hours) |
+| 5 | 12 | Design doc, demo video, final README |
 
 Each phase ends in an explicit gate ([GATES.md](GATES.md)). If a gate fails, the project pivots: ship what passes, document failed components honestly (a failure postmortem is a deliverable, not an embarrassment).
 
@@ -69,12 +68,12 @@ Each phase ends in an explicit gate ([GATES.md](GATES.md)). If a gate fails, the
 
 ## 3. Objectives and Goals (SMART)
 
-### Goal 1 — Land interviews at the target companies within 16 weeks
-- **1.1** Submit applications to all five (Mistral, Cohere, Modal, Perplexity, Stripe Radar) by end of Week 12.
-- **1.2** At least one first-round interview by end of Week 14.
-- **1.3** First-round interviews from at least two companies by end of Week 16.
+### Goal 1 — Publish reproducible findings within 16 weeks
+- **1.1** A public repo with a one-command reproduction of every headline number by the end of Week 12.
+- **1.2** Two write-ups (README plus blog): eval design and baselines by Week 7, results by Week 8.
+- **1.3** A dataset and generator release (D-006) by the end of Week 16.
 
-### Goal 2 — Build a public artifact demonstrating four skill clusters
+### Goal 2 — Build the public artifact: four workstreams
 - **2.1 Post-training:** train and publish a 1–3B model with verifiable-reward SFT and optional GRPO, with bootstrap CIs and ablations.
 - **2.2 Eval rigor:** ship a 700-pair dev and a 700-pair test recall set plus separate negatives panels (3,000 names each), a datasheet, eight perturbation categories (D-013), and a 50-pair gold slice labeled by the owner alone (label noise reported as unmeasured).
 - **2.3 Adversarial eval:** ship a 12-strategy attacker suite with per-strategy degradation measurements.
@@ -106,8 +105,6 @@ Each phase ends in an explicit gate ([GATES.md](GATES.md)). If a gate fails, the
 - Public write-ups: README plus a blog, eval rigor first (D-010).
 - A 1,500–2,000 word design doc written as a customer case study.
 - A 60-second demo video (screen recording + voiceover).
-- Resume, LinkedIn, and GitHub profile updates.
-- Applications and targeted outreach to roles like the five reference companies, from Week 7. Not counted as work hours.
 
 ### Out of scope
 *(Revisable as the project evolves; changes should be logged in [DECISIONS.md](DECISIONS.md).)*
@@ -153,7 +150,7 @@ Weeks are 7 calendar days: Week n = Days 7(n-1)+1 to 7n. Daily detail lives in o
 360 available at 30/week; 24 h (7%) unallocated slack. That is thin on purpose: honest hours, and slips extend the schedule.
 
 ### Public hooks (what is shareable, when)
-Wk 4 tokenization figure · Wk 5-6 contamination result · Wk 6-7 README + blog #1 (eval design and baselines) · Wk 7 model card + blog #2 (results) · Wk 8-9 router Pareto and dataset release · Wk 11-12 OSS finding. Targeted outreach (about 2 people per role, with a specific hook) starts after blog #1.
+Wk 4 tokenization figure · Wk 5-6 contamination result · Wk 6-7 README + blog #1 (eval design and baselines) · Wk 7 model card + blog #2 (results) · Wk 8-9 router Pareto and dataset release · Wk 11-12 OSS finding.
 
 ### Week 1 — Phase 0: Setup (~18 hours)
 | Day | Task | Hours |

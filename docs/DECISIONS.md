@@ -10,7 +10,7 @@ Lightweight ADR log. Status: **Open** / **Decided**.
 - **Cold start:** reported separately as its own number. It is not folded into p99, and the README and demo UI say so.
 - The headline claim states which path each latency number refers to.
 **Rationale:** Keeps idle GPU cost at zero, and reports are honest because each number is labeled. (The $500 cap mentioned originally is superseded by D-005; the no-warm-GPU rule stands.)
-**Revisit if:** the demo feels unusable at cold start; consider a short keep-alive window during interviews only, with the cost logged.
+**Revisit if:** the demo feels unusable at cold start; consider a short keep-alive window during live demos only, with the cost logged.
 
 ## D-002: Data sources
 **Status:** Decided
@@ -21,8 +21,7 @@ Public sanctions lists as seeds + programmatic perturbations + 50-pair hand-revi
 Markdown in `/docs`, version-controlled with the code.
 
 ## D-004: Timeline wording in Goal 1
-**Status:** Decided
-Goal 1 horizon is **16 weeks**, matching Objective 1.3. Objective 1.2 (first interview by Week 14) stays as an intermediate milestone.
+**Status:** Superseded by D-026 (Goal 1 reframed; the 16-week horizon stays as a soft target).
 
 ## D-005: Budget
 **Status:** Decided (Day 9)
@@ -66,13 +65,13 @@ One pre-registered primary comparison, a 5-point / CI-lower-bound-above-0 rule f
 - Base-rate reweighting (importance weights or logit adjustment); threshold chosen on dev only.
 - One seed while exploring, three seeds on the final config only (a named budget line). GRPO optional, killed on Day 40 if not clearly working.
 
-## D-010: Schedule, scope extras, OSS and outreach
+## D-010: Schedule, scope extras, OSS and sharing
 **Status:** Decided
 - ~30 h/week; the end date floats; honest hours ledger in the plan; overflow goes to Week 13+.
 - All scope extras are in, ordered by public hook and by reuse of work already underway (see the plan's hooks list). Defer order if time is short: OSS blog, HF model, dataset polish.
 - **OSS is skill-first:** 3 h/week of vLLM reading from Week 4 (during the serving smoke test), candidate decision on Day 56; if no worthwhile, reproducible contribution exists, write an investigation (profiling report or reproduction) instead of forcing a PR.
-- **Outreach:** README plus a blog (platform: open, decide by Week 5); eval rigor first. Applications and outreach are not counted as work hours; targeted outreach starts after blog #1.
-- The five companies were reference job descriptions; the real goal is rapid improvement for similar roles (D-004's 16-week horizon stands as a soft target).
+- **Sharing:** README plus a blog (platform: open, decide by Week 5); eval rigor first. Write-ups are not counted as work hours beyond the planned write-up days.
+- The 16-week horizon of Goal 1 stands as a soft target (D-004, D-026).
 
 ## D-011: Headline wording
 **Status:** Decided
@@ -210,3 +209,8 @@ Status: Decided. Probe (`modal run scripts/modal_judge.py::probe`, six obvious p
 - **Limit (as written above).** Both groups sit at 99%, a ceiling, so the probe has little room to show a gap; it rules out a large memorisation effect on name matching of this difficulty, not a small one. It says nothing about the 1%-FPR operating point. Owner confirmed the design on 2026-10-28.
 
 **D-023 item 8 addendum (2026-10-28).** The owner will not review the 40 draft labels that were never reviewed. They stay in `dev_panel_labels.csv` as model drafts (`source` says so) and are used as they are; they are not independent human labels. Any claim built on the corrected panel must keep that provenance sentence.
+
+## D-026: The plan is framed as an open study, not a job-search project (2026-10-28)
+**Status:** Decided (owner request).
+- The plan, the decision log and the week files no longer name target companies or job-search steps. Goal 1 ("land interviews") is replaced by "publish reproducible findings" with three measurable items (PROJECT_PLAN §3); the positioning table is replaced by "who can use it"; the resume, profile and outreach items are removed from the scope; D-004 is superseded and D-010 is reworded (sharing instead of outreach).
+- Nothing technical changes: the gates, the data rules, the budget and the weekly work are as before. The earlier wording stays in git history.

@@ -9,5 +9,4 @@
 | 83 | Gate 6 verification | 3 |
 | 84 | OSS blog post (only if there is a real finding) | 4 |
 
-Applications and targeted outreach run alongside (from Week 7) and are not counted as work hours.
 Update the hours ledger and decide whether Week 13+ overflow is needed.
