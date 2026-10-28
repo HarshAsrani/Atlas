@@ -1,0 +1,36 @@
+{
+  "by_source": {
+    "alias": 2315,
+    "attack:abbreviation": 1365,
+    "attack:affix_strip": 453,
+    "attack:inversion": 1615,
+    "attack:legal_suffix": 1562,
+    "attack:middle_truncation": 1052,
+    "attack:reorder": 1542,
+    "attack:translit_collapse": 1465,
+    "attack:unicode_norm": 1585,
+    "attack:zero_width": 1649,
+    "exact": 6379,
+    "native_alias": 202,
+    "partial": 5042,
+    "spelling_variant": 3145,
+    "transliteration": 1188,
+    "typo": 6292
+  },
+  "code_sha256": {
+    "attacks": "992bcd654adf0bee51a1e5a3e4384f43067a42e689c57d87a0d9394897391f8b",
+    "perturb": "f4b6e2f886036dfb3729427087f7904906fe32cd3d051611c1333aeed65758ee",
+    "split": "c0a36f9e73dbc6f911ba0b58eef1781c4440d1de241f8ca3335eeb57b5f1853a",
+    "trainpairs": "4d7c3df0159a9e51f0bdaf11c9042be21092be498aef0cef0b157131b5961ea8"
+  },
+  "entities_with_a_triplet": 12288,
+  "mined_from": "models/encoder_v1",
+  "output_sha256": "4e2cf013cd5df89ad7df66313bee5830f5915eebd34086c8c45a10a6e84e7731",
+  "seed": 0,
+  "split_sha256": "fbdddc58c7a9f699295c84f54edf36c4a430f171832deb8eb4a20312ec2736bf",
+  "stack": 0.0,
+  "train_entities": 12289,
+  "triplets": 36851,
+  "weak_boost": 1,
+  "xml_sha256": "50eab89b83c0c9dc2e8344792562f77bfe69c88a212b571d7ce43443de456fe1"
+}

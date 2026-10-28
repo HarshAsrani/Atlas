@@ -1,0 +1,66 @@
+{
+  "arms": {
+    "enc_a1_norm": {
+      "attacked": 0.6546114742193173,
+      "ci": [
+        0.08054577464788737,
+        0.14594430071526399
+      ],
+      "clean_change_points": 6.008583690987123,
+      "gain": 0.1074800290486565,
+      "held_out": {
+        "flooding": 0.031473533619456366,
+        "homoglyph": 0.0821643286573146,
+        "phonetic": 0.1733615221987315
+      },
+      "per_attack": {
+        "abbreviation": 0.5311475409836065,
+        "affix_strip": 0.7692307692307693,
+        "flooding": 0.07868383404864092,
+        "homoglyph": 0.8797595190380761,
+        "inversion": 0.8982035928143712,
+        "legal_suffix": 0.7911301859799714,
+        "middle_truncation": 0.32108317214700194,
+        "phonetic": 0.41014799154334036,
+        "reorder": 0.8967065868263473,
+        "translit_collapse": 0.47602131438721135,
+        "unicode_norm": 0.8986254295532646,
+        "zero_width": 0.8955650929899857
+      },
+      "selectable": true
+    },
+    "enc_a2_norm": {
+      "attacked": 0.663761801016703,
+      "ci": [
+        0.08978060046189373,
+        0.1540912382331644
+      ],
+      "clean_change_points": 6.008583690987123,
+      "gain": 0.1166303558460422,
+      "held_out": {
+        "flooding": 0.04721030042918455,
+        "homoglyph": 0.0821643286573146,
+        "phonetic": 0.20084566596194506
+      },
+      "per_attack": {
+        "abbreviation": 0.5704918032786885,
+        "affix_strip": 0.7692307692307693,
+        "flooding": 0.0944206008583691,
+        "homoglyph": 0.8797595190380761,
+        "inversion": 0.8877245508982036,
+        "legal_suffix": 0.7939914163090128,
+        "middle_truncation": 0.3404255319148936,
+        "phonetic": 0.4376321353065539,
+        "reorder": 0.8877245508982036,
+        "translit_collapse": 0.5008880994671403,
+        "unicode_norm": 0.8986254295532646,
+        "zero_width": 0.8984263233190272
+      },
+      "selectable": true
+    }
+  },
+  "baseline": "encoder_norm",
+  "boot": 2000,
+  "fpr": 0.01,
+  "selected": "enc_a2_norm"
+}
