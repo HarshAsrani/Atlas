@@ -1,4 +1,4 @@
-.PHONY: hardening install install-encoder lint format test check deploy smoke pairs verify report gate2 tables
+.PHONY: hardening arm-a1 arm-a2 compare-arms install install-encoder lint format test check deploy smoke pairs verify report gate2 tables
 V := /tmp/atlas_verify
 
 install:
@@ -49,11 +49,14 @@ tables:
 
 # D-027 encoder hardening, arms A1 and A2, unattended (Mac; about an hour). Settings as encoder_v1: batch 32.
 # Run as: caffeinate -i make hardening 2>&1 | tee hardening.log   (see docs/week4/HARDENING.md)
-hardening:
+hardening: arm-a1 arm-a2 compare-arms
+arm-a1:
 	python scripts/make_train_pairs.py --mine-from models/encoder_v1 --name triplets_a1
 	python scripts/train_encoder.py --triplets data/train/triplets_a1.csv --batch 32 --half --out models/enc_a1
 	python scripts/score_systems.py --tag dev --systems "" --encoder models/enc_a1 --encoder-name enc_a1
+arm-a2:
 	python scripts/make_train_pairs.py --mine-from models/encoder_v1 --weak-boost 3 --stack 0.3 --name triplets_a2
 	python scripts/train_encoder.py --triplets data/train/triplets_a2.csv --batch 32 --half --out models/enc_a2
 	python scripts/score_systems.py --tag dev --systems "" --encoder models/enc_a2 --encoder-name enc_a2
+compare-arms:
 	python scripts/compare_arms.py --baseline encoder_norm --arms enc_a1_norm,enc_a2_norm --panel-labels data/audit/dev_panel_labels.csv
