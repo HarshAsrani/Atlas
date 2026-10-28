@@ -59,7 +59,17 @@ names = {
 }
 print({sc: len(v) for sc, v in names.items()})
 
-out = {"scripts": {}, "attacks_on_latin": {}, "per_attack": {}}
+import transformers  # noqa: E402
+
+out = {
+    "env": {
+        "transformers": transformers.__version__,
+        "tokenizers": [args.judge_tokenizer, args.encoder_tokenizer],
+    },
+    "scripts": {},
+    "attacks_on_latin": {},
+    "per_attack": {},
+}
 for tname, tok in TOKS.items():
     for sc, ns in names.items():
         st = [token_stats(tok, n) for n in ns]

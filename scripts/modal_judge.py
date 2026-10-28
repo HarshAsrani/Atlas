@@ -66,7 +66,9 @@ def run(normalize: bool, batch: int, limit: int, fresh: bool) -> dict[str, str]:
     out_vol.commit()
     if proc.returncode:
         raise SystemExit(f"score_judge.py failed with exit code {proc.returncode}")
-    return {p.name: p.read_text() for p in out.glob(f"dev_*{NAME}*.csv")}
+    return {
+        p.name: p.read_text() for p in out.glob(f"dev_*{NAME}*") if p.suffix in (".csv", ".json")
+    }
 
 
 @app.function(

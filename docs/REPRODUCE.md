@@ -13,7 +13,7 @@ make check                                    # ruff + pytest
 make verify                                   # rebuilds steps 1, 2 and 5 (CPU, about 15 minutes; token-set scoring dominates) and compares with the committed files
 ```
 
-**Dependencies.** Every import in `src/`, `scripts/` and `tests/` is covered by `pyproject.toml`: core (`httpx`, `rapidfuzz`), `dev`, `serve` (`modal`), `analysis` (`unidecode`), `encoder` (`torch`, `transformers`, `tqdm`; `make install-encoder`). Nothing is installed by hand. The GPU steps ran with torch 2.14.1 and transformers 5.20.2 (recorded in `models/encoder_v1/train_log.json`; the Modal image in `scripts/modal_judge.py` pins its own list), so the `encoder` extra pins those. Python 3.12 in CI and Modal; the CPU steps also ran on 3.13.
+**Dependencies.** Every import in `src/`, `scripts/` and `tests/` is covered by `pyproject.toml`: core (`httpx`, `rapidfuzz`), `dev`, `serve` (`modal`), `analysis` (`unidecode`), `encoder` (`torch`, `transformers`, `tqdm`; `make install-encoder`). Nothing is installed by hand. The GPU steps ran with torch 2.14.1 and transformers 5.20.2 (recorded in `models/encoder_v1/train_log.json`; the Modal image in `scripts/modal_judge.py` pins its own list), so the `encoder` extra pins those. **Known gap:** the Qwen scores were made on Modal, whose image (`scripts/modal_judge.py`) pins `transformers==5.20.2` but not `torch`, and the torch version was not recorded for those runs. `score_judge.py` now writes `<tag>_judge_<name>_env.json` (torch, transformers, device) for every new run; the existing Qwen scores have none. Python 3.12 in CI and Modal; the CPU steps also ran on 3.13.
 
 `make verify` is the one-command proof that the deterministic half reproduces. It writes to `/tmp/atlas_verify` and never touches `data/`.
 
@@ -45,7 +45,7 @@ make verify                                   # rebuilds steps 1, 2 and 5 (CPU, 
 | Step | Command | Writes | Kind |
 |---|---|---|---|
 | Contamination probe (D-025): real vs fictional names, 17,016 pairs | `OPENAI_API_KEY=... python scripts/contamination_probe.py` (resumes from the votes file; about 25 minutes, 0.4 USD) | `data/results/dev_contamination{,_pairs}.csv/.json`, `_votes.jsonl` | API. Result: no flag (-0.25 points, CI -0.65 to +0.12) |
-| Tokenization study | `python scripts/tokenization_study.py` (needs `make install-encoder` and the tokenizer files from Hugging Face: allow `us.aws.cdn.hf.co`) | `data/results/tokenization.json` | CPU; **not yet run on the real tokenizers** (only smoke-tested with stand-ins) |
+| Tokenization study | `python scripts/tokenization_study.py` on the Mac, see [RUN_TOKENIZATION.md](RUN_TOKENIZATION.md) (the sandbox cannot download the tokenizer files) | `data/results/tokenization.json` | CPU; **to be run by the owner on the Mac** (smoke-tested only with stand-ins) |
 
 Diagnostics that are not in the gate: `seed_audit.py`, `perturb_coverage.py`, `native_script_check.py` (data checks, results in `data/README.md` and `docs/week2/`), `probe_judge.py` and `profile_judge.py` (judge prompt and speed), `make_gold.py` and `gold_report.py` (the 50-pair gold slice on the **test** set: made once, a diagnostic, never used for tuning).
 
