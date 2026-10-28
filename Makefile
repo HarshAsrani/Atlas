@@ -1,4 +1,5 @@
 .PHONY: hardening arm-a1 arm-a2 compare-arms install install-encoder lint format test check deploy smoke pairs verify report gate2 tables
+export PYTHONUNBUFFERED := 1  # show progress lines at once when piped to tee
 V := /tmp/atlas_verify
 
 install:
