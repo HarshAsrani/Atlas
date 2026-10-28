@@ -13,14 +13,14 @@ The last line proves the default build still reproduces the v1 triplets byte for
 **1. Arm A1: hard negatives mined with the v1 encoder**
 ```
 python scripts/make_train_pairs.py --mine-from models/encoder_v1 --name triplets_a1
-python scripts/train_encoder.py --triplets data/train/triplets_a1.csv --half --out models/enc_a1
+python scripts/train_encoder.py --triplets data/train/triplets_a1.csv --batch 32 --half --out models/enc_a1
 python scripts/score_systems.py --tag dev --systems "" --encoder models/enc_a1 --encoder-name enc_a1
 ```
 
 **2. Arm A2: A1 plus a training mix aimed at the weak attacks** (middle_truncation, translit_collapse, abbreviation, legal_suffix sampled 3 times as often; 30% of attacked names get a second attack on top)
 ```
 python scripts/make_train_pairs.py --mine-from models/encoder_v1 --weak-boost 3 --stack 0.3 --name triplets_a2
-python scripts/train_encoder.py --triplets data/train/triplets_a2.csv --half --out models/enc_a2
+python scripts/train_encoder.py --triplets data/train/triplets_a2.csv --batch 32 --half --out models/enc_a2
 python scripts/score_systems.py --tag dev --systems "" --encoder models/enc_a2 --encoder-name enc_a2
 ```
 
@@ -39,5 +39,7 @@ git commit -m "Encoder hardening arms A1 and A2 (D-027): dev scores and comparis
 ```
 
 **Arm A3** (fusing the encoder score with a token-set score) is only built if flooding is still near zero after A1 and A2 (D-027). Say so after step 3 and I will add it.
+
+**Same training settings as v1.** `encoder_v1` was trained with `--batch 32` (2,302 steps, 889 s on the Mac; see its `train_log.json`), so every arm uses `--batch 32` with the defaults for the rest (2 epochs, lr 2e-5, max length 48, seed 0, `--half`) and starts from the same base model, not from `encoder_v1`. Only the triplets differ. A larger batch (the script default is 128) changes the number of in-batch negatives and can swamp memory on a laptop, which makes the run slower and the comparison unfair.
 
 **Notes.** Training is seeded (`--seed 0`) but GPU kernels are not bit-exact, so expect small run-to-run drift; the final configuration gets 3 seeds later. `train_log.json` records torch and transformers versions. The mining step embeds about 37,000 anchors and 12,000 names with the v1 encoder, a few minutes on the Mac.
