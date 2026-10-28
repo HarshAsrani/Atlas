@@ -14,6 +14,7 @@ import csv
 import json
 import os
 from collections import defaultdict
+from pathlib import Path
 
 from atlas.api_judge import cost_usd, vote_all
 from atlas.attacks import ATTACKS
@@ -96,14 +97,19 @@ for group, ents in (("real", real), ("fictional", fictional)):
 items = items[: args.limit]
 print(f"{len(real)} real, {len(fictional)} fictional entities; {len(items)} pairs, k={args.k}")
 
-res = asyncio.run(
-    vote_all(
-        [(it["query"], it["listed"]) for it in items],
-        args.model,
-        args.k,
-        os.environ["OPENAI_API_KEY"],
-    )
-)
+cache = Path(
+    f"{args.out_dir}/{args.tag}_contamination_votes.jsonl"
+)  # one line per pair: resume point
+res = [json.loads(line) for line in cache.read_text().splitlines()] if cache.exists() else []
+res = res[: len(items)]
+for i in range(len(res), len(items), 500):
+    pairs = [(it["query"], it["listed"]) for it in items[i : i + 500]]
+    got = asyncio.run(vote_all(pairs, args.model, args.k, os.environ["OPENAI_API_KEY"]))
+    keep = [{x: r[x] for x in ("yes", "prompt_tokens", "completion_tokens")} for r in got]
+    res += keep
+    with open(cache, "a") as f:
+        f.writelines(json.dumps(r) + "\n" for r in keep)
+    print(f"{len(res)}/{len(items)} pairs", flush=True)
 spent = cost_usd(sum(r["prompt_tokens"] for r in res), sum(r["completion_tokens"] for r in res))
 if spent > args.max_cost:
     print(f"warning: estimated cost {spent:.3f} USD passed --max-cost {args.max_cost}")
