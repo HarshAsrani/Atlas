@@ -1,6 +1,7 @@
 """Contamination probe (Week 4, D-025): is the API judge better on real names than fictional ones?
 
-Run:  add OPENAI_API_KEY to the repo-root .env, then python scripts/contamination_probe.py [--n 300] [--k 5] [--limit N]
+Run:  add OPENAI_API_KEY to the repo-root .env
+Then python scripts/contamination_probe.py [--n 300] [--k 5] [--limit N]
 Real group: dev entities (primary name only). Fictional group: recombined names from the train
 seeds (`build_panel` control kinds). Each name gets the 4 name-only categories and the 12 attacks;
 the judge sees (query, the entity's own name); a hit is a majority of k Yes. A control pairs each

@@ -1,6 +1,7 @@
 """Sanity controls for the OpenAI judge (D-022), dev only: identical, unrelated and swapped pairs.
 
-Run:  add OPENAI_API_KEY to the repo-root .env, then python scripts/judge_sanity.py [--k 5] [--n 100]
+Run:  add OPENAI_API_KEY to the repo-root .env
+Then python scripts/judge_sanity.py [--k 5] [--n 100]
 Output: data/results/dev_judge_sanity.csv (one row per call) and a printed summary.
 Identical pairs should be Yes almost always. Unrelated pairs (different entities, no shared
 word) should be Yes rarely. The swap check asks the same pair with query and listed name
