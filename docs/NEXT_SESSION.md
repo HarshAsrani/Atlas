@@ -17,7 +17,7 @@ Weeks 1-3 are done on **dev**. Gate 2 (D-024) is **Case B**: the best judge vari
 Contamination probe done, no flag (D-025 result note). Tokenization study done (owner ran it on the Mac): token inflation does not explain the per-attack drops, `normalize` restores tokens exactly ([week4/TOKENIZATION.md](week4/TOKENIZATION.md)). Gate 2 write-up and blog platform pending the owner's pick.
 
 ## Week 4 hardening
-D-027 arms run on the Mac: A2 selected (66.4% vs 54.7% attacked recall at 1% FPR, +11.7, CI +9.0 to +15.4). Arm A3 done (fusion w = 0.25 chosen, D-028). Next: run `make final` (3 seeds), commit the freeze record, then Gate 3 prerequisites (test inputs, API-judge rule, test panel audit).
+D-027 arms run on the Mac: A2 selected (66.4% vs 54.7% attacked recall at 1% FPR, +11.7, CI +9.0 to +15.4). Final configuration run and frozen (D-028): 69.65% mean attacked recall at 1% FPR (sd 0.77, 3 seeds) against 54.7% for the baseline. Next: Gate 3 prerequisites (copy the weights somewhere durable, build `test_attacked.csv` and the test shortlist, decide on the API-judge rule, generalize `make_pool_review.py` to `--tag test`), then score the test set once.
 
 ## Open items (owner decisions; do not start without them)
 1. **Encoder hardening (Week 4).** Design in D-027 (Proposed): confirm it, then code the round-2 hard-negative mining and the training mix, train arms on the Mac, select on dev. Blog platform is the Hugging Face blog (D-026); the first post waits for the test numbers.
