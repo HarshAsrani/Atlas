@@ -38,10 +38,7 @@ if systems is None:
     ]
 out = args.out or f"data/audit/{args.tag}_pool_review_blind.csv"
 
-panel = {
-    r["name_id"]: r
-    for r in csv.DictReader(open(f"data/pairs/{args.tag}_panel.csv"))
-}
+panel = {r["name_id"]: r for r in csv.DictReader(open(f"data/pairs/{args.tag}_panel.csv"))}
 neg = {i for i, r in panel.items() if r["collision"] != "True"}
 cands = defaultdict(dict)
 for r in csv.DictReader(open(f"data/results/{args.tag}_candidates.csv")):
@@ -75,8 +72,6 @@ with open(out, "w", newline="") as f, open(args.key_out, "w", newline="") as g:
     for n, nid in enumerate(todo, 1):
         pid = f"P{n:03d}"
         w.writerow(
-            [pid, panel[nid]["query"]]
-            + [cands[nid].get(j, "") for j in range(1, 6)]
-            + ["", "", ""]
+            [pid, panel[nid]["query"]] + [cands[nid].get(j, "") for j in range(1, 6)] + ["", "", ""]
         )
         k.writerow([pid, nid, panel[nid]["kind"], " ".join(flagged_by[nid])])
