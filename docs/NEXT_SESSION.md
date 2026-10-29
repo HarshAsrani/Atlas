@@ -8,7 +8,7 @@ git pull origin claude/serene-wright-hj8g4y && git lfs pull      # sdn_enhanced.
 pip install -e ".[dev,analysis]" && make check                   # ruff + pytest, expect all green
 make verify                                                      # rebuilds the deterministic dev files and compares them (about 15 minutes, CPU)
 ```
-Mac steps (training, encoder scoring, shortlists) need `make install-encoder` (torch 2.14+, transformers 5.20.2). Never print or commit `OPENAI_API_KEY`.
+For the API judge, copy `.env.example` to `.env` and put the key in `OPENAI_API_KEY`; the example also documents the optional API URL/endpoint and Modal settings. `.env` is ignored by Git. Never print or commit it. Modal can use the token fields in `.env` or the one-time `modal setup` login. Mac steps (training, encoder scoring, shortlists) need `make install-encoder` (torch 2.14+, transformers 5.20.2).
 
 ## Where we are (dev only; the test set is built, hashed and not scored)
 | Item | Status |
@@ -31,7 +31,7 @@ Order: item 3 is decided; complete item 1 on the Mac, then item 2 as one scoring
    - `test_attacked.csv`: `make_attacked.py --tag test` (CPU, seconds, refuses to overwrite). Built for this handoff and ready to commit.
    - Scores of the compared systems on the test set, written once, all in one pass: the three frozen seeds (`score_systems.py --tag test --encoder models/enc_fN --encoder-name enc_fN`, then `score_fusion.py --tag test --encoder models/enc_fN --weights 0,0.25 --name fN`), the v1 encoder, Jaro-Winkler and token-set (each at its better of normalize off or on).
    - The encoder shortlist for the judges: `make_candidates.py --tag test --encoder models/encoder_v1` (Mac), then `modal run scripts/modal_judge.py --tag test` for the Qwen judge (the comparator named in D-028).
-   - The one raw API judge pass from D-029: with `OPENAI_API_KEY` already set as an environment secret, run `python scripts/score_api_judge.py --tag test` once after the shortlist is ready. Do not use `--normalize` or `--fresh`; record its cost and model details, and never print or commit the key.
+   - The one raw API judge pass from D-029: with `OPENAI_API_KEY` filled in `.env`, run `python scripts/score_api_judge.py --tag test` once after the shortlist is ready. Do not use `--normalize` or `--fresh`; record its cost and model details, and never print or commit the key.
 3. **API-judge rule (decided A, D-029).** The owner authorized one raw k = 5 test run of `gpt-6-luna` because the data are public OFAC-derived examples and contain no proprietary customer data. Report it only as a secondary result at its measured usable operating point, not as a 1% FPR result.
 4. **Prepare the test-panel audit (prepared; run after test scoring).** `make_pool_review.py` accepts `--tag test` and its default list includes the three final-seed systems and `gpt6_luna`. Checklist: [GATE3_TEST_PANEL_AUDIT.md](GATE3_TEST_PANEL_AUDIT.md). Procedure (D-023 item 6): score files written once and their SHA-256 recorded in the run manifest before any test negative is labelled; blind review sheet; the owner reviews every pooled row the draft marks yes or low confidence plus a random tenth of the rest; labels fixed before any test metric is computed; report the original and the corrected panel.
 

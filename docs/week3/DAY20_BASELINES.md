@@ -20,7 +20,7 @@ happened next: [DAY21_GATE2.md](DAY21_GATE2.md). Reproduce: [../REPRODUCE.md](..
 
 ## Trial: 200 candidate pairs (first 40 dev queries, clean recall, shortlist k = 5)
 
-Command: `OPENAI_API_KEY=... python scripts/score_api_judge.py --tag dev --limit 200 --fresh`
+Command: `python scripts/score_api_judge.py --tag dev --limit 200 --fresh` (key supplied via the local environment)
 
 | Item | Value |
 |---|---|

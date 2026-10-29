@@ -33,12 +33,18 @@ Note (2026-10-26): the scorer now computes the output layer for the last token o
 
 ## Faster: on a Modal GPU (same scripts, same scores file layout)
 
-If the laptop is too slow, `scripts/modal_judge.py` runs `score_judge.py` on an L4 GPU. It needs the shortlist (`data/results/dev_candidates.csv`, already pushed), `pip install -e ".[serve]"` and a one-time `modal setup`. Create a Hugging Face read token (huggingface.co/settings/tokens) and store it once in your own terminal, never in chat: `modal secret create huggingface HF_TOKEN=<token>`. It makes downloads authenticated and faster. The GPU runs only while the command runs (D-001).
+If the laptop is too slow, `scripts/modal_judge.py` runs `score_judge.py` on an L4 GPU. It needs the shortlist (`data/results/dev_candidates.csv`, already pushed), `pip install -e ".[serve]"` and either a one-time `modal setup` or `MODAL_TOKEN_ID` and `MODAL_TOKEN_SECRET` in the repo-root `.env`. When using token fields, export them before starting the Modal CLI:
+
+```
+set -a; source .env; set +a
+```
+
+The script loads `ATLAS_GPU` from `.env` too. Create a Hugging Face read token (huggingface.co/settings/tokens) and store it separately in Modal, never in chat: `modal secret create huggingface HF_TOKEN=<token>`. It makes downloads authenticated and faster. Do not upload the whole `.env` as a Modal secret. The GPU runs only while the command runs (D-001).
 
 ```
 git pull --no-rebase origin claude/exciting-gauss-ri8t02
 modal run scripts/modal_judge.py --limit 200 --fresh        # a trial: progress bar and rate; --fresh rescores
-modal run scripts/modal_judge.py --batch 16                 # raw variant, full (GPU choice: ATLAS_GPU=A100-80GB modal run ...)
+modal run scripts/modal_judge.py --batch 16                 # raw variant, full; set ATLAS_GPU=A100-80GB in .env to choose that GPU
 modal run scripts/modal_judge.py --normalize --batch 16  # then the normalized variant
 git add data/results/dev_scores_qwen35_2b*.csv data/results/dev_judge_qwen35_2b*_pairs.csv
 git commit -m "Qwen3.5-2B judge: dev scores (Modal L4)" && git push origin claude/exciting-gauss-ri8t02
@@ -49,4 +55,4 @@ git commit -m "Qwen3.5-2B judge: dev scores (Modal L4)" && git push origin claud
 - The GPU image installs `flash-linear-attention`, so the plain-PyTorch warning for the linear attention goes away; the `causal_conv1d` warning stays (building it needs a CUDA compiler image, about 10-20 minutes of build and untested; skipped, its fallback costs little).
 - I have not run this: I could not test Modal or the L4 speed from my sandbox. Do the 200-pair trial first and read the pairs/s and the sanity line. Cost = GPU hours x the L4 price on your Modal dashboard; note it in the ledger (PROJECT_PLAN §5).
 
-**If it is slower than it should be:** `modal run scripts/modal_judge.py::profile` (add `ATLAS_GPU=A100-80GB` in front to try another GPU) times prompt building and the model forward at batch 16 to 256 and prints the profiler's top operations (about 5 minutes, output in the logs). Send the output; it shows whether the time goes to arithmetic, kernel launches or tokenizing. Untested: written without a GPU.
+**If it is slower than it should be:** `modal run scripts/modal_judge.py::profile` (set `ATLAS_GPU=A100-80GB` in `.env` first to try another GPU) times prompt building and the model forward at batch 16 to 256 and prints the profiler's top operations (about 5 minutes, output in the logs). Send the output; it shows whether the time goes to arithmetic, kernel launches or tokenizing. Untested: written without a GPU.

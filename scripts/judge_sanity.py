@@ -1,6 +1,6 @@
 """Sanity controls for the OpenAI judge (D-022), dev only: identical, unrelated and swapped pairs.
 
-Run:  OPENAI_API_KEY=... python scripts/judge_sanity.py [--k 5] [--n 100]
+Run:  add OPENAI_API_KEY to the repo-root .env, then python scripts/judge_sanity.py [--k 5] [--n 100]
 Output: data/results/dev_judge_sanity.csv (one row per call) and a printed summary.
 Identical pairs should be Yes almost always. Unrelated pairs (different entities, no shared
 word) should be Yes rarely. The swap check asks the same pair with query and listed name
@@ -11,12 +11,12 @@ Dev pairs only; the test set and gold slice are never sent.
 import argparse
 import asyncio
 import csv
-import os
 import re
 
 import httpx
 
 from atlas.api_judge import api_votes, cost_usd
+from atlas.config import OPENAI_API_KEY
 from atlas.seeds import rng_for
 
 p = argparse.ArgumentParser()
@@ -27,8 +27,8 @@ p.add_argument("--seed", type=int, default=0)
 p.add_argument("--out", default="data/results/dev_judge_sanity.csv")
 args = p.parse_args()
 
-if not os.environ.get("OPENAI_API_KEY"):
-    raise SystemExit("OPENAI_API_KEY is not set")
+if not OPENAI_API_KEY:
+    raise SystemExit("OPENAI_API_KEY is not set; copy .env.example to .env and add your key")
 
 rows = list(csv.DictReader(open("data/pairs/dev_recall.csv", newline="")))
 tokens = lambda s: set(re.findall(r"\w+", s.casefold()))  # noqa: E731
@@ -54,7 +54,7 @@ for r in rng.sample(rows, 2 * args.n):
 
 
 async def run():
-    headers = {"Authorization": f"Bearer {os.environ['OPENAI_API_KEY']}"}
+    headers = {"Authorization": f"Bearer {OPENAI_API_KEY}"}
     sem = asyncio.Semaphore(16)
     async with httpx.AsyncClient(timeout=60, headers=headers) as client:
 

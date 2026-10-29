@@ -9,9 +9,9 @@ import asyncio
 
 import httpx
 
+from atlas.config import OPENAI_API_URL
 from atlas.judge import messages
 
-OPENAI_URL = "https://api.openai.com/v1/chat/completions"
 # Third-party list price, confirmed by the owner (openai.com is blocked by the proxy, so unchecked).
 PRICE_PER_MTOK = {"prompt": 0.10, "completion": 0.50}
 RETRY_STATUS = {429, 500, 502, 503, 504, 520}  # 520: transient upstream error seen on the raw run
@@ -49,7 +49,7 @@ async def api_votes(client: httpx.AsyncClient, model: str, query: str, listed: s
     }
     for attempt in range(ATTEMPTS):
         try:
-            r = await client.post(OPENAI_URL, json=body)
+            r = await client.post(OPENAI_API_URL, json=body)
         except httpx.TransportError:  # dropped connection or read timeout: same retry as 5xx
             if attempt == ATTEMPTS - 1:
                 raise

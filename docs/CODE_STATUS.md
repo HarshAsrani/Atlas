@@ -275,6 +275,10 @@ flowchart TD
 
 ## 3. Library modules (`src/atlas/`)
 
+### `config.py`: local environment settings
+
+Loads the repo-root `.env` (if present) and exposes the OpenAI key and configurable API base URL and chat-completions endpoint. `.env.example` is the blank template; the real `.env` is git-ignored.
+
 ### `seeds.py`: the seed list (the "list side" of every pair)
 
 | Function | Inputs | Outputs | Notes |
@@ -425,6 +429,8 @@ Contract: `attack(text, rng) -> (attacked, detail) | None`. Registry `ATTACKS` (
 
 ### `api_judge.py`: baseline 3, the OpenAI API judge (D-018, D-022)
 
+The request URL is assembled from `OPENAI_API_BASE_URL` and `OPENAI_API_CHAT_COMPLETIONS_ENDPOINT` in `config.py`.
+
 | Function | Inputs | Outputs | Notes |
 |---|---|---|---|
 | `api_votes(client, model, query, listed, k)` | async httpx client, names | dict: `answers`, `yes`, `unparseable`, `served_model`, token counts | One request with the frozen `atlas.judge.messages`, `n=k` samples at the default temperature, `reasoning_effort: none`, `max_completion_tokens: 32`. The pair score is `yes / k`. Retries 429, 5xx and dropped connections with backoff (5 attempts); other errors raise. |
@@ -433,7 +439,7 @@ Contract: `attack(text, rng) -> (attacked, detail) | None`. Registry `ATTACKS` (
 
 ### `scripts/score_api_judge.py` (Day 20-21)
 
-Run: `OPENAI_API_KEY=... python scripts/score_api_judge.py [--tag dev] [--k 5] [--normalize] [--limit N] [--concurrency 16] [--max-cost 20] [--fresh]`.
+Run: put `OPENAI_API_KEY` in the repo-root `.env`, then `python scripts/score_api_judge.py [--tag dev] [--k 5] [--normalize] [--limit N] [--concurrency 16] [--max-cost 20] [--fresh]`.
 Reads the encoder shortlist `data/results/<tag>_candidates.csv`. Resumable (finished pairs are skipped on rerun). Writes `data/results/<tag>_judge_gpt6_luna[_norm]_pairs.csv` (per pair: `yes`, `k`, `unparseable`, `answers`), `_cost.json`, and `<tag>_scores_gpt6_luna[_norm].csv` (best pair vote share per query). The normalized run reuses the raw votes for queries `normalize` leaves unchanged. `scripts/judge_sanity.py` runs the identical, unrelated and role-swap controls. Records: `docs/week3/DAY20_BASELINES.md`, `docs/week3/DAY21_GATE2.md`.
 
 ### `serving/modal_app.py`: vLLM on Modal (Gate 1)
@@ -474,8 +480,8 @@ Reads the encoder shortlist `data/results/<tag>_candidates.csv`. Resumable (fini
 | `make_candidates.py` | `python scripts/make_candidates.py --encoder models/encoder_v1 [--k 5]` | pair files, XML, trained encoder | `data/results/<tag>_candidates.csv`: the encoder's k best listed strings per query (id, kind, rank, candidate, cosine); queries normalized and lowercased | Written Day 20; needs the weights (Mac); not yet run |
 | `score_judge.py` | `python scripts/score_judge.py [--model Qwen/Qwen3.5-2B] [--normalize] [--limit N]` | candidates file, pair files | `<tag>_judge_<name>_pairs.csv` (resumable) and `<tag>_scores_<name>.csv` (best pair score per query = logit Yes - logit No, thinking off); sanity-checks the model first | Written Day 20; mechanics checked on a tiny random Qwen3.5 model; real weights not run |
 | `modal_judge.py` | `modal run scripts/modal_judge.py [--tag dev\|test] [--normalize] [--batch 16] [--limit N]` | `<tag>_candidates.csv`, pair files | Runs tagged `score_judge.py` on a Modal GPU and writes tagged pair/score files to `data/results/`; progress saved on a Modal volume (resumable) | Test-tag support prepared; not run |
-| `score_api_judge.py` | `OPENAI_API_KEY=... python scripts/score_api_judge.py [--normalize]` | candidates file, pair files, API key | pairs, cost and scores files for `gpt6_luna[_norm]` (vote share of k = 5) | Works, run on dev (D-022) |
-| `judge_sanity.py` | `OPENAI_API_KEY=... python scripts/judge_sanity.py` | candidates, recall pairs | `data/results/dev_judge_sanity.csv` and a printed summary of the identical / unrelated / swap controls | Works, run on dev |
+| `score_api_judge.py` | `python scripts/score_api_judge.py [--normalize]` | candidates file, pair files, `OPENAI_API_KEY` from `.env` | pairs, cost and scores files for `gpt6_luna[_norm]` (vote share of k = 5) | Works, run on dev (D-022) |
+| `judge_sanity.py` | `python scripts/judge_sanity.py` | candidates, recall pairs, `OPENAI_API_KEY` from `.env` | `data/results/dev_judge_sanity.csv` and a printed summary of the identical / unrelated / swap controls | Works, run on dev |
 | `make_audit_sample.py` | `python scripts/make_audit_sample.py --n 200 --prefix B --exclude-key K --key-out K2` | panel, `gpt6_luna` scores, candidates | blind sheet `data/audit/dev_audit<N>_blind.csv` and a key | Works (D-023) |
 | `make_pool_review.py` | `python scripts/make_pool_review.py [--tag TAG] [--systems S ...] --labelled-key K [K ...] --key-out POOL_KEY` | tagged panel, candidates and system score files; labelled keys | blind review sheet `data/audit/<tag>_pool_review_blind.csv` and a key; defaults include the three D-028 seeds and `gpt6_luna` (D-029) | Dev mode works; test mode prepared for the post-score audit (D-023 item 6) |
 | `audit_estimate.py` | `python scripts/audit_estimate.py` | audit labels and keys, panel, `gpt6_luna` scores | prints the stratified estimate of real matches among the negatives (about 235, 7.8%) | Works |

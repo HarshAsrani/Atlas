@@ -1,6 +1,6 @@
 """Run scripts/score_judge.py on a Modal GPU instead of the laptop (baseline 2, D-019).
 
-Run:  [ATLAS_GPU=A100-80GB] modal run scripts/modal_judge.py [--tag dev|test] [--normalize]
+Run:  set ATLAS_GPU in .env if needed, then modal run scripts/modal_judge.py [--tag dev|test] [--normalize]
         [--batch 16] [--limit 200] [--fresh]
 Needs `pip install -e ".[serve]"`, `modal setup` done once, a Modal secret named `huggingface`
 (`modal secret create huggingface HF_TOKEN=<a read-only token>`), and
@@ -19,7 +19,10 @@ import sys
 import time
 from pathlib import Path
 
+from dotenv import load_dotenv
 import modal
+
+load_dotenv(Path(__file__).resolve().parents[1] / ".env")
 
 GPU = os.environ.get("ATLAS_GPU", "L4")  # e.g. ATLAS_GPU=A100-80GB modal run ...
 NAME = "qwen35_2b"
@@ -30,7 +33,12 @@ hf_cache = modal.Volume.from_name("atlas-hf-cache", create_if_missing=True)
 image = (
     modal.Image.debian_slim(python_version="3.12")
     .pip_install(
-        "torch", "transformers==5.20.2", "huggingface_hub", "tqdm", "flash-linear-attention"
+        "torch",
+        "transformers==5.20.2",
+        "huggingface_hub",
+        "tqdm",
+        "flash-linear-attention",
+        "python-dotenv>=1.0",
     )
     .env({"PYTHONPATH": "/root/src", "PYTHONUNBUFFERED": "1"})
     .add_local_dir("src", "/root/src")
