@@ -20,7 +20,7 @@ Mac steps (training, encoder scoring, shortlists) need `make install-encoder` (t
 | Encoder hardening (D-027) | Done: A1 mined negatives +10.7, A2 +11.7, A3 fusion with token-set +4.1 over A2 |
 | **Final configuration (D-028)** | **Frozen.** A2 recipe + fusion w = 0.25, seeds 0-2: attacked recall at 1% FPR **69.65% mean, sd 0.77** (68.9 to 70.4), against 54.7% for the baseline. Freeze record: `data/results/dev_final_summary.json` (commit `ff1dd05`) |
 
-## To do next: Gate 3 preparation (none of this is started)
+## To do next: Gate 3 preparation (test remains unscored)
 Order: 1 and 3 need only the owner, then 2 as one scoring pass, then hash the score files, then 4.
 
 1. **Keep the frozen weights safe (owner, Mac).** `models/enc_f0`, `enc_f1`, `enc_f2` are git-ignored; rerunning `make final` would overwrite them and break the hashes.
@@ -28,11 +28,11 @@ Order: 1 and 3 need only the owner, then 2 as one scoring pass, then hash the sc
    - Copy each whole folder to a durable place. Proposed: one **private Hugging Face model repo** `<username>/atlas-name-encoder` with folders `seed0/ seed1/ seed2/` and a README holding the hashes, the training commit `a2b3c7b`, the fusion weight 0.25 and the date (`hf upload <username>/atlas-name-encoder models/enc_f0 seed0`, and the same for seeds 1 and 2). Name still to be confirmed; start private, make it public after the test results.
    - Optionally `chmod -R a-w models/enc_f*`. Tell me the location so the docs record it.
 2. **Build the test inputs (me for the CPU parts, owner for the Mac parts).**
-   - `test_attacked.csv`: `make_attacked.py --tag test` (CPU, seconds, refuses to overwrite). I can build and commit it.
+   - `test_attacked.csv`: `make_attacked.py --tag test` (CPU, seconds, refuses to overwrite). Built for this handoff and ready to commit.
    - Scores of the compared systems on the test set, written once, all in one pass: the three frozen seeds (`score_systems.py --tag test --encoder models/enc_fN --encoder-name enc_fN`, then `score_fusion.py --tag test --encoder models/enc_fN --weights 0,0.25 --name fN`), the v1 encoder, Jaro-Winkler and token-set (each at its better of normalize off or on).
    - The encoder shortlist for the judges: `make_candidates.py --tag test --encoder models/encoder_v1` (Mac), then the Qwen judge on Modal (a run of the size of the dev one; it is the comparator named in D-028).
-3. **Decide the API-judge rule (owner).** D-022 says test names are never sent to the API. Option A: lift it for one pinned run (about 0.5 USD; the six-level score cannot reach 1% FPR, so it adds only a view near 11% FPR). Option B: keep the API judge dev-only and say so. Lean: B, because the n = 20 revisit would change the scoring rule and a k = 5 test run would be wasted. If A, write a DECISIONS entry first.
-4. **Prepare the test-panel audit (me).** `make_pool_review.py` is hardcoded to dev: add `--tag test`, add the three final-seed systems to the pooling default (the D-023 list predates them), and write a checklist. Procedure (D-023 item 6): rule frozen first; score files written once and their SHA-256 recorded in the run manifest before any test negative is labelled; blind review sheet; the owner reviews every pooled row the draft marks yes or low confidence plus a random tenth of the rest (dev pool: 323 rows); labels fixed before any test metric is computed; report the original and the corrected panel.
+3. **Decide the API-judge rule (owner; pending).** D-022 says test names are never sent to the API. Option A: lift it for one pinned run (about 0.5 USD; the six-level score cannot reach 1% FPR, so it adds only a view near 11% FPR). Option B: keep the API judge dev-only and say so. Lean: B, because the n = 20 revisit would change the scoring rule and a k = 5 test run would be wasted. If A, write a DECISIONS entry first.
+4. **Prepare the test-panel audit (prepared; run after test scoring).** `make_pool_review.py` now accepts `--tag test`, defaults to the three final-seed systems, and omits the API judge from the test default. Checklist: [GATE3_TEST_PANEL_AUDIT.md](GATE3_TEST_PANEL_AUDIT.md). Procedure (D-023 item 6): rule frozen first; score files written once and their SHA-256 recorded in the run manifest before any test negative is labelled; blind review sheet; the owner reviews every pooled row the draft marks yes or low confidence plus a random tenth of the rest; labels fixed before any test metric is computed; report the original and the corrected panel.
 
 Then: score the test set once (Gate 3, WEEK07 Day 46), headline = mean over the three seeds with sd and range (D-028), held-out-attack gap, then the first public write-up.
 

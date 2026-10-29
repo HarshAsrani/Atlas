@@ -1,0 +1,27 @@
+{
+  "applicable_pairs_per_attack": {
+    "abbreviation": 601,
+    "affix_strip": 215,
+    "flooding": 700,
+    "homoglyph": 500,
+    "inversion": 670,
+    "legal_suffix": 700,
+    "middle_truncation": 506,
+    "phonetic": 482,
+    "reorder": 670,
+    "translit_collapse": 547,
+    "unicode_norm": 573,
+    "zero_width": 700
+  },
+  "attacked_rows": 6864,
+  "attacks_code_sha256": "064881b6525f1b7c4c7729e7b2fdbcdd82c9c51d5bf0134cdc807d860d03cb95",
+  "held_out_attacks": [
+    "homoglyph",
+    "phonetic",
+    "flooding"
+  ],
+  "input_sha256": "7f562ca9b7cf532da6705ae261cd27d7c0cf010bb9c8c28e145b5e7a5ed8d383",
+  "output_sha256": "b5bb4618f88d5dde057a05cab10f24b451f27f2b08943802e6194c8dc7b3a24f",
+  "pairs": 700,
+  "seed": 0
+}
