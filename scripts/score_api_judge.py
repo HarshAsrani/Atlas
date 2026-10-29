@@ -1,6 +1,7 @@
 """Score the encoder's shortlist with the OpenAI API judge by vote share (baseline 3, D-018, D-022).
 
-Run:  OPENAI_API_KEY=... python scripts/score_api_judge.py [--tag dev] [--model gpt-6-luna]
+Run:  add OPENAI_API_KEY to the repo-root .env, then run
+      python scripts/score_api_judge.py [--tag dev] [--model gpt-6-luna]
         [--k 5] [--normalize] [--limit N] [--concurrency 16] [--max-cost 20] [--fresh]
 Input:  data/results/<tag>_candidates.csv (scripts/make_candidates.py) and the dev pair files.
 Output: data/results/<tag>_judge_gpt6_luna[_norm]_pairs.csv (one row per query and candidate:
@@ -15,7 +16,6 @@ import argparse
 import asyncio
 import csv
 import json
-import os
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -23,6 +23,7 @@ import httpx
 
 from atlas.api_judge import api_votes, cost_usd
 from atlas.attacks import normalize
+from atlas.config import OPENAI_API_KEY
 from atlas.judge import best_per_query
 
 p = argparse.ArgumentParser()
@@ -38,8 +39,8 @@ p.add_argument("--pairs-dir", default="data/pairs")
 p.add_argument("--out-dir", default="data/results")
 args = p.parse_args()
 
-if not os.environ.get("OPENAI_API_KEY"):
-    raise SystemExit("OPENAI_API_KEY is not set (never printed; set it as an environment secret)")
+if not OPENAI_API_KEY:
+    raise SystemExit("OPENAI_API_KEY is not set; copy .env.example to .env and add your key")
 
 out = Path(args.out_dir)
 name = "gpt6_luna" + ("_norm" if args.normalize else "")
@@ -95,7 +96,7 @@ async def run(todo: list[dict]) -> dict:
     sem = asyncio.Semaphore(args.concurrency)
     spent = {"calls": 0, "prompt": 0, "completion": 0, "served": set()}
     new = not pairs_path.exists() or pairs_path.stat().st_size == 0
-    headers = {"Authorization": f"Bearer {os.environ['OPENAI_API_KEY']}"}
+    headers = {"Authorization": f"Bearer {OPENAI_API_KEY}"}
     f = open(pairs_path, "a", newline="")  # noqa: SIM115 (closed after the client)
     async with httpx.AsyncClient(timeout=60, headers=headers) as client:
 

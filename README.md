@@ -29,6 +29,10 @@ make deploy         # deploys the vLLM server (scales to zero; no warm GPUs)
 ATLAS_URL=https://<your-workspace>--atlas-vllm-serve.modal.run make smoke
 ```
 
+For OpenAI API judging, copy `.env.example` to `.env` and fill in `OPENAI_API_KEY`. Python scripts
+load that file automatically; the API base URL and chat-completions endpoint are configurable
+there too. Exported shell values take precedence. `.env` is ignored by Git.
+
 ## Repo layout
 
 ```

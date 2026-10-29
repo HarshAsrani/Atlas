@@ -2,18 +2,19 @@
 
 One page, in order. Every command is run from the repo root. "Deterministic" means the output is byte-identical on rerun (same XML, same seed); "GPU/API" steps depend on hardware or a remote model, so their committed outputs are the record and a rerun is close but not guaranteed identical.
 
-Rules that apply to every step: the test set is built once and scored once (D-007); nothing here tunes on the test set or the gold slice; seeds come from `atlas.seeds.rng_for(seed, entry_id, category)`; never print or commit `OPENAI_API_KEY`.
+Rules that apply to every step: the test set is built once and scored once (D-007); nothing here tunes on the test set or the gold slice; seeds come from `atlas.seeds.rng_for(seed, entry_id, category)`; never print or commit `.env` or `OPENAI_API_KEY`.
 
 ## 0. Setup
 
 ```
 git lfs pull                                  # data/raw/treasury/sdn_enhanced.xml is Git LFS (110 MB)
 pip install -e ".[dev,analysis]"              # CPU steps; add ",encoder" to train or score the encoder
+cp -n .env.example .env                      # optional: fill in API and Modal credentials for those steps
 make check                                    # ruff + pytest
 make verify                                   # rebuilds steps 1, 2 and 5 (CPU, about 15 minutes; token-set scoring dominates) and compares with the committed files
 ```
 
-**Dependencies.** Every import in `src/`, `scripts/` and `tests/` is covered by `pyproject.toml`: core (`httpx`, `rapidfuzz`), `dev`, `serve` (`modal`), `analysis` (`unidecode`), `encoder` (`torch`, `transformers`, `tqdm`; `make install-encoder`). Nothing is installed by hand. The GPU steps ran with torch 2.14.1 and transformers 5.20.2 (recorded in `models/encoder_v1/train_log.json`; the Modal image in `scripts/modal_judge.py` pins its own list), so the `encoder` extra pins those. **Known gap:** the Qwen scores were made on Modal, whose image (`scripts/modal_judge.py`) pins `transformers==5.20.2` but not `torch`, and the torch version was not recorded for those runs. `score_judge.py` now writes `<tag>_judge_<name>_env.json` (torch, transformers, device) for every new run; the existing Qwen scores have none. Python 3.12 in CI and Modal; the CPU steps also ran on 3.13.
+**Dependencies.** Every import in `src/`, `scripts/` and `tests/` is covered by `pyproject.toml`: core (`httpx`, `rapidfuzz`, `python-dotenv`), `dev`, `serve` (`modal`), `analysis` (`unidecode`), `encoder` (`torch`, `transformers`, `tqdm`; `make install-encoder`). Nothing is installed by hand. The GPU steps ran with torch 2.14.1 and transformers 5.20.2 (recorded in `models/encoder_v1/train_log.json`; the Modal image in `scripts/modal_judge.py` pins its own list), so the `encoder` extra pins those. **Known gap:** the Qwen scores were made on Modal, whose image (`scripts/modal_judge.py`) pins `transformers==5.20.2` but not `torch`, and the torch version was not recorded for those runs. `score_judge.py` now writes `<tag>_judge_<name>_env.json` (torch, transformers, device) for every new run; the existing Qwen scores have none. Python 3.12 in CI and Modal; the CPU steps also ran on 3.13.
 
 `make verify` is the one-command proof that the deterministic half reproduces. It writes to `/tmp/atlas_verify` and never touches `data/`.
 
@@ -29,8 +30,8 @@ make verify                                   # rebuilds steps 1, 2 and 5 (CPU, 
 | 6 | Baseline 1: train the encoder, then score it | `python scripts/train_encoder.py --half --out models/encoder_v1`, then `python scripts/score_systems.py --tag dev --systems "" --encoder models/encoder_v1` | `models/encoder_v1/` (not in git), `dev_scores_encoder{,_norm}.csv` | GPU (Apple MPS); see [TRAIN_ENCODER.md](TRAIN_ENCODER.md) |
 | 7 | Shortlist (top 5 listed names per query) for the judges | `python scripts/make_candidates.py --encoder models/encoder_v1 --k 5` | `data/results/dev_candidates.csv` | GPU; both judges read this file, so it is committed |
 | 8 | Baseline 2: Qwen3.5-2B zero-shot judge, raw then normalized | `modal run scripts/modal_judge.py --fresh`, then `modal run scripts/modal_judge.py --normalize --fresh` (Mac alternative: `score_judge.py`; do not mix machines in one file) | `dev_judge_qwen35_2b{,_norm}_pairs.csv`, `dev_scores_qwen35_2b{,_norm}.csv` | GPU; score = logit(Yes) minus logit(No), fp32 readout (D-021); [RUN_JUDGE.md](RUN_JUDGE.md) |
-| 9 | Baseline 3: OpenAI judge `gpt-6-luna`, vote share of k=5 (D-018, D-022) | `OPENAI_API_KEY=... python scripts/score_api_judge.py`, then the same with `--normalize` | `dev_judge_gpt6_luna{,_norm}_pairs.csv`, `_cost.json`, `dev_scores_gpt6_luna{,_norm}.csv` | API; about 0.5 USD for a full run at the list price; resumable (rerun the same command), `--fresh` restarts |
-| 10 | Judge sanity controls | `OPENAI_API_KEY=... python scripts/judge_sanity.py` | `data/results/dev_judge_sanity.csv` | API |
+| 9 | Baseline 3: OpenAI judge `gpt-6-luna`, vote share of k=5 (D-018, D-022) | `python scripts/score_api_judge.py`, then the same with `--normalize` (key loaded from `.env`) | `dev_judge_gpt6_luna{,_norm}_pairs.csv`, `_cost.json`, `dev_scores_gpt6_luna{,_norm}.csv` | API; about 0.5 USD for a full run at the list price; resumable (rerun the same command), `--fresh` restarts |
+| 10 | Judge sanity controls | `python scripts/judge_sanity.py` (key loaded from `.env`) | `data/results/dev_judge_sanity.csv` | API |
 | 11 | Baseline report, original panel | `python scripts/report_baselines.py` | `dev_baselines.json` | deterministic (bootstrap is seeded) |
 | 12 | Negatives-panel audit (D-023), see section 2 | | `data/audit/*` | labels are human/model judgements: committed, not regenerated |
 | 13 | Baseline report, corrected panel | `python scripts/report_baselines.py --panel-labels data/audit/dev_panel_labels.csv --drop high` (and `--drop all`) | `dev_baselines_corrected_{high,all}.json` | deterministic |
@@ -44,7 +45,7 @@ make verify                                   # rebuilds steps 1, 2 and 5 (CPU, 
 
 | Step | Command | Writes | Kind |
 |---|---|---|---|
-| Contamination probe (D-025): real vs fictional names, 17,016 pairs | `OPENAI_API_KEY=... python scripts/contamination_probe.py` (resumes from the votes file; about 25 minutes, 0.4 USD) | `data/results/dev_contamination{,_pairs}.csv/.json`, `_votes.jsonl` | API. Result: no flag (-0.25 points, CI -0.65 to +0.12) |
+| Contamination probe (D-025): real vs fictional names, 17,016 pairs | `python scripts/contamination_probe.py` (key loaded from `.env`; resumes from the votes file; about 25 minutes, 0.4 USD) | `data/results/dev_contamination{,_pairs}.csv/.json`, `_votes.jsonl` | API. Result: no flag (-0.25 points, CI -0.65 to +0.12) |
 | Tokenization study | `python scripts/tokenization_study.py` on the Mac, see [RUN_TOKENIZATION.md](RUN_TOKENIZATION.md) (the sandbox cannot download the tokenizer files) | `data/results/tokenization.json` | CPU; run by the owner on the Mac; results in [week4/TOKENIZATION.md](week4/TOKENIZATION.md) |
 | Encoder hardening arms (D-027) | `make_train_pairs.py --mine-from ...`, `train_encoder.py`, `score_systems.py --encoder-name`, `compare_arms.py`; exact commands in [week4/HARDENING.md](week4/HARDENING.md) | `data/train/triplets_a*.csv`, `models/enc_a*/train_log.json`, `dev_scores_enc_a*.csv`, `dev_hardening_compare.json` | Mac GPU; run 2026-10-28: A2 selected, +11.7 points over `encoder_norm` (D-027 result note) |
 | Final configuration, 3 seeds (D-028) | `make final` ([week4/FINAL_RUN.md](week4/FINAL_RUN.md)): A2 recipe + fusion w = 0.25 (`score_fusion.py`), then `compare_arms.py` and `seed_summary.py` | `data/train/triplets_f*.csv`, `models/enc_f*/train_log.json`, `dev_scores_f*w25_norm.csv`, `dev_final_summary.json` (the freeze record) | Mac GPU; run 2026-10-29: mean 69.65% attacked recall at 1% FPR (sd 0.77, 3 seeds); frozen |

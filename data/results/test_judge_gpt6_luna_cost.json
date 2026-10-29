@@ -1,0 +1,16 @@
+{
+  "model_requested": "gpt-6-luna",
+  "served_models": [
+    "gpt-6-luna"
+  ],
+  "k": 5,
+  "reasoning_effort": "none",
+  "started_utc": "2026-10-29T23:05:04+00:00",
+  "calls_this_run": 52820,
+  "prompt_tokens_this_run": 6658960,
+  "completion_tokens_this_run": 1056772,
+  "cost_usd_estimate_this_run": 1.194282,
+  "cost_note": "third-party list price, confirmed by the owner (atlas/api_judge.py)",
+  "pairs_in_file": 52820,
+  "unparseable_samples_in_file": 0
+}

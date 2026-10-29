@@ -1,6 +1,7 @@
 """Contamination probe (Week 4, D-025): is the API judge better on real names than fictional ones?
 
-Run:  OPENAI_API_KEY=... python scripts/contamination_probe.py [--n 300] [--k 5] [--limit N]
+Run:  add OPENAI_API_KEY to the repo-root .env
+Then python scripts/contamination_probe.py [--n 300] [--k 5] [--limit N]
 Real group: dev entities (primary name only). Fictional group: recombined names from the train
 seeds (`build_panel` control kinds). Each name gets the 4 name-only categories and the 12 attacks;
 the judge sees (query, the entity's own name); a hit is a majority of k Yes. A control pairs each
@@ -12,12 +13,12 @@ import argparse
 import asyncio
 import csv
 import json
-import os
 from collections import defaultdict
 from pathlib import Path
 
 from atlas.api_judge import cost_usd, vote_all
 from atlas.attacks import ATTACKS
+from atlas.config import OPENAI_API_KEY
 from atlas.pairs import build_panel
 from atlas.perturb import CATEGORIES
 from atlas.seeds import DEFAULT_XML, load_seeds, name_index, rng_for
@@ -35,8 +36,8 @@ p.add_argument("--xml", default=DEFAULT_XML)
 p.add_argument("--split-file", default="data/splits/split_v1.csv")
 p.add_argument("--out-dir", default="data/results")
 args = p.parse_args()
-if not os.environ.get("OPENAI_API_KEY"):
-    raise SystemExit("OPENAI_API_KEY is not set (never printed; set it as an environment secret)")
+if not OPENAI_API_KEY:
+    raise SystemExit("OPENAI_API_KEY is not set; copy .env.example to .env and add your key")
 
 NAME_ONLY = ("exact", "spelling_variant", "typo", "partial")
 seeds = load_seeds(args.xml)
@@ -104,7 +105,7 @@ res = [json.loads(line) for line in cache.read_text().splitlines()] if cache.exi
 res = res[: len(items)]
 for i in range(len(res), len(items), 500):
     pairs = [(it["query"], it["listed"]) for it in items[i : i + 500]]
-    got = asyncio.run(vote_all(pairs, args.model, args.k, os.environ["OPENAI_API_KEY"]))
+    got = asyncio.run(vote_all(pairs, args.model, args.k, OPENAI_API_KEY))
     keep = [{x: r[x] for x in ("yes", "prompt_tokens", "completion_tokens")} for r in got]
     res += keep
     with open(cache, "a") as f:
