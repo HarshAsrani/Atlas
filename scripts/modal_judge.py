@@ -1,10 +1,10 @@
 """Run scripts/score_judge.py on a Modal GPU instead of the laptop (baseline 2, D-019).
 
-Run:  [ATLAS_GPU=A100-80GB] modal run scripts/modal_judge.py [--normalize] [--batch 16]
+Run:  [ATLAS_GPU=A100-80GB] modal run scripts/modal_judge.py [--tag dev|test] [--normalize] [--batch 16]
         [--limit 200] [--fresh]
 Needs `pip install -e ".[serve]"`, `modal setup` done once, a Modal secret named `huggingface`
 (`modal secret create huggingface HF_TOKEN=<a read-only token>`), and
-data/results/dev_candidates.csv (scripts/make_candidates.py). The first call downloads
+data/results/<tag>_candidates.csv (scripts/make_candidates.py). The first call downloads
 Qwen3.5-2B into a Modal volume.
 Scores go to a persistent volume, so an interrupted or timed-out run resumes where it stopped
 (rerun the same command; --fresh discards the saved pairs and rescores). On success the two
@@ -36,8 +36,9 @@ image = (
     .add_local_dir("src", "/root/src")
     .add_local_dir("scripts", "/root/scripts")
     .add_local_dir("data/pairs", "/root/data/pairs")
-    .add_local_file("data/results/dev_candidates.csv", "/root/data/results/dev_candidates.csv")
 )  # causal_conv1d needs a compiler (CUDA devel image); skipped, its fallback costs little
+for candidate_file in Path("data/results").glob("*_candidates.csv"):
+    image = image.add_local_file(str(candidate_file), f"/root/{candidate_file}")
 
 
 @app.function(
@@ -47,14 +48,14 @@ image = (
     secrets=[modal.Secret.from_name("huggingface")],  # HF_TOKEN: faster, authenticated downloads
     timeout=60 * 60 * 4,
 )
-def run(normalize: bool, batch: int, limit: int, fresh: bool) -> dict[str, str]:
+def run(tag: str, normalize: bool, batch: int, limit: int, fresh: bool) -> dict[str, str]:
     out = Path("/out")
-    (out / "dev_candidates.csv").write_bytes(
-        Path("/root/data/results/dev_candidates.csv").read_bytes()
+    (out / f"{tag}_candidates.csv").write_bytes(
+        Path(f"/root/data/results/{tag}_candidates.csv").read_bytes()
     )
     cmd = [
         sys.executable, "scripts/score_judge.py", "--out-dir", "/out",
-        "--pairs-dir", "/root/data/pairs", "--batch", str(batch),
+        "--pairs-dir", "/root/data/pairs", "--tag", tag, "--batch", str(batch),
     ]  # fmt: skip
     cmd += ["--normalize"] if normalize else []
     cmd += ["--limit", str(limit)] if limit else []
@@ -67,7 +68,9 @@ def run(normalize: bool, batch: int, limit: int, fresh: bool) -> dict[str, str]:
     if proc.returncode:
         raise SystemExit(f"score_judge.py failed with exit code {proc.returncode}")
     return {
-        p.name: p.read_text() for p in out.glob(f"dev_*{NAME}*") if p.suffix in (".csv", ".json")
+        p.name: p.read_text()
+        for p in out.glob(f"{tag}_*{NAME}*")
+        if p.suffix in (".csv", ".json")
     }
 
 
@@ -97,12 +100,13 @@ def probe():
 
 @app.local_entrypoint()
 def main(
+    tag: str = "dev",
     normalize: bool = False,
     batch: int = 16,
     limit: int = 0,
     fresh: bool = False,
     out_dir: str = "data/results",
 ):
-    for name, text in run.remote(normalize, batch, limit, fresh).items():
+    for name, text in run.remote(tag, normalize, batch, limit, fresh).items():
         (Path(out_dir) / name).write_text(text)
         print(f"wrote {Path(out_dir) / name}")
