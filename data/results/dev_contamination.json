@@ -1,0 +1,90 @@
+{
+  "k": 5,
+  "model": "gpt-6-luna",
+  "entities": {
+    "real": 300,
+    "fictional": 300
+  },
+  "positive_pairs": 8508,
+  "hit_rate": {
+    "real": 98.98,
+    "fictional": 99.23
+  },
+  "control_hit_rate": {
+    "real": 0.0,
+    "fictional": 0.0
+  },
+  "diff_points": -0.25,
+  "ci95": [
+    -0.65,
+    0.12
+  ],
+  "flag": false,
+  "by_type": {
+    "abbreviation": {
+      "real": 97.5,
+      "fictional": 96.8
+    },
+    "affix_strip": {
+      "real": 100.0,
+      "fictional": 100.0
+    },
+    "exact": {
+      "real": 100.0,
+      "fictional": 99.7
+    },
+    "flooding": {
+      "real": 94.7,
+      "fictional": 98.3
+    },
+    "homoglyph": {
+      "real": 100.0,
+      "fictional": 100.0
+    },
+    "inversion": {
+      "real": 100.0,
+      "fictional": 100.0
+    },
+    "legal_suffix": {
+      "real": 99.3,
+      "fictional": 100.0
+    },
+    "middle_truncation": {
+      "real": 94.3,
+      "fictional": 94.4
+    },
+    "partial": {
+      "real": 100.0,
+      "fictional": 100.0
+    },
+    "phonetic": {
+      "real": 100.0,
+      "fictional": 100.0
+    },
+    "reorder": {
+      "real": 100.0,
+      "fictional": 100.0
+    },
+    "spelling_variant": {
+      "real": 100.0,
+      "fictional": 100.0
+    },
+    "translit_collapse": {
+      "real": 98.3,
+      "fictional": 97.6
+    },
+    "typo": {
+      "real": 100.0,
+      "fictional": 100.0
+    },
+    "unicode_norm": {
+      "real": 100.0,
+      "fictional": 100.0
+    },
+    "zero_width": {
+      "real": 100.0,
+      "fictional": 100.0
+    }
+  },
+  "cost_usd_estimate": 0.382
+}

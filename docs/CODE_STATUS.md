@@ -463,7 +463,7 @@ Reads the encoder shortlist `data/results/<tag>_candidates.csv`. Resumable (fini
 | `make_pairs.py` | `make pairs` or `python scripts/make_pairs.py [--split dev\|test] [--seed 0] [--recall 200] [--panel 1000] [--weak 100] [--tag dev_proto]` | XML, split file | `data/pairs/<tag>_recall.csv`, `_panel.csv`, `_weak.csv`, `_ambiguous.csv`, `_manifest.json` (seed, counts, collisions, edge cases, near-duplicates, SHA-256 of XML, split, code and outputs). Stops if a query repeats or a panel name equals a recall query. Refuses to overwrite a test set (built once). Rerun is byte-identical | Works. Full size: `--recall 700 --panel 3000 --tag dev` and `--split test --tag test` (both built) |
 | `score_systems.py` | `python scripts/score_systems.py [--tag dev] [--systems jw,jw_norm,tokenset,tokenset_norm] [--encoder PATH]` | the recall, attacked and panel CSVs; XML | one `data/results/<tag>_scores_<system>.csv` per system (id, kind, score) for clean, attacked and negative queries. `_norm` systems run `normalize` first. About 1 minute per Jaro-Winkler or Levenshtein system, 6 for token-set | Works (dev: jw, jw_norm, tokenset, tokenset_norm, lev_norm) |
 | `report_baselines.py` | `python scripts/report_baselines.py [--tag dev] [--boot 2000] [--panel-labels FILE --drop high\|all]` | the pair CSVs and score files | markdown tables (overall with CIs, per attack, per category, tie check, normalize on/off paired) and `data/results/<tag>_baselines.json`. About 5 minutes | Works. Includes the OpenAI judge (`gpt6_luna`, vote share, D-022); at 1% FPR its strict recall is 0 (it answers Yes to 404 of 3,000 negatives with 5 of 5 votes); see `docs/week3/DAY20_BASELINES.md` |
-| `make_train_pairs.py` | `python scripts/make_train_pairs.py` | XML, split file | `data/train/encoder_triplets.csv` (36,851 rows) and its manifest. Byte-identical on rerun | Works (built, committed) |
+| `make_train_pairs.py` | `python scripts/make_train_pairs.py [--mine-from DIR] [--weak-boost 3] [--stack 0.3] [--name N]` (defaults rebuild v1; D-027 arms A1, A2) | XML, split file | `data/train/encoder_triplets.csv` (36,851 rows) and its manifest. Byte-identical on rerun | Works (built, committed) |
 | `train_encoder.py` | `python scripts/train_encoder.py [--half] [--out models/encoder_v1]` | the triplets; base model from Hugging Face | model + tokenizer + `train_log.json`. Run on a laptop; see `docs/TRAIN_ENCODER.md` | Written and tested on a tiny model; **not yet run on the real model** |
 | `power_check.py` | `python scripts/power_check.py [--n-pos 700] [--n-neg 3000] [--primary-only] [--systems A,B] [--panel-labels FILE]` | the dev prototype files, XML | Prints and writes `data/pairs/dev_proto_power.json`: baseline recall, measured disagreement, smallest detectable gain at three disagreement levels. About 10 minutes | Works |
 | `make_attacked.py` | `python scripts/make_attacked.py [--tag dev]` | `data/pairs/<tag>_recall.csv` | `<tag>_attacked.csv` (one row per applicable pair and attack: 6,897 for dev) and `<tag>_attacked_manifest.json` (per-attack coverage, SHA-256 of input, attack code, output). The panel is not attacked. The attacked test set is built once. Rerun is byte-identical | Works (dev built) |
@@ -481,6 +481,7 @@ Reads the encoder shortlist `data/results/<tag>_candidates.csv`. Resumable (fini
 | `audit_estimate.py` | `python scripts/audit_estimate.py` | audit labels and keys, panel, `gpt6_luna` scores | prints the stratified estimate of real matches among the negatives (about 235, 7.8%) | Works |
 | `fpr_table.py` | `python scripts/fpr_table.py --panel-labels data/audit/dev_panel_labels.csv` | pair files, score files, labels | markdown table: attacked recall at 1-20% FPR (`>=` operating points) | Works |
 | `gate2_compare.py` | `python scripts/gate2_compare.py --panel-labels data/audit/dev_panel_labels.csv --mde 7` | pair files, score files, labels | `data/results/dev_gate2_compare.json`: best judge vs better baseline on three panels, Case A / B / gray (D-008, D-024) | Works; result Case B |
+| `compare_arms.py` | `python scripts/compare_arms.py --baseline encoder_norm --arms A,B --panel-labels data/audit/dev_panel_labels.csv` | pair files, score files, labels | attacked recall, paired gain, clean change and per-attack table per hardening arm; applies the D-027 selection rule; `dev_hardening_compare.json` | Works (D-027) |
 | `Makefile` | `make install / lint / format / test / check / deploy / smoke / pairs / verify / report / gate2 / tables` | `ATLAS_URL` for `smoke` | | Works |
 
 ---
@@ -513,7 +514,7 @@ The split file is unchanged since Day 10. Hashes of the current files are in `da
 
 ---
 
-## 6. Tests (`tests/`, 112 tests in 13 files; the 5 encoder tests are skipped where `torch` is not installed, e.g. CI)
+## 6. Tests (`tests/`, 119 tests in 15 files (117 run without torch); the 5 encoder tests are skipped where `torch` is not installed, e.g. CI)
 
 | File | Covers |
 |---|---|
@@ -526,6 +527,7 @@ The split file is unchanged since Day 10. Hashes of the current files are in `da
 | `test_attacks.py` (21 tests) | 12 attacks and 3 held out; every attack changes its output, is deterministic and applies somewhere; `None` when there is nothing to attack; per-attack properties (homoglyph uses Cyrillic or Greek, zero-width adds only invisible characters, structure and word attacks, lossy transliteration, phonetic); `normalize` undoes zero_width, unicode_norm and homoglyph and leaves genuine Persian, Russian and mixed text alone |
 | `test_gold.py` (4 tests) | gold slice stratified with collisions left out; blank rows hide category and label; deterministic and shuffled; Wilson interval |
 | `test_encoder.py` (5 tests) | on a tiny random BERT, no downloads: embeddings unit length and independent of batch size; `best_cosine` equals brute force; training lowers the loss and pulls each perturbed name to its listed name; duplicate positives in a batch are masked; fp16 save and reload |
+| `test_trainpairs.py` (4 tests) | v1 defaults deterministic; `weak_boost` raises the weak-attack share; `stack` makes two-attack anchors; `swap_negatives` picks the first candidate from another cluster |
 | `test_evalio.py` (2 tests) | the three panels from the audit labels (`none`, `high`, `all`) and the score-file reader |
 | `test_judge.py` (3 tests) | the frozen prompt carries both names and asks for one word; best pair score per query; top-k shortlist order |
 | `test_api_judge.py` (6 tests) | Yes/No parsing; cost from per-million prices; request asks for k samples at the default temperature; unparseable samples counted as No; retry on 429; client errors raise |

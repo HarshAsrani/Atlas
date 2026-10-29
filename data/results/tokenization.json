@@ -1,0 +1,127 @@
+{
+ "env": {
+  "transformers": "5.20.2",
+  "tokenizers": [
+   "Qwen/Qwen3.5-2B",
+   "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
+  ]
+ },
+ "scripts": {
+  "judge/LATIN": {
+   "names": 62,
+   "tokens_per_name": 10.24,
+   "tokens_per_word": 2.75,
+   "broken_share": 0.0
+  },
+  "judge/CYRILLIC": {
+   "names": 62,
+   "tokens_per_name": 17.39,
+   "tokens_per_word": 4.23,
+   "broken_share": 0.0
+  },
+  "judge/ARABIC": {
+   "names": 62,
+   "tokens_per_name": 8.61,
+   "tokens_per_word": 2.26,
+   "broken_share": 0.0
+  },
+  "judge/HAN": {
+   "names": 62,
+   "tokens_per_name": 4.66,
+   "tokens_per_word": 4.18,
+   "broken_share": 0.0208
+  },
+  "encoder/LATIN": {
+   "names": 62,
+   "tokens_per_name": 10.24,
+   "tokens_per_word": 2.66,
+   "broken_share": 0.0
+  },
+  "encoder/CYRILLIC": {
+   "names": 62,
+   "tokens_per_name": 14.89,
+   "tokens_per_word": 3.52,
+   "broken_share": 0.0
+  },
+  "encoder/ARABIC": {
+   "names": 62,
+   "tokens_per_name": 7.53,
+   "tokens_per_word": 1.96,
+   "broken_share": 0.0
+  },
+  "encoder/HAN": {
+   "names": 62,
+   "tokens_per_name": 6.23,
+   "tokens_per_word": 5.64,
+   "broken_share": 0.0
+  }
+ },
+ "attacks_on_latin": {
+  "judge/homoglyph": {
+   "names": 62,
+   "token_inflation": 1.276,
+   "same_tokens_after_normalize": 1.0
+  },
+  "judge/zero_width": {
+   "names": 62,
+   "token_inflation": 1.559,
+   "same_tokens_after_normalize": 1.0
+  },
+  "judge/unicode_norm": {
+   "names": 62,
+   "token_inflation": 1.605,
+   "same_tokens_after_normalize": 1.0
+  },
+  "encoder/homoglyph": {
+   "names": 62,
+   "token_inflation": 1.272,
+   "same_tokens_after_normalize": 1.0
+  },
+  "encoder/zero_width": {
+   "names": 62,
+   "token_inflation": 1.24,
+   "same_tokens_after_normalize": 1.0
+  },
+  "encoder/unicode_norm": {
+   "names": 62,
+   "token_inflation": 1.0,
+   "same_tokens_after_normalize": 1.0
+  }
+ },
+ "per_attack": {
+  "judge": {
+   "abbreviation": 0.943,
+   "affix_strip": 0.787,
+   "flooding": 1.407,
+   "homoglyph": 1.321,
+   "inversion": 0.992,
+   "legal_suffix": 1.173,
+   "middle_truncation": 0.74,
+   "phonetic": 1.076,
+   "reorder": 1.041,
+   "translit_collapse": 1.0,
+   "unicode_norm": 1.504,
+   "zero_width": 1.468
+  },
+  "spearman_judge_inflation_vs_drop_encoder": 0.098,
+  "spearman_judge_inflation_vs_drop_jw": -0.266,
+  "spearman_judge_inflation_vs_drop_qwen35_2b": -0.566,
+  "encoder": {
+   "abbreviation": 0.986,
+   "affix_strip": 0.737,
+   "flooding": 1.402,
+   "homoglyph": 1.314,
+   "inversion": 0.999,
+   "legal_suffix": 1.181,
+   "middle_truncation": 0.719,
+   "phonetic": 1.044,
+   "reorder": 1.05,
+   "translit_collapse": 1.026,
+   "unicode_norm": 1.013,
+   "zero_width": 1.217
+  },
+  "spearman_encoder_inflation_vs_drop_encoder": 0.287,
+  "spearman_encoder_inflation_vs_drop_jw": -0.154,
+  "spearman_encoder_inflation_vs_drop_qwen35_2b": -0.287
+ }
+}

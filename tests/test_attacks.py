@@ -107,3 +107,10 @@ def test_normalize_leaves_genuine_text_alone():
     assert normalize("Сергей Иванов") == "Сергей Иванов"  # all-Cyrillic words are real words
     assert normalize("Ｓergey") == "Sergey" and normalize("Ser​gey") == "Sergey"
     assert normalize("Sеrgey") == "Sergey"  # mixed-script token: Cyrillic е folded to e
+
+
+def test_normalize_survives_a_joiner_at_the_start_or_end():  # found by stacked attacks (D-027)
+    assert normalize("\u200cabc") == "abc"
+    assert normalize("abc\u200d") == "abc"
+    assert normalize("\u0645\u200c") == "\u0645"  # Arabic letter then a trailing joiner
+    assert normalize("\u200c") == ""

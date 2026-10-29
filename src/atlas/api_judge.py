@@ -70,3 +70,17 @@ async def api_votes(client: httpx.AsyncClient, model: str, query: str, listed: s
             "completion_tokens": d["usage"]["completion_tokens"],
         }
     raise RuntimeError("unreachable")
+
+
+async def vote_all(
+    pairs: list[tuple[str, str]], model: str, k: int, key: str, concurrency: int = 16
+):
+    """api_votes for every (query, listed) pair, in order, with bounded concurrency."""
+    sem = asyncio.Semaphore(concurrency)
+    async with httpx.AsyncClient(timeout=60, headers={"Authorization": f"Bearer {key}"}) as client:
+
+        async def one(q, listed):
+            async with sem:
+                return await api_votes(client, model, q, listed, k)
+
+        return await asyncio.gather(*(one(q, listed) for q, listed in pairs))

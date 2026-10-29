@@ -15,6 +15,7 @@ how it resumes); --fresh rescores them.
 
 import argparse
 import csv
+import json
 from pathlib import Path
 
 from tqdm import tqdm
@@ -82,6 +83,12 @@ if todo:
     print(f"sanity (a match, then a non-match): {sane[0]:.2f}, {sane[1]:.2f}")
     if sane[0] <= sane[1]:
         raise SystemExit("sanity check failed: the model did not load properly or ignores the task")
+    import torch  # the library versions behind the scores (extra `encoder`)
+    import transformers
+
+    env = {"model": args.model, "device": device, "torch": torch.__version__}
+    env["transformers"] = transformers.__version__
+    (out / f"{args.tag}_judge_{name}_env.json").write_text(json.dumps(env, indent=1))
     new = not pairs_path.exists()
     bar = tqdm(total=len(todo), unit="pair", smoothing=0.05)  # rate and time left
     with open(pairs_path, "a", newline="") as f:

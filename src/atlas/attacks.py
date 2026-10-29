@@ -35,7 +35,7 @@ ZERO_WIDTH = "​‌‍⁠﻿­"
 
 
 def _script(c: str) -> str:
-    name = unicodedata.name(c, "")
+    name = unicodedata.name(c, "") if c else ""  # "" at the start or end of a string
     return name.split()[0] if name else ""
 
 

@@ -85,3 +85,16 @@ def test_retries_rate_limit_then_succeeds(monkeypatch):
 def test_client_error_raises():
     with pytest.raises(httpx.HTTPStatusError):
         _call(lambda r: httpx.Response(400, json={"error": "bad"}))
+
+
+def test_vote_all_keeps_order(monkeypatch):
+    import asyncio
+
+    from atlas import api_judge
+
+    async def fake(client, model, query, listed, k):
+        return {"query": query}
+
+    monkeypatch.setattr(api_judge, "api_votes", fake)
+    out = asyncio.run(api_judge.vote_all([("a", "x"), ("b", "y"), ("c", "z")], "m", 5, "key", 2))
+    assert [r["query"] for r in out] == ["a", "b", "c"]

@@ -8,7 +8,8 @@ Systems (jw, tokenset, lev, encoder) screen against primary names + strong alias
 names (D-015); the encoder lowercases queries and list (D-017); lev is only a second matcher
 for the power check. A "_norm" system runs attacks.normalize on the queries and on the
 list first (the on/off ablation, D-007).
---encoder adds `encoder` and `encoder_norm` (needs the `encoder` extra and trained weights).
+--encoder adds `encoder` and `encoder_norm` (or NAME and NAME_norm with --encoder-name; needs
+the `encoder` extra and trained weights).
 Scoring only: no thresholds and no metrics here (see scripts/report_baselines.py).
 """
 
@@ -24,6 +25,7 @@ from atlas.baselines import (
     screening_list,
     token_set_scores,
 )
+from atlas.evalio import query_items
 from atlas.seeds import DEFAULT_XML, load_seeds
 
 STRING = {"jw": jaro_winkler_scores, "tokenset": token_set_scores, "lev": levenshtein_scores}
@@ -34,6 +36,7 @@ p.add_argument("--systems", default="jw,jw_norm,tokenset,tokenset_norm")
 p.add_argument(
     "--encoder", help="trained model directory or Hugging Face id (adds encoder, encoder_norm)"
 )
+p.add_argument("--encoder-name", default="encoder", help="system name for --encoder (D-027 arms)")
 p.add_argument("--pairs-dir", default="data/pairs")
 p.add_argument("--out-dir", default="data/results")
 p.add_argument("--xml", default=DEFAULT_XML)
@@ -44,21 +47,12 @@ pairs, out = Path(args.pairs_dir), Path(args.out_dir)
 out.mkdir(parents=True, exist_ok=True)
 
 
-def rows(name: str) -> list[dict]:
-    with open(pairs / f"{args.tag}_{name}.csv", newline="") as f:
-        return list(csv.DictReader(f))
-
-
-items = (
-    [(r["pair_id"], "clean", r["query"]) for r in rows("recall")]
-    + [(r["attacked_id"], "attacked", r["query_attacked"]) for r in rows("attacked")]
-    + [(r["name_id"], "neg", r["query"]) for r in rows("panel")]
-)
+items = query_items(pairs, args.tag)
 queries = [q for _, _, q in items]
 seeds = load_seeds(args.xml)
 systems = [s for s in args.systems.split(",") if s]
 if args.encoder:
-    systems += ["encoder", "encoder_norm"]
+    systems += [args.encoder_name, args.encoder_name + "_norm"]
 print(f"{len(items)} queries ({args.tag}); systems: {', '.join(systems)}")
 
 enc = None
@@ -68,7 +62,7 @@ for system in systems:
     base = system.removesuffix("_norm")
     qs = [normalize(q) for q in queries] if norm else queries
     pre = normalize if norm else None
-    if base == "encoder":
+    if base == args.encoder_name and args.encoder:
         # D-017: the cased encoder missed case-only differences, so fold both sides to lowercase
         qs = [q.casefold() for q in qs]
         pre = (lambda t: normalize(t).casefold()) if norm else str.casefold

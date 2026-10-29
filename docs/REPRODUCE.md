@@ -13,6 +13,8 @@ make check                                    # ruff + pytest
 make verify                                   # rebuilds steps 1, 2 and 5 (CPU, about 15 minutes; token-set scoring dominates) and compares with the committed files
 ```
 
+**Dependencies.** Every import in `src/`, `scripts/` and `tests/` is covered by `pyproject.toml`: core (`httpx`, `rapidfuzz`), `dev`, `serve` (`modal`), `analysis` (`unidecode`), `encoder` (`torch`, `transformers`, `tqdm`; `make install-encoder`). Nothing is installed by hand. The GPU steps ran with torch 2.14.1 and transformers 5.20.2 (recorded in `models/encoder_v1/train_log.json`; the Modal image in `scripts/modal_judge.py` pins its own list), so the `encoder` extra pins those. **Known gap:** the Qwen scores were made on Modal, whose image (`scripts/modal_judge.py`) pins `transformers==5.20.2` but not `torch`, and the torch version was not recorded for those runs. `score_judge.py` now writes `<tag>_judge_<name>_env.json` (torch, transformers, device) for every new run; the existing Qwen scores have none. Python 3.12 in CI and Modal; the CPU steps also ran on 3.13.
+
 `make verify` is the one-command proof that the deterministic half reproduces. It writes to `/tmp/atlas_verify` and never touches `data/`.
 
 ## 1. The pipeline, step by step
@@ -37,6 +39,15 @@ make verify                                   # rebuilds steps 1, 2 and 5 (CPU, 
 | 16 | Side tables quoted in the docs | `python scripts/audit_estimate.py`; `python scripts/fpr_table.py --panel-labels data/audit/dev_panel_labels.csv` | stdout only | deterministic |
 
 `make report`, `make gate2` and `make tables` run steps 11 and 13, 15, and 16 from the committed score files (no GPU, no key). The bootstrap in step 11 takes several minutes per run.
+
+**Week 4 (dev and train seeds only):**
+
+| Step | Command | Writes | Kind |
+|---|---|---|---|
+| Contamination probe (D-025): real vs fictional names, 17,016 pairs | `OPENAI_API_KEY=... python scripts/contamination_probe.py` (resumes from the votes file; about 25 minutes, 0.4 USD) | `data/results/dev_contamination{,_pairs}.csv/.json`, `_votes.jsonl` | API. Result: no flag (-0.25 points, CI -0.65 to +0.12) |
+| Tokenization study | `python scripts/tokenization_study.py` on the Mac, see [RUN_TOKENIZATION.md](RUN_TOKENIZATION.md) (the sandbox cannot download the tokenizer files) | `data/results/tokenization.json` | CPU; run by the owner on the Mac; results in [week4/TOKENIZATION.md](week4/TOKENIZATION.md) |
+| Encoder hardening arms (D-027) | `make_train_pairs.py --mine-from ...`, `train_encoder.py`, `score_systems.py --encoder-name`, `compare_arms.py`; exact commands in [week4/HARDENING.md](week4/HARDENING.md) | `data/train/triplets_a*.csv`, `models/enc_a*/train_log.json`, `dev_scores_enc_a*.csv`, `dev_hardening_compare.json` | Mac GPU; run 2026-10-28: A2 selected, +11.7 points over `encoder_norm` (D-027 result note) |
+| Final configuration, 3 seeds (D-028) | `make final` ([week4/FINAL_RUN.md](week4/FINAL_RUN.md)): A2 recipe + fusion w = 0.25 (`score_fusion.py`), then `compare_arms.py` and `seed_summary.py` | `data/train/triplets_f*.csv`, `models/enc_f*/train_log.json`, `dev_scores_f*w25_norm.csv`, `dev_final_summary.json` (the freeze record) | Mac GPU; run 2026-10-29: mean 69.65% attacked recall at 1% FPR (sd 0.77, 3 seeds); frozen |
 
 Diagnostics that are not in the gate: `seed_audit.py`, `perturb_coverage.py`, `native_script_check.py` (data checks, results in `data/README.md` and `docs/week2/`), `probe_judge.py` and `profile_judge.py` (judge prompt and speed), `make_gold.py` and `gold_report.py` (the 50-pair gold slice on the **test** set: made once, a diagnostic, never used for tuning).
 
@@ -67,7 +78,7 @@ The negatives panel is "negative by construction", so some negatives are near-sp
 
 ## 4. What was and was not run
 
-Run on **dev only**: steps 1-2, 4-11, 13-16 and the audit. Built but never scored: the test set (step 3). Not run: Week 4 (tokenization study, encoder hardening), the n=20 revisit of the API judge (D-024), pooling of the test panel. Next steps: [NEXT_SESSION.md](NEXT_SESSION.md).
+Run on **dev only**: steps 1-2, 4-11, 13-16, the audit and the contamination probe. Built but never scored: the test set (step 3). Not run: Week 4 (tokenization study, encoder hardening), the n=20 revisit of the API judge (D-024), pooling of the test panel. Next steps: [NEXT_SESSION.md](NEXT_SESSION.md).
 
 ## 5. If a rerun differs
 
