@@ -4,7 +4,7 @@ Follow this only after the test scoring rule and system list are frozen, and aft
 
 ## Before opening the blind sheet
 
-- [ ] Confirm the system list matches the recorded Gate 3 rule. The default pool includes `jw_norm`, `encoder_norm`, `qwen35_2b_norm`, `gpt6_luna`, `f0w25_norm`, `f1w25_norm`, and `f2w25_norm`.
+- [ ] Confirm the system list matches the recorded Gate 3 rule. The default pool includes `jw_norm`, `encoder_norm`, `qwen35_2b`, `gpt6_luna`, `f0w25_norm`, `f1w25_norm`, and `f2w25_norm`.
 - [ ] Confirm each selected system's test score file was written once and is final.
 - [ ] Record SHA-256 hashes for all selected `data/results/test_scores_*.csv` files in the test run manifest before labelling any negative. Record the system list and the manifest hash too.
 - [ ] Build the pool and blind sheet from those frozen files:

@@ -1,0 +1,448 @@
+pool_id,name_id,kind,flagged_by
+P001,N00002,surname_hard,gpt6_luna
+P002,N00007,surname_hard,gpt6_luna
+P003,N00009,surname_hard,encoder_norm gpt6_luna f2w25_norm
+P004,N00019,surname_hard,qwen35_2b
+P005,N00020,surname_hard,gpt6_luna
+P006,N00028,surname_hard,gpt6_luna
+P007,N00029,surname_hard,gpt6_luna
+P008,N00031,surname_hard,jw_norm gpt6_luna
+P009,N00034,surname_hard,jw_norm
+P010,N00037,surname_hard,gpt6_luna
+P011,N00040,surname_hard,gpt6_luna
+P012,N00045,surname_hard,gpt6_luna
+P013,N00051,surname_hard,gpt6_luna
+P014,N00054,surname_hard,qwen35_2b gpt6_luna
+P015,N00084,surname_hard,gpt6_luna
+P016,N00123,surname_hard,gpt6_luna
+P017,N00125,surname_hard,jw_norm f1w25_norm
+P018,N00140,surname_hard,gpt6_luna
+P019,N00151,surname_hard,gpt6_luna
+P020,N00156,surname_hard,gpt6_luna
+P021,N00161,surname_hard,gpt6_luna
+P022,N00163,surname_hard,gpt6_luna
+P023,N00175,surname_hard,qwen35_2b
+P024,N00180,surname_hard,gpt6_luna
+P025,N00181,surname_hard,gpt6_luna
+P026,N00182,surname_hard,gpt6_luna
+P027,N00184,surname_hard,gpt6_luna
+P028,N00187,surname_hard,gpt6_luna
+P029,N00188,surname_hard,gpt6_luna
+P030,N00190,surname_hard,gpt6_luna
+P031,N00195,surname_hard,qwen35_2b
+P032,N00197,surname_hard,gpt6_luna
+P033,N00212,surname_hard,gpt6_luna
+P034,N00215,surname_hard,qwen35_2b
+P035,N00216,surname_hard,jw_norm gpt6_luna
+P036,N00219,surname_hard,gpt6_luna
+P037,N00222,surname_hard,gpt6_luna
+P038,N00228,surname_hard,gpt6_luna
+P039,N00230,surname_hard,gpt6_luna
+P040,N00237,surname_hard,qwen35_2b
+P041,N00240,surname_hard,jw_norm gpt6_luna f0w25_norm f1w25_norm
+P042,N00242,surname_hard,gpt6_luna
+P043,N00275,surname_hard,gpt6_luna f1w25_norm f2w25_norm
+P044,N00284,surname_hard,gpt6_luna
+P045,N00288,surname_hard,gpt6_luna
+P046,N00308,surname_hard,gpt6_luna
+P047,N00310,surname_hard,gpt6_luna
+P048,N00311,surname_hard,jw_norm gpt6_luna
+P049,N00313,surname_hard,gpt6_luna
+P050,N00314,surname_hard,qwen35_2b
+P051,N00317,surname_hard,gpt6_luna
+P052,N00318,surname_hard,gpt6_luna f1w25_norm f2w25_norm
+P053,N00327,surname_hard,gpt6_luna
+P054,N00334,surname_hard,encoder_norm
+P055,N00345,surname_hard,gpt6_luna
+P056,N00352,surname_hard,gpt6_luna
+P057,N00355,surname_hard,gpt6_luna
+P058,N00358,surname_hard,gpt6_luna
+P059,N00365,surname_hard,gpt6_luna
+P060,N00369,surname_hard,gpt6_luna
+P061,N00370,surname_hard,jw_norm
+P062,N00373,surname_hard,gpt6_luna
+P063,N00385,surname_hard,gpt6_luna
+P064,N00388,surname_hard,gpt6_luna
+P065,N00395,surname_hard,gpt6_luna
+P066,N00397,surname_hard,gpt6_luna
+P067,N00403,surname_hard,gpt6_luna
+P068,N00414,surname_hard,gpt6_luna
+P069,N00423,surname_hard,jw_norm
+P070,N00433,surname_hard,gpt6_luna
+P071,N00435,surname_hard,gpt6_luna
+P072,N00436,surname_hard,gpt6_luna
+P073,N00437,surname_hard,qwen35_2b
+P074,N00457,given_hard,gpt6_luna
+P075,N00458,given_hard,jw_norm gpt6_luna
+P076,N00463,given_hard,encoder_norm
+P077,N00465,given_hard,gpt6_luna
+P078,N00466,given_hard,gpt6_luna
+P079,N00468,given_hard,gpt6_luna
+P080,N00485,given_hard,gpt6_luna
+P081,N00493,given_hard,gpt6_luna
+P082,N00495,given_hard,gpt6_luna
+P083,N00508,given_hard,gpt6_luna
+P084,N00529,given_hard,jw_norm
+P085,N00536,given_hard,gpt6_luna
+P086,N00537,given_hard,encoder_norm
+P087,N00542,given_hard,gpt6_luna
+P088,N00546,given_hard,jw_norm encoder_norm gpt6_luna f0w25_norm f1w25_norm f2w25_norm
+P089,N00558,given_hard,gpt6_luna
+P090,N00565,given_hard,gpt6_luna
+P091,N00566,given_hard,gpt6_luna
+P092,N00569,given_hard,encoder_norm gpt6_luna f0w25_norm f1w25_norm f2w25_norm
+P093,N00571,given_hard,qwen35_2b
+P094,N00574,given_hard,gpt6_luna
+P095,N00586,given_hard,gpt6_luna
+P096,N00588,given_hard,encoder_norm
+P097,N00591,given_hard,gpt6_luna
+P098,N00599,given_hard,qwen35_2b
+P099,N00600,given_hard,qwen35_2b gpt6_luna
+P100,N00604,given_hard,qwen35_2b
+P101,N00608,given_hard,gpt6_luna
+P102,N00610,given_hard,qwen35_2b
+P103,N00620,given_hard,encoder_norm gpt6_luna f0w25_norm f1w25_norm f2w25_norm
+P104,N00623,given_hard,gpt6_luna
+P105,N00631,given_hard,qwen35_2b
+P106,N00634,given_hard,gpt6_luna
+P107,N00635,given_hard,encoder_norm
+P108,N00639,given_hard,gpt6_luna
+P109,N00640,given_hard,gpt6_luna
+P110,N00645,given_hard,gpt6_luna
+P111,N00661,given_hard,gpt6_luna
+P112,N00672,given_hard,gpt6_luna
+P113,N00673,given_hard,gpt6_luna
+P114,N00691,given_hard,gpt6_luna
+P115,N00710,given_hard,jw_norm gpt6_luna
+P116,N00730,given_hard,qwen35_2b
+P117,N00734,given_hard,gpt6_luna
+P118,N00744,given_hard,jw_norm gpt6_luna
+P119,N00755,org_form_hard,gpt6_luna
+P120,N00756,org_form_hard,gpt6_luna
+P121,N00768,org_form_hard,gpt6_luna f0w25_norm f1w25_norm f2w25_norm
+P122,N00771,org_form_hard,gpt6_luna
+P123,N00775,org_form_hard,gpt6_luna
+P124,N00787,org_form_hard,gpt6_luna
+P125,N00796,org_form_hard,qwen35_2b
+P126,N00801,org_form_hard,gpt6_luna
+P127,N00802,org_form_hard,encoder_norm gpt6_luna f0w25_norm f1w25_norm f2w25_norm
+P128,N00804,org_form_hard,gpt6_luna
+P129,N00805,org_form_hard,gpt6_luna
+P130,N00806,org_form_hard,gpt6_luna
+P131,N00819,org_form_hard,gpt6_luna
+P132,N00828,org_form_hard,gpt6_luna
+P133,N00835,org_form_hard,f0w25_norm f1w25_norm f2w25_norm
+P134,N00839,org_form_hard,gpt6_luna
+P135,N00849,org_form_hard,gpt6_luna
+P136,N00857,org_form_hard,gpt6_luna
+P137,N00859,org_form_hard,encoder_norm f1w25_norm f2w25_norm
+P138,N00867,org_form_hard,gpt6_luna
+P139,N00869,org_form_hard,gpt6_luna
+P140,N00870,org_form_hard,gpt6_luna
+P141,N00879,org_form_hard,gpt6_luna
+P142,N00880,org_form_hard,gpt6_luna
+P143,N00881,org_form_hard,jw_norm
+P144,N00882,org_form_hard,gpt6_luna
+P145,N00883,org_form_hard,gpt6_luna
+P146,N00885,org_form_hard,gpt6_luna
+P147,N00889,org_form_hard,gpt6_luna
+P148,N00890,org_form_hard,gpt6_luna
+P149,N00894,org_form_hard,gpt6_luna
+P150,N00897,org_form_hard,gpt6_luna
+P151,N00902,org_form_hard,jw_norm encoder_norm gpt6_luna f0w25_norm f1w25_norm f2w25_norm
+P152,N00905,org_form_hard,gpt6_luna
+P153,N00906,org_form_hard,gpt6_luna
+P154,N00907,org_form_hard,gpt6_luna
+P155,N00916,org_form_hard,gpt6_luna
+P156,N00927,org_form_hard,gpt6_luna
+P157,N00928,org_form_hard,encoder_norm gpt6_luna f0w25_norm f1w25_norm f2w25_norm
+P158,N00932,org_form_hard,gpt6_luna
+P159,N00943,org_form_hard,gpt6_luna
+P160,N00949,org_form_hard,gpt6_luna
+P161,N00951,org_form_hard,jw_norm
+P162,N00952,org_form_hard,gpt6_luna
+P163,N00953,org_form_hard,encoder_norm gpt6_luna f2w25_norm
+P164,N00962,org_form_hard,f0w25_norm f2w25_norm
+P165,N00969,org_form_hard,gpt6_luna
+P166,N00972,org_form_hard,gpt6_luna
+P167,N00979,org_form_hard,gpt6_luna
+P168,N00981,org_form_hard,gpt6_luna
+P169,N00983,org_form_hard,gpt6_luna
+P170,N00986,org_form_hard,gpt6_luna
+P171,N00994,org_form_hard,gpt6_luna
+P172,N00997,org_form_hard,gpt6_luna
+P173,N01002,org_form_hard,gpt6_luna
+P174,N01007,org_form_hard,gpt6_luna
+P175,N01009,org_form_hard,jw_norm encoder_norm gpt6_luna f0w25_norm f1w25_norm f2w25_norm
+P176,N01017,org_form_hard,gpt6_luna
+P177,N01048,org_form_hard,gpt6_luna f0w25_norm
+P178,N01060,org_form_hard,gpt6_luna
+P179,N01062,org_form_hard,gpt6_luna
+P180,N01071,org_form_hard,encoder_norm gpt6_luna f0w25_norm f1w25_norm f2w25_norm
+P181,N01076,org_form_hard,gpt6_luna f1w25_norm f2w25_norm
+P182,N01078,org_form_hard,gpt6_luna
+P183,N01084,org_form_hard,gpt6_luna
+P184,N01104,org_form_hard,gpt6_luna
+P185,N01113,org_form_hard,gpt6_luna
+P186,N01115,org_form_hard,gpt6_luna
+P187,N01129,org_form_hard,gpt6_luna
+P188,N01130,org_form_hard,gpt6_luna
+P189,N01137,org_form_hard,f0w25_norm
+P190,N01141,org_form_hard,gpt6_luna
+P191,N01142,org_form_hard,gpt6_luna
+P192,N01145,org_form_hard,gpt6_luna
+P193,N01147,org_form_hard,gpt6_luna
+P194,N01148,org_form_hard,gpt6_luna
+P195,N01152,org_form_hard,gpt6_luna
+P196,N01153,org_form_hard,gpt6_luna
+P197,N01154,org_form_hard,gpt6_luna f0w25_norm f1w25_norm f2w25_norm
+P198,N01155,org_form_hard,gpt6_luna
+P199,N01157,org_form_hard,gpt6_luna
+P200,N01163,org_form_hard,gpt6_luna
+P201,N01165,org_form_hard,jw_norm gpt6_luna
+P202,N01166,org_form_hard,gpt6_luna f0w25_norm
+P203,N01171,org_form_hard,gpt6_luna
+P204,N01175,org_form_hard,jw_norm
+P205,N01181,org_form_hard,gpt6_luna
+P206,N01188,org_form_hard,gpt6_luna
+P207,N01189,org_form_hard,gpt6_luna
+P208,N01191,org_form_hard,gpt6_luna
+P209,N01194,org_form_hard,gpt6_luna
+P210,N01196,org_form_hard,gpt6_luna
+P211,N01198,org_form_hard,gpt6_luna
+P212,N01209,control_person,jw_norm
+P213,N01212,control_person,gpt6_luna
+P214,N01234,control_person,encoder_norm gpt6_luna
+P215,N01236,control_person,gpt6_luna
+P216,N01239,control_person,gpt6_luna
+P217,N01240,control_person,gpt6_luna
+P218,N01242,control_person,jw_norm gpt6_luna f0w25_norm f1w25_norm f2w25_norm
+P219,N01248,control_person,jw_norm encoder_norm gpt6_luna f0w25_norm f1w25_norm f2w25_norm
+P220,N01255,control_person,gpt6_luna
+P221,N01260,control_person,gpt6_luna
+P222,N01269,control_person,jw_norm
+P223,N01277,control_person,gpt6_luna
+P224,N01283,control_person,gpt6_luna
+P225,N01288,control_person,encoder_norm
+P226,N01290,control_person,gpt6_luna
+P227,N01292,control_person,gpt6_luna
+P228,N01293,control_person,gpt6_luna
+P229,N01299,control_person,gpt6_luna
+P230,N01301,control_person,gpt6_luna
+P231,N01305,control_person,gpt6_luna
+P232,N01322,control_person,jw_norm
+P233,N01344,control_person,gpt6_luna
+P234,N01356,control_person,gpt6_luna
+P235,N01361,control_person,gpt6_luna
+P236,N01364,control_person,gpt6_luna
+P237,N01381,control_person,gpt6_luna
+P238,N01394,control_person,gpt6_luna
+P239,N01407,control_person,gpt6_luna
+P240,N01410,control_person,gpt6_luna
+P241,N01455,control_person,gpt6_luna
+P242,N01482,control_person,qwen35_2b
+P243,N01502,control_person,encoder_norm gpt6_luna f0w25_norm
+P244,N01506,control_person,encoder_norm qwen35_2b gpt6_luna
+P245,N01508,control_person,encoder_norm gpt6_luna f0w25_norm f1w25_norm f2w25_norm
+P246,N01512,control_person,gpt6_luna
+P247,N01519,control_person,f2w25_norm
+P248,N01523,control_person,jw_norm
+P249,N01545,control_person,gpt6_luna
+P250,N01548,control_person,gpt6_luna
+P251,N01550,control_person,gpt6_luna
+P252,N01553,control_person,gpt6_luna
+P253,N01565,control_person,gpt6_luna
+P254,N01586,control_person,jw_norm f1w25_norm
+P255,N01588,control_person,encoder_norm
+P256,N01597,control_person,gpt6_luna
+P257,N01603,control_person,gpt6_luna
+P258,N01628,control_person,gpt6_luna
+P259,N01629,control_person,jw_norm
+P260,N01634,control_person,gpt6_luna
+P261,N01651,control_person,gpt6_luna
+P262,N01661,control_person,gpt6_luna
+P263,N01662,control_person,gpt6_luna
+P264,N01666,control_person,gpt6_luna
+P265,N01667,control_person,encoder_norm gpt6_luna f0w25_norm f1w25_norm f2w25_norm
+P266,N01668,control_person,gpt6_luna
+P267,N01680,control_person,gpt6_luna
+P268,N01685,control_person,gpt6_luna
+P269,N01686,control_person,encoder_norm f0w25_norm f1w25_norm f2w25_norm
+P270,N01704,control_person,gpt6_luna
+P271,N01710,control_person,gpt6_luna
+P272,N01712,control_person,encoder_norm
+P273,N01719,control_person,gpt6_luna
+P274,N01729,control_person,qwen35_2b
+P275,N01738,control_person,gpt6_luna
+P276,N01746,control_person,gpt6_luna
+P277,N01758,control_person,gpt6_luna
+P278,N01777,control_person,gpt6_luna
+P279,N01778,control_person,gpt6_luna
+P280,N01784,control_person,gpt6_luna
+P281,N01803,control_person,gpt6_luna
+P282,N01814,control_person,gpt6_luna
+P283,N01816,control_person,gpt6_luna
+P284,N01822,control_person,gpt6_luna
+P285,N01841,control_person,gpt6_luna
+P286,N01846,control_person,gpt6_luna
+P287,N01856,control_person,gpt6_luna
+P288,N01859,control_person,gpt6_luna
+P289,N01864,control_person,gpt6_luna
+P290,N01865,control_person,gpt6_luna f0w25_norm f1w25_norm f2w25_norm
+P291,N01878,control_person,qwen35_2b
+P292,N01880,control_person,gpt6_luna
+P293,N01887,control_person,gpt6_luna
+P294,N01907,control_person,gpt6_luna
+P295,N01909,control_person,qwen35_2b
+P296,N01914,control_person,gpt6_luna
+P297,N01933,control_person,gpt6_luna
+P298,N01936,control_person,gpt6_luna
+P299,N01939,control_person,jw_norm f0w25_norm f2w25_norm
+P300,N01945,control_person,qwen35_2b
+P301,N01948,control_person,gpt6_luna
+P302,N01959,control_person,gpt6_luna
+P303,N01964,control_person,gpt6_luna
+P304,N01995,control_person,gpt6_luna
+P305,N01996,control_person,gpt6_luna
+P306,N01999,control_person,jw_norm
+P307,N02003,control_person,encoder_norm qwen35_2b gpt6_luna
+P308,N02011,control_person,gpt6_luna
+P309,N02019,control_person,gpt6_luna
+P310,N02023,control_person,gpt6_luna
+P311,N02026,control_person,gpt6_luna
+P312,N02029,control_person,encoder_norm gpt6_luna
+P313,N02031,control_person,encoder_norm f1w25_norm
+P314,N02032,control_person,gpt6_luna
+P315,N02036,control_person,encoder_norm gpt6_luna f0w25_norm f1w25_norm
+P316,N02043,control_person,gpt6_luna
+P317,N02046,control_person,jw_norm
+P318,N02049,control_person,gpt6_luna
+P319,N02062,control_person,gpt6_luna
+P320,N02072,control_person,gpt6_luna
+P321,N02074,control_person,gpt6_luna
+P322,N02081,control_person,gpt6_luna
+P323,N02090,control_person,gpt6_luna
+P324,N02099,control_person,gpt6_luna
+P325,N02136,control_org,gpt6_luna
+P326,N02137,control_org,gpt6_luna
+P327,N02150,control_org,gpt6_luna
+P328,N02154,control_org,qwen35_2b
+P329,N02155,control_org,gpt6_luna
+P330,N02179,control_org,gpt6_luna
+P331,N02182,control_org,gpt6_luna
+P332,N02183,control_org,gpt6_luna
+P333,N02185,control_org,gpt6_luna
+P334,N02186,control_org,gpt6_luna
+P335,N02193,control_org,gpt6_luna
+P336,N02197,control_org,gpt6_luna
+P337,N02208,control_org,qwen35_2b
+P338,N02216,control_org,gpt6_luna
+P339,N02230,control_org,gpt6_luna
+P340,N02235,control_org,gpt6_luna
+P341,N02242,control_org,gpt6_luna
+P342,N02245,control_org,gpt6_luna
+P343,N02246,control_org,gpt6_luna
+P344,N02247,control_org,gpt6_luna
+P345,N02253,control_org,gpt6_luna
+P346,N02261,control_org,gpt6_luna
+P347,N02264,control_org,gpt6_luna
+P348,N02277,control_org,gpt6_luna
+P349,N02292,control_org,gpt6_luna
+P350,N02293,control_org,gpt6_luna
+P351,N02294,control_org,gpt6_luna
+P352,N02309,control_org,gpt6_luna
+P353,N02319,control_org,gpt6_luna
+P354,N02322,control_org,gpt6_luna
+P355,N02327,control_org,gpt6_luna
+P356,N02329,control_org,gpt6_luna
+P357,N02338,control_org,gpt6_luna f0w25_norm f1w25_norm f2w25_norm
+P358,N02339,control_org,gpt6_luna
+P359,N02346,control_org,gpt6_luna
+P360,N02352,control_org,gpt6_luna
+P361,N02361,control_org,gpt6_luna
+P362,N02368,control_org,gpt6_luna
+P363,N02374,control_org,gpt6_luna
+P364,N02386,control_org,gpt6_luna
+P365,N02389,control_org,gpt6_luna
+P366,N02402,control_org,gpt6_luna
+P367,N02425,control_org,gpt6_luna
+P368,N02427,control_org,gpt6_luna
+P369,N02434,control_org,gpt6_luna
+P370,N02437,control_org,gpt6_luna
+P371,N02465,control_org,gpt6_luna
+P372,N02470,control_org,gpt6_luna f0w25_norm f1w25_norm f2w25_norm
+P373,N02473,control_org,qwen35_2b gpt6_luna
+P374,N02475,control_org,gpt6_luna
+P375,N02476,control_org,gpt6_luna
+P376,N02477,control_org,gpt6_luna
+P377,N02483,control_org,gpt6_luna
+P378,N02484,control_org,gpt6_luna
+P379,N02489,control_org,gpt6_luna
+P380,N02490,control_org,gpt6_luna
+P381,N02500,control_org,gpt6_luna
+P382,N02556,control_org,qwen35_2b gpt6_luna
+P383,N02566,control_org,gpt6_luna
+P384,N02567,control_org,gpt6_luna
+P385,N02575,control_org,gpt6_luna
+P386,N02588,control_org,gpt6_luna
+P387,N02603,control_org,gpt6_luna
+P388,N02605,control_org,gpt6_luna
+P389,N02606,control_org,gpt6_luna
+P390,N02609,control_org,gpt6_luna
+P391,N02613,control_org,gpt6_luna
+P392,N02626,control_org,gpt6_luna
+P393,N02633,control_org,gpt6_luna
+P394,N02640,control_org,gpt6_luna
+P395,N02644,control_org,gpt6_luna
+P396,N02646,control_org,gpt6_luna
+P397,N02648,control_org,gpt6_luna
+P398,N02651,control_org,gpt6_luna
+P399,N02666,control_org,gpt6_luna
+P400,N02668,control_org,gpt6_luna
+P401,N02674,control_org,gpt6_luna
+P402,N02679,control_org,gpt6_luna
+P403,N02683,control_org,gpt6_luna
+P404,N02687,control_org,gpt6_luna
+P405,N02688,control_org,gpt6_luna
+P406,N02693,control_org,gpt6_luna
+P407,N02696,control_org,gpt6_luna
+P408,N02709,control_org,qwen35_2b
+P409,N02711,control_org,gpt6_luna
+P410,N02713,control_org,gpt6_luna
+P411,N02720,control_org,gpt6_luna f0w25_norm
+P412,N02721,control_org,gpt6_luna
+P413,N02733,control_org,qwen35_2b gpt6_luna
+P414,N02743,control_org,gpt6_luna
+P415,N02749,control_org,gpt6_luna
+P416,N02750,control_org,gpt6_luna
+P417,N02758,control_org,gpt6_luna
+P418,N02760,control_org,gpt6_luna
+P419,N02764,control_org,gpt6_luna
+P420,N02788,control_org,gpt6_luna
+P421,N02799,control_org,gpt6_luna f0w25_norm f1w25_norm f2w25_norm
+P422,N02816,control_org,qwen35_2b gpt6_luna
+P423,N02824,control_org,gpt6_luna
+P424,N02831,control_org,gpt6_luna
+P425,N02836,control_org,gpt6_luna f0w25_norm f1w25_norm f2w25_norm
+P426,N02844,control_org,gpt6_luna
+P427,N02845,control_org,gpt6_luna
+P428,N02870,control_org,gpt6_luna
+P429,N02876,control_org,gpt6_luna
+P430,N02882,control_org,gpt6_luna
+P431,N02883,control_org,gpt6_luna
+P432,N02890,control_org,gpt6_luna
+P433,N02911,control_org,gpt6_luna
+P434,N02923,control_org,gpt6_luna
+P435,N02924,control_org,gpt6_luna
+P436,N02931,control_org,gpt6_luna
+P437,N02932,control_org,gpt6_luna
+P438,N02937,control_org,gpt6_luna
+P439,N02945,control_org,gpt6_luna
+P440,N02956,control_org,gpt6_luna
+P441,N02958,control_org,gpt6_luna
+P442,N02965,control_org,gpt6_luna
+P443,N02968,control_org,gpt6_luna
+P444,N02971,control_org,gpt6_luna
+P445,N02972,control_org,gpt6_luna
+P446,N02975,control_org,gpt6_luna
+P447,N02985,control_org,gpt6_luna

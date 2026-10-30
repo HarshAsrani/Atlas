@@ -3,7 +3,7 @@
 Run:  python scripts/make_pool_review.py [--tag dev|test] --labelled-key KEY.csv [KEY.csv ...]
       --key-out POOL_KEY.csv
 Pool = every non-collision panel negative at or above the 1%-FPR threshold of any headline system
-(default: jw_norm, encoder_norm, qwen35_2b_norm, gpt6_luna, f0w25_norm, f1w25_norm, f2w25_norm).
+(default: jw_norm, encoder_norm, qwen35_2b, gpt6_luna, f0w25_norm, f1w25_norm, f2w25_norm).
 Threshold = smallest score t with
 share(score > t) <= 1% (the report's convention). Negatives already labelled are left out.
 Output: data/audit/<tag>_pool_review_blind.csv (query + 5 shortlist candidates, no kind or score)
@@ -30,7 +30,7 @@ if systems is None:
     systems = [
         "jw_norm",
         "encoder_norm",
-        "qwen35_2b_norm",
+        "qwen35_2b",
         "gpt6_luna",
         "f0w25_norm",
         "f1w25_norm",
