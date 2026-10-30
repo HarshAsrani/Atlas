@@ -1,0 +1,103 @@
+{
+  "api_judge_cost_record": {
+    "calls_this_run": 52820,
+    "completion_tokens_this_run": 1056772,
+    "cost_note": "third-party list price, confirmed by the owner (atlas/api_judge.py)",
+    "cost_usd_estimate_this_run": 1.194282,
+    "k": 5,
+    "model_requested": "gpt-6-luna",
+    "pairs_in_file": 52820,
+    "prompt_tokens_this_run": 6658960,
+    "reasoning_effort": "none",
+    "served_models": [
+      "gpt-6-luna"
+    ],
+    "started_utc": "2026-10-29T23:05:04+00:00",
+    "unparseable_samples_in_file": 0
+  },
+  "artifact_sha256": {
+    "data/audit/test_owner_review.csv": "2ed41f338a9471857fffcd9193e93ca7f89ade0d26d5d430338bf86d616e800f",
+    "data/audit/test_panel_labels.csv": "f26ed37018462cdc4b3df280dcff84b0601394b3643153dee0ad57fbd96f3a30",
+    "data/audit/test_pool_key.csv": "01dc2aee3691762aa728d47da8e29109a79b5ce47dcead44cae443577387f37e",
+    "data/audit/test_pool_review_blind.csv": "08147b8a4046078806b9d8f560f39e3a32adef2f700bcfa944f3966bebac0dcf",
+    "data/pairs/test_attacked.csv": "b5bb4618f88d5dde057a05cab10f24b451f27f2b08943802e6194c8dc7b3a24f",
+    "data/pairs/test_panel.csv": "4ca5f38b677c2efd94c28dca0a49122578ac6e2e6aafc7ecf5db6569da511c2e",
+    "data/pairs/test_recall.csv": "7f562ca9b7cf532da6705ae261cd27d7c0cf010bb9c8c28e145b5e7a5ed8d383",
+    "data/results/dev_final_summary.json": "dedc63b7e94c99f30e5f5136d51036db2f1e189499ba89c23450c5d8bc7e6e6d",
+    "data/results/test_candidates.csv": "2871c69ee8911108ad63f3db762f185898bdf7108d3d21781accf3ec74a83e87",
+    "data/results/test_judge_gpt6_luna_cost.json": "650d732baf9bd44582f9117ebf93a090ce89934ae4704449974da14a145708fb",
+    "data/results/test_judge_qwen35_2b_env.json": "9e10da793650354aeb8d8c6cf2201fddd4973821db0a71fb1aabf77608f6164b",
+    "data/results/test_scores_enc_f0.csv": "dface870825c3038024e2185813c3bc71d9b0c2a31b479adf488b5ad16d8730b",
+    "data/results/test_scores_enc_f0_norm.csv": "9b3cf6e0ce9b78b522c6ebc8098afcb7ba6bfeba4f38ec193776e74525a05590",
+    "data/results/test_scores_enc_f1.csv": "072bf96b7181b805eb2d394b902d2b84fe105e16c2237eca06648b3b632b114c",
+    "data/results/test_scores_enc_f1_norm.csv": "461d8ea5d994a26ae07d6d34c07b236a818941437c449909235d84a1ac2a7950",
+    "data/results/test_scores_enc_f2.csv": "d5a7f6a53824845aa29180e35d8c2e7408e320cb4e3832d8776c055a9b5a5343",
+    "data/results/test_scores_enc_f2_norm.csv": "c4b05d3fce0134cf4e5257245f52259c70da7fc61996ea74434f9e00e687ec64",
+    "data/results/test_scores_encoder.csv": "70ed937f13614b9f86d44d0c186ab664330312f92e1876baf745140bfec780c5",
+    "data/results/test_scores_encoder_norm.csv": "ad2e8fb06b0d6cf0ded99c8ae6a5026887d741d4c14adec94a834ddd1aa58dca",
+    "data/results/test_scores_f0w00_norm.csv": "9b3cf6e0ce9b78b522c6ebc8098afcb7ba6bfeba4f38ec193776e74525a05590",
+    "data/results/test_scores_f0w25_norm.csv": "205803d12ff4d90d301a4af277989ede60cdfed603ef21b21e5f03ea40aadd82",
+    "data/results/test_scores_f1w00_norm.csv": "7a3698132b058d8ae373e7d416da6cdc282f464648bf04f9f7c1910d8e45c7fd",
+    "data/results/test_scores_f1w25_norm.csv": "bf44d7a8d8e68f3360f170ffe86e8361c9d516328f059a035444c3180dd0b0ed",
+    "data/results/test_scores_f2w00_norm.csv": "c4b05d3fce0134cf4e5257245f52259c70da7fc61996ea74434f9e00e687ec64",
+    "data/results/test_scores_f2w25_norm.csv": "1d886b3bcfe51c5eaacc7f48f695ef84dc36862a662e34d730f5607960d796a1",
+    "data/results/test_scores_gpt6_luna.csv": "7e43bc865fe0023dda771bba0ddcf2b71ce88439f4b48ba98f166474d3b3fa86",
+    "data/results/test_scores_jw_norm.csv": "a5e1d4eb3630f73b032ac401073c72887d0d0aad93e308731b24e5146d363dc5",
+    "data/results/test_scores_qwen35_2b.csv": "088a2ecd422b810d491acb6cd2f21781157b230bcfaebfaf8a883328c401f37e",
+    "data/results/test_scores_tokenset_norm.csv": "f050694b62c948f38d6a5adf18bf954394d340364e725f81efe52b830ebd3752"
+  },
+  "created_utc": "2026-10-30T03:30:28+00:00",
+  "git_commit": "2bb095d5108ccdbbaa06f81dca096990e4933b0c",
+  "owner_review": {
+    "draft_yes_ids": [
+      "P022", "P041", "P043", "P048", "P052", "P055", "P067", "P088",
+      "P103", "P115", "P121", "P122", "P127", "P129", "P130", "P139",
+      "P141", "P150", "P151", "P154", "P157", "P158", "P163", "P165",
+      "P166", "P167", "P175", "P178", "P186", "P191", "P193", "P194",
+      "P197", "P201", "P203", "P207", "P211", "P216", "P217", "P219",
+      "P237", "P243", "P265", "P290", "P315", "P322", "P325", "P366"
+    ],
+    "spotcheck_algorithm": "First ceil(10% of draft no/high rows) pool IDs when sorted ascending by rng_for(0, pool_id, 'test_pool_spotcheck').random().",
+    "spotcheck_ids": [
+      "P240", "P430", "P298", "P333", "P254", "P047", "P100", "P173",
+      "P222", "P228", "P269", "P310", "P025", "P073", "P035", "P246",
+      "P104", "P318", "P410", "P238", "P304", "P102", "P341", "P381",
+      "P195", "P425", "P382", "P377", "P380", "P384", "P312", "P379",
+      "P338", "P187", "P262", "P200", "P112", "P202", "P176", "P394"
+    ],
+    "spotcheck_seed": 0,
+    "status": "owner accepted complete blind-sheet review"
+  },
+  "planned_review": "Completed: owner accepted the complete blind-sheet review; labels are fixed.",
+  "pool_rows": 447,
+  "pool_systems": [
+    "jw_norm",
+    "encoder_norm",
+    "qwen35_2b",
+    "gpt6_luna",
+    "f0w25_norm",
+    "f1w25_norm",
+    "f2w25_norm"
+  ],
+  "purpose": "Gate 3 test score freeze before blind panel labelling",
+  "score_systems": [
+    "enc_f0",
+    "enc_f0_norm",
+    "enc_f1",
+    "enc_f1_norm",
+    "enc_f2",
+    "enc_f2_norm",
+    "encoder",
+    "encoder_norm",
+    "f0w00_norm",
+    "f0w25_norm",
+    "f1w00_norm",
+    "f1w25_norm",
+    "f2w00_norm",
+    "f2w25_norm",
+    "gpt6_luna",
+    "jw_norm",
+    "qwen35_2b",
+    "tokenset_norm"
+  ]
+}
