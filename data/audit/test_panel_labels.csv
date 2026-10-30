@@ -1,0 +1,448 @@
+name_id,same_entity,confidence,source,reason
+N00002,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N00007,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N00009,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N00019,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N00020,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N00028,no,high,"model draft, accepted by owner",cand5 is shortened to Abd al-Latif SALIH; rest unverified
+N00029,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N00031,no,high,"model draft, accepted by owner",cand1 shares Ali Muhammad SALIH but omits distinctive names
+N00034,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N00037,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N00040,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N00045,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N00051,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N00054,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N00084,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N00123,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N00125,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N00140,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N00151,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N00156,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N00161,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N00163,yes,high,"model draft, accepted by owner",cand2: Abubaker SHARIFF matches; added surname unverified
+N00175,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N00180,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N00181,no,high,"model draft, accepted by owner",cand1/2 have similar PHEAP surname; given name differs
+N00182,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N00184,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N00187,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N00188,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N00190,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N00195,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N00197,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N00212,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N00215,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N00216,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N00219,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N00222,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N00228,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N00230,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N00237,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N00240,yes,high,"model draft, accepted by owner",cand1: Haji KHAIRULLAH matches; added surname unverified
+N00242,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N00275,yes,high,"model draft, accepted by owner",cand1: Haji KHAIRULLAH matches; added surname unverified
+N00284,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N00288,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N00308,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N00310,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N00311,yes,high,"model draft, accepted by owner",cand1: Abubaker SHARIFF matches; added surname unverified
+N00313,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N00314,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N00317,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N00318,yes,high,"model draft, accepted by owner",cand1: Abdallah/Abdelilah could be a given-name variant
+N00327,no,high,"model draft, accepted by owner",Lu-Chi matches cand1/4 but surname differs
+N00334,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N00345,yes,high,"model draft, accepted by owner",cand2: Adnan Mahmood matches; title and final surname differ
+N00352,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N00355,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N00358,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N00365,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N00369,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N00370,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N00373,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N00385,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N00388,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N00395,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N00397,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N00403,yes,high,"model draft, accepted by owner",cand3: Haji AZIZULLAH matches; added surname unverified
+N00414,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N00423,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N00433,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N00435,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N00436,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N00437,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N00457,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N00458,no,high,"model draft, accepted by owner",KO is too short to identify which Sergey surname
+N00463,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N00465,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N00466,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N00468,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N00485,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N00493,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N00495,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N00508,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N00529,no,high,"model draft, accepted by owner","Genping matches cand1, but Ali/Li may be distinct surnames"
+N00536,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N00537,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N00542,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N00546,yes,high,"model draft, accepted by owner",cand1: Aleksandar/Aleksandr spelling; same VOLFOVICH surname
+N00558,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N00565,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N00566,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N00569,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N00571,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N00574,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N00586,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N00588,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N00591,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N00599,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N00600,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N00604,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N00608,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N00610,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N00620,yes,high,"model draft, accepted by owner",cand1: same Dmitry KUZNETSOV; patronymic added
+N00623,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N00631,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N00634,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N00635,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N00639,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N00640,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N00645,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N00661,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N00672,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N00673,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N00691,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N00710,yes,high,"model draft, accepted by owner",cand5: Muhammad Sharif matches; longer name may be same person
+N00730,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N00734,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N00744,no,high,"model draft, accepted by owner",cand1 has Mohammad as middle name; given name differs
+N00755,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N00756,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N00768,yes,high,"model draft, accepted by owner",cand1: REOMAKS core matches; legal form differs
+N00771,yes,high,"model draft, accepted by owner",cand3: HOKOUL core matches; SAL OFFSHORE is legal form
+N00775,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N00787,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N00796,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N00801,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N00802,yes,high,"model draft, accepted by owner",cand1: CHERNIGOVETS core matches; legal form differs
+N00804,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N00805,yes,high,"model draft, accepted by owner",cand1: CYBERCOM core matches; legal form differs
+N00806,yes,high,"model draft, accepted by owner",cand1: NOVIKOMBANK core matches; legal form differs
+N00819,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N00828,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N00835,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N00839,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N00849,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N00857,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N00859,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N00867,no,high,"model draft, accepted by owner",cand1 omits RM; unclear whether it is an entity initial
+N00869,yes,high,"model draft, accepted by owner",cand1: STROISERVIS core matches; legal form differs
+N00870,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N00879,yes,high,"model draft, accepted by owner",cand1: ROSGOSSTRAKH core matches; legal descriptor differs
+N00880,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N00881,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N00882,no,high,"model draft, accepted by owner",cand1 omits CNC; unclear whether it is an entity initial
+N00883,no,high,"model draft, accepted by owner",cand1 includes distinctive ASR-E-SANAT name words
+N00885,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N00889,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N00890,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N00894,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N00897,yes,high,"model draft, accepted by owner",cand1: ALFA core matches; generic name allows another firm
+N00902,yes,high,"model draft, accepted by owner",cand1: ARVANCLOUD core matches; company suffix only
+N00905,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N00906,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N00907,yes,high,"model draft, accepted by owner",cand1: OBUKHOVSKOYE core matches; legal form differs
+N00916,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N00927,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N00928,yes,high,"model draft, accepted by owner",cand1: VAIBOS core matches; company suffix only
+N00932,yes,high,"model draft, accepted by owner",cand1: FITAGE core matches; company suffix only
+N00943,no,high,"model draft, accepted by owner",cand1 shares core but ATE UNITARY adds name words
+N00949,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N00951,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N00952,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N00953,yes,high,"model draft, accepted by owner",cand1: MEZHREGIONGIDROSTROY core matches; legal form differs
+N00962,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N00969,yes,high,"model draft, accepted by owner",cand1: TREKOL core matches; NPF may be a descriptor
+N00972,yes,high,"model draft, accepted by owner",cand2: KOBOLT core matches; TRADING may be a descriptor
+N00979,yes,high,"model draft, accepted by owner",cand3: JOUD core matches; GENERAL TRADING may be descriptor
+N00981,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N00983,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N00986,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N00994,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N00997,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N01002,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N01007,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N01009,yes,high,"model draft, accepted by owner",cand1: 11420 core matches; company suffix only
+N01017,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N01048,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N01060,yes,high,"model draft, accepted by owner",cand2: KANILAI core matches; FARMS may be descriptor
+N01062,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N01071,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N01076,no,high,"model draft, accepted by owner",cand1 omits DISPERSORA; may be a business descriptor
+N01078,no,high,"model draft, accepted by owner",cand1 is RYUJONG CREDIT BANK; may be separate entity
+N01084,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N01104,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N01113,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N01115,yes,high,"model draft, accepted by owner",cand2: ORBIT core matches; generic name allows another firm
+N01129,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N01130,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N01137,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N01141,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N01142,yes,high,"model draft, accepted by owner",cand1: QUESTANO core matches; HK may be jurisdiction
+N01145,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N01147,yes,high,"model draft, accepted by owner",cand1: SEB core matches; short acronym is ambiguous
+N01148,yes,high,"model draft, accepted by owner",cand1: CHERNIGOVETS core matches; legal form differs
+N01152,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N01153,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N01154,yes,high,"model draft, accepted by owner",cand1: ICGOO core matches; ELECTRONICS may be descriptor
+N01155,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N01157,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N01163,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N01165,yes,high,"model draft, accepted by owner",cand1: CRYPTOVENIENCE core matches; legal form differs
+N01166,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N01171,yes,high,"model draft, accepted by owner",cand1: INTERSERVIS core matches; legal form differs
+N01175,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N01181,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N01188,no,high,"model draft, accepted by owner",cand1 adds DENIZCILIK to a short ORYX name
+N01189,yes,high,"model draft, accepted by owner",cand1: SINARATRANSAUTO core matches; ENDUSTRI may be descriptor
+N01191,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N01194,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N01196,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N01198,yes,high,"model draft, accepted by owner",cand1: IRITAL/IR-ITAL matches; AND may be filler
+N01209,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N01212,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N01234,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N01236,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N01239,yes,high,"model draft, accepted by owner",cand1: Haji KHAIRULLAH matches; added surname unverified
+N01240,yes,high,"model draft, accepted by owner",cand1: Ahmed KHALFAN matches; added surname unverified
+N01242,no,high,"model draft, accepted by owner",cand1 shares long personal name but final surname differs
+N01248,yes,high,"model draft, accepted by owner",cand1: Mohamed/Muhammad spelling; same GADDAFI surname
+N01255,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N01260,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N01269,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N01277,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N01283,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N01288,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N01290,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N01292,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N01293,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N01299,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N01301,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N01305,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N01322,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N01344,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N01356,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N01361,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N01364,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N01381,yes,high,"model draft, accepted by owner",cand1: Haji KHAIRULLAH matches; added surname unverified
+N01394,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N01407,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N01410,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N01455,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N01482,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N01502,yes,high,"model draft, accepted by owner",cand1: Raj could be a truncation of Raja; same SALAMEH
+N01506,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N01508,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N01512,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N01519,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N01523,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N01545,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N01548,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N01550,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N01553,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N01565,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N01586,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N01588,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N01597,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N01603,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N01628,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N01629,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N01634,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N01651,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N01661,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N01662,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N01666,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N01667,yes,high,"model draft, accepted by owner",cand1: same Bekkhan BARAKHOYEV; patronymic added
+N01668,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N01680,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N01685,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N01686,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N01704,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N01710,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N01712,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N01719,no,high,"model draft, accepted by owner",cand1 shares given names but final surname differs
+N01729,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N01738,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N01746,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N01758,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N01777,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N01778,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N01784,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N01803,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N01814,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N01816,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N01822,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N01841,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N01846,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N01856,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N01859,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N01864,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N01865,yes,high,"model draft, accepted by owner",cand1: Abubaker SHARIFF matches; added surname unverified
+N01878,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N01880,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N01887,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N01907,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N01909,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N01914,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N01933,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N01936,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N01939,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N01945,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N01948,no,high,"model draft, accepted by owner",Abdelilah U is too incomplete to link to cand4
+N01959,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N01964,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N01995,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N01996,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N01999,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N02003,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N02011,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N02019,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N02023,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N02026,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N02029,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N02031,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N02032,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N02036,yes,high,"model draft, accepted by owner",cand1: Mohamed/Mohamad spelling; Ali middle name omitted
+N02043,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N02046,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N02049,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N02062,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N02072,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N02074,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N02081,yes,high,"model draft, accepted by owner",cand2: Aleksandar/Alexander spelling; same KOZLOVSKY surname
+N02090,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N02099,no,high,"model draft, accepted by owner",Closest names share only part of name; given name or surname differs
+N02136,yes,high,"model draft, accepted by owner",cand1: MACHANGA core matches; BY may be filler
+N02137,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N02150,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N02154,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N02155,no,high,"model draft, accepted by owner",cand1 shares BENEATHCO; DOMESTIC may be descriptor
+N02179,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N02182,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N02183,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N02185,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N02186,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N02193,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N02197,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N02208,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N02216,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N02230,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N02235,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N02242,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N02245,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N02246,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N02247,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N02253,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N02261,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N02264,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N02277,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N02292,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N02293,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N02294,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N02309,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N02319,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N02322,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N02327,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N02329,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N02338,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N02339,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N02346,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N02352,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N02361,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N02368,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N02374,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N02386,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N02389,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N02402,yes,high,"model draft, accepted by owner",cand1: NOVOSIBIRSKOBLGAZ core matches; legal form differs
+N02425,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N02427,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N02434,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N02437,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N02465,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N02470,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N02473,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N02475,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N02476,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N02477,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N02483,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N02484,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N02489,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N02490,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N02500,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N02556,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N02566,no,high,"model draft, accepted by owner",cand1 lacks OREE; unclear whether it is distinctive
+N02567,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N02575,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N02588,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N02603,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N02605,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N02606,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N02609,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N02613,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N02626,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N02633,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N02640,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N02644,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N02646,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N02648,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N02651,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N02666,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N02668,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N02674,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N02679,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N02683,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N02687,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N02688,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N02693,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N02696,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N02709,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N02711,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N02713,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N02720,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N02721,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N02733,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N02743,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N02749,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N02750,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N02758,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N02760,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N02764,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N02788,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N02799,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N02816,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N02824,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N02831,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N02836,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N02844,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N02845,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N02870,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N02876,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N02882,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N02883,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N02890,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N02911,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N02923,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N02924,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N02931,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N02932,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N02937,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N02945,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N02956,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N02958,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N02965,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N02968,no,high,"model draft, accepted by owner",cand1 lacks initial R; abbreviation may be meaningful
+N02971,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N02972,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N02975,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
+N02985,no,high,"model draft, accepted by owner",Closest names share a word but have different distinctive terms
