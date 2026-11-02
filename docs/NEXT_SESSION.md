@@ -1,49 +1,94 @@
-# Next session: start here (Week 4 done on dev; next is Gate 3 preparation)
+# Next session: Gate 3 analysis and reporting
 
-Branch: `claude/serene-wright-hj8g4y`. Read, in order: `CLAUDE.md` (auto-loaded), this file, [REPRODUCE.md](REPRODUCE.md) (every step run so far and how to rerun it), `docs/GATES.md` (Gate 2 result block, Gate 3 row), `docs/DECISIONS.md` (D-022 to D-028 for the latest), [week4/FINAL_RUN.md](week4/FINAL_RUN.md), then `docs/weeks/WEEK07.md` (Gate 3 plan). [CODE_STATUS.md](CODE_STATUS.md) is the module and script reference. Skip the rest until needed.
+Start from the latest `main` and work on a fresh branch. This handoff was prepared on `next-session-gate3-docs`, based on the audit-lock commit `93818ef`.
+
+Read, in order: `CLAUDE.md` (auto-loaded), this file, [GATE3_TEST_PANEL_AUDIT.md](GATE3_TEST_PANEL_AUDIT.md), `data/results/test_run_manifest.json`, [DECISIONS.md](DECISIONS.md) (D-027 to D-029), [GATES.md](GATES.md), [REPRODUCE.md](REPRODUCE.md), and [CODE_STATUS.md](CODE_STATUS.md). `REPRODUCE.md` still says the test set is unscored; that statement is stale and must be corrected in the Gate 3 results commit.
 
 ## First commands
-```
-git pull origin claude/serene-wright-hj8g4y && git lfs pull      # sdn_enhanced.xml is Git LFS (110 MB)
-pip install -e ".[dev,analysis]" && make check                   # ruff + pytest, expect all green
-make verify                                                      # rebuilds the deterministic dev files and compares them (about 15 minutes, CPU)
-```
-For the API judge, copy `.env.example` to `.env` and put the key in `OPENAI_API_KEY`; the example also documents the optional API URL/endpoint and Modal settings. `.env` is ignored by Git. Never print or commit it. Modal can use the token fields in `.env` or the one-time `modal setup` login. Mac steps (training, encoder scoring, shortlists) need `make install-encoder` (torch 2.14+, transformers 5.20.2).
 
-## Where we are (dev only; the test set is built, hashed and not scored)
+```sh
+git pull --ff-only origin main
+git lfs pull
+source .venv/bin/activate                 # create it first if this checkout has none
+python -m pip install -e ".[dev,analysis]"
+make check
+make verify                               # optional CPU provenance check; about 15 minutes
+```
+
+`make verify` rebuilds only deterministic **dev** artifacts into `/tmp`; it does not touch test data or scores. No GPU, Modal, or OpenAI credentials are needed for this session.
+
+## State of record
+
 | Item | Status |
 |---|---|
-| Weeks 1-3: data, 12 attacks, five baselines, panel audit, power check | Done (D-022 to D-024) |
-| Gate 2 | **Case B**: the best judge variant is far below the encoder with normalize (24.7% vs 54.7% attacked recall at 1% FPR) |
-| Contamination probe (D-025) | Done, no flag (-0.25 points, CI -0.65 to +0.12) |
-| Tokenization study | Done ([week4/TOKENIZATION.md](week4/TOKENIZATION.md)): token inflation does not explain the per-attack drops; `normalize` restores tokens exactly |
-| Encoder hardening (D-027) | Done: A1 mined negatives +10.7, A2 +11.7, A3 fusion with token-set +4.1 over A2 |
-| **Final configuration (D-028)** | **Frozen.** A2 recipe + fusion w = 0.25, seeds 0-2: attacked recall at 1% FPR **69.65% mean, sd 0.77** (68.9 to 70.4), against 54.7% for the baseline. Freeze record: `data/results/dev_final_summary.json` (commit `ff1dd05`) |
+| Gate 2 | **Case B**: harden the encoder; report the judges as comparators/negative-result ablations. |
+| Final configuration (D-028) | Frozen: A2 training recipe plus whole-list token-set fusion at `w=0.25`, three seeds. Dev attacked recall at 1% FPR: **69.65% mean, sd 0.77, range 68.9--70.4**. |
+| Test inputs | Built once, including `data/pairs/test_attacked.csv`. Do not rebuild or overwrite them. |
+| Test scoring | Complete and frozen. The manifest records hashes for all 18 score files, the Qwen environment, candidates, and audit artifacts. Do not rerun any scorer. |
+| API judge (D-029) | Complete: one raw `gpt-6-luna`, `k=5` pass. The manifest records 52,820 calls and an estimated cost of `$1.194282`. No normalized or fresh API run is authorized. |
+| Test-panel audit | Complete and locked in `93818ef`: pool of 447 rows; 48 labelled Yes and 399 No; all labels high confidence. The owner accepted complete blind-sheet review. |
+| Test metrics / Gate 3 report | **Not yet computed.** This is the next task; the frozen scores may now be analysed repeatedly. |
 
-## To do next: Gate 3 preparation (test remains unscored)
-Order: item 3 is decided; complete item 1 on the Mac, then item 2 as one scoring pass (including the single API run authorized by D-029), hash the score files, then do item 4.
+The audit record is [test_run_manifest.json](../data/results/test_run_manifest.json); its current SHA-256 is in [test_run_manifest.sha256](../data/results/test_run_manifest.sha256). Preserve it, the blind sheet, key, labels, and all score files.
 
-1. **Keep the frozen weights safe (owner, Mac).** `models/enc_f0`, `enc_f1`, `enc_f2` are git-ignored; rerunning `make final` would overwrite them and break the hashes.
-   - Check each `model.safetensors` against `weights_sha256` in `dev_final_summary.json` (`shasum -a 256 ...`).
-   - Copy each whole folder to a durable place. Proposed: one **private Hugging Face model repo** `<username>/atlas-name-encoder` with folders `seed0/ seed1/ seed2/` and a README holding the hashes, the training commit `a2b3c7b`, the fusion weight 0.25 and the date (`hf upload <username>/atlas-name-encoder models/enc_f0 seed0`, and the same for seeds 1 and 2). Name still to be confirmed; start private, make it public after the test results.
-   - Optionally `chmod -R a-w models/enc_f*`. Tell me the location so the docs record it.
-2. **Build the test inputs (me for the CPU parts, owner for the Mac parts).**
-   - `test_attacked.csv`: `make_attacked.py --tag test` (CPU, seconds, refuses to overwrite). Built for this handoff and ready to commit.
-   - Scores of the compared systems on the test set, written once, all in one pass: the three frozen seeds (`score_systems.py --tag test --encoder models/enc_fN --encoder-name enc_fN`, then `score_fusion.py --tag test --encoder models/enc_fN --weights 0,0.25 --name fN`), the v1 encoder, Jaro-Winkler and token-set (each at its better of normalize off or on).
-   - The encoder shortlist for the judges: `make_candidates.py --tag test --encoder models/encoder_v1` (Mac), then `modal run scripts/modal_judge.py --tag test` for the Qwen judge (the comparator named in D-028).
-   - The one raw API judge pass from D-029: with `OPENAI_API_KEY` filled in `.env`, run `python scripts/score_api_judge.py --tag test` once after the shortlist is ready. Do not use `--normalize` or `--fresh`; record its cost and model details, and never print or commit the key.
-3. **API-judge rule (decided A, D-029).** The owner authorized one raw k = 5 test run of `gpt-6-luna` because the data are public OFAC-derived examples and contain no proprietary customer data. Report it only as a secondary result at its measured usable operating point, not as a 1% FPR result.
-4. **Prepare the test-panel audit (prepared; run after test scoring).** `make_pool_review.py` accepts `--tag test` and its default list includes the three final-seed systems and `gpt6_luna`. Checklist: [GATE3_TEST_PANEL_AUDIT.md](GATE3_TEST_PANEL_AUDIT.md). Procedure (D-023 item 6): score files written once and their SHA-256 recorded in the run manifest before any test negative is labelled; blind review sheet; the owner reviews every pooled row the draft marks yes or low confidence plus a random tenth of the rest; labels fixed before any test metric is computed; report the original and the corrected panel.
+## Do next: deterministic Gate 3 analysis
 
-Then: score the test set once (Gate 3, WEEK07 Day 46), headline = mean over the three seeds with sd and range (D-028), held-out-attack gap, then the first public write-up.
+Run these commands from the repo root, in this order. They read frozen scores and fixed labels; none performs test scoring or changes a model.
 
-## Other open items
-- **n = 20 revisit** of the API judge (continuous score): needs its own DECISIONS entry with the rule stated first; dev only; cannot change D-024. Settle it before any API test run.
-- **Serving smoke test** (Modal + vLLM, WEEK04 Day 26): parked by the owner; it also feeds the OSS-contribution track.
-- **Blog:** platform is the Hugging Face blog (D-026); the first post waits for the test numbers. Personal-post eligibility on Hugging Face is not checked yet (parked).
-- **Repo name:** GitHub repo rename (suggested `atlas-name-screening`) undecided; if renamed, update the links in the README and `data/README.md`.
-- **Labels:** the 40 unreviewed draft panel labels stay as drafts (D-023 addendum); any use of the corrected panel carries the provenance sentence.
-- **D-012 leftovers:** code licence, OSS target.
+```sh
+# Baseline/comparator tables on the original and corrected-high test panels.
+python scripts/report_baselines.py --tag test --boot 2000
+python scripts/report_baselines.py --tag test --boot 2000 \
+  --panel-labels data/audit/test_panel_labels.csv --drop high
+
+# Final three-seed system: compare every frozen seed with encoder_v1, then report mean/sd/range.
+# `selected` in the generic comparison output is a dev-only field: do not select a test seed.
+python scripts/compare_arms.py --tag test --boot 2000 \
+  --baseline encoder_norm \
+  --arms f0w25_norm,f1w25_norm,f2w25_norm \
+  --panel-labels data/audit/test_panel_labels.csv \
+  --out-name final_compare
+python scripts/seed_summary.py --tag test --compare-name final_compare
+
+# Operating-point table, including the API judge at its reachable operating points.
+python scripts/fpr_table.py --tag test \
+  --systems jw_norm,encoder_norm,f0w25_norm,f1w25_norm,f2w25_norm,qwen35_2b,gpt6_luna \
+  --panel-labels data/audit/test_panel_labels.csv
+```
+
+Expected new result artifacts:
+
+- `data/results/test_baselines.json`
+- `data/results/test_baselines_corrected_high.json`
+- `data/results/test_final_compare.json`
+- `data/results/test_final_summary.json`
+
+`report_baselines.py` intentionally reports the listed baselines/comparators, not the fused final-seed systems. `compare_arms.py` plus `seed_summary.py` is the frozen final-system path. The Gate 3 headline is the **mean across `f0w25_norm`, `f1w25_norm`, and `f2w25_norm`, with sd and range**—never the best seed.
+
+## Interpret and write the Gate 3 result
+
+Before editing any narrative, record these from the generated files:
+
+1. Original-panel and corrected-high-panel results for Jaro-Winkler, `encoder_v1`, Qwen, and the API judge.
+2. Per-seed and mean/sd/range results for the final fused encoder.
+3. Clean recall, attacked pooled recall, every attack's recall, and the held-out-attack versus trained-attack gap for the final configuration.
+4. The API judge only at its actually reachable FPR (expected around 10--11% from dev); it is **not** a 1%-FPR result because its vote-share score is coarse.
+5. The audit provenance sentence: the panel was pooled from final frozen scores; the owner accepted the complete blind-sheet review; 48 of 447 pooled rows were relabelled Yes; results are shown on both the original and corrected panel.
+
+Do not tune a threshold, fusion weight, preprocessing rule, prompt, shortlist, attack mix, or system list after seeing these results. A different choice requires a new `DECISIONS.md` entry and is not part of Gate 3.
+
+Then update the Gate 3 result block in `docs/GATES.md`, the test-state and results sections of `docs/REPRODUCE.md`, and `docs/DECISIONS.md` only if an actual new decision is needed. Add a concise Gate 3 result note to the most appropriate weekly/final-run document. Commit the result JSON files and documentation together; the frozen score/audit files must not change.
+
+## After Gate 3
+
+1. Write the first public-results draft: the hardened encoder, three-seed result, adversarial breakdown, audit provenance, and the Qwen/API judge limitations. Do not lead with the API judge.
+2. Prepare a model card for the hardened encoder. Keep the frozen weights durable and hash-verified; they are git-ignored and must never be retrained in place.
+3. Begin Gate 4 planning only after the Gate 3 results are written: the three-layer serving path, decision traces, latency/cost measurement, and router ablation remain future work.
 
 ## Rules that bite
-Test set scored once. No tuning or selection on test or gold. The final configuration (D-028) does not change before the test run. A change to a Decided item needs a new DECISIONS entry. `make_pairs.py` refuses to overwrite the test set; do not delete it. Commit and push to the branch named above; no PR unless asked.
+
+- Test scoring has happened exactly once; analysis is allowed, re-scoring is not.
+- The final system is D-028's three frozen seeds plus `w=0.25` fusion. No test-driven selection.
+- Never use `--fresh` for the API judge; do not call Modal or the API in this session.
+- Keep `.env` local and never print or commit its contents.
+- The untracked `models/enc_*` folders contain valuable local weights. Do not delete, move, or overwrite them while cleaning the worktree.
