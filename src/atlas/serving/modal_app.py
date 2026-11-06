@@ -35,7 +35,7 @@ hf_cache = modal.Volume.from_name("atlas-hf-cache", create_if_missing=True)
     timeout=60 * 10,
 )
 @modal.concurrent(max_inputs=16)
-@modal.web_server(port=PORT, startup_timeout=60 * 10)
+@modal.web_server(port=PORT, startup_timeout=60 * 10, requires_proxy_auth=True)
 def serve():
     import subprocess
 

@@ -1,11 +1,20 @@
-.PHONY: final final-seed hardening arm-a3 arm-a1 arm-a2 compare-arms install install-encoder lint format test check deploy smoke pairs verify report gate2 tables
+.PHONY: final final-seed hardening arm-a3 arm-a1 arm-a2 compare-arms install install-encoder install-challengers lint format test check deploy smoke pairs verify report gate2 tables challengers-dev challengers-report challengers-test-freeze challengers-test challengers-test-finalize challengers-test-audit challengers-test-lock challengers-test-report
 export PYTHONUNBUFFERED := 1  # show progress lines at once when piped to tee
 V := /tmp/atlas_verify
+RUN_ID ?= f
+final_seed_name = $(if $(filter f,$(RUN_ID)),f$(1),$(RUN_ID)_$(1))
+FINAL_SEED_ID = $(call final_seed_name,$(SEED))
+FINAL_COMPARE = $(if $(filter f,$(RUN_ID)),final_compare,final_compare_$(RUN_ID))
+FINAL_SUMMARY = $(if $(filter f,$(RUN_ID)),final_summary,final_summary_$(RUN_ID))
+FINAL_FREEZE_FILE = $(if $(filter f,$(RUN_ID)),data/results/dev_final_summary.json,)
+FINAL_SEED_FILES = $(foreach s,0 1 2,data/train/triplets_$(call final_seed_name,$(s)).csv models/enc_$(call final_seed_name,$(s)) data/results/dev_scores_enc_$(call final_seed_name,$(s)).csv data/results/dev_scores_$(call final_seed_name,$(s))w25_norm.csv)
 
 install:
 	pip install -e ".[dev,serve,analysis]"
 install-encoder:  # training and local scoring of the encoder and the Qwen judge
 	pip install -e ".[dev,encoder]"
+install-challengers:  # local reporting, Modal runner, encoder training, and Qwen LoRA tooling
+	pip install -e ".[dev,serve,encoder,judge-train]"
 lint:
 	ruff check .
 format:
@@ -67,15 +76,45 @@ arm-a3:
 	python scripts/compare_arms.py --baseline enc_a2_norm --arms a3w10_norm,a3w25_norm,a3w50_norm,a3w75_norm --panel-labels data/audit/dev_panel_labels.csv --out-name a3_compare
 
 # D-028 final configuration: A2 recipe + fusion w = 0.25, seeds 0, 1, 2 (about 1 hour on the Mac).
-# Run as: caffeinate -i make final 2>&1 | tee final.log   (see docs/week4/FINAL_RUN.md)
+# Default names are frozen; use `make final RUN_ID=repro1` for a separate reproducible run.
 final-seed:
-	python scripts/make_train_pairs.py --seed $(SEED) --mine-from models/encoder_v1 --weak-boost 3 --stack 0.3 --name triplets_f$(SEED)
-	python scripts/train_encoder.py --triplets data/train/triplets_f$(SEED).csv --seed $(SEED) --batch 32 --half --out models/enc_f$(SEED)
-	python scripts/score_systems.py --tag dev --systems "" --encoder models/enc_f$(SEED) --encoder-name enc_f$(SEED)
-	python scripts/score_fusion.py --encoder models/enc_f$(SEED) --weights 0,0.25 --name f$(SEED) --check-against enc_f$(SEED)_norm
+	@for path in $(FINAL_FREEZE_FILE) data/train/triplets_$(FINAL_SEED_ID).csv models/enc_$(FINAL_SEED_ID) data/results/dev_scores_enc_$(FINAL_SEED_ID).csv data/results/dev_scores_$(FINAL_SEED_ID)w25_norm.csv; do \
+		if [ -n "$$path" ] && [ -e "$$path" ]; then echo "refusing to overwrite frozen/existing output: $$path"; exit 1; fi; \
+	done
+	python scripts/make_train_pairs.py --seed $(SEED) --mine-from models/encoder_v1 --weak-boost 3 --stack 0.3 --name triplets_$(FINAL_SEED_ID)
+	python scripts/train_encoder.py --triplets data/train/triplets_$(FINAL_SEED_ID).csv --seed $(SEED) --batch 32 --half --out models/enc_$(FINAL_SEED_ID)
+	python scripts/score_systems.py --tag dev --systems "" --encoder models/enc_$(FINAL_SEED_ID) --encoder-name enc_$(FINAL_SEED_ID)
+	python scripts/score_fusion.py --encoder models/enc_$(FINAL_SEED_ID) --weights 0,0.25 --name $(FINAL_SEED_ID) --check-against enc_$(FINAL_SEED_ID)_norm
 final:
+	@for path in $(FINAL_FREEZE_FILE) $(FINAL_SEED_FILES) data/results/dev_$(FINAL_COMPARE).json data/results/dev_$(FINAL_SUMMARY).json; do \
+		if [ -n "$$path" ] && [ -e "$$path" ]; then echo "refusing to overwrite frozen/existing output: $$path"; exit 1; fi; \
+	done
 	$(MAKE) final-seed SEED=0
 	$(MAKE) final-seed SEED=1
 	$(MAKE) final-seed SEED=2
-	python scripts/compare_arms.py --baseline encoder_norm --arms f0w25_norm,f1w25_norm,f2w25_norm --panel-labels data/audit/dev_panel_labels.csv --out-name final_compare
-	python scripts/seed_summary.py
+	python scripts/compare_arms.py --baseline encoder_norm --arms $(call final_seed_name,0)w25_norm,$(call final_seed_name,1)w25_norm,$(call final_seed_name,2)w25_norm --panel-labels data/audit/dev_panel_labels.csv --out-name $(FINAL_COMPARE)
+	python scripts/seed_summary.py --compare-name $(FINAL_COMPARE) --models models/enc_$(call final_seed_name,0),models/enc_$(call final_seed_name,1),models/enc_$(call final_seed_name,2) --out-name $(FINAL_SUMMARY)
+
+# Exploratory new-model comparison. This single Modal submission only runs dev scoring and training.
+challengers-dev:
+	gzip -cf data/raw/treasury/sdn_enhanced.xml > /tmp/atlas_sdn_enhanced.xml.gz
+	modal run scripts/modal_model_challengers.py $(if $(CALL_ID),--call-id $(CALL_ID),)
+# Regenerate metrics from saved scores; this target does not train or score a model.
+challengers-report:
+	python scripts/report_model_challengers.py
+
+# One separately authorized supplemental test pass. Freeze first; never write original Gate 3 files.
+challengers-test-freeze:
+	python scripts/supplemental_freeze.py
+challengers-test:
+	python scripts/supplemental_freeze.py --check
+	gzip -cf data/raw/treasury/sdn_enhanced.xml > /tmp/atlas_sdn_enhanced.xml.gz
+	modal run scripts/modal_supplemental_challengers.py $(if $(CALL_ID),--call-id $(CALL_ID),)
+challengers-test-finalize:
+	python scripts/make_supplemental_audit.py finalize
+challengers-test-audit:
+	python scripts/make_supplemental_audit.py audit
+challengers-test-lock:
+	python scripts/lock_supplemental_audit.py
+challengers-test-report:
+	python scripts/report_supplemental_challengers.py

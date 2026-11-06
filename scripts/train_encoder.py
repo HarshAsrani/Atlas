@@ -35,6 +35,13 @@ p.add_argument(
 )
 args = p.parse_args()
 
+out = Path(args.out)
+frozen_outputs = {Path(f"models/enc_f{seed}").resolve() for seed in range(3)}
+if out.resolve() in frozen_outputs and (
+    out.exists() or Path("data/results/dev_final_summary.json").exists()
+):
+    raise SystemExit(f"D-028 checkpoint is frozen: {out}; choose a new --out path")
+
 with open(args.triplets, newline="") as f:
     rows = list(csv.DictReader(f))[: args.limit]
 device = args.device or pick_device()
@@ -45,7 +52,6 @@ start = time.time()
 losses = train(rows, tok, model, device, args.epochs, args.batch, args.lr, args.seed, args.max_len)
 seconds = time.time() - start
 
-out = Path(args.out)
 if args.half:
     model = model.half()
 model.save_pretrained(out)
@@ -64,6 +70,7 @@ log = {
     "base": args.base, "device": device, "seconds": round(seconds, 1), "triplets": len(rows),
     "epochs": args.epochs, "batch": args.batch, "lr": args.lr, "max_len": args.max_len,
     "seed": args.seed, "half": args.half, "steps": len(losses),
+    "base_revision": getattr(model.config, "_commit_hash", None),
     "loss_first_50": sum(losses[:50]) / max(1, len(losses[:50])),
     "loss_last_50": sum(losses[-50:]) / max(1, len(losses[-50:])),
     "torch": torch.__version__, "transformers": transformers.__version__, "git_commit": commit,

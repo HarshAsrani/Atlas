@@ -1,12 +1,13 @@
-# Week 8 (Days 50-56, 30 h): three-layer system and router ablation
+# Week 8 (Days 50-56, 30 h): lock the system question, then build one router
 
 | Day | Task | h |
 |---|---|---|
-| 50-52 | Three-layer routing (encoder -> judge) with minimal observability: decision trace (which layer decided), prediction log, latency per path | 10 |
-| 53-54 | **Router ablation:** encoder-only, judge-only, routed; cost/recall Pareto; alerts per 10,000 screened | 10 |
-| 55 | Error handling, fallbacks, local end-to-end tests (clean and adversarial input) | 4 |
-| 56 | **OSS decision (Day 56):** a validated, reproducible candidate -> proceed; otherwise switch to the written investigation. Plus OSS time | 3 |
-| | Gate 4 prep | 3 |
+| 50 | Preserve the Phase 2 artifacts; complete the [Phase 3 protocol](../week8/PHASE3_PROTOCOL.md), including the local prior-work matcher feasibility check and new-data choices before any new evaluation | 4 |
+| 51 | Measure saved D-028 top-five dev coverage and check the existing same-shortlist zero-shot/SFT score alignment | 3 |
+| 52-54 | Build one minimal encoder-to-judge router with a decision trace, prediction log, fallback, and local end-to-end checks | 11 |
+| 54-55 | Dev-only matched ablation: encoder-only, judge on every top-five shortlist, routed; false alerts, attack breakdown, judge share, and cost inputs | 8 |
+| 56 | **OSS decision:** a validated, reproducible candidate -> proceed; otherwise write the investigation | 3 |
+| | Gate 4 prep | 1 |
 
-**Public hook:** router Pareto figure.
-**Cut order if slipping:** observability stays minimal (trace + log); never cut the router ablation.
+**Public hook:** shortlist-ceiling and router Pareto figures, clearly labeled dev-only until independently validated.
+**Cut order if slipping:** keep the protocol, matched ablation, and trace; move demo polish and optional prior-work integration to a later week. The original test set stays closed.

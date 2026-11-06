@@ -1,0 +1,10 @@
+{
+  "blind_sha256": "26ed37b846908f3cdcee14c33ebd4448d1fc6f04ad30ad77d0e6b002be9d5703",
+  "key_sha256": "cff97659cf1c53a8c0fb50a7b7886be426ba93b8db7de44991e7d2363be28abc",
+  "new_rows": 10,
+  "original_labels_sha256": "f26ed37018462cdc4b3df280dcff84b0601394b3643153dee0ad57fbd96f3a30",
+  "owner_review_template_sha256": "0cc06569daf19a2a8c10ec7b2fb37427720c2b8a65019c3f8db641c89b1ee96d",
+  "purpose": "Blind review of newly pooled supplemental test negatives; no metrics computed",
+  "score_manifest_sha256": "71cca22d0c2a603756f142a67eb56720d3b883358d1575a3e9337e82f427bffc",
+  "status": "awaiting owner review"
+}

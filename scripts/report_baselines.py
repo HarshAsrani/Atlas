@@ -59,6 +59,7 @@ order = [
     )
     if s in systems
 ]
+order.extend(s for s in systems if s not in order)
 S = {}
 for s in order:
     S[s] = load_scores(res, args.tag, s)

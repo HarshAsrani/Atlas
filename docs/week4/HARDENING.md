@@ -1,12 +1,14 @@
 # Encoder hardening on your Mac (Week 4, D-027)
 
+**Historical Week 4 run.** `make hardening` writes fixed `enc_a1` and `enc_a2` triplet, model, and score paths. Do not rerun it in this checkout: it can overwrite the saved arm artifacts. Use a separate checkout with fresh output paths for a new reproduction. The D-028 final checkpoints have their own frozen-output guard.
+
 Three training arms against the current encoder, selected on dev by a rule fixed in D-027. Arm A0 is the encoder you already trained (`models/encoder_v1`, scores in the repo as `encoder` / `encoder_norm`); nothing to rerun for it. Each arm trains in minutes to an hour on Apple silicon, as `encoder_v1` did. Weights stay out of git; the small `train_log.json` files are committed.
 
 **All at once (unattended, about an hour):** after step 0 below, run `caffeinate -i make hardening 2>&1 | tee hardening.log`. It does steps 1-3 in order and stops at the first error. Then do step 4.
 
 **0. Update and check**
 ```
-git pull origin claude/serene-wright-hj8g4y && git lfs pull
+git lfs pull  # start from a clean checkout of the intended commit
 pip install -e ".[dev,encoder]"
 python scripts/make_train_pairs.py --out-dir /tmp/v1check && cmp /tmp/v1check/encoder_triplets.csv data/train/encoder_triplets.csv && echo ok
 ```

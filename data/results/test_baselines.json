@@ -1,0 +1,273 @@
+{
+  "boot": 2000,
+  "fpr": 0.01,
+  "normalize_ablation": {
+    "encoder": {
+      "diff_ci": [
+        0.09684055841293165,
+        0.11355785837651122
+      ],
+      "off": 0.4415792540792541,
+      "on": 0.546037296037296
+    }
+  },
+  "per_attack": {
+    "encoder": {
+      "abbreviation": 0.4226289517470882,
+      "affix_strip": 0.5441860465116279,
+      "flooding": 0.06285714285714286,
+      "homoglyph": 0.284,
+      "inversion": 0.7940298507462686,
+      "legal_suffix": 0.5957142857142858,
+      "middle_truncation": 0.1857707509881423,
+      "phonetic": 0.24273858921161826,
+      "reorder": 0.8044776119402985,
+      "translit_collapse": 0.3217550274223035,
+      "unicode_norm": 0.6649214659685864,
+      "zero_width": 0.31142857142857144
+    },
+    "encoder_norm": {
+      "abbreviation": 0.4226289517470882,
+      "affix_strip": 0.5441860465116279,
+      "flooding": 0.06285714285714286,
+      "homoglyph": 0.804,
+      "inversion": 0.7940298507462686,
+      "legal_suffix": 0.5957142857142858,
+      "middle_truncation": 0.1857707509881423,
+      "phonetic": 0.24273858921161826,
+      "reorder": 0.8044776119402985,
+      "translit_collapse": 0.32541133455210236,
+      "unicode_norm": 0.8307155322862129,
+      "zero_width": 0.8257142857142857
+    },
+    "gpt6_luna": {
+      "abbreviation": 0.0,
+      "affix_strip": 0.0,
+      "flooding": 0.0,
+      "homoglyph": 0.0,
+      "inversion": 0.0,
+      "legal_suffix": 0.0,
+      "middle_truncation": 0.0,
+      "phonetic": 0.0,
+      "reorder": 0.0,
+      "translit_collapse": 0.0,
+      "unicode_norm": 0.0,
+      "zero_width": 0.0
+    },
+    "jw_norm": {
+      "abbreviation": 0.07321131447587355,
+      "affix_strip": 0.3488372093023256,
+      "flooding": 0.024285714285714285,
+      "homoglyph": 0.748,
+      "inversion": 0.04477611940298507,
+      "legal_suffix": 0.5271428571428571,
+      "middle_truncation": 0.05533596837944664,
+      "phonetic": 0.34854771784232363,
+      "reorder": 0.05522388059701493,
+      "translit_collapse": 0.4113345521023766,
+      "unicode_norm": 0.7818499127399651,
+      "zero_width": 0.8028571428571428
+    },
+    "qwen35_2b": {
+      "abbreviation": 0.20632279534109818,
+      "affix_strip": 0.07906976744186046,
+      "flooding": 0.2671428571428571,
+      "homoglyph": 0.228,
+      "inversion": 0.28507462686567164,
+      "legal_suffix": 0.18428571428571427,
+      "middle_truncation": 0.10276679841897234,
+      "phonetic": 0.08921161825726141,
+      "reorder": 0.29701492537313434,
+      "translit_collapse": 0.10237659963436929,
+      "unicode_norm": 0.32111692844677137,
+      "zero_width": 0.32571428571428573
+    },
+    "tokenset_norm": {
+      "abbreviation": 0.0,
+      "affix_strip": 0.0,
+      "flooding": 0.0,
+      "homoglyph": 0.0,
+      "inversion": 0.0,
+      "legal_suffix": 0.0,
+      "middle_truncation": 0.0,
+      "phonetic": 0.0,
+      "reorder": 0.0,
+      "translit_collapse": 0.0,
+      "unicode_norm": 0.0,
+      "zero_width": 0.0
+    }
+  },
+  "per_category": {
+    "encoder": {
+      "alias": 1.0,
+      "exact": 1.0,
+      "native_alias": 1.0,
+      "partial": 0.79,
+      "spelling_variant": 0.7,
+      "transliteration": 1.0,
+      "typo": 0.54
+    },
+    "encoder_norm": {
+      "alias": 1.0,
+      "exact": 1.0,
+      "native_alias": 1.0,
+      "partial": 0.79,
+      "spelling_variant": 0.7,
+      "transliteration": 1.0,
+      "typo": 0.54
+    },
+    "gpt6_luna": {
+      "alias": 0.0,
+      "exact": 0.0,
+      "native_alias": 0.0,
+      "partial": 0.0,
+      "spelling_variant": 0.0,
+      "transliteration": 0.0,
+      "typo": 0.0
+    },
+    "jw_norm": {
+      "alias": 1.0,
+      "exact": 1.0,
+      "native_alias": 1.0,
+      "partial": 0.28,
+      "spelling_variant": 0.6,
+      "transliteration": 1.0,
+      "typo": 0.87
+    },
+    "qwen35_2b": {
+      "alias": 0.14,
+      "exact": 0.13,
+      "native_alias": 0.7,
+      "partial": 0.08,
+      "spelling_variant": 0.13,
+      "transliteration": 0.71,
+      "typo": 0.05
+    },
+    "tokenset_norm": {
+      "alias": 0.0,
+      "exact": 0.0,
+      "native_alias": 0.0,
+      "partial": 0.0,
+      "spelling_variant": 0.0,
+      "transliteration": 0.0,
+      "typo": 0.0
+    }
+  },
+  "systems": {
+    "encoder": {
+      "attacked": {
+        "ci": [
+          0.40834057341442226,
+          0.47710035005834306
+        ],
+        "randomized_ties": 0.4415792540792541,
+        "recall": 0.4415792540792541
+      },
+      "clean": {
+        "ci": [
+          0.8338150289017341,
+          0.8899858956276445
+        ],
+        "recall": 0.8614285714285714
+      },
+      "threshold": 0.865759,
+      "tied_negatives": 1
+    },
+    "encoder_norm": {
+      "attacked": {
+        "ci": [
+          0.5157439188180869,
+          0.5807403037900015
+        ],
+        "randomized_ties": 0.546037296037296,
+        "recall": 0.546037296037296
+      },
+      "clean": {
+        "ci": [
+          0.8338150289017341,
+          0.8899858956276445
+        ],
+        "recall": 0.8614285714285714
+      },
+      "threshold": 0.865759,
+      "tied_negatives": 1
+    },
+    "gpt6_luna": {
+      "attacked": {
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "randomized_ties": 0.06844835613919582,
+        "recall": 0.0
+      },
+      "clean": {
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "recall": 0.0
+      },
+      "threshold": 1.0,
+      "tied_negatives": 393
+    },
+    "jw_norm": {
+      "attacked": {
+        "ci": [
+          0.3171787105149286,
+          0.37077131258457374
+        ],
+        "randomized_ties": 0.3462995337995338,
+        "recall": 0.3462995337995338
+      },
+      "clean": {
+        "ci": [
+          0.7840909090909091,
+          0.8528571428571429
+        ],
+        "recall": 0.8214285714285714
+      },
+      "threshold": 0.947826,
+      "tied_negatives": 1
+    },
+    "qwen35_2b": {
+      "attacked": {
+        "ci": [
+          0.1860263272096051,
+          0.29457026713124274
+        ],
+        "randomized_ties": 0.22202797202797203,
+        "recall": 0.22202797202797203
+      },
+      "clean": {
+        "ci": [
+          0.2364963503649635,
+          0.3362193362193362
+        ],
+        "recall": 0.27714285714285714
+      },
+      "threshold": 1.8169,
+      "tied_negatives": 1
+    },
+    "tokenset_norm": {
+      "attacked": {
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "randomized_ties": 0.09220750010223693,
+        "recall": 0.0
+      },
+      "clean": {
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "recall": 0.0
+      },
+      "threshold": 1.0,
+      "tied_negatives": 171
+    }
+  },
+  "tag": "test"
+}

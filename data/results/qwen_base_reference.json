@@ -1,0 +1,9 @@
+{
+  "model_id": "Qwen/Qwen3.5-2B",
+  "revision": "15852e8c16360a2fea060d615a32b45270f8a8fc",
+  "tokenizer_revision": "15852e8c16360a2fea060d615a32b45270f8a8fc",
+  "observed_date": "2026-11-05",
+  "source_url": "https://huggingface.co/Qwen/Qwen3.5-2B/commit/15852e8c16360a2fea060d615a32b45270f8a8fc",
+  "historical_training_revision_verified": false,
+  "purpose": "Adopted reference for future supplemental Qwen scoring; historical D-030 and D-031 training revisions were not recorded."
+}

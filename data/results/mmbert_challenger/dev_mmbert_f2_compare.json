@@ -1,0 +1,37 @@
+{
+  "arms": {
+    "mmbert_base_f2w25_norm": {
+      "attacked": 0.7860566448801742,
+      "ci": [
+        0.05071200232490558,
+        0.10010214504596526
+      ],
+      "clean_change_points": 3.290414878397707,
+      "gain": 0.0817719680464778,
+      "held_out": {
+        "flooding": 0.1387696709585122,
+        "homoglyph": 0.044088176352705344,
+        "phonetic": 0.1395348837209302
+      },
+      "per_attack": {
+        "abbreviation": 0.7491803278688525,
+        "affix_strip": 0.9038461538461539,
+        "flooding": 0.3319027181688126,
+        "homoglyph": 0.9498997995991983,
+        "inversion": 0.9281437125748503,
+        "legal_suffix": 0.9198855507868383,
+        "middle_truncation": 0.5203094777562862,
+        "phonetic": 0.587737843551797,
+        "reorder": 0.9416167664670658,
+        "translit_collapse": 0.69449378330373,
+        "unicode_norm": 0.9587628865979382,
+        "zero_width": 0.9628040057224606
+      },
+      "selectable": true
+    }
+  },
+  "baseline": "f0w25_norm",
+  "boot": 2000,
+  "fpr": 0.01,
+  "selected": "mmbert_base_f2w25_norm"
+}

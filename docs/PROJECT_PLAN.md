@@ -3,7 +3,7 @@
 **Project:** Atlas: An Adversarially-Evaluated LLM Detection System for High-Stakes Classification
 **Duration:** 12 planned weeks at ~30 hrs/week; the end date floats (see [§5 hours ledger](#5-timeline)). Overflow goes to Week 13+, never squeezed into a week.
 **Budget:** GPU spend tracked, no hard cap (D-005); $0 software
-**Status:** v2.0 (re-planned Day 9 after two design councils; see [DECISIONS.md](DECISIONS.md))
+**Status:** v2.2 (Phase 3 direction updated 2026-11-05 under D-036; original Gate 2 and Gate 3 decisions remain on record)
 
 Related docs: [GATES.md](GATES.md) · [DECISIONS.md](DECISIONS.md) · [weekly files](weeks/README.md)
 
@@ -20,7 +20,7 @@ Atlas is an open study of how well name-screening systems hold up when a name is
 - **Open-source contribution:** a worthwhile contribution to vLLM or HF transformers, found by actually serving the judge (skill first, PR second)
 
 ### Why this project
-Name screening is a widely deployed control, but public evidence on how it fails is thin: few open evaluations split by entity, report confidence intervals, and test against deliberate disguise (homoglyphs, invisible characters, transliteration, reordering). It is also unclear when a small language model adds anything over a well-trained encoder. Atlas puts all of this in one open, reproducible artifact, with adversarial robustness and low-latency inference as the through-line.
+Name screening is a widely deployed control. Public work already includes a [large expert-labeled sanctions entity-matching benchmark](https://arxiv.org/html/2603.11051v2) and a [study of LLM screening cascades](https://www.federalreserve.gov/econres/feds/files/2025092pap.pdf). Atlas's narrower contribution is an auditable stress test of deliberate name changes, with entity-separated data, corrected negative labels, held-out attack families, and measured recall, false alerts, latency, and cost for complete pipelines. Its synthetic panel does not estimate performance on real customer traffic.
 
 ### What "done" looks like
 A reader can:
@@ -39,7 +39,7 @@ A reader can:
 | People training or serving small judges | A documented test of when an LLM judge helps over an encoder, a tokenization study, and a contamination probe |
 
 ### Headline claim (target)
-> "Atlas catches **[X] of 100** disguised sanctioned names while wrongly flagging **[Y] of 1,000** innocent ones, measured on a held-out, adversarially perturbed eval with entity-level confidence intervals. Encoder-path p99 is **[N] ms**; the LLM-judge path and cold start are reported separately. [If Gate 2 = Case A: a 1-3B judge adds +[Z] points on the cases the encoder is unsure about. If Case B: the judge adds only [Z], and a hardened encoder carries the system.] Reproducible with one command."
+> "On an entity-separated, OFAC-derived stress test, the frozen hardened encoder catches **68.4 of 100** generated disguised names at a measured **1% benchmark-panel FPR** across three seeds. A separately frozen challenger pass finds **76.9 of 100** for five-epoch mmBERT and **86.5 of 100** for a one-epoch Qwen SFT pipeline on its revised audited panel. The report shows held-out attack failures, shortlist coverage, and measured per-path latency and cost when available. These panel rates are not real-world screening estimates."
 
 Latency and cost numbers always name their path (D-001). F1 appears only in the details.
 
@@ -62,7 +62,26 @@ Five phases:
 
 Each phase ends in an explicit gate ([GATES.md](GATES.md)). If a gate fails, the project pivots: ship what passes, document failed components honestly (a failure postmortem is a deliverable, not an embarrassment).
 
-**Expected outcome:** public repo with tested code, deployed demo, adversarial eval suite with results, merged OSS PR, and design doc, all reachable from one README in 10 seconds.
+**Expected outcome:** public repo with tested code, a research demo, adversarial eval suite with results, an OSS PR or documented investigation (D-010), and design doc, all reachable from one README in 10 seconds.
+
+### Phase 2 execution update — 2026-11-05
+
+The Case B experiments and original Gate 3 evaluation are complete. The formal Gate 2 outcome and frozen Gate 3 headline remain the hardened Sentence Transformer encoder; the later SFT and mmBERT challenger results are exploratory and do not replace that result.
+
+- **Completed:** tokenization and contamination studies; Week 4 Qwen serving smoke; Case B encoder hardening and fragility smoke; the one-epoch Qwen LoRA ablation (D-030); Week 6 router/reweighting prototype and first write-up; frozen three-seed D-028 run and original one-pass Gate 3 analysis; and the D-031 dev-only comparison of three five-epoch mmBERT seeds and one- versus three-epoch Qwen SFT.
+- **Supplemental analysis complete:** D-033's three mmBERT seeds and both Qwen epoch adapters were scored in one separately authorized Modal call using D-032's adopted Qwen model/tokenizer commit; the historical Qwen training revision remains unknown. All 15 returned files are hashed. The owner reviewed 10 newly pooled rows, accepting four same-entity labels, and the predeclared report is locked. On the new corrected-high panel, mmBERT averages 76.9% attacked recall (SD 0.9 points), Qwen one epoch reaches 86.5%, and Qwen three epochs 86.3%; the Qwen epoch difference has a paired 95% CI spanning zero. See [the supplemental analysis](week7/SUPPLEMENTAL_CHALLENGERS.md). The original Gate 3 scores, manifest, and headline remain unchanged.
+- **Phase 2 story:** the formal Case B encoder result now has an exploratory follow-up: stronger encoder training helped, and the Qwen SFT top-five pipeline performed better on this audited benchmark, while the three-epoch extension did not improve corrected-high test recall. Test results did not select a new model or deployment policy. The Qwen test pass lacks a same-shortlist zero-shot control, so its held-out pipeline gain cannot be attributed solely to SFT.
+- **Release work remains:** the model card and results post are drafts. D-035 fixes Apache-2.0 for Atlas software and CC BY 4.0 for generated benchmark material. Confirm the model-publishing account and artifact scope before uploading weights. The owner plans to activate Hugging Face PRO when the article is ready; verify that access before publishing the post.
+- **Next phase, now started (D-036):** follow the [Phase 3 protocol](week8/PHASE3_PROTOCOL.md). A dev-only D-028 top-five coverage diagnostic is saved in `data/results/dev_d028_top5_coverage.json`; the target name or strong alias appears in the top five for 96.7% of attacked dev queries and 99.6% of clean dev queries. Build and measure one hardened-encoder/Qwen routed pipeline, compare its baselines on the same shortlist and hardware, and seek an independently sourced evaluation sample for any stronger generalization claim. The saved dev comparison already includes zero-shot Qwen on the D-028 shortlist. The original test set will not be rescored or used for router selection.
+
+The exact challenger protocol and outputs are in [CHALLENGER_REPRODUCE.md](CHALLENGER_REPRODUCE.md); the current handoff is [NEXT_SESSION.md](NEXT_SESSION.md).
+
+### Phase 3 claim and decision boundary (D-036)
+
+- **Publishable core:** the original preselected Gate 3 result plus the separately frozen supplemental mmBERT/Qwen test pass, with their different corrected panels and audit provenance shown explicitly. Call the latter a supplemental held-out result; it is not a new original Gate 3 selection.
+- **System question:** how much attacked recall can a fixed shortlist and optional judge recover, at what false-alert, latency, and dollar cost? Measure top-five coverage first, then compare encoder-only, judge-on-all-shortlisted, and a single dev-chosen routed policy. Use the same candidates, preprocessing, hardware, and stated operating point.
+- **Generalization:** the existing OFAC-derived synthetic panels support benchmark claims. The owner chose a public dataset for the next check; [Week 8 source assessment](week8/PUBLIC_DATASET_ASSESSMENT.md) makes OpenSanctions Pairs the primary expert-labeled pairwise candidate and Tamga a narrower diagnostic after overlap exclusions. A pairwise transfer score will not establish whole-list screening or real-traffic performance. Select the exact slice, license, overlap checks, annotation rubric, sample size, and analysis rule before opening model outputs; if that cannot be done, publish the limitation rather than implying validation.
+- **Freeze boundary:** no additional scoring or selection on the original Gate 3 test set. New work uses saved dev artifacts or a newly sealed evaluation with its own manifest. The existing model weights and supplemental source freeze must be archived before changing their hashed code.
 
 ---
 
@@ -74,7 +93,7 @@ Each phase ends in an explicit gate ([GATES.md](GATES.md)). If a gate fails, the
 - **1.3** A dataset and generator release (D-006) by the end of Week 16.
 
 ### Goal 2 — Build the public artifact: four workstreams
-- **2.1 Post-training:** train and publish a 1–3B model with verifiable-reward SFT and optional GRPO, with bootstrap CIs and ablations.
+- **2.1 Post-training:** Case B produced label-only Qwen LoRA SFT as a supplemental ablation, with one- and three-epoch comparisons and bootstrap CIs. Package the adapters and their provenance for release if the owner selects them. Rationale SFT and GRPO belonged to the unchosen Case A path and are not Phase 3 requirements.
 - **2.2 Eval rigor:** ship a 700-pair dev and a 700-pair test recall set plus separate negatives panels (3,000 names each), a datasheet, eight perturbation categories (D-013), and a 50-pair gold slice labeled by the owner alone (label noise reported as unmeasured).
 - **2.3 Adversarial eval:** ship a 12-strategy attacker suite with per-strategy degradation measurements.
 - **2.4 Production engineering:** deploy a public three-layer system on Modal with observability logs and decision traces, meeting the split latency targets in D-001 with no always-warm GPUs.
@@ -141,7 +160,7 @@ Weeks are 7 calendar days: Week n = Days 7(n-1)+1 to 7n. Daily detail lives in o
 | 6 | 2 | Optional GRPO (kill Day 40); router prototype; reweighting protocol; write-up #1 (README + blog) | 28 | |
 | 7 | 2 | Final model on dev; 3 seeds; test scored once; held-out-attack gap; HF model; write-up #2 | 30 | Gate 3 |
 | 8 | 3 | Three-layer system; router ablation; OSS decision (Day 56) | 30 | |
-| 9 | 3 | Full adversarial campaign; error taxonomy; datasheet + dataset release; cold-reader README check | 30 | Gate 4 |
+| 9 | 3 | Public-data transfer decision; matched error taxonomy; datasheet + dataset release; cold-reader README check | 30 | Gate 4 |
 | 10 | 4 | Modal deployment + demo; latency per path; cost/1K; scope freeze (Day 70) | 25 | |
 | 11 | 4 | OSS contribution work; design doc draft | 25 | Gate 5 |
 | 12 | 5 | Design doc, 60s video, final README, clean-clone reproduction | 25 | Gate 6 |

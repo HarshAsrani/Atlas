@@ -1,0 +1,82 @@
+{
+  "attacks": [
+    "phonetic",
+    "flooding"
+  ],
+  "bootstrap_replicates": 2000,
+  "fpr": 0.01,
+  "panels": {
+    "corrected_all": {
+      "attacks": {
+        "flooding": {
+          "ci_95": [
+            0.17275280898876405,
+            0.27184466019417475
+          ],
+          "randomized_tie_recall": 0.22603719599427755,
+          "recall": 0.22603719599427755,
+          "rows": 699
+        },
+        "phonetic": {
+          "ci_95": [
+            0.4168466522678186,
+            0.5200845665961945
+          ],
+          "randomized_tie_recall": 0.47357293868921774,
+          "recall": 0.47357293868921774,
+          "rows": 473
+        }
+      },
+      "negative_count": 2871
+    },
+    "corrected_high": {
+      "attacks": {
+        "flooding": {
+          "ci_95": [
+            0.1536231884057971,
+            0.24822695035460993
+          ],
+          "randomized_tie_recall": 0.19313304721030042,
+          "recall": 0.19313304721030042,
+          "rows": 699
+        },
+        "phonetic": {
+          "ci_95": [
+            0.39957716701902746,
+            0.5032537960954447
+          ],
+          "randomized_tie_recall": 0.44820295983086683,
+          "recall": 0.44820295983086683,
+          "rows": 473
+        }
+      },
+      "negative_count": 2933
+    },
+    "original": {
+      "attacks": {
+        "flooding": {
+          "ci_95": [
+            0.055793991416309016,
+            0.18208092485549132
+          ],
+          "randomized_tie_recall": 0.11731044349070101,
+          "recall": 0.11731044349070101,
+          "rows": 699
+        },
+        "phonetic": {
+          "ci_95": [
+            0.27385892116182575,
+            0.45228215767634855
+          ],
+          "randomized_tie_recall": 0.40169133192389006,
+          "recall": 0.40169133192389006,
+          "rows": 473
+        }
+      },
+      "negative_count": 2997
+    }
+  },
+  "source": "existing dev scores; no inference or test-set access",
+  "system": "f0w25_norm",
+  "tag": "dev"
+}

@@ -1,0 +1,11 @@
+pool_id,same_entity,confidence,reason
+S001,no,high,The closest name shares LAGAZAURI but has a distinct given name (Mlado versus Mileri).
+S002,yes,high,"Khawla Barzan Ibrahim Hasan matches one candidate, but GHAWIL differs from AL-TIKRITI. An alternate family or place name cannot be ruled out from the blind row alone. --- There is a long portion that matches it can't be assumed it's no match"
+S003,no,high,"Nabil Ben Mohamed Ben Ali matches one candidate, but the final names MANSUR and BEN ATTIA differ. Check whether either is a known alternate surname. --- It is a big surname difference, so we can assume different"
+S004,yes,high,"Mile Mansur is close to Milad MANSOURI/MANSURI, but both the given name and surname differ; a shortened or variant form is possible but unestablished. --- Both the names are not different enough. Let's keep them as a yes match"
+S005,no,high,"Sami Ben Khemais matches one candidate, but AOUADI differs from ESSID; another candidate has additional patronymic changes."
+S006,no,high,"VEDERNIKOV is shared with Mikhail, while the query is Tatyana; other Tatyana candidates have different surnames."
+S007,yes,high,"Nabil Ben Mohamed Ben Ali matches one candidate, but SALVIN differs from BEN ATTIA. The shared patronymic sequence warrants review. --- A lot of match in my opinion. I think it should be a yes"
+S008,no,high,"Candidates match either Milan or HOANG, but none shown match both; the closest full names have distinct given names or surnames."
+S009,no,high,"QUINTERO MERAZ matches a candidate, but Jang is distinct from Jose Albino; the given-name change is not a spelling variant."
+S010,yes,high,"Bashar Sabawi Ibrahim Hasan matches candidates with AL-TIKRITI or AL-BAYJAT, but GHORBANIYAN differs. Alternate family naming cannot be excluded from the blind row alone."

@@ -1,0 +1,22 @@
+{
+  "status": "dev_scored",
+  "mmbert": "data/results/mmbert_challenger/run_manifest.json",
+  "mmbert_manifest_sha256": "1f5bcca42ba228b3c4fd2b4e9ac154adff0251d1f6b6556f42f3207a0b3f3c3f",
+  "qwen": "data/results/qwen_sft_3epoch/run_manifest.json",
+  "qwen_manifest_sha256": "c54c930ec4184932fd803d6f4b3ab32086f0a29decb2021b63a12c2c306feb9a",
+  "input_files_sha256": {
+    "data/raw/treasury/sdn_enhanced.xml": "50eab89b83c0c9dc2e8344792562f77bfe69c88a212b571d7ce43443de456fe1",
+    "data/pairs/dev_recall.csv": "ed5c10c07f6a881c0785db557fe42daeacad1394e6d2c2bd8d0151bbd51004c2",
+    "data/pairs/dev_attacked.csv": "7e06a555497b7ed698d12baf9afdfb7b1021a35599126d989e1c1398f154700d",
+    "data/pairs/dev_panel.csv": "87601e03d0e566cd2407932ab4be216d46941ce9aaf5b1e450945fd5a6046897",
+    "data/audit/dev_panel_labels.csv": "f1cd2e5dd97964828185b7302c22af77d0d07d67857115bb7c5dfe375478dbf0",
+    "data/train/triplets_a2.csv": "ab58f675df880280344cb26c9271ebc45438735a2ac874afb7887fb9e91fa106",
+    "data/results/dev_candidates.csv": "1fb5a44ca4ca6fa56cd98732ed252f6a85af64822c02688ccbdb70ae21cb1ef5",
+    "data/results/dev_final_summary.json": "dedc63b7e94c99f30e5f5136d51036db2f1e189499ba89c23450c5d8bc7e6e6d",
+    "models/enc_f0/train_log.json": "a7e4f8690c526b73449e0eb9f92fd2ef3463ca11d88c7005dde09937bd2dda57",
+    "models/encoder_v1/train_log.json": "1742f6e138a8c215c6bab9a7b707029e859f89172d497b370b2b8fa302a67d3e",
+    "data/results/judge_sft_runs/caseb_label_only_seed0/run.json": "70461ad0753f9038116572483ec3b794e890b3f9fc16d697cccb1532b59c0350"
+  },
+  "test_scoring": false,
+  "function_call_id": null
+}

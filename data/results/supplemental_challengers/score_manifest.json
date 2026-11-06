@@ -1,0 +1,46 @@
+{
+  "created_utc": "2026-11-05T13:03:58.188893+00:00",
+  "freeze_sha256": "70a532a14cca256d04732dcfde0dac1d62fa45f5dd378ee27d0d4dc76f49d0fe",
+  "function_call_id": "fc-01M6NRF4SB3MR0E3VJ2P3TCWQB",
+  "original_score_sha256": {
+    "data/results/test_scores_encoder_norm.csv": "ad2e8fb06b0d6cf0ded99c8ae6a5026887d741d4c14adec94a834ddd1aa58dca",
+    "data/results/test_scores_f0w25_norm.csv": "205803d12ff4d90d301a4af277989ede60cdfed603ef21b21e5f03ea40aadd82",
+    "data/results/test_scores_f1w25_norm.csv": "bf44d7a8d8e68f3360f170ffe86e8361c9d516328f059a035444c3180dd0b0ed",
+    "data/results/test_scores_f2w25_norm.csv": "1d886b3bcfe51c5eaacc7f48f695ef84dc36862a662e34d730f5607960d796a1",
+    "data/results/test_scores_gpt6_luna.csv": "7e43bc865fe0023dda771bba0ddcf2b71ce88439f4b48ba98f166474d3b3fa86",
+    "data/results/test_scores_jw_norm.csv": "a5e1d4eb3630f73b032ac401073c72887d0d0aad93e308731b24e5146d363dc5",
+    "data/results/test_scores_qwen35_2b.csv": "088a2ecd422b810d491acb6cd2f21781157b230bcfaebfaf8a883328c401f37e"
+  },
+  "purpose": "Supplemental score freeze before blind audit; no test metrics computed",
+  "supplemental_file_sha256": {
+    "data/results/supplemental_challengers/scores/mmbert/test_matches_mmbert_base_f0w25_norm.csv": "d359cd36e25c5741240d64ec3acb0a5a756cbaa3c1f3dc7795a6394fd352bb31",
+    "data/results/supplemental_challengers/scores/mmbert/test_matches_mmbert_base_f1w25_norm.csv": "33f63ab17d40510d0ae4e5058efc7a06f36d29b16f1ec58af844310c436abd78",
+    "data/results/supplemental_challengers/scores/mmbert/test_matches_mmbert_base_f2w25_norm.csv": "3b8b54643249ed4624f8891c9fd311c945750852441e9c3c76cf43f694edcc4f",
+    "data/results/supplemental_challengers/scores/mmbert/test_scores_mmbert_base_f0w25_norm.csv": "64ba2a2d3b79cb57db6b3a00e2c6ff8bf4f14ad5706e470da80f2985531e0bda",
+    "data/results/supplemental_challengers/scores/mmbert/test_scores_mmbert_base_f1w25_norm.csv": "5e9ab46eaf9ac753bf9badf75cc1e40b8e430740721a6c7466a7c169563f44d4",
+    "data/results/supplemental_challengers/scores/mmbert/test_scores_mmbert_base_f2w25_norm.csv": "0e703b37ccaac5ba8cd2253c52d83820d35e84c5fe877b63608cfe3976646e12",
+    "data/results/supplemental_challengers/scores/qwen_1epoch/test_candidates.csv": "efb120233629016481fe1fe39b53324b63617170fa3b53da56d11cbd078c6790",
+    "data/results/supplemental_challengers/scores/qwen_1epoch/test_judge_qwen35_2b_sft_env.json": "38d1bc6f4147da1701e57abcb32b275ec7afca0fd8c6ac7aa6caf683bee1d347",
+    "data/results/supplemental_challengers/scores/qwen_1epoch/test_judge_qwen35_2b_sft_pairs.csv": "e9f799c2a42f978f56b6536e7401cf1cb2009cf59e1a386721345e4f64a98adf",
+    "data/results/supplemental_challengers/scores/qwen_1epoch/test_scores_qwen35_2b_sft.csv": "851d08ea5a1ff7b7fadf3b4bfc62a0518ddb21ecafdeaa5c3fdfb183d2888793",
+    "data/results/supplemental_challengers/scores/qwen_3epoch/test_candidates.csv": "efb120233629016481fe1fe39b53324b63617170fa3b53da56d11cbd078c6790",
+    "data/results/supplemental_challengers/scores/qwen_3epoch/test_judge_qwen35_2b_sft_env.json": "80e9070e345919d91c92af964dd9048c70646acf4d40a60f98bd887d3c8020bd",
+    "data/results/supplemental_challengers/scores/qwen_3epoch/test_judge_qwen35_2b_sft_pairs.csv": "c5ebd3ac064ef1ec7dcfcaf59dfabfd4a47a92820c5a77a82b572ac56969f06a",
+    "data/results/supplemental_challengers/scores/qwen_3epoch/test_scores_qwen35_2b_sft.csv": "57d4c8757e559a8a08eebc6fdf4e46390efb337904a51e18bf501006fd6b1737",
+    "data/results/supplemental_challengers/scores/qwen_candidates/test_candidates.csv": "efb120233629016481fe1fe39b53324b63617170fa3b53da56d11cbd078c6790"
+  },
+  "systems": {
+    "encoder_norm": "data/results/test_scores_encoder_norm.csv",
+    "f0w25_norm": "data/results/test_scores_f0w25_norm.csv",
+    "f1w25_norm": "data/results/test_scores_f1w25_norm.csv",
+    "f2w25_norm": "data/results/test_scores_f2w25_norm.csv",
+    "gpt6_luna": "data/results/test_scores_gpt6_luna.csv",
+    "jw_norm": "data/results/test_scores_jw_norm.csv",
+    "mmbert_base_f0w25_norm": "data/results/supplemental_challengers/scores/mmbert/test_scores_mmbert_base_f0w25_norm.csv",
+    "mmbert_base_f1w25_norm": "data/results/supplemental_challengers/scores/mmbert/test_scores_mmbert_base_f1w25_norm.csv",
+    "mmbert_base_f2w25_norm": "data/results/supplemental_challengers/scores/mmbert/test_scores_mmbert_base_f2w25_norm.csv",
+    "qwen35_2b": "data/results/test_scores_qwen35_2b.csv",
+    "qwen_sft_1epoch_d028top5": "data/results/supplemental_challengers/scores/qwen_1epoch/test_scores_qwen35_2b_sft.csv",
+    "qwen_sft_3epoch_d028top5": "data/results/supplemental_challengers/scores/qwen_3epoch/test_scores_qwen35_2b_sft.csv"
+  }
+}

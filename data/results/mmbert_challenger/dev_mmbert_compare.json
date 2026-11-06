@@ -1,0 +1,96 @@
+{
+  "arms": {
+    "mmbert_base_f0w25_norm": {
+      "attacked": 0.788235294117647,
+      "ci": [
+        0.052433894230769273,
+        0.1069565217391304
+      ],
+      "clean_change_points": 3.862660944206009,
+      "gain": 0.08395061728395059,
+      "held_out": {
+        "flooding": 0.17310443490701002,
+        "homoglyph": 0.054108216432865675,
+        "phonetic": 0.1585623678646934
+      },
+      "per_attack": {
+        "abbreviation": 0.7327868852459016,
+        "affix_strip": 0.9086538461538461,
+        "flooding": 0.36623748211731044,
+        "homoglyph": 0.9599198396793587,
+        "inversion": 0.9281437125748503,
+        "legal_suffix": 0.9170243204577968,
+        "middle_truncation": 0.4622823984526112,
+        "phonetic": 0.6067653276955602,
+        "reorder": 0.9446107784431138,
+        "translit_collapse": 0.7051509769094139,
+        "unicode_norm": 0.9656357388316151,
+        "zero_width": 0.9713876967095851
+      },
+      "selectable": true
+    },
+    "mmbert_base_f1w25_norm": {
+      "attacked": 0.7734204793028322,
+      "ci": [
+        0.04254062038404727,
+        0.1069794050343249
+      ],
+      "clean_change_points": 3.719599427753928,
+      "gain": 0.06913580246913575,
+      "held_out": {
+        "flooding": 0.12732474964234622,
+        "homoglyph": 0.05210420841683361,
+        "phonetic": 0.1247357293868922
+      },
+      "per_attack": {
+        "abbreviation": 0.7114754098360656,
+        "affix_strip": 0.8846153846153846,
+        "flooding": 0.32045779685264664,
+        "homoglyph": 0.9579158316633266,
+        "inversion": 0.9236526946107785,
+        "legal_suffix": 0.9055793991416309,
+        "middle_truncation": 0.4564796905222437,
+        "phonetic": 0.572938689217759,
+        "reorder": 0.938622754491018,
+        "translit_collapse": 0.6838365896980462,
+        "unicode_norm": 0.9639175257731959,
+        "zero_width": 0.9656652360515021
+      },
+      "selectable": true
+    },
+    "mmbert_base_f2w25_norm": {
+      "attacked": 0.7860566448801742,
+      "ci": [
+        0.05071200232490558,
+        0.10010214504596526
+      ],
+      "clean_change_points": 3.290414878397707,
+      "gain": 0.0817719680464778,
+      "held_out": {
+        "flooding": 0.1387696709585122,
+        "homoglyph": 0.044088176352705344,
+        "phonetic": 0.1395348837209302
+      },
+      "per_attack": {
+        "abbreviation": 0.7491803278688525,
+        "affix_strip": 0.9038461538461539,
+        "flooding": 0.3319027181688126,
+        "homoglyph": 0.9498997995991983,
+        "inversion": 0.9281437125748503,
+        "legal_suffix": 0.9198855507868383,
+        "middle_truncation": 0.5203094777562862,
+        "phonetic": 0.587737843551797,
+        "reorder": 0.9416167664670658,
+        "translit_collapse": 0.69449378330373,
+        "unicode_norm": 0.9587628865979382,
+        "zero_width": 0.9628040057224606
+      },
+      "selectable": true
+    }
+  },
+  "baseline": "f0w25_norm",
+  "boot": 2000,
+  "fpr": 0.01,
+  "selected": null,
+  "selection_note": "Three training seeds are reported as replications; none is selected."
+}

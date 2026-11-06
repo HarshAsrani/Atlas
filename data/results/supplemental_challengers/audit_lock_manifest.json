@@ -1,0 +1,7 @@
+{
+  "audit_manifest_sha256": "6d0bb3965764050470e5d9b12ef2a6973c1e5207aef2f715332ebb2cd12cce81",
+  "combined_labels_sha256": "ef537388f0dc60bb95407652ed42f3ba4e2ae086a3762e16c082fe4dec438ac4",
+  "new_reviewed_rows": 10,
+  "owner_review_sha256": "0eddc6c60e4fcf3c21d0b2270f4cf7373ff773524d2ea4c730678a516bd1014c",
+  "status": "owner-reviewed supplemental labels locked"
+}

@@ -25,7 +25,7 @@ from atlas.baselines import (
     screening_list,
     token_set_scores,
 )
-from atlas.evalio import query_items
+from atlas.evalio import guard_test_outputs, query_items
 from atlas.seeds import DEFAULT_XML, load_seeds
 
 STRING = {"jw": jaro_winkler_scores, "tokenset": token_set_scores, "lev": levenshtein_scores}
@@ -53,6 +53,11 @@ seeds = load_seeds(args.xml)
 systems = [s for s in args.systems.split(",") if s]
 if args.encoder:
     systems += [args.encoder_name, args.encoder_name + "_norm"]
+guard_test_outputs(
+    args.tag,
+    args.out_dir,
+    [Path(args.out_dir) / f"{args.tag}_scores_{system}.csv" for system in systems],
+)
 print(f"{len(items)} queries ({args.tag}); systems: {', '.join(systems)}")
 
 enc = None

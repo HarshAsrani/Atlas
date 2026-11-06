@@ -1,0 +1,40 @@
+# Phase 3 evaluation protocol — working specification
+
+**Status (2026-11-05):** direction approved under D-036; the owner chose a public dataset for external validation. [Candidate assessment](PUBLIC_DATASET_ASSESSMENT.md) selects OpenSanctions Pairs as the primary expert-labeled pairwise candidate and Tamga as a narrower diagnostic. The precise external slice and router settings remain open. This document is not a locked confirmatory protocol yet. Record the completed choices and their hashes before any new evaluation outputs are inspected. The original Gate 3 and D-033 supplemental test passes are closed.
+
+## Question and comparison
+
+How much of the remaining attacked-name recall can a judge recover from a fixed D-028 encoder shortlist, and what does that recovery cost in false alerts, latency, and dollars? Keep candidate generation, text normalization, list contents, hardware, and input order common across the systems being compared.
+
+| System | Role | Existing evidence |
+|---|---|---|
+| D-028 `f0w25_norm` | Whole-list encoder reference | Frozen dev and test scores |
+| Qwen zero-shot on D-028 top five | Same-shortlist control | Saved dev scores in `data/results/qwen_d028_1epoch/` |
+| Qwen one- and three-epoch LoRA on D-028 top five | Judge comparators | Saved dev scores and D-033 supplemental scores |
+| One encoder-to-judge router | Gate 4 system | Build and choose band/threshold on dev; no test-based selection |
+| Jaro-Winkler and token-set | Simple name-matching baselines | Saved scores; name the screening-list and normalization rules |
+
+mmBERT remains a separate whole-list encoder comparator. A cross-paper score comparison is invalid when the list, labels, prevalence, or operating point differ. The first prior-work candidate is OpenSanctions' [name-only `ofac` matcher](https://www.opensanctions.org/docs/api/tuning/) in its open-source matching stack; Week 8 will check whether it can be pinned and run locally against the same OFAC list without changing the task. If it cannot, retain the saved Jaro-Winkler and token-set baselines and explain why a direct prior-work score is absent. Record that decision before any new sealed evaluation.
+
+## First check: shortlist coverage
+
+Run `python scripts/phase3_shortlist_coverage.py` from the repository root. It reads the saved, byte-identical D-028 dev top-five files from the one- and three-epoch Qwen runs, the dev positive rows, and the original OFAC XML. A hit means at least one of the top *k* candidate strings is the target entity's primary name or strong alias. It excludes collision rows and reports clean, pooled attacked, and per-attack coverage for *k* = 1, 3, 5. The script checks shortlist completeness and hashes its inputs; it neither calls a model nor reads test data.
+
+The saved [result](../../data/results/dev_d028_top5_coverage.json) has 699 clean and 6,885 attacked noncollision dev queries from 605 entities. Top-five coverage is **99.6% clean** (95% entity-cluster CI 99.0–100.0) and **96.7% attacked** (96.0–97.3); middle-name truncation is lowest at **86.7%** (83.5–89.7). These are name-string retrieval ceilings. They do not include a judge decision, a false-positive threshold, or ambiguity resolution when one string names several entities.
+
+## Router and measurements
+
+1. Use the D-028 shortlist and saved matched dev judge scores. Reuse the zero-shot control already scored on that shortlist; do not rerun it merely to fill a table.
+2. Pick one simple uncertainty band and judge threshold on dev only. Record the choice, input hashes, and code revision before evaluating it on any new sealed data. If no new sealed data is available, label its dev metrics as fitted and optimistic.
+3. Compare encoder-only, judge-on-every-shortlisted-query, and routed operation on the same inputs. Report clean and attacked recall, panel FPR and false alerts per 10,000 benchmark negatives, judge share, candidate-pair evaluations, and per-attack results with entity-cluster intervals where supported. Show mmBERT separately as a whole-list encoder.
+4. Benchmark warm encoder and warm judge paths on the same specified hardware and software versions. Measure end-to-end routed p50 and p99 directly; report cold start separately. Derive cost per 1,000 from measured throughput and a dated rate, including the judge share. Use 0.1%, 1%, and 5% prevalence only as illustrative reweighting scenarios, not customer forecasts.
+
+## Independent validation decision
+
+The owner chose a public dataset. The [assessment](PUBLIC_DATASET_ASSESSMENT.md) documents why OpenSanctions Pairs is the primary expert-labeled **pairwise** candidate and why Tamga requires extensive OFAC-overlap exclusions. Access, revision, final slice, and overlap audit remain to be fixed before scoring. Pairwise transfer is not an end-to-end list-screening result.
+
+Before a new data source is used, record its license, snapshot, sampling frame, entity overlap with all Atlas splits, what counts as a true match, how hard nonmatches were found, who adjudicated uncertain labels, and the output manifest. Keep it separate from the OFAC-derived benchmark. A claim at 1% FPR requires enough independently adjudicated negatives to resolve that operating point; target at least 3,000. Otherwise report the observed error counts and uncertainty without a 1%-FPR headline. Predeclare model list, thresholds, sample size, exclusions, and analysis before seeing scores. This check will still not represent real customer traffic unless its sampling frame actually does.
+
+## Stop rule and release
+
+By Gate 4, if a matched router comparison and credible independent sample are unavailable, publish the frozen Gate 3 and supplemental results with the dev-only router clearly labeled exploratory. Release the attack generator, split and label-audit protocol, fixed score outputs, manifests, code revision, and exact checkpoint hashes or artifacts. Document the unrecoverable historical dev scorer versions and Qwen training-base revision; do not claim clean-clone inference reproduction until weights are archived. No additional scoring or tuning on the old test set is part of Phase 3.

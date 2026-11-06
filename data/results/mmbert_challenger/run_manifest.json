@@ -1,0 +1,85 @@
+{
+  "status": "dev_scored",
+  "model": "jhu-clsp/mmBERT-base",
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "recipe": "D-028 A2 triplets/settings; 5 epochs, batch 32, lr 2e-5, max_len 48",
+  "fusion_weights": [
+    0.0,
+    0.25
+  ],
+  "triplets_sha256": {
+    "data/train/triplets_f0.csv": "ab58f675df880280344cb26c9271ebc45438735a2ac874afb7887fb9e91fa106",
+    "data/train/triplets_f1.csv": "be76d799f473231cdeb232a144ddb5426761e9e322cb2206218ec4f878b1a785",
+    "data/train/triplets_f2.csv": "c360e3f613b42528db7c0e0e2baf9e97890acbc81212479be1cc60b93b1e1f51"
+  },
+  "training_logs_sha256": {
+    "models/mmbert_base_f0/train_log.json": "961a1f75cc3225067bb08b1c58154debd6e8e16c6379ff1ccbfe811105365a55",
+    "models/mmbert_base_f1/train_log.json": "8e600333e607f7d6c674a64062b7895c3eb0e3f6d93a43a8ec56e101bc1575bb",
+    "models/mmbert_base_f2/train_log.json": "b7ffb0922553f3aba05dba871ec95c3b18462f005d93ade346ddf0911072aa2e"
+  },
+  "model_weight_sha256": {
+    "models/mmbert_base_f0/train_log.json": "cd8d0716739bbc5780dafd1e78669fe1c970e9d146c7be8c09ec7aaf5017f05b",
+    "models/mmbert_base_f1/train_log.json": "7615f04a252ec1b2f366c9e887bc7c3e5cfc1e4d8a62fe83ba94c513e1de3bbe",
+    "models/mmbert_base_f2/train_log.json": "1c8c835c57f646c550668024071fbf4bb45967ee0cec8ef06802bc259331dd93"
+  },
+  "base_revisions": {
+    "models/mmbert_base_f0/train_log.json": null,
+    "models/mmbert_base_f1/train_log.json": null,
+    "models/mmbert_base_f2/train_log.json": null
+  },
+  "reproduction_source_sha256": {
+    "scripts/modal_model_challengers.py": "442fb125612775889ec30cbb88636493904a86c5bf69842e3dfe1e0a7032e102",
+    "scripts/report_model_challengers.py": "d2f3593f0853f5f0c20ba81e0c2805d9d34c6b8eb3e8695f0a3dc5be75445152",
+    "scripts/train_encoder.py": "80aa734c2aa6fecbee88935391987879db3a7c6d8a76b8706adaad0e2721594b",
+    "scripts/train_judge_sft.py": "a6046579580dc96b5d56ec5c517bd44f38c21548228e60d541f5478b464ce1f7",
+    "scripts/score_systems.py": "f5a61f595b5a3af721b493de37a726c9c614996fc72fa3a439d1a91f29a5f733",
+    "scripts/score_fusion.py": "b1fde44a60359d63e99d14c02bf462d64024fe2311a2a0b2c00be667fc7690cb",
+    "scripts/score_judge.py": "658339ed43ba14b117355023b21af3c7c20d3103810192aaceff673ce6d8724f",
+    "scripts/make_candidates.py": "058ddee0b5eb56e046f622f18974c1379f913561d403000bf442d9c6bdfc82f5",
+    "scripts/compare_judge_sft.py": "7188097acbac45d0fdb823c467f24a42b1ee320ff929bb1cf2c2e8782dd0a870",
+    "scripts/compare_judge_sft_seeds.py": "8042e789f1a2783a2410d5914abe96c972396ebcd5543229dec0dff962b5d37a",
+    "scripts/compare_arms.py": "bca1ccf71b40ff566057be74f69ee5c44fde78865ba8cad7a0b82fce5df27667",
+    "scripts/fragility_smoke.py": "03c3fbd2c530e117f1d8ff32a694b6e1d298e21ffad7600f6af7c0ed38fc55ac",
+    "scripts/report_baselines.py": "b1640719485ae13a24bd3b995e0251391a9bd1369757641986ee580e89af5b1e",
+    "scripts/seed_summary.py": "4aba0e570b23f36471019e07ddfcabb5d95dc280545b97762289938c441abe97",
+    "src/atlas/encoder.py": "4088786af60429a25feca0a53852865603bdf5a6d95009c7f3f57b1f71f96112",
+    "src/atlas/judge.py": "bc188d799e46ad1bc1757a41b710bdb530a76407f5de4185f864185373ded71d"
+  },
+  "source_snapshot_note": "The active Modal call began before local runner safety/path edits and before base_revision metadata was added. These edits do not change training.",
+  "score_files_sha256": {
+    "data/results/mmbert_challenger/dev_scores_f0w25_norm.csv": "08b5797313a33fc25e0390e7b4f9a332b7ee4a3978e5d2789e58bc6eaa2ef540",
+    "data/results/mmbert_challenger/dev_scores_mmbert_base_f0.csv": "e7b3a7545e58243ec6b0a34288e31c52fbcefd7a136a5bca738f1be5709fbe89",
+    "data/results/mmbert_challenger/dev_scores_mmbert_base_f0_norm.csv": "d7ac02a6e6674f9cb56beb4473cfa3b52aa41a686a055e0a7aeee3316bc742ea",
+    "data/results/mmbert_challenger/dev_scores_mmbert_base_f0w00_norm.csv": "bae89a976f9db515d4e44c62ff285a791fbedf10fcca82290c1776e835e8f713",
+    "data/results/mmbert_challenger/dev_scores_mmbert_base_f0w25_norm.csv": "2e312ad9412f457d40d33c208a3932f67e134e4cde5a8875181551cd60ef20e8",
+    "data/results/mmbert_challenger/dev_scores_mmbert_base_f1.csv": "be0046e0cfb91611742358b40675ade8e5a404c83c4a914f80fdb580f1205e13",
+    "data/results/mmbert_challenger/dev_scores_mmbert_base_f1_norm.csv": "7c7b1ed3fcef79376dd1f08a29cb635d5c8a01fdf2ecf7207da83dc868793a12",
+    "data/results/mmbert_challenger/dev_scores_mmbert_base_f1w00_norm.csv": "cb625052af913eeeaf59b82e48b52bdc05fbd8172d73b30e25f019876ea7aeba",
+    "data/results/mmbert_challenger/dev_scores_mmbert_base_f1w25_norm.csv": "45414b10c3b2316f31387293ef0b918a33754b49e43b58f1df79a491009aeba3",
+    "data/results/mmbert_challenger/dev_scores_mmbert_base_f2.csv": "b852b9283f3626fdded085c5795b2cbfd221b23d114a618b1c735182a14b5b7b",
+    "data/results/mmbert_challenger/dev_scores_mmbert_base_f2_norm.csv": "35e4439e869213fd05908a85ef49b6580736e81216c61f1c885edd66a3f9879f",
+    "data/results/mmbert_challenger/dev_scores_mmbert_base_f2w00_norm.csv": "80e2d32839793b6b232dbf9693c5aa639fa6ff72a1b762a4e47ccb4edf0626ea",
+    "data/results/mmbert_challenger/dev_scores_mmbert_base_f2w25_norm.csv": "231cdfc70cbb49f007ab65b16dd07f7c52a53deaa828ff71669e83e0836b1a5a",
+    "data/results/mmbert_challenger/dev_scores_mmbert_base_pretrained.csv": "1f9d0cf354d015ce63c25fd67554ebfc72e50fcf54b21d7108610ba3ee7a78e5",
+    "data/results/mmbert_challenger/dev_scores_mmbert_base_pretrained_norm.csv": "464371925705085d5befa2abdce9115f710f1f2a44badb28f222ac47b0ad5820"
+  },
+  "derived_reports_sha256": {
+    "data/results/mmbert_challenger/dev_baselines.json": "bef89668a9abbef365406dfb394a9bc68ac99dca27ae442184f56ec2815bddcd",
+    "data/results/mmbert_challenger/dev_baselines_corrected_all.json": "e2654450684a6c741567022e50377936020da9f24a7920eabdbd1bd3a56809c6",
+    "data/results/mmbert_challenger/dev_baselines_corrected_high.json": "5c5934ceec6c640509da17a85801c6af4d3b61a4d69559f92e5912cc10e43eb0",
+    "data/results/mmbert_challenger/dev_fragility_f0.json": "20711d5e1e18d548dd16f6564ba68f83e7dfab066e324e22281310a6d6c2a0dc",
+    "data/results/mmbert_challenger/dev_fragility_f1.json": "cf066dff7ce1046b18c0771c89c8c7f5472bca5ced559a0be2e0018f0a884e52",
+    "data/results/mmbert_challenger/dev_fragility_f2.json": "cd0fd80e4b09e5e23a99ecc3803dd422a8c7198dccf3de4c5bb094fe087ac674",
+    "data/results/mmbert_challenger/dev_mmbert_compare.json": "9424481832f0d7a3dd5b1965fc4889d695ebaa786737906f6a51490d0e9a6612",
+    "data/results/mmbert_challenger/dev_mmbert_f0_compare.json": "31250fa34ee15ce6dc37fd35a7db6b468b5f85b13f75f612c1df5d47c4237222",
+    "data/results/mmbert_challenger/dev_mmbert_f1_compare.json": "9f3de2c3649ba5d64c41b1470b9a8dcea45d5388ac5c650bb91c33b6f5be27b5",
+    "data/results/mmbert_challenger/dev_mmbert_f2_compare.json": "53190dbf35bea87927e8756f1c8ba861c78e53bc972e72ed8b606b36310bdb4f",
+    "data/results/mmbert_challenger/dev_mmbert_summary.json": "adb0127fca328c2dbcfb5771184593c2427fa6cd3039b02af32f5e4583c3bb23"
+  },
+  "test_scoring": false,
+  "function_call_id": null
+}

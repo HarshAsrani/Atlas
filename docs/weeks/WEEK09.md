@@ -1,14 +1,12 @@
-# Week 9 (Days 57-63, 30 h): adversarial campaign, datasheet, release, Gate 4
+# Week 9 (Days 57-63, 30 h): independent check, attack analysis, Gate 4
 
 | Day | Task | h |
 |---|---|---|
-| 57-58 | Full adversarial run: 12 attacks on test, all systems | 6 |
-| 59 | Per-strategy degradation table with CIs (exploratory), which layer catches what | 4 |
-| 60 | Error taxonomy: top 10 failure modes with examples | 4 |
-| 61-62 | **Datasheet final and dataset release** per D-006 (generator + manifest, synthetic benchmark, and the Treasury-derived pairs); retrieval dates, attributions, disclaimers | 6 |
-| 62 | **Cold-reader check:** one non-expert reads the README and says what Atlas is for; fix | 3 |
-| 63 | Gate 4 write-up | 2 |
-| daily | OSS work | 3 |
-| | Buffer | 2 |
+| 57 | Resolve the [public-data candidate assessment](../week8/PUBLIC_DATASET_ASSESSMENT.md): access, license, exact revision, entity overlap, and whether a sealed pairwise transfer check is feasible | 5 |
+| 58-59 | Fix its sampling and adjudication protocol, model list, exclusions, and analysis rule before any model outputs; otherwise document the limitation | 6 |
+| 60-61 | If sealed data is ready, evaluate the fixed systems once. Otherwise complete the matched dev attack/cost study and label it exploratory | 8 |
+| 62 | Per-attack degradation and top failure modes; explain which layer catches each and where retrieval fails | 4 |
+| 62 | Prepare datasheet and release package (generator, labels, manifests, scores, licenses, provenance) | 4 |
+| 63 | Gate 4 write-up and cold-reader check | 3 |
 
-**Public hook:** dataset/generator release.
+**Public hook:** dataset/generator release package and an honest Gate 4 result. The old instruction to score all systems again on the original test set is superseded by D-036; no old-test scorer is run.

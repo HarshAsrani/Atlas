@@ -7,6 +7,7 @@ docs/DECISIONS.md D-001), then one timed request that must return in <2s.
 import argparse
 import sys
 
+from atlas.config import MODAL_PROXY_TOKEN_ID, MODAL_PROXY_TOKEN_SECRET
 from atlas.smoke import MAX_RESPONSE_SECONDS, check_url, evaluate, query
 
 DEFAULT_MODEL = "Qwen/Qwen2.5-1.5B-Instruct"
@@ -27,10 +28,18 @@ def main() -> int:
         print(f"FAIL: {hint}")
         return 2
 
-    _, cold_s, _ = query(args.url, args.model, PROMPT)
+    if not MODAL_PROXY_TOKEN_ID or not MODAL_PROXY_TOKEN_SECRET:
+        print("FAIL: set MODAL_PROXY_TOKEN_ID and MODAL_PROXY_TOKEN_SECRET in .env")
+        return 2
+    headers = {
+        "Modal-Key": MODAL_PROXY_TOKEN_ID,
+        "Modal-Secret": MODAL_PROXY_TOKEN_SECRET,
+    }
+
+    _, cold_s, _ = query(args.url, args.model, PROMPT, headers=headers)
     print(f"cold/warm-up request: {cold_s:.2f}s (reported separately, not gated)")
 
-    result = evaluate(*query(args.url, args.model, PROMPT), limit_s=args.limit)
+    result = evaluate(*query(args.url, args.model, PROMPT, headers=headers), limit_s=args.limit)
     print(f"timed request: {result.elapsed_s:.2f}s -> {result.text!r}")
     print("PASS" if result.ok else f"FAIL: {result.reason}")
     return 0 if result.ok else 1

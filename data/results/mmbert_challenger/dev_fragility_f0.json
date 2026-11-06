@@ -1,0 +1,82 @@
+{
+  "attacks": [
+    "phonetic",
+    "flooding"
+  ],
+  "bootstrap_replicates": 2000,
+  "fpr": 0.01,
+  "panels": {
+    "corrected_all": {
+      "attacks": {
+        "flooding": {
+          "ci_95": [
+            0.34293948126801155,
+            0.42837078651685395
+          ],
+          "randomized_tie_recall": 0.3905579399141631,
+          "recall": 0.3905579399141631,
+          "rows": 699
+        },
+        "phonetic": {
+          "ci_95": [
+            0.5708333333333333,
+            0.68
+          ],
+          "randomized_tie_recall": 0.6215644820295984,
+          "recall": 0.6215644820295984,
+          "rows": 473
+        }
+      },
+      "negative_count": 2871
+    },
+    "corrected_high": {
+      "attacks": {
+        "flooding": {
+          "ci_95": [
+            0.30447330447330445,
+            0.417027417027417
+          ],
+          "randomized_tie_recall": 0.36623748211731044,
+          "recall": 0.36623748211731044,
+          "rows": 699
+        },
+        "phonetic": {
+          "ci_95": [
+            0.5317796610169492,
+            0.6600441501103753
+          ],
+          "randomized_tie_recall": 0.6067653276955602,
+          "recall": 0.6067653276955602,
+          "rows": 473
+        }
+      },
+      "negative_count": 2933
+    },
+    "original": {
+      "attacks": {
+        "flooding": {
+          "ci_95": [
+            0.16305916305916307,
+            0.3318777292576419
+          ],
+          "randomized_tie_recall": 0.24892703862660945,
+          "recall": 0.24892703862660945,
+          "rows": 699
+        },
+        "phonetic": {
+          "ci_95": [
+            0.40638297872340423,
+            0.5732758620689655
+          ],
+          "randomized_tie_recall": 0.48625792811839325,
+          "recall": 0.48625792811839325,
+          "rows": 473
+        }
+      },
+      "negative_count": 2997
+    }
+  },
+  "source": "existing dev scores; no inference or test-set access",
+  "system": "mmbert_base_f0w25_norm",
+  "tag": "dev"
+}

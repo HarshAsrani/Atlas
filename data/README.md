@@ -9,7 +9,7 @@ Eval and training data, generated from one public source: the US Treasury OFAC S
 | `raw/treasury/sdn_enhanced.xml` | OFAC **enhanced XML**, data as of 2026-10-15 | **Primary and only seed source.** Retrieved 2026-10-16. 110 MB, stored with **Git LFS** (`git lfs pull` after cloning). 19,457 entities (Individual 7,516; Entity 10,040; Vessel 1,559; Aircraft 342). Per name: `isPrimary`, `isLowQuality` (OFAC's weak alias flag), alias type, scripts (Latin, Cyrillic, Arabic, Chinese, Korean, ...), and name parts (First, Middle, Last, Patronymic, Matronymic). 4,869 entities have at least one non-Latin translation. |
 | `raw/treasury/sdn.csv`, `alt.csv`, `sdn_comments.csv` | Legacy OFAC CSV release, same date | Not used by the code. Latin-only. No header row; nulls are `-0-`; the main file ends with one malformed line; remarks are cut at 1,000 characters (overflow in `sdn_comments.csv`). Kept only as a cross-check for the XML. |
 
-**Terms.** OFAC publishes the SDN list as a US government reference publication and states no license terms (see the OFAC data specification). We treat it as public domain; this is not legal advice. OFAC says the Federal Register governs if the two differ. Everything derived from this data (eval pairs, splits, generator output) can be released under a permissive license (decided by Day 30, D-006).
+**Terms.** OFAC publishes the SDN list as a US government reference publication and states no license terms (see the OFAC data specification). We treat it as public domain; this is not legal advice. OFAC says the Federal Register governs if the two differ. Atlas-generated pairs, splits, training data, and audit material are offered under [CC BY 4.0](LICENSE.md), to the extent Atlas holds rights in them (D-035). This grant does not cover the raw OFAC files or public-domain source facts. Atlas software is under [Apache-2.0](../LICENSE).
 
 **Retired source.** An earlier commit (Day 8-9) contained a copy of OpenSanctions' `targets.simple.csv` (CC BY-NC 4.0, https://www.opensanctions.org). It was used only for a one-time check that the Treasury XML is complete, then removed (D-006). No code or data in this repo depends on it. The file remains in git history, which CC BY-NC permits with attribution.
 
@@ -33,7 +33,7 @@ Eval and training data, generated from one public source: the US Treasury OFAC S
 
 ## Pairs (`pairs/`, Days 12-15)
 
-`make pairs` (or `python scripts/make_pairs.py --seed 0`) builds, from **dev seeds only**, a recall set and a negatives panel (D-007, D-014), plus a manifest. Same seed, XML and split give byte-identical files (checked on rerun). The test set has not been built; it is built once, later. Full size for Gate 2: `--recall 700 --panel 3000 --tag dev`.
+`make pairs` (or `python scripts/make_pairs.py --seed 0`) builds, from **dev seeds only**, a recall set and a negatives panel (D-007, D-014), plus a manifest. Same seed, XML and split give byte-identical files (checked on rerun). The test set was built separately and preserved for Gate 3. Full size for Gate 2: `--recall 700 --panel 3000 --tag dev`.
 
 | File | Content |
 |---|---|
@@ -52,7 +52,7 @@ Eval and training data, generated from one public source: the US Treasury OFAC S
 
 `python scripts/make_pairs.py --split dev --recall 700 --panel 3000 --tag dev` and the same with `--split test --tag test`. Each split gets four files plus a manifest: `<tag>_recall.csv` (700 positives, 100 per category), `<tag>_panel.csv` (3,000 negatives), `<tag>_weak.csv` (100 weak-alias pairs, the 'confirm-only' set, D-007) and `<tag>_ambiguous.csv` (every colliding row from the other three, the 'ambiguous identity' set). Collision rows also stay in their own file, flagged, and are held out of headline numbers.
 
-- **The test set is built once and not scored** (D-007). `make_pairs.py` refuses to overwrite an existing test set; delete the files deliberately to rebuild.
+- **The test set was built once and the original Gate 3 systems were scored once** (D-007, D-028). `make_pairs.py` refuses to overwrite an existing test set; preserve these files and the frozen score manifest. A separately authorized supplemental challenger pass is recorded in `docs/CHALLENGER_REPRODUCE.md`.
 - **Invariants checked at build time:** no query appears twice in the recall set; no panel name equals a recall query (the same string cannot be a positive and a negative). Day 15 found both problems in the first test build and fixed the builder.
 - **Edge cases** are counted in each manifest (single-token, under 5 characters, 8 or more tokens), and **near-duplicates** (different entities, Jaro-Winkler 0.97 or more) are counted as information: dev 2, test 0.
 
@@ -65,7 +65,7 @@ Control names are recombined from OFAC tokens, so they are sanctions-flavoured, 
 
 ## Dev scores, reports and the panel audit (Days 19-21)
 
-Dev only; the test set is not scored. How each file is made: [../docs/REPRODUCE.md](../docs/REPRODUCE.md).
+This section describes dev scores only. The frozen original Gate 3 test analysis and hashes are in [../docs/REPRODUCE.md](../docs/REPRODUCE.md); the supplemental challenger protocol is in [../docs/CHALLENGER_REPRODUCE.md](../docs/CHALLENGER_REPRODUCE.md).
 
 | Path | Content |
 |---|---|
