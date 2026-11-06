@@ -1,8 +1,10 @@
 # Phase 3 evaluation protocol — working specification
 
-**Status (2026-11-05):** direction approved under D-036; the owner chose a public dataset for external validation. [Candidate assessment](PUBLIC_DATASET_ASSESSMENT.md) selects OpenSanctions Pairs as the primary expert-labeled pairwise candidate and Tamga as a narrower diagnostic. The precise external slice and router settings remain open. This document is not a locked confirmatory protocol yet. Record the completed choices and their hashes before any new evaluation outputs are inspected. The original Gate 3 and D-033 supplemental test passes are closed.
+**Status (2026-11-05):** direction approved under D-036; the owner chose a public dataset for external validation. [Candidate assessment](PUBLIC_DATASET_ASSESSMENT.md) selects OpenSanctions Pairs as the primary expert-labeled pairwise candidate and Tamga as a narrower diagnostic. D-038 selects a provisional 30% D-028/Qwen-three-epoch band with an unresolved fallback for the first timing run. The precise external slice and final router policy remain open. This document is not a locked confirmatory protocol yet. Record completed choices and hashes before any new evaluation outputs are inspected. The original Gate 3 and D-033 supplemental test passes are closed.
 
 ## Question and comparison
+
+The [Week 8 decision brief](DECISION_BRIEF.md) records the local matcher feasibility check, the saved-dev router sweep, and the choices still needed before policy lock.
 
 How much of the remaining attacked-name recall can a judge recover from a fixed D-028 encoder shortlist, and what does that recovery cost in false alerts, latency, and dollars? Keep candidate generation, text normalization, list contents, hardware, and input order common across the systems being compared.
 
@@ -14,7 +16,7 @@ How much of the remaining attacked-name recall can a judge recover from a fixed 
 | One encoder-to-judge router | Gate 4 system | Build and choose band/threshold on dev; no test-based selection |
 | Jaro-Winkler and token-set | Simple name-matching baselines | Saved scores; name the screening-list and normalization rules |
 
-mmBERT remains a separate whole-list encoder comparator. A cross-paper score comparison is invalid when the list, labels, prevalence, or operating point differ. The first prior-work candidate is OpenSanctions' [name-only `ofac` matcher](https://www.opensanctions.org/docs/api/tuning/) in its open-source matching stack; Week 8 will check whether it can be pinned and run locally against the same OFAC list without changing the task. If it cannot, retain the saved Jaro-Winkler and token-set baselines and explain why a direct prior-work score is absent. Record that decision before any new sealed evaluation.
+mmBERT remains a prominent **whole-list encoder** comparator in every relevant accuracy, error, and measured cost view. Report the one- and three-epoch Qwen **shortlist-plus-judge pipelines** alongside it and D-028 on matched panels, while keeping their architectures clear. A cross-paper score comparison is invalid when the list, labels, prevalence, or operating point differ. The first prior-work candidate is OpenSanctions' [name-only `ofac` matcher](https://www.opensanctions.org/docs/api/tuning/). Its local pairwise implementation is present in `nomenklatura` (see the decision brief); test it on the same D-028 shortlist if a pinned, local fixture works. That would be a matched judge baseline, not a whole-list screening score. Retain Jaro-Winkler and token-set as full-list baselines and record the prior-work decision before any new sealed evaluation.
 
 ## First check: shortlist coverage
 
@@ -25,9 +27,9 @@ The saved [result](../../data/results/dev_d028_top5_coverage.json) has 699 clean
 ## Router and measurements
 
 1. Use the D-028 shortlist and saved matched dev judge scores. Reuse the zero-shot control already scored on that shortlist; do not rerun it merely to fill a table.
-2. Pick one simple uncertainty band and judge threshold on dev only. Record the choice, input hashes, and code revision before evaluating it on any new sealed data. If no new sealed data is available, label its dev metrics as fitted and optimistic.
-3. Compare encoder-only, judge-on-every-shortlisted-query, and routed operation on the same inputs. Report clean and attacked recall, panel FPR and false alerts per 10,000 benchmark negatives, judge share, candidate-pair evaluations, and per-attack results with entity-cluster intervals where supported. Show mmBERT separately as a whole-list encoder.
-4. Benchmark warm encoder and warm judge paths on the same specified hardware and software versions. Measure end-to-end routed p50 and p99 directly; report cold start separately. Derive cost per 1,000 from measured throughput and a dated rate, including the judge share. Use 0.1%, 1%, and 5% prevalence only as illustrative reweighting scenarios, not customer forecasts.
+2. D-038 picks the 30% dev band and three-epoch Qwen adapter for the first measurement. The [selected trace](../../data/results/dev_phase3_router_trace.csv) and [manifest](../../data/results/dev_phase3_router_trace_manifest.json) record the fitted threshold, hashes, and explicit unresolved path. Measure latency and cost before keeping or changing the band. Record any final choice and code revision before evaluating it on new sealed data; dev metrics remain fitted and optimistic.
+3. Compare encoder-only, judge-on-every-shortlisted-query, and routed operation on the same inputs. Report clean and attacked recall, panel FPR and false alerts per 10,000 benchmark negatives, judge share, candidate-pair evaluations, and per-attack results with entity-cluster intervals where supported. Keep all three D-028 seeds, all three mmBERT seeds, zero-shot Qwen, and both SFT adapters in the matched accuracy view. Show mmBERT separately as a whole-list encoder when comparing system paths.
+4. Benchmark D-028 full-list, mmBERT full-list, D-028 plus each Qwen adapter, and the chosen router on the same specified hardware and software versions. Measure end-to-end routed p50 and p99 directly; report cold start separately. Derive cost per 1,000 from measured throughput and a dated rate, including the judge share. Use 0.1%, 1%, and 5% prevalence only as illustrative reweighting scenarios, not customer forecasts.
 
 ## Independent validation decision
 

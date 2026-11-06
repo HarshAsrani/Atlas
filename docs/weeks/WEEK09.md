@@ -5,7 +5,7 @@
 | 57 | Resolve the [public-data candidate assessment](../week8/PUBLIC_DATASET_ASSESSMENT.md): access, license, exact revision, entity overlap, and whether a sealed pairwise transfer check is feasible | 5 |
 | 58-59 | Fix its sampling and adjudication protocol, model list, exclusions, and analysis rule before any model outputs; otherwise document the limitation | 6 |
 | 60-61 | If sealed data is ready, evaluate the fixed systems once. Otherwise complete the matched dev attack/cost study and label it exploratory | 8 |
-| 62 | Per-attack degradation and top failure modes; explain which layer catches each and where retrieval fails | 4 |
+| 62 | Per-attack degradation and top failure modes for D-028, mmBERT, both Qwen pipelines, and the router; explain where retrieval fails | 4 |
 | 62 | Prepare datasheet and release package (generator, labels, manifests, scores, licenses, provenance) | 4 |
 | 63 | Gate 4 write-up and cold-reader check | 3 |
 

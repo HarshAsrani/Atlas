@@ -1,0 +1,939 @@
+{
+  "candidate_list": "D-028 fixed top five for every Qwen score and router; mmBERT and D-028 score the full list",
+  "cost_status": "Judge usage is a count, not measured latency or dollars",
+  "counts": {
+    "attacked": 6885,
+    "clean": 699,
+    "negatives": 2933
+  },
+  "fpr_target": 0.01,
+  "input_sha256": {
+    "data/audit/dev_panel_labels.csv": "f1cd2e5dd97964828185b7302c22af77d0d07d67857115bb7c5dfe375478dbf0",
+    "data/pairs/dev_attacked.csv": "7e06a555497b7ed698d12baf9afdfb7b1021a35599126d989e1c1398f154700d",
+    "data/pairs/dev_panel.csv": "87601e03d0e566cd2407932ab4be216d46941ce9aaf5b1e450945fd5a6046897",
+    "data/pairs/dev_recall.csv": "ed5c10c07f6a881c0785db557fe42daeacad1394e6d2c2bd8d0151bbd51004c2",
+    "data/results/dev_scores_f0w25_norm.csv": "08b5797313a33fc25e0390e7b4f9a332b7ee4a3978e5d2789e58bc6eaa2ef540",
+    "data/results/dev_scores_f1w25_norm.csv": "3baf30d0fd5c87e962d95e248931715331956e5c81f4041f53daf72a3d53f86a",
+    "data/results/dev_scores_f2w25_norm.csv": "394233296f5fe3b1216513673f3f757a87f09898148a4231ec1f74e50e931503",
+    "data/results/mmbert_challenger/dev_scores_mmbert_base_f0w25_norm.csv": "2e312ad9412f457d40d33c208a3932f67e134e4cde5a8875181551cd60ef20e8",
+    "data/results/mmbert_challenger/dev_scores_mmbert_base_f1w25_norm.csv": "45414b10c3b2316f31387293ef0b918a33754b49e43b58f1df79a491009aeba3",
+    "data/results/mmbert_challenger/dev_scores_mmbert_base_f2w25_norm.csv": "231cdfc70cbb49f007ab65b16dd07f7c52a53deaa828ff71669e83e0836b1a5a",
+    "data/results/qwen_d028_1epoch/dev_candidates.csv": "b3f7e2b7e532f3c78218b542e0d9924291e56cac4b2c4779db05af140fd3db6b",
+    "data/results/qwen_d028_1epoch/dev_scores_qwen35_2b.csv": "f0dce072487bd3c50748211b679b6ed00910c336b1d27af11344c2e3db02c644",
+    "data/results/qwen_d028_1epoch/dev_scores_qwen35_2b_sft.csv": "93b730f947de012142cf229a2d017fa27f986a00b9b590f9a70672e261cebc86",
+    "data/results/qwen_d028_3epoch/dev_scores_qwen35_2b_sft.csv": "40c7e6341703b0e43608ad0784bd18b38c190efb4f631a09f1e332b8574b33fe",
+    "scripts/phase3_dev_router.py": "44e2fefc54b7fbbcf05f82b95a967dea8042c9ce9c6820aaa8c1bbc66970e8ec",
+    "scripts/phase3_router_policy.py": "318a84efeb62aff79a8e7d6faa1be85397d5ec06fd286de342a90d6c4b327520"
+  },
+  "panel": "corrected_high",
+  "router_policies": {
+    "qwen_1epoch": [
+      {
+        "attacked_recall": 0.7475671750181554,
+        "class_balanced_band_fraction_requested": 0.05,
+        "clean_recall": 0.949928469241774,
+        "encoder_band_radius": 0.019990000000000063,
+        "fpr": 0.009887487214456188,
+        "judge_cutoff": 0.5446,
+        "judge_flags_all_routed": false,
+        "judge_share_attacked": 0.0840958605664488,
+        "judge_share_by_illustrative_prevalence": {
+          "0.100%": {
+            "alerts_per_10000": 106.25166902259886,
+            "judge_pairs_per_1000": 80.46309778220488,
+            "judge_share": 0.016092619556440976,
+            "precision": 0.07035815831365001
+          },
+          "1.000%": {
+            "alerts_per_10000": 172.6428409249318,
+            "judge_pairs_per_1000": 83.52630683670974,
+            "judge_share": 0.016705261367341948,
+            "precision": 0.43301371259478466
+          },
+          "5.000%": {
+            "alerts_per_10000": 467.7147160464115,
+            "judge_pairs_per_1000": 97.14056930117579,
+            "judge_share": 0.019428113860235158,
+            "precision": 0.7991700382418309
+          }
+        },
+        "judge_share_negatives": 0.01602454824411865,
+        "per_attack": {
+          "abbreviation": 0.6983606557377049,
+          "affix_strip": 0.8798076923076923,
+          "flooding": 0.2703862660944206,
+          "homoglyph": 0.9298597194388778,
+          "inversion": 0.9326347305389222,
+          "legal_suffix": 0.8755364806866953,
+          "middle_truncation": 0.4835589941972921,
+          "phonetic": 0.5010570824524313,
+          "reorder": 0.9311377245508982,
+          "translit_collapse": 0.6039076376554174,
+          "unicode_norm": 0.9381443298969072,
+          "zero_width": 0.9370529327610873
+        }
+      },
+      {
+        "attacked_recall": 0.7786492374727669,
+        "class_balanced_band_fraction_requested": 0.1,
+        "clean_recall": 0.9628040057224606,
+        "encoder_band_radius": 0.039279000000000064,
+        "fpr": 0.009887487214456188,
+        "judge_cutoff": 0.9906,
+        "judge_flags_all_routed": false,
+        "judge_share_attacked": 0.1690631808278867,
+        "judge_share_by_illustrative_prevalence": {
+          "0.100%": {
+            "alerts_per_10000": 106.56248964714497,
+            "judge_pairs_per_1000": 155.82144955569075,
+            "judge_share": 0.03116428991113815,
+            "precision": 0.07306973026353543
+          },
+          "1.000%": {
+            "alerts_per_10000": 175.75104717039298,
+            "judge_pairs_per_1000": 162.03311130869744,
+            "judge_share": 0.03240662226173949,
+            "precision": 0.44304102308867394
+          },
+          "5.000%": {
+            "alerts_per_10000": 483.2557472737173,
+            "judge_pairs_per_1000": 189.64049687761604,
+            "judge_share": 0.03792809937552321,
+            "precision": 0.8056285329926332
+          }
+        },
+        "judge_share_negatives": 0.031026252983293555,
+        "per_attack": {
+          "abbreviation": 0.7475409836065574,
+          "affix_strip": 0.8846153846153846,
+          "flooding": 0.3447782546494993,
+          "homoglyph": 0.9478957915831663,
+          "inversion": 0.9535928143712575,
+          "legal_suffix": 0.8984263233190272,
+          "middle_truncation": 0.5009671179883946,
+          "phonetic": 0.5454545454545454,
+          "reorder": 0.9446107784431138,
+          "translit_collapse": 0.6607460035523979,
+          "unicode_norm": 0.9536082474226805,
+          "zero_width": 0.9542203147353362
+        }
+      },
+      {
+        "attacked_recall": 0.8210602759622367,
+        "class_balanced_band_fraction_requested": 0.2,
+        "clean_recall": 0.9799713876967096,
+        "encoder_band_radius": 0.074604,
+        "fpr": 0.009887487214456188,
+        "judge_cutoff": 2.5089,
+        "judge_flags_all_routed": false,
+        "judge_share_attacked": 0.3218591140159768,
+        "judge_share_by_illustrative_prevalence": {
+          "0.100%": {
+            "alerts_per_10000": 106.98660003203968,
+            "judge_pairs_per_1000": 393.30721578828644,
+            "judge_share": 0.07866144315765729,
+            "precision": 0.07674421616504785
+          },
+          "1.000%": {
+            "alerts_per_10000": 179.99215101933996,
+            "judge_pairs_per_1000": 404.26206582694954,
+            "judge_share": 0.08085241316538991,
+            "precision": 0.45616448901375417
+          },
+          "5.000%": {
+            "alerts_per_10000": 504.4612665184522,
+            "judge_pairs_per_1000": 452.9502882210075,
+            "judge_share": 0.0905900576442015,
+            "precision": 0.8137991263717806
+          }
+        },
+        "judge_share_negatives": 0.07841800204568701,
+        "per_attack": {
+          "abbreviation": 0.8098360655737705,
+          "affix_strip": 0.9086538461538461,
+          "flooding": 0.44778254649499283,
+          "homoglyph": 0.9739478957915831,
+          "inversion": 0.9580838323353293,
+          "legal_suffix": 0.927038626609442,
+          "middle_truncation": 0.5067698259187621,
+          "phonetic": 0.6575052854122622,
+          "reorder": 0.9640718562874252,
+          "translit_collapse": 0.7477797513321492,
+          "unicode_norm": 0.9725085910652921,
+          "zero_width": 0.9713876967095851
+        }
+      },
+      {
+        "attacked_recall": 0.8454611474219317,
+        "class_balanced_band_fraction_requested": 0.3,
+        "clean_recall": 0.9814020028612304,
+        "encoder_band_radius": 0.10467399999999993,
+        "fpr": 0.009887487214456188,
+        "judge_cutoff": 2.804,
+        "judge_flags_all_routed": false,
+        "judge_share_attacked": 0.4562091503267974,
+        "judge_share_by_illustrative_prevalence": {
+          "0.100%": {
+            "alerts_per_10000": 107.23060874663662,
+            "judge_pairs_per_1000": 720.9615776302566,
+            "judge_share": 0.1441923155260513,
+            "precision": 0.07884513174960879
+          },
+          "1.000%": {
+            "alerts_per_10000": 182.43223816530943,
+            "judge_pairs_per_1000": 735.0163900086685,
+            "judge_share": 0.1470032780017337,
+            "precision": 0.4634384557930075
+          },
+          "5.000%": {
+            "alerts_per_10000": 516.6617022482997,
+            "judge_pairs_per_1000": 797.4822228016106,
+            "judge_share": 0.15949644456032214,
+            "precision": 0.818196068861725
+          }
+        },
+        "judge_share_negatives": 0.1438799863620866,
+        "per_attack": {
+          "abbreviation": 0.8672131147540983,
+          "affix_strip": 0.9182692307692307,
+          "flooding": 0.5078683834048641,
+          "homoglyph": 0.9779559118236473,
+          "inversion": 0.9580838323353293,
+          "legal_suffix": 0.9427753934191703,
+          "middle_truncation": 0.5222437137330754,
+          "phonetic": 0.7019027484143763,
+          "reorder": 0.9745508982035929,
+          "translit_collapse": 0.8081705150976909,
+          "unicode_norm": 0.9759450171821306,
+          "zero_width": 0.977110157367668
+        }
+      },
+      {
+        "attacked_recall": 0.8540305010893247,
+        "class_balanced_band_fraction_requested": 0.4,
+        "clean_recall": 0.9828326180257511,
+        "encoder_band_radius": 0.129703,
+        "fpr": 0.009887487214456188,
+        "judge_cutoff": 3.0283,
+        "judge_flags_all_routed": false,
+        "judge_share_attacked": 0.5758896151053013,
+        "judge_share_by_illustrative_prevalence": {
+          "0.100%": {
+            "alerts_per_10000": 107.31630228331056,
+            "judge_pairs_per_1000": 1123.4761067867437,
+            "judge_share": 0.22469522135734873,
+            "precision": 0.07958068652372309
+          },
+          "1.000%": {
+            "alerts_per_10000": 183.28917353204872,
+            "judge_pairs_per_1000": 1139.2956740726875,
+            "judge_share": 0.22785913481453748,
+            "precision": 0.46594705220818433
+          },
+          "5.000%": {
+            "alerts_per_10000": 520.9463790819962,
+            "judge_pairs_per_1000": 1209.6048620102154,
+            "judge_share": 0.24192097240204308,
+            "precision": 0.81969136880679
+          }
+        },
+        "judge_share_negatives": 0.2243436754176611,
+        "per_attack": {
+          "abbreviation": 0.8852459016393442,
+          "affix_strip": 0.9230769230769231,
+          "flooding": 0.5278969957081545,
+          "homoglyph": 0.9819639278557114,
+          "inversion": 0.9431137724550899,
+          "legal_suffix": 0.9513590844062947,
+          "middle_truncation": 0.5261121856866537,
+          "phonetic": 0.7357293868921776,
+          "reorder": 0.9715568862275449,
+          "translit_collapse": 0.8383658969804618,
+          "unicode_norm": 0.9776632302405498,
+          "zero_width": 0.9785407725321889
+        }
+      },
+      {
+        "attacked_recall": 0.8611474219317357,
+        "class_balanced_band_fraction_requested": 0.5,
+        "clean_recall": 0.9828326180257511,
+        "encoder_band_radius": 0.15073000000000003,
+        "fpr": 0.009887487214456188,
+        "judge_cutoff": 3.0772,
+        "judge_flags_all_routed": false,
+        "judge_share_attacked": 0.7023965141612201,
+        "judge_share_by_illustrative_prevalence": {
+          "0.100%": {
+            "alerts_per_10000": 107.38747149173467,
+            "judge_pairs_per_1000": 1490.2610449642598,
+            "judge_share": 0.29805220899285195,
+            "precision": 0.08019067866757772
+          },
+          "1.000%": {
+            "alerts_per_10000": 184.00086561628981,
+            "judge_pairs_per_1000": 1508.4747524042766,
+            "judge_share": 0.3016949504808553,
+            "precision": 0.4680127014878006
+          },
+          "5.000%": {
+            "alerts_per_10000": 524.5048395032017,
+            "judge_pairs_per_1000": 1589.4245632487946,
+            "judge_share": 0.31788491264975893,
+            "precision": 0.8209146580490981
+          }
+        },
+        "judge_share_negatives": 0.2976474599386294,
+        "per_attack": {
+          "abbreviation": 0.8901639344262295,
+          "affix_strip": 0.9375,
+          "flooding": 0.5507868383404864,
+          "homoglyph": 0.9839679358717435,
+          "inversion": 0.9101796407185628,
+          "legal_suffix": 0.9613733905579399,
+          "middle_truncation": 0.5377176015473888,
+          "phonetic": 0.7716701902748414,
+          "reorder": 0.9670658682634731,
+          "translit_collapse": 0.8703374777975134,
+          "unicode_norm": 0.979381443298969,
+          "zero_width": 0.9814020028612304
+        }
+      },
+      {
+        "attacked_recall": 0.8640522875816994,
+        "class_balanced_band_fraction_requested": 0.75,
+        "clean_recall": 0.9828326180257511,
+        "encoder_band_radius": 0.205148,
+        "fpr": 0.009887487214456188,
+        "judge_cutoff": 3.2699,
+        "judge_flags_all_routed": false,
+        "judge_share_attacked": 0.9648511256354394,
+        "judge_share_by_illustrative_prevalence": {
+          "0.100%": {
+            "alerts_per_10000": 107.4165201482343,
+            "judge_pairs_per_1000": 2680.2913541621015,
+            "judge_share": 0.5360582708324203,
+            "precision": 0.08043942276190955
+          },
+          "1.000%": {
+            "alerts_per_10000": 184.2913521812862,
+            "judge_pairs_per_1000": 2699.606347621697,
+            "judge_share": 0.5399212695243394,
+            "precision": 0.4688512387340546
+          },
+          "5.000%": {
+            "alerts_per_10000": 525.9572723281835,
+            "judge_pairs_per_1000": 2785.4507629976765,
+            "judge_share": 0.5570901525995353,
+            "precision": 0.8214092028397257
+          }
+        },
+        "judge_share_negatives": 0.5356290487555404,
+        "per_attack": {
+          "abbreviation": 0.921311475409836,
+          "affix_strip": 0.9375,
+          "flooding": 0.5321888412017167,
+          "homoglyph": 0.9839679358717435,
+          "inversion": 0.874251497005988,
+          "legal_suffix": 0.9699570815450643,
+          "middle_truncation": 0.5570599613152805,
+          "phonetic": 0.813953488372093,
+          "reorder": 0.9491017964071856,
+          "translit_collapse": 0.8916518650088809,
+          "unicode_norm": 0.9810996563573883,
+          "zero_width": 0.9828326180257511
+        }
+      },
+      {
+        "attacked_recall": 0.8689905591866376,
+        "class_balanced_band_fraction_requested": 1,
+        "clean_recall": 0.9842632331902719,
+        "encoder_band_radius": 0.42231900000000006,
+        "fpr": 0.009887487214456188,
+        "judge_cutoff": 3.325,
+        "judge_flags_all_routed": false,
+        "judge_share_attacked": 1.0,
+        "judge_share_by_illustrative_prevalence": {
+          "0.100%": {
+            "alerts_per_10000": 107.46590286428369,
+            "judge_pairs_per_1000": 5000.0,
+            "judge_share": 1.0,
+            "precision": 0.08086197910457854
+          },
+          "1.000%": {
+            "alerts_per_10000": 184.78517934178,
+            "judge_pairs_per_1000": 5000.0,
+            "judge_share": 1.0,
+            "precision": 0.4702707015151612
+          },
+          "5.000%": {
+            "alerts_per_10000": 528.4264081306526,
+            "judge_pairs_per_1000": 5000.0,
+            "judge_share": 1.0,
+            "precision": 0.8222436897701194
+          }
+        },
+        "judge_share_negatives": 1.0,
+        "per_attack": {
+          "abbreviation": 0.9262295081967213,
+          "affix_strip": 0.9423076923076923,
+          "flooding": 0.547925608011445,
+          "homoglyph": 0.9819639278557114,
+          "inversion": 0.8652694610778443,
+          "legal_suffix": 0.9713876967095851,
+          "middle_truncation": 0.5589941972920697,
+          "phonetic": 0.8414376321353065,
+          "reorder": 0.9446107784431138,
+          "translit_collapse": 0.9129662522202486,
+          "unicode_norm": 0.9810996563573883,
+          "zero_width": 0.9856938483547926
+        }
+      }
+    ],
+    "qwen_3epoch": [
+      {
+        "attacked_recall": 0.7468409586056645,
+        "class_balanced_band_fraction_requested": 0.05,
+        "clean_recall": 0.9484978540772532,
+        "encoder_band_radius": 0.019990000000000063,
+        "fpr": 0.009887487214456188,
+        "judge_cutoff": 3.2783,
+        "judge_flags_all_routed": false,
+        "judge_share_attacked": 0.0840958605664488,
+        "judge_share_by_illustrative_prevalence": {
+          "0.100%": {
+            "alerts_per_10000": 106.24440685847395,
+            "judge_pairs_per_1000": 80.46309778220488,
+            "judge_share": 0.016092619556440976,
+            "precision": 0.0702946141532435
+          },
+          "1.000%": {
+            "alerts_per_10000": 172.5702192836827,
+            "judge_pairs_per_1000": 83.52630683670974,
+            "judge_share": 0.016705261367341948,
+            "precision": 0.43277511131741475
+          },
+          "5.000%": {
+            "alerts_per_10000": 467.35160784016597,
+            "judge_pairs_per_1000": 97.14056930117579,
+            "judge_share": 0.019428113860235158,
+            "precision": 0.7990140036718175
+          }
+        },
+        "judge_share_negatives": 0.01602454824411865,
+        "per_attack": {
+          "abbreviation": 0.6983606557377049,
+          "affix_strip": 0.8798076923076923,
+          "flooding": 0.2632331902718169,
+          "homoglyph": 0.9298597194388778,
+          "inversion": 0.9296407185628742,
+          "legal_suffix": 0.8755364806866953,
+          "middle_truncation": 0.4912959381044487,
+          "phonetic": 0.5010570824524313,
+          "reorder": 0.9296407185628742,
+          "translit_collapse": 0.6039076376554174,
+          "unicode_norm": 0.9381443298969072,
+          "zero_width": 0.9356223175965666
+        }
+      },
+      {
+        "attacked_recall": 0.779520697167756,
+        "class_balanced_band_fraction_requested": 0.1,
+        "clean_recall": 0.9613733905579399,
+        "encoder_band_radius": 0.039279000000000064,
+        "fpr": 0.009887487214456188,
+        "judge_cutoff": 3.1941,
+        "judge_flags_all_routed": false,
+        "judge_share_attacked": 0.1690631808278867,
+        "judge_share_by_illustrative_prevalence": {
+          "0.100%": {
+            "alerts_per_10000": 106.57120424409487,
+            "judge_pairs_per_1000": 155.82144955569075,
+            "judge_share": 0.03116428991113815,
+            "precision": 0.07314552769642267
+          },
+          "1.000%": {
+            "alerts_per_10000": 175.83819313989187,
+            "judge_pairs_per_1000": 162.03311130869744,
+            "judge_share": 0.03240662226173949,
+            "precision": 0.44331705373450436
+          },
+          "5.000%": {
+            "alerts_per_10000": 483.69147712121173,
+            "judge_pairs_per_1000": 189.64049687761604,
+            "judge_share": 0.03792809937552321,
+            "precision": 0.8058036310741219
+          }
+        },
+        "judge_share_negatives": 0.031026252983293555,
+        "per_attack": {
+          "abbreviation": 0.7491803278688525,
+          "affix_strip": 0.8846153846153846,
+          "flooding": 0.3361945636623748,
+          "homoglyph": 0.9478957915831663,
+          "inversion": 0.9491017964071856,
+          "legal_suffix": 0.8984263233190272,
+          "middle_truncation": 0.528046421663443,
+          "phonetic": 0.5496828752642706,
+          "reorder": 0.9431137724550899,
+          "translit_collapse": 0.6607460035523979,
+          "unicode_norm": 0.9536082474226805,
+          "zero_width": 0.9527896995708155
+        }
+      },
+      {
+        "attacked_recall": 0.821205519244735,
+        "class_balanced_band_fraction_requested": 0.2,
+        "clean_recall": 0.9799713876967096,
+        "encoder_band_radius": 0.074604,
+        "fpr": 0.009887487214456188,
+        "judge_cutoff": 4.4559,
+        "judge_flags_all_routed": false,
+        "judge_share_attacked": 0.3218591140159768,
+        "judge_share_by_illustrative_prevalence": {
+          "0.100%": {
+            "alerts_per_10000": 106.98805246486465,
+            "judge_pairs_per_1000": 393.30721578828644,
+            "judge_share": 0.07866144315765729,
+            "precision": 0.07675674996649018
+          },
+          "1.000%": {
+            "alerts_per_10000": 180.00667534758975,
+            "judge_pairs_per_1000": 404.26206582694954,
+            "judge_share": 0.08085241316538991,
+            "precision": 0.4562083698612851
+          },
+          "5.000%": {
+            "alerts_per_10000": 504.5338881597013,
+            "judge_pairs_per_1000": 452.9502882210075,
+            "judge_share": 0.0905900576442015,
+            "precision": 0.8138259277687973
+          }
+        },
+        "judge_share_negatives": 0.07841800204568701,
+        "per_attack": {
+          "abbreviation": 0.8049180327868852,
+          "affix_strip": 0.9134615384615384,
+          "flooding": 0.4206008583690987,
+          "homoglyph": 0.969939879759519,
+          "inversion": 0.9610778443113772,
+          "legal_suffix": 0.927038626609442,
+          "middle_truncation": 0.539651837524178,
+          "phonetic": 0.6659619450317125,
+          "reorder": 0.9625748502994012,
+          "translit_collapse": 0.7477797513321492,
+          "unicode_norm": 0.9759450171821306,
+          "zero_width": 0.9713876967095851
+        }
+      },
+      {
+        "attacked_recall": 0.8499636891793755,
+        "class_balanced_band_fraction_requested": 0.3,
+        "clean_recall": 0.9828326180257511,
+        "encoder_band_radius": 0.10467399999999993,
+        "fpr": 0.009887487214456188,
+        "judge_cutoff": 4.6061,
+        "judge_flags_all_routed": false,
+        "judge_share_attacked": 0.4562091503267974,
+        "judge_share_by_illustrative_prevalence": {
+          "0.100%": {
+            "alerts_per_10000": 107.27563416421107,
+            "judge_pairs_per_1000": 720.9615776302566,
+            "judge_share": 0.1441923155260513,
+            "precision": 0.0792317561952887
+          },
+          "1.000%": {
+            "alerts_per_10000": 182.8824923410538,
+            "judge_pairs_per_1000": 735.0163900086685,
+            "judge_share": 0.1470032780017337,
+            "precision": 0.4647594629202098
+          },
+          "5.000%": {
+            "alerts_per_10000": 518.9129731270215,
+            "judge_pairs_per_1000": 797.4822228016106,
+            "judge_share": 0.15949644456032214,
+            "precision": 0.8189848136359063
+          }
+        },
+        "judge_share_negatives": 0.1438799863620866,
+        "per_attack": {
+          "abbreviation": 0.8590163934426229,
+          "affix_strip": 0.9278846153846154,
+          "flooding": 0.49642346208869814,
+          "homoglyph": 0.9739478957915831,
+          "inversion": 0.9670658682634731,
+          "legal_suffix": 0.9456366237482118,
+          "middle_truncation": 0.5783365570599613,
+          "phonetic": 0.7103594080338267,
+          "reorder": 0.9730538922155688,
+          "translit_collapse": 0.8117229129662522,
+          "unicode_norm": 0.979381443298969,
+          "zero_width": 0.977110157367668
+        }
+      },
+      {
+        "attacked_recall": 0.8547567175018156,
+        "class_balanced_band_fraction_requested": 0.4,
+        "clean_recall": 0.9828326180257511,
+        "encoder_band_radius": 0.129703,
+        "fpr": 0.009887487214456188,
+        "judge_cutoff": 5.0173,
+        "judge_flags_all_routed": false,
+        "judge_share_attacked": 0.5758896151053013,
+        "judge_share_by_illustrative_prevalence": {
+          "0.100%": {
+            "alerts_per_10000": 107.32356444743546,
+            "judge_pairs_per_1000": 1123.4761067867437,
+            "judge_share": 0.22469522135734873,
+            "precision": 0.07964296768399405
+          },
+          "1.000%": {
+            "alerts_per_10000": 183.36179517329785,
+            "judge_pairs_per_1000": 1139.2956740726875,
+            "judge_share": 0.22785913481453748,
+            "precision": 0.46615856737984757
+          },
+          "5.000%": {
+            "alerts_per_10000": 521.3094872882416,
+            "judge_pairs_per_1000": 1209.6048620102154,
+            "judge_share": 0.24192097240204308,
+            "precision": 0.8198169593537484
+          }
+        },
+        "judge_share_negatives": 0.2243436754176611,
+        "per_attack": {
+          "abbreviation": 0.8786885245901639,
+          "affix_strip": 0.9278846153846154,
+          "flooding": 0.5007153075822603,
+          "homoglyph": 0.9759519038076152,
+          "inversion": 0.9476047904191617,
+          "legal_suffix": 0.9556509298998569,
+          "middle_truncation": 0.5609284332688588,
+          "phonetic": 0.7441860465116279,
+          "reorder": 0.9745508982035929,
+          "translit_collapse": 0.8401420959147424,
+          "unicode_norm": 0.979381443298969,
+          "zero_width": 0.9756795422031473
+        }
+      },
+      {
+        "attacked_recall": 0.8634713144517067,
+        "class_balanced_band_fraction_requested": 0.5,
+        "clean_recall": 0.9842632331902719,
+        "encoder_band_radius": 0.15073000000000003,
+        "fpr": 0.009887487214456188,
+        "judge_cutoff": 5.0803,
+        "judge_flags_all_routed": false,
+        "judge_share_attacked": 0.7023965141612201,
+        "judge_share_by_illustrative_prevalence": {
+          "0.100%": {
+            "alerts_per_10000": 107.41071041693438,
+            "judge_pairs_per_1000": 1490.2610449642598,
+            "judge_share": 0.29805220899285195,
+            "precision": 0.08038968470648637
+          },
+          "1.000%": {
+            "alerts_per_10000": 184.23325486828693,
+            "judge_pairs_per_1000": 1508.4747524042766,
+            "judge_share": 0.3016949504808553,
+            "precision": 0.4686837428286356
+          },
+          "5.000%": {
+            "alerts_per_10000": 525.6667857631871,
+            "judge_pairs_per_1000": 1589.4245632487946,
+            "judge_share": 0.31788491264975893,
+            "precision": 0.8213105125122938
+          }
+        },
+        "judge_share_negatives": 0.2976474599386294,
+        "per_attack": {
+          "abbreviation": 0.8836065573770492,
+          "affix_strip": 0.9326923076923077,
+          "flooding": 0.5150214592274678,
+          "homoglyph": 0.9779559118236473,
+          "inversion": 0.9326347305389222,
+          "legal_suffix": 0.9656652360515021,
+          "middle_truncation": 0.5764023210831721,
+          "phonetic": 0.7843551797040169,
+          "reorder": 0.9745508982035929,
+          "translit_collapse": 0.872113676731794,
+          "unicode_norm": 0.9810996563573883,
+          "zero_width": 0.9785407725321889
+        }
+      },
+      {
+        "attacked_recall": 0.879448075526507,
+        "class_balanced_band_fraction_requested": 0.75,
+        "clean_recall": 0.9871244635193133,
+        "encoder_band_radius": 0.205148,
+        "fpr": 0.009887487214456188,
+        "judge_cutoff": 5.1327,
+        "judge_flags_all_routed": false,
+        "judge_share_attacked": 0.9648511256354394,
+        "judge_share_by_illustrative_prevalence": {
+          "0.100%": {
+            "alerts_per_10000": 107.57047802768238,
+            "judge_pairs_per_1000": 2680.2913541621015,
+            "judge_share": 0.5360582708324203,
+            "precision": 0.0817555236019485
+          },
+          "1.000%": {
+            "alerts_per_10000": 185.83093097576696,
+            "judge_pairs_per_1000": 2699.606347621697,
+            "judge_share": 0.5399212695243394,
+            "precision": 0.4732517191345236
+          },
+          "5.000%": {
+            "alerts_per_10000": 533.6551663005873,
+            "judge_pairs_per_1000": 2785.4507629976765,
+            "judge_share": 0.5570901525995353,
+            "precision": 0.8239853477134221
+          }
+        },
+        "judge_share_negatives": 0.5356290487555404,
+        "per_attack": {
+          "abbreviation": 0.919672131147541,
+          "affix_strip": 0.9423076923076923,
+          "flooding": 0.5436337625178826,
+          "homoglyph": 0.9799599198396793,
+          "inversion": 0.9296407185628742,
+          "legal_suffix": 0.9785407725321889,
+          "middle_truncation": 0.6189555125725339,
+          "phonetic": 0.8350951374207188,
+          "reorder": 0.9700598802395209,
+          "translit_collapse": 0.8987566607460036,
+          "unicode_norm": 0.979381443298969,
+          "zero_width": 0.9799713876967096
+        }
+      },
+      {
+        "attacked_recall": 0.8877269426289034,
+        "class_balanced_band_fraction_requested": 1,
+        "clean_recall": 0.9899856938483548,
+        "encoder_band_radius": 0.42231900000000006,
+        "fpr": 0.009887487214456188,
+        "judge_cutoff": 5.1919,
+        "judge_flags_all_routed": false,
+        "judge_share_attacked": 1.0,
+        "judge_share_by_illustrative_prevalence": {
+          "0.100%": {
+            "alerts_per_10000": 107.65326669870635,
+            "judge_pairs_per_1000": 5000.0,
+            "judge_share": 1.0,
+            "precision": 0.08246168182832961
+          },
+          "1.000%": {
+            "alerts_per_10000": 186.65881768600659,
+            "judge_pairs_per_1000": 5000.0,
+            "judge_share": 1.0,
+            "precision": 0.4755880025567388
+          },
+          "5.000%": {
+            "alerts_per_10000": 537.7945998517855,
+            "judge_pairs_per_1000": 5000.0,
+            "judge_share": 1.0,
+            "precision": 0.8253401418251115
+          }
+        },
+        "judge_share_negatives": 1.0,
+        "per_attack": {
+          "abbreviation": 0.9295081967213115,
+          "affix_strip": 0.9471153846153846,
+          "flooding": 0.5579399141630901,
+          "homoglyph": 0.9839679358717435,
+          "inversion": 0.9311377245508982,
+          "legal_suffix": 0.9814020028612304,
+          "middle_truncation": 0.6266924564796905,
+          "phonetic": 0.8625792811839323,
+          "reorder": 0.9700598802395209,
+          "translit_collapse": 0.9253996447602132,
+          "unicode_norm": 0.9810996563573883,
+          "zero_width": 0.9828326180257511
+        }
+      }
+    ]
+  },
+  "scope": "Dev-only fitted score replay; no model inference or test data",
+  "selection_status": "Unselected dev sweep; no deployed or test-validated policy",
+  "systems": {
+    "d028": {
+      "attacked_recall": 0.7042846768336964,
+      "clean_recall": 0.932761087267525,
+      "fpr": 0.009887487214456188,
+      "per_attack": {
+        "abbreviation": 0.6147540983606558,
+        "affix_strip": 0.8413461538461539,
+        "flooding": 0.19313304721030042,
+        "homoglyph": 0.905811623246493,
+        "inversion": 0.9146706586826348,
+        "legal_suffix": 0.8340486409155937,
+        "middle_truncation": 0.425531914893617,
+        "phonetic": 0.44820295983086683,
+        "reorder": 0.9101796407185628,
+        "translit_collapse": 0.5381882770870338,
+        "unicode_norm": 0.9192439862542955,
+        "zero_width": 0.9155937052932761
+      },
+      "threshold": 0.817393
+    },
+    "d028_f1": {
+      "attacked_recall": 0.6888888888888889,
+      "clean_recall": 0.9256080114449213,
+      "fpr": 0.009887487214456188,
+      "per_attack": {
+        "abbreviation": 0.5868852459016394,
+        "affix_strip": 0.8076923076923077,
+        "flooding": 0.18454935622317598,
+        "homoglyph": 0.8957915831663327,
+        "inversion": 0.9041916167664671,
+        "legal_suffix": 0.8154506437768241,
+        "middle_truncation": 0.37524177949709864,
+        "phonetic": 0.4418604651162791,
+        "reorder": 0.9041916167664671,
+        "translit_collapse": 0.5275310834813499,
+        "unicode_norm": 0.9106529209621993,
+        "zero_width": 0.9055793991416309
+      },
+      "threshold": 0.826983
+    },
+    "d028_f2": {
+      "attacked_recall": 0.6964415395787945,
+      "clean_recall": 0.9370529327610873,
+      "fpr": 0.009887487214456188,
+      "per_attack": {
+        "abbreviation": 0.6147540983606558,
+        "affix_strip": 0.8365384615384616,
+        "flooding": 0.16738197424892703,
+        "homoglyph": 0.9098196392785571,
+        "inversion": 0.9161676646706587,
+        "legal_suffix": 0.8082975679542204,
+        "middle_truncation": 0.4081237911025145,
+        "phonetic": 0.42917547568710357,
+        "reorder": 0.9101796407185628,
+        "translit_collapse": 0.5257548845470693,
+        "unicode_norm": 0.9243986254295533,
+        "zero_width": 0.9184549356223176
+      },
+      "threshold": 0.823509
+    },
+    "mmbert_f0": {
+      "attacked_recall": 0.788235294117647,
+      "clean_recall": 0.9713876967095851,
+      "fpr": 0.009887487214456188,
+      "per_attack": {
+        "abbreviation": 0.7327868852459016,
+        "affix_strip": 0.9086538461538461,
+        "flooding": 0.36623748211731044,
+        "homoglyph": 0.9599198396793587,
+        "inversion": 0.9281437125748503,
+        "legal_suffix": 0.9170243204577968,
+        "middle_truncation": 0.4622823984526112,
+        "phonetic": 0.6067653276955602,
+        "reorder": 0.9446107784431138,
+        "translit_collapse": 0.7051509769094139,
+        "unicode_norm": 0.9656357388316151,
+        "zero_width": 0.9713876967095851
+      },
+      "threshold": 0.793279
+    },
+    "mmbert_f1": {
+      "attacked_recall": 0.7734204793028322,
+      "clean_recall": 0.9699570815450643,
+      "fpr": 0.009887487214456188,
+      "per_attack": {
+        "abbreviation": 0.7114754098360656,
+        "affix_strip": 0.8846153846153846,
+        "flooding": 0.32045779685264664,
+        "homoglyph": 0.9579158316633266,
+        "inversion": 0.9236526946107785,
+        "legal_suffix": 0.9055793991416309,
+        "middle_truncation": 0.4564796905222437,
+        "phonetic": 0.572938689217759,
+        "reorder": 0.938622754491018,
+        "translit_collapse": 0.6838365896980462,
+        "unicode_norm": 0.9639175257731959,
+        "zero_width": 0.9656652360515021
+      },
+      "threshold": 0.797895
+    },
+    "mmbert_f2": {
+      "attacked_recall": 0.7860566448801742,
+      "clean_recall": 0.9656652360515021,
+      "fpr": 0.009887487214456188,
+      "per_attack": {
+        "abbreviation": 0.7491803278688525,
+        "affix_strip": 0.9038461538461539,
+        "flooding": 0.3319027181688126,
+        "homoglyph": 0.9498997995991983,
+        "inversion": 0.9281437125748503,
+        "legal_suffix": 0.9198855507868383,
+        "middle_truncation": 0.5203094777562862,
+        "phonetic": 0.587737843551797,
+        "reorder": 0.9416167664670658,
+        "translit_collapse": 0.69449378330373,
+        "unicode_norm": 0.9587628865979382,
+        "zero_width": 0.9628040057224606
+      },
+      "threshold": 0.793154
+    },
+    "qwen_1epoch": {
+      "attacked_recall": 0.8689905591866376,
+      "clean_recall": 0.9842632331902719,
+      "fpr": 0.009887487214456188,
+      "per_attack": {
+        "abbreviation": 0.9262295081967213,
+        "affix_strip": 0.9423076923076923,
+        "flooding": 0.547925608011445,
+        "homoglyph": 0.9819639278557114,
+        "inversion": 0.8652694610778443,
+        "legal_suffix": 0.9713876967095851,
+        "middle_truncation": 0.5589941972920697,
+        "phonetic": 0.8414376321353065,
+        "reorder": 0.9446107784431138,
+        "translit_collapse": 0.9129662522202486,
+        "unicode_norm": 0.9810996563573883,
+        "zero_width": 0.9856938483547926
+      },
+      "threshold": 3.325
+    },
+    "qwen_3epoch": {
+      "attacked_recall": 0.8877269426289034,
+      "clean_recall": 0.9899856938483548,
+      "fpr": 0.009887487214456188,
+      "per_attack": {
+        "abbreviation": 0.9295081967213115,
+        "affix_strip": 0.9471153846153846,
+        "flooding": 0.5579399141630901,
+        "homoglyph": 0.9839679358717435,
+        "inversion": 0.9311377245508982,
+        "legal_suffix": 0.9814020028612304,
+        "middle_truncation": 0.6266924564796905,
+        "phonetic": 0.8625792811839323,
+        "reorder": 0.9700598802395209,
+        "translit_collapse": 0.9253996447602132,
+        "unicode_norm": 0.9810996563573883,
+        "zero_width": 0.9828326180257511
+      },
+      "threshold": 5.1919
+    },
+    "qwen_zero_shot": {
+      "attacked_recall": 0.2981844589687727,
+      "clean_recall": 0.3447782546494993,
+      "fpr": 0.009887487214456188,
+      "per_attack": {
+        "abbreviation": 0.33278688524590166,
+        "affix_strip": 0.1778846153846154,
+        "flooding": 0.351931330472103,
+        "homoglyph": 0.35671342685370744,
+        "inversion": 0.3398203592814371,
+        "legal_suffix": 0.2804005722460658,
+        "middle_truncation": 0.16247582205029013,
+        "phonetic": 0.09302325581395349,
+        "reorder": 0.35479041916167664,
+        "translit_collapse": 0.16873889875666073,
+        "unicode_norm": 0.41237113402061853,
+        "zero_width": 0.3805436337625179
+      },
+      "threshold": 1.6917
+    }
+  }
+}

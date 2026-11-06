@@ -295,3 +295,20 @@ Status: Decided. Probe (`modal run scripts/modal_judge.py::probe`, six obvious p
 - **Public-data source screen (2026-11-05).** The owner chose a suitable public dataset. The [candidate assessment](week8/PUBLIC_DATASET_ASSESSMENT.md) prioritizes expert-labeled OpenSanctions Pairs for a pairwise name-only transfer check, subject to gated access and CC BY-NC 4.0 terms. Tamga v1.0 is a secondary cross-script diagnostic: 1,248/1,250 OFAC-source IDs overlap Atlas, so those rows must be excluded. Neither source alone gives a whole-list or real-traffic screening validation. No external scores have been generated.
 - **No old-test reuse.** The original Gate 3 and supplemental test scorers are closed. The old Week 9 wording about rerunning all systems on test is superseded. Any new confirmatory analysis must use new sealed data; a dev-only router result is labeled exploratory. Keep the supplemental 80-input freeze intact until the source and weights are archived.
 - **First Phase 3 diagnostic.** `scripts/phase3_shortlist_coverage.py` reads the saved D-028 dev shortlist and OFAC names without model inference. Its output is `data/results/dev_d028_top5_coverage.json`: target primary name or strong alias in top five for 96.7% of 6,885 noncollision attacked dev queries (95% entity-cluster CI 96.0–97.3) and 99.6% of 699 clean dev queries (99.0–100.0). This is an optimistic retrieval ceiling, not recall at 1% FPR or a router result.
+
+## D-037: Retain mmBERT and both fine-tuned Qwen pipelines throughout Phase 3 (2026-11-05)
+
+**Status:** Decided by the owner for the reporting scope; the router policy and serving behavior remain open.
+
+- D-028 seed 0 supplies the fixed shortlist for the router, but Phase 3 accuracy and per-attack views retain all three D-028 seeds, all three mmBERT seeds, zero-shot Qwen, and both one- and three-epoch Qwen SFT pipelines wherever scores are matched. The latency/cost view will measure D-028, mmBERT, each D-028+Qwen pipeline, and the selected router on common hardware and inputs.
+- Keep full-list encoders and shortlist-plus-judge pipelines visibly distinct. Keep the original Gate 3 and supplemental corrected panels distinct; neither is rescored. A pairwise public-data transfer check, if feasible, is a third task with its own protocol.
+- The [Week 8 decision brief](week8/DECISION_BRIEF.md) and `data/results/dev_phase3_router_sweep.json` are saved-dev decision aids only. They do not select a deployment winner or change D-028 or D-033.
+
+## D-038: First measured router uses the 30% dev band and explicit unresolved fallback (2026-11-05)
+
+**Status:** Owner chose the provisional first-measurement policy. This is not a held-out selection or a locked production policy.
+
+- Use D-028 seed 0's fixed top-five shortlist and the three-epoch Qwen LoRA adapter for the first routed path measurement. The adapter leads on the saved matched dev comparison; the one-epoch adapter stays in accuracy and latency/cost comparisons. The supplemental test result is not used to choose an adapter.
+- The first timing target is the 30% class-balanced dev uncertainty band around the encoder's corrected-high 1%-FPR threshold. Saved dev fit gives encoder threshold `0.817393`, radius `0.104674` (unrounded value in the manifest), and strict judge threshold `4.6061`. The dev-fitted replay gives 85.0% attacked recall and 0.99% panel FPR, with 14.7% illustrative judge usage at 1% prevalence. These numbers are optimistic decision aids, not a measured latency/cost or new test result.
+- If the judge is unavailable or returns an invalid score for a query inside the band, return `unresolved` for manual review with a decision trace. Never silently clear it. The [trace manifest](../data/results/dev_phase3_router_trace_manifest.json) and [trace CSV](../data/results/dev_phase3_router_trace.csv) record the local score replay. No raw query names are logged.
+- Measure warm and cold routed paths before deciding whether to keep this band. Any change is made and recorded using dev evidence before an external sealed sample is scored. The original and supplemental test scorers stay closed.

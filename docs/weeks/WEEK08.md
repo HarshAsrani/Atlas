@@ -5,9 +5,11 @@
 | 50 | Preserve the Phase 2 artifacts; complete the [Phase 3 protocol](../week8/PHASE3_PROTOCOL.md), including the local prior-work matcher feasibility check and new-data choices before any new evaluation | 4 |
 | 51 | Measure saved D-028 top-five dev coverage and check the existing same-shortlist zero-shot/SFT score alignment | 3 |
 | 52-54 | Build one minimal encoder-to-judge router with a decision trace, prediction log, fallback, and local end-to-end checks | 11 |
-| 54-55 | Dev-only matched ablation: encoder-only, judge on every top-five shortlist, routed; false alerts, attack breakdown, judge share, and cost inputs | 8 |
+| 54-55 | Dev-only matched ablation: three D-028 and mmBERT seeds, both Qwen adapters and zero-shot control, selected router; false alerts, attack breakdown, judge share, and cost inputs | 8 |
 | 56 | **OSS decision:** a validated, reproducible candidate -> proceed; otherwise write the investigation | 3 |
 | | Gate 4 prep | 1 |
 
 **Public hook:** shortlist-ceiling and router Pareto figures, clearly labeled dev-only until independently validated.
 **Cut order if slipping:** keep the protocol, matched ablation, and trace; move demo polish and optional prior-work integration to a later week. The original test set stays closed.
+
+The [decision brief](../week8/DECISION_BRIEF.md) gives the current saved-dev tradeoffs and the reporting contract. D-028 supplies the router shortlist; mmBERT and both Qwen adapters remain visible as separate comparators through Weeks 8–10.

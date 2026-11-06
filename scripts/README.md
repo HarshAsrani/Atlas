@@ -10,8 +10,12 @@
 | Metrics and audits | `stats.py`, `evalio.py`, `power.py` | `report_baselines.py`, `compare_arms.py`, `seed_summary.py`, `make_pool_review.py` |
 | Challenger analysis | same modules above | `report_model_challengers.py`, `make_supplemental_audit.py`, `lock_supplemental_audit.py`, `report_supplemental_challengers.py` |
 | Phase 3 first check | saved dev candidates and OFAC names | `phase3_shortlist_coverage.py` (dev-only; writes `dev_d028_top5_coverage.json`) |
+| Phase 3 decision sweep | saved aligned dev scores | `phase3_dev_router.py` (dev-only; writes `dev_phase3_router_sweep.json`; no inference) |
+| Phase 3 selected trace | `phase3_router_policy.py` pure policy and saved dev scores | `python -m scripts.phase3_router_trace` (writes a per-query dev trace and manifest; no inference) |
 | Remote runs and serving | `serving/modal_app.py`, `smoke.py` | `modal_judge_sft.py`, `modal_model_challengers.py`, `modal_supplemental_challengers.py`, `modal_serving_smoke.py` |
 
 Start with [the README](../README.md) for the current result and safe checks. Use [the reproduction guide](../docs/REPRODUCE.md) for the original experiment, [the challenger guide](../docs/CHALLENGER_REPRODUCE.md) for mmBERT/Qwen, and [the gate report](../docs/GATES.md) for the formal test result. `docs/DECISIONS.md` records why configurations were chosen; it is not a runbook.
 
 The original Gate 3 and supplemental test scorers have already run. Reanalyse their saved scores only; do not start another test scorer. The supplemental freeze hashes the Makefile, selected scripts, and all `src/atlas/*.py` files. Preserve those exact files until their snapshot is committed or otherwise archived, then make later code changes in a separate revision.
+
+The new Phase 3 scripts run as modules from the repository root: `python -m scripts.phase3_dev_router` for the saved-dev sweep, then `python -m scripts.phase3_router_trace` for the owner-chosen dev trace. They refuse to overwrite their outputs.
