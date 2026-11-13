@@ -1,0 +1,31 @@
+{
+  "freeze_sha256": "f27545e4b0a90cb127297f9f9ab27c05ea0990e2f525efc8515dbcd666b65774",
+  "pair_count": 2000,
+  "runtime": {
+    "flash-linear-attention": "0.6.0",
+    "peft": "0.21.2",
+    "python": "3.12.10",
+    "rapidfuzz": "3.14.6",
+    "torch": "2.14.1+cu130",
+    "transformers": "5.20.2"
+  },
+  "score_sha256": {
+    "d028_encoder": "b2fda3dceebce0cda8da28fc54912e127e24385729cfd21405a6be27d88e25e2",
+    "jaro_winkler": "f861f1821125b4c4f28ffc811f2879b174fa76ff43704e30e784f7d5bea4befa",
+    "mmbert_encoder": "5c0facb8584ec4c37e7560bfcac6a6ba76bec24585ab4768457ee04a663afa3f",
+    "qwen_one_epoch": "e361bbcfc91f85a5473d96315780b08dbc96b16aff6bf97595588c40359437ba",
+    "qwen_three_epoch": "0e9b6215919fa754ca5cf2ca22bb99ab9456ee7c0d25d2d4650078f5deb0c92f",
+    "qwen_zero_shot": "4701a9003e927f56c4012e00a32e4aff78085bc9e918205f6701396b127807ac",
+    "token_set": "ab78846b97e02bd65b943aa019a09a79cfe57bebea918b5edb5e2c3b752f2b14"
+  },
+  "seconds": {
+    "d028_encoder": 8.682130408,
+    "jaro_winkler": 0.01387772300000023,
+    "mmbert_encoder": 7.190494267999998,
+    "qwen_one_epoch": 53.231986519,
+    "qwen_three_epoch": 52.83433942800002,
+    "qwen_zero_shot": 99.5669423,
+    "token_set": 0.016046726999999095
+  },
+  "status": "label_free_exploratory_scores_complete"
+}

@@ -1,0 +1,126 @@
+{
+  "bf16": {
+    "cutoff": 4.625,
+    "fixed_repeat_query_count": 504,
+    "full_dev_query_count": 10517,
+    "input_sha256": {
+      "data/results/dev_phase3_router_bf16_trace.csv": "57d4c17ffbe004b4b8417acade1669717e90a2d7abe12428306dab3a3100dcf2",
+      "data/results/phase3_bf16_repeat_plan.json": "91c3d85dd9a709a5e1bc866870f16d29e7f7c778c97946834720a54d3563a7a5",
+      "data/results/phase3_bf16_repeat_report.json": "44ba1dbc347458aa56aada3448f4baa2ef7fb4b44d9f746c456d6c4ee728bb5a",
+      "data/results/phase3_vllm_bf16_full_dev.json": "cf65dcf041884c84d0988ec0ab6ff4aa1a57ab25e11e0a26353b50e28c5c8a54",
+      "data/results/phase3_vllm_bf16_repeat.json": "c2f306c42440b325615bf7d6f311ac35c0a87ca6a99a1fd8ee970d4eadebca6a"
+    },
+    "original_flip_cover_band": {
+      "four_way_disagreement_ids": [
+        "A00291",
+        "A00647",
+        "A01257",
+        "A01578",
+        "A02026",
+        "A02535",
+        "A02620",
+        "A02956",
+        "A03377",
+        "A03653",
+        "A04428",
+        "A04949",
+        "A06062",
+        "A06079",
+        "A06275",
+        "A06400"
+      ],
+      "full_dev_review_counts": {
+        "by_kind": {
+          "attacked": 63,
+          "clean": 0,
+          "negatives": 16
+        },
+        "total": 79
+      },
+      "half_width": 0.1875
+    },
+    "original_flip_ids": [
+      "A00413",
+      "A03408",
+      "A04577",
+      "A05036",
+      "A05276",
+      "A05361",
+      "A05622",
+      "A06563",
+      "A06673",
+      "N01946"
+    ],
+    "routed_full_dev_query_count": 3704,
+    "smallest_observed_four_way_agreement_band": {
+      "full_dev_review_counts": {
+        "by_kind": {
+          "attacked": 347,
+          "clean": 3,
+          "negatives": 64
+        },
+        "total": 414
+      },
+      "half_width": 1.0625
+    }
+  },
+  "fp32": {
+    "cutoff": 4.5931,
+    "fixed_repeat_query_count": 496,
+    "full_dev_query_count": 10517,
+    "input_sha256": {
+      "data/results/dev_phase3_router_fp32_trace.csv": "4b4cfab6f313b7df51d91788234db7e87b701d2fc58e80622dbb3378900c2859",
+      "data/results/phase3_fp32_repeat_plan.json": "5890e9fdb5c0055ee7eca4158fbe333b0dc2eae58dd294ee34cdc08a1e036395",
+      "data/results/phase3_fp32_repeat_report.json": "284f3fffb2b8394fb9155b16e5bf7fbb645dd86a1c6baa7826dc38d2f99367a4",
+      "data/results/phase3_vllm_fp32_full_dev.json": "590fbdda56f918e220cc1dd616fdf79409327bf7d1786fbf5991ead6be930ae1",
+      "data/results/phase3_vllm_fp32_repeat.json": "9162c77534727fdce081b3d2afb89806d8f351b7ad15c79d23aa81fbe95bcc81"
+    },
+    "original_flip_cover_band": {
+      "four_way_disagreement_ids": [
+        "A00652",
+        "A01207",
+        "A02026",
+        "A02220",
+        "A02253",
+        "A03502",
+        "A04091",
+        "A04900",
+        "A05512",
+        "N00405"
+      ],
+      "full_dev_review_counts": {
+        "by_kind": {
+          "attacked": 37,
+          "clean": 0,
+          "negatives": 11
+        },
+        "total": 48
+      },
+      "half_width": 0.1304
+    },
+    "original_flip_ids": [
+      "A02311",
+      "A04738",
+      "A06306",
+      "A06591",
+      "N00136",
+      "N01713",
+      "N02016"
+    ],
+    "routed_full_dev_query_count": 3704,
+    "smallest_observed_four_way_agreement_band": {
+      "full_dev_review_counts": {
+        "by_kind": {
+          "attacked": 109,
+          "clean": 1,
+          "negatives": 20
+        },
+        "total": 130
+      },
+      "half_width": 0.3615
+    }
+  },
+  "scope": "Bands fitted to observed restarts; not a selected or independently validated policy",
+  "script_sha256": "11449c56d1bf800621fdf32fc527e3e68f3cb363f263953def55b76eead095d4",
+  "status": "dev_repeat_score_diagnostic_only"
+}

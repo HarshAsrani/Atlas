@@ -13,3 +13,5 @@
 **Cut order if slipping:** keep the protocol, matched ablation, and trace; move demo polish and optional prior-work integration to a later week. The original test set stays closed.
 
 The [decision brief](../week8/DECISION_BRIEF.md) gives the current saved-dev tradeoffs and the reporting contract. D-028 supplies the router shortlist; mmBERT and both Qwen adapters remain visible as separate comparators through Weeks 8–10.
+
+**Live timing completed, 2026-11-05:** The [L4 dev-only report](../week8/LIVE_LATENCY.md) compares all five planned paths on 300 matched queries. The provisional router is now connected to live inference and measured; independent cold-start/network timing remains open. The pinned OpenSanctions [public name-scorer fixture](../../data/results/phase3_ofac_fixture.json) subsequently passed locally, but that scorer has not yet been measured on Atlas dev shortlists.

@@ -1,0 +1,228 @@
+{
+  "acceptance": {
+    "cutoff_refit_allowed": false,
+    "decision_flips_vs_full_dev_or_between_repeats": 0,
+    "maximum_false_alerts_on_2933_dev_negatives_each_repeat": 29
+  },
+  "counts": {
+    "near_cutoff": 99,
+    "query_union": 504,
+    "routed_negatives": 422
+  },
+  "input_sha256": {
+    "data/results/dev_phase3_router_bf16_calibration.json": "285f058b245b3125527e890029f820045bc97c948c819a56c6717bb10289d4fc",
+    "data/results/dev_phase3_router_bf16_trace.csv": "57d4c17ffbe004b4b8417acade1669717e90a2d7abe12428306dab3a3100dcf2",
+    "data/results/phase3_bf16_repeat_plan.json": "91c3d85dd9a709a5e1bc866870f16d29e7f7c778c97946834720a54d3563a7a5",
+    "data/results/phase3_vllm_bf16_repeat.json": "c2f306c42440b325615bf7d6f311ac35c0a87ca6a99a1fd8ee970d4eadebca6a"
+  },
+  "pairwise_decision_flip_ids": {
+    "1_vs_2": [
+      "A00413",
+      "A03408",
+      "A04577",
+      "A05276",
+      "A05361"
+    ],
+    "1_vs_3": [
+      "A03408",
+      "A05622",
+      "A06673"
+    ],
+    "2_vs_3": [
+      "A00413",
+      "A04577",
+      "A05276",
+      "A05361",
+      "A05622",
+      "A06673"
+    ]
+  },
+  "per_repeat": [
+    {
+      "decision_flips_vs_full_dev": [
+        {
+          "baseline_score": 4.75,
+          "baseline_status": "alert",
+          "id": "A00413",
+          "kind": "attacked",
+          "repeat_score": 4.625,
+          "repeat_status": "clear"
+        },
+        {
+          "baseline_score": 4.8125,
+          "baseline_status": "alert",
+          "id": "A05036",
+          "kind": "attacked",
+          "repeat_score": 4.625,
+          "repeat_status": "clear"
+        },
+        {
+          "baseline_score": 4.75,
+          "baseline_status": "alert",
+          "id": "A06563",
+          "kind": "attacked",
+          "repeat_score": 4.625,
+          "repeat_status": "clear"
+        },
+        {
+          "baseline_score": 4.6875,
+          "baseline_status": "alert",
+          "id": "N01946",
+          "kind": "negatives",
+          "repeat_score": 4.625,
+          "repeat_status": "clear"
+        }
+      ],
+      "false_alerts_on_2933_dev_negatives": 27,
+      "flip_counts_by_kind": {
+        "attacked": 3,
+        "negatives": 1
+      },
+      "max_abs_score_drift_vs_full_dev": 1.25,
+      "mean_abs_score_drift_vs_full_dev": 0.043154761904761904,
+      "ready_seconds": 274.24814085,
+      "server_start": 1
+    },
+    {
+      "decision_flips_vs_full_dev": [
+        {
+          "baseline_score": 4.625,
+          "baseline_status": "clear",
+          "id": "A03408",
+          "kind": "attacked",
+          "repeat_score": 4.6875,
+          "repeat_status": "alert"
+        },
+        {
+          "baseline_score": 4.5625,
+          "baseline_status": "clear",
+          "id": "A04577",
+          "kind": "attacked",
+          "repeat_score": 4.6875,
+          "repeat_status": "alert"
+        },
+        {
+          "baseline_score": 4.8125,
+          "baseline_status": "alert",
+          "id": "A05036",
+          "kind": "attacked",
+          "repeat_score": 4.625,
+          "repeat_status": "clear"
+        },
+        {
+          "baseline_score": 4.75,
+          "baseline_status": "alert",
+          "id": "A05276",
+          "kind": "attacked",
+          "repeat_score": 4.625,
+          "repeat_status": "clear"
+        },
+        {
+          "baseline_score": 4.625,
+          "baseline_status": "clear",
+          "id": "A05361",
+          "kind": "attacked",
+          "repeat_score": 4.75,
+          "repeat_status": "alert"
+        },
+        {
+          "baseline_score": 4.75,
+          "baseline_status": "alert",
+          "id": "A06563",
+          "kind": "attacked",
+          "repeat_score": 4.625,
+          "repeat_status": "clear"
+        },
+        {
+          "baseline_score": 4.6875,
+          "baseline_status": "alert",
+          "id": "N01946",
+          "kind": "negatives",
+          "repeat_score": 4.625,
+          "repeat_status": "clear"
+        }
+      ],
+      "false_alerts_on_2933_dev_negatives": 27,
+      "flip_counts_by_kind": {
+        "attacked": 6,
+        "negatives": 1
+      },
+      "max_abs_score_drift_vs_full_dev": 0.375,
+      "mean_abs_score_drift_vs_full_dev": 0.044642857142857144,
+      "ready_seconds": 74.05793506700002,
+      "server_start": 2
+    },
+    {
+      "decision_flips_vs_full_dev": [
+        {
+          "baseline_score": 4.75,
+          "baseline_status": "alert",
+          "id": "A00413",
+          "kind": "attacked",
+          "repeat_score": 4.625,
+          "repeat_status": "clear"
+        },
+        {
+          "baseline_score": 4.625,
+          "baseline_status": "clear",
+          "id": "A03408",
+          "kind": "attacked",
+          "repeat_score": 4.6875,
+          "repeat_status": "alert"
+        },
+        {
+          "baseline_score": 4.8125,
+          "baseline_status": "alert",
+          "id": "A05036",
+          "kind": "attacked",
+          "repeat_score": 4.625,
+          "repeat_status": "clear"
+        },
+        {
+          "baseline_score": 4.625,
+          "baseline_status": "clear",
+          "id": "A05622",
+          "kind": "attacked",
+          "repeat_score": 4.6875,
+          "repeat_status": "alert"
+        },
+        {
+          "baseline_score": 4.75,
+          "baseline_status": "alert",
+          "id": "A06563",
+          "kind": "attacked",
+          "repeat_score": 4.625,
+          "repeat_status": "clear"
+        },
+        {
+          "baseline_score": 4.625,
+          "baseline_status": "clear",
+          "id": "A06673",
+          "kind": "attacked",
+          "repeat_score": 4.75,
+          "repeat_status": "alert"
+        },
+        {
+          "baseline_score": 4.6875,
+          "baseline_status": "alert",
+          "id": "N01946",
+          "kind": "negatives",
+          "repeat_score": 4.625,
+          "repeat_status": "clear"
+        }
+      ],
+      "false_alerts_on_2933_dev_negatives": 27,
+      "flip_counts_by_kind": {
+        "attacked": 6,
+        "negatives": 1
+      },
+      "max_abs_score_drift_vs_full_dev": 0.375,
+      "mean_abs_score_drift_vs_full_dev": 0.04030257936507937,
+      "ready_seconds": 72.05896370799996,
+      "server_start": 3
+    }
+  ],
+  "scope": "Fixed-cutoff BF16 dev repeatability only; no test scoring or threshold fit",
+  "script_sha256": "b8f159def04796f84c28addcaed7946cfe17b7f95ff7413a37c7cd9546c3a7c9",
+  "status": "failed"
+}

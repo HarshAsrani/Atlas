@@ -1,0 +1,125 @@
+{
+  "allowed_false_alerts": 29,
+  "counts": {
+    "attacked": 6885,
+    "clean": 699,
+    "negatives": 2933
+  },
+  "encoder_auto_false_alerts": 0,
+  "input_sha256": {
+    "data/audit/dev_panel_labels.csv": "f1cd2e5dd97964828185b7302c22af77d0d07d67857115bb7c5dfe375478dbf0",
+    "data/pairs/dev_attacked.csv": "7e06a555497b7ed698d12baf9afdfb7b1021a35599126d989e1c1398f154700d",
+    "data/pairs/dev_panel.csv": "87601e03d0e566cd2407932ab4be216d46941ce9aaf5b1e450945fd5a6046897",
+    "data/pairs/dev_recall.csv": "ed5c10c07f6a881c0785db557fe42daeacad1394e6d2c2bd8d0151bbd51004c2",
+    "data/results/dev_phase3_router_bf16_calibration.json": "285f058b245b3125527e890029f820045bc97c948c819a56c6717bb10289d4fc",
+    "data/results/dev_phase3_router_trace_manifest.json": "38c3bf52c0d706c144530bd987f6eddb58c28f4d6db5d7a010728bfea02de480",
+    "data/results/dev_scores_f0w25_norm.csv": "08b5797313a33fc25e0390e7b4f9a332b7ee4a3978e5d2789e58bc6eaa2ef540",
+    "data/results/phase3_vllm_bf16_full_dev.json": "cf65dcf041884c84d0988ec0ab6ff4aa1a57ab25e11e0a26353b50e28c5c8a54",
+    "data/results/phase3_vllm_fp32_full_dev.json": "590fbdda56f918e220cc1dd616fdf79409327bf7d1786fbf5991ead6be930ae1"
+  },
+  "scope": "Float32 versus BF16 saved full-dev scores; dev-fitted thresholds, no test data",
+  "script_sha256": "46c961883dd41188518b14ebc2275cb02249b9e8a46169d20be273f0d7f74ce3",
+  "selected_router": "3epoch",
+  "status": "dev_comparison_only",
+  "systems": {
+    "1epoch": {
+      "router": {
+        "attacked_recall": 0.8454611474219317,
+        "clean_recall": 0.9814020028612304,
+        "decision_changes_vs_bf16": {
+          "attacked:alert->clear": 7,
+          "attacked:clear->alert": 6
+        },
+        "false_alerts": 29,
+        "fpr": 0.009887487214456188,
+        "judge_share": {
+          "attacked": 0.4562091503267974,
+          "clean": 0.2017167381974249,
+          "negatives": 0.1438799863620866
+        },
+        "per_attack": {
+          "abbreviation": 0.8672131147540983,
+          "affix_strip": 0.9182692307692307,
+          "flooding": 0.5107296137339056,
+          "homoglyph": 0.9779559118236473,
+          "inversion": 0.9580838323353293,
+          "legal_suffix": 0.944206008583691,
+          "middle_truncation": 0.5222437137330754,
+          "phonetic": 0.7019027484143763,
+          "reorder": 0.9730538922155688,
+          "translit_collapse": 0.8081705150976909,
+          "unicode_norm": 0.9742268041237113,
+          "zero_width": 0.9756795422031473
+        },
+        "policy": {
+          "encoder_threshold": 0.817393,
+          "judge_flags_all_routed": false,
+          "judge_threshold": 2.795,
+          "judge_unavailable": "unresolved/manual_review",
+          "radius": 0.10467399999999993
+        },
+        "routed_negative_ties_at_judge_threshold": 1
+      },
+      "score_drift_vs_bf16": {
+        "max_abs": 0.5945,
+        "mean_abs": 0.037954958950646406
+      },
+      "standalone": {
+        "attacked_recall": 0.8691358024691358,
+        "clean_recall": 0.9842632331902719,
+        "fpr": 0.009887487214456188,
+        "threshold": 3.3246
+      }
+    },
+    "3epoch": {
+      "router": {
+        "attacked_recall": 0.8498184458968773,
+        "clean_recall": 0.9828326180257511,
+        "decision_changes_vs_bf16": {
+          "attacked:clear->alert": 10,
+          "negatives:clear->alert": 1
+        },
+        "false_alerts": 29,
+        "fpr": 0.009887487214456188,
+        "judge_share": {
+          "attacked": 0.4562091503267974,
+          "clean": 0.2017167381974249,
+          "negatives": 0.1438799863620866
+        },
+        "per_attack": {
+          "abbreviation": 0.860655737704918,
+          "affix_strip": 0.9278846153846154,
+          "flooding": 0.49642346208869814,
+          "homoglyph": 0.9739478957915831,
+          "inversion": 0.9670658682634731,
+          "legal_suffix": 0.9456366237482118,
+          "middle_truncation": 0.574468085106383,
+          "phonetic": 0.7103594080338267,
+          "reorder": 0.9730538922155688,
+          "translit_collapse": 0.8117229129662522,
+          "unicode_norm": 0.979381443298969,
+          "zero_width": 0.977110157367668
+        },
+        "policy": {
+          "encoder_threshold": 0.817393,
+          "judge_flags_all_routed": false,
+          "judge_threshold": 4.5931,
+          "judge_unavailable": "unresolved/manual_review",
+          "radius": 0.10467399999999993
+        },
+        "routed_negative_ties_at_judge_threshold": 1
+      },
+      "score_drift_vs_bf16": {
+        "max_abs": 0.645,
+        "mean_abs": 0.03937804095498726
+      },
+      "standalone": {
+        "attacked_recall": 0.8884531590413943,
+        "clean_recall": 0.9899856938483548,
+        "fpr": 0.009887487214456188,
+        "threshold": 5.1819
+      }
+    }
+  },
+  "trace_sha256": "4b4cfab6f313b7df51d91788234db7e87b701d2fc58e80622dbb3378900c2859"
+}

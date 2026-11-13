@@ -1,0 +1,99 @@
+{
+  "acceptance": {
+    "accelerated_conv_required": true,
+    "cutoff_refit_allowed": false,
+    "decision_flips_between_processes": 0,
+    "decision_flips_vs_original_dev_trace": 0,
+    "maximum_false_alerts_on_2933_dev_negatives_each_process": 29
+  },
+  "input_sha256": {
+    "data/results/dev_phase3_router_trace.csv": "fb2e18b1e623e004dbb5c91369ef1d2d5ec04ffbceb9fe0481fe79781baf1891",
+    "data/results/phase3_transformers_repeat_plan.json": "7d2dfe86ab43430cd9d727f2bfd8e23b2ba7e70363fea517413a0e67bdc88d94",
+    "data/results/phase3_transformers_repeat_raw.json": "4b155f5f50a557d3ed4dd85129f31f28731056e7226c490d22f74ca2ec8a556f"
+  },
+  "pairwise_decision_flip_ids": {
+    "1_vs_2": [],
+    "1_vs_3": [],
+    "2_vs_3": []
+  },
+  "scope": "Fixed D-038 cutoff, accelerated Transformers dev repeatability only",
+  "script_sha256": "3619a9c6975504367ca15c403c27762e264fd3aba5222ad51ce2315507744fd3",
+  "starts": [
+    {
+      "decision_flips_vs_original_trace": [
+        "A03561",
+        "A04577",
+        "A04738",
+        "A06559",
+        "N01543",
+        "N01713",
+        "N02016"
+      ],
+      "false_alerts_on_2933_dev_negatives": 30,
+      "model_process": 1,
+      "runtime": {
+        "causal_conv1d": "1.7.0",
+        "causal_conv1d_cuda_file": "/usr/local/lib/python3.12/site-packages/causal_conv1d_cuda.cpython-312-x86_64-linux-gnu.so",
+        "cuda": "12.8",
+        "gpu": "NVIDIA L4",
+        "peft": "0.21.2",
+        "python": "3.12.10",
+        "torch": "2.10.0+cu128",
+        "transformers": "5.20.2"
+      },
+      "score_seconds": 539.966028244,
+      "setup_seconds": 11.657390977000002
+    },
+    {
+      "decision_flips_vs_original_trace": [
+        "A03561",
+        "A04577",
+        "A04738",
+        "A06559",
+        "N01543",
+        "N01713",
+        "N02016"
+      ],
+      "false_alerts_on_2933_dev_negatives": 30,
+      "model_process": 2,
+      "runtime": {
+        "causal_conv1d": "1.7.0",
+        "causal_conv1d_cuda_file": "/usr/local/lib/python3.12/site-packages/causal_conv1d_cuda.cpython-312-x86_64-linux-gnu.so",
+        "cuda": "12.8",
+        "gpu": "NVIDIA L4",
+        "peft": "0.21.2",
+        "python": "3.12.10",
+        "torch": "2.10.0+cu128",
+        "transformers": "5.20.2"
+      },
+      "score_seconds": 468.13784498100006,
+      "setup_seconds": 9.433947739000018
+    },
+    {
+      "decision_flips_vs_original_trace": [
+        "A03561",
+        "A04577",
+        "A04738",
+        "A06559",
+        "N01543",
+        "N01713",
+        "N02016"
+      ],
+      "false_alerts_on_2933_dev_negatives": 30,
+      "model_process": 3,
+      "runtime": {
+        "causal_conv1d": "1.7.0",
+        "causal_conv1d_cuda_file": "/usr/local/lib/python3.12/site-packages/causal_conv1d_cuda.cpython-312-x86_64-linux-gnu.so",
+        "cuda": "12.8",
+        "gpu": "NVIDIA L4",
+        "peft": "0.21.2",
+        "python": "3.12.10",
+        "torch": "2.10.0+cu128",
+        "transformers": "5.20.2"
+      },
+      "score_seconds": 482.36391951899986,
+      "setup_seconds": 8.822642361999897
+    }
+  ],
+  "status": "failed"
+}

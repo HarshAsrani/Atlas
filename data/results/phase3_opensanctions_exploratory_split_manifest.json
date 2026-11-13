@@ -1,0 +1,315 @@
+{
+  "allocation_group_count": 7737,
+  "exploratory_count": 2000,
+  "exploratory_counts": {
+    "organization:negative": 250,
+    "organization:positive": 250,
+    "person:negative": 750,
+    "person:positive": 750
+  },
+  "input_sha256": {
+    "candidate_selection": "91a7317b8c68d41ec2e63e66cc8aa9ce545895795af52179c4cd111c03a5230e",
+    "pairs_json_gz": "4044cf5f6edb0d2cdccf11326063f905408224c3b2fe261baa0d779d80a0edd1",
+    "review_reserve_blind": "88e5f083637b6c53d6e86e12d26ce87e0f2d5b10e4eaa8c11ca758cbd8907fe5",
+    "review_reserve_manifest": "ab48b98b5ece75eb22db894a038f1d6481cc5a9f75ae461119586d8d9ea95151"
+  },
+  "largest_group_pairs": 9,
+  "major_source_absolute_tolerance": 0.05,
+  "major_source_balance": {
+    "organization:negative:c4ads_xinjiang": {
+      "absolute_difference": 0.011000000000000003,
+      "exploratory_fraction": 0.064,
+      "full_fraction": 0.053
+    },
+    "organization:negative:ch_seco_sanctions": {
+      "absolute_difference": 0.011999999999999997,
+      "exploratory_fraction": 0.072,
+      "full_fraction": 0.06
+    },
+    "organization:negative:ext_ru_egrul": {
+      "absolute_difference": 0.0050000000000000044,
+      "exploratory_fraction": 0.152,
+      "full_fraction": 0.147
+    },
+    "organization:negative:gb_coh_disqualified": {
+      "absolute_difference": 0.014999999999999993,
+      "exploratory_fraction": 0.056,
+      "full_fraction": 0.071
+    },
+    "organization:negative:ro_onpcsb_sanctions": {
+      "absolute_difference": 0.0020000000000000018,
+      "exploratory_fraction": 0.052,
+      "full_fraction": 0.054
+    },
+    "organization:negative:shu_uyghur_companies": {
+      "absolute_difference": 0.001999999999999988,
+      "exploratory_fraction": 0.072,
+      "full_fraction": 0.07
+    },
+    "organization:negative:ua_nsdc_sanctions": {
+      "absolute_difference": 0.016000000000000014,
+      "exploratory_fraction": 0.228,
+      "full_fraction": 0.212
+    },
+    "organization:negative:us_cuba_sanctions": {
+      "absolute_difference": 0.0020000000000000018,
+      "exploratory_fraction": 0.08,
+      "full_fraction": 0.078
+    },
+    "organization:negative:us_trade_csl": {
+      "absolute_difference": 0.015000000000000013,
+      "exploratory_fraction": 0.268,
+      "full_fraction": 0.253
+    },
+    "organization:positive:adb_sanctions": {
+      "absolute_difference": 0.0040000000000000036,
+      "exploratory_fraction": 0.128,
+      "full_fraction": 0.124
+    },
+    "organization:positive:afdb_sanctions": {
+      "absolute_difference": 0.011000000000000003,
+      "exploratory_fraction": 0.044,
+      "full_fraction": 0.055
+    },
+    "organization:positive:ann_graph_topics": {
+      "absolute_difference": 0.014000000000000005,
+      "exploratory_fraction": 0.044,
+      "full_fraction": 0.058
+    },
+    "organization:positive:ebrd_ineligible": {
+      "absolute_difference": 0.007000000000000006,
+      "exploratory_fraction": 0.076,
+      "full_fraction": 0.083
+    },
+    "organization:positive:ext_gleif": {
+      "absolute_difference": 0.010999999999999996,
+      "exploratory_fraction": 0.08,
+      "full_fraction": 0.091
+    },
+    "organization:positive:ext_ru_egrul": {
+      "absolute_difference": 0.015000000000000013,
+      "exploratory_fraction": 0.22,
+      "full_fraction": 0.205
+    },
+    "organization:positive:ext_us_irs_ffi": {
+      "absolute_difference": 0.017,
+      "exploratory_fraction": 0.12,
+      "full_fraction": 0.103
+    },
+    "organization:positive:iadb_sanctions": {
+      "absolute_difference": 0.0030000000000000027,
+      "exploratory_fraction": 0.084,
+      "full_fraction": 0.081
+    },
+    "organization:positive:iso9362_bic": {
+      "absolute_difference": 0.035999999999999976,
+      "exploratory_fraction": 0.296,
+      "full_fraction": 0.26
+    },
+    "organization:positive:shu_uyghur_companies": {
+      "absolute_difference": 0.0049999999999999975,
+      "exploratory_fraction": 0.056,
+      "full_fraction": 0.061
+    },
+    "organization:positive:tokyo_mou_detention": {
+      "absolute_difference": 0.0020000000000000018,
+      "exploratory_fraction": 0.052,
+      "full_fraction": 0.054
+    },
+    "organization:positive:ua_nsdc_sanctions": {
+      "absolute_difference": 0.010999999999999996,
+      "exploratory_fraction": 0.076,
+      "full_fraction": 0.087
+    },
+    "organization:positive:us_trade_csl": {
+      "absolute_difference": 0.010999999999999996,
+      "exploratory_fraction": 0.048,
+      "full_fraction": 0.059
+    },
+    "organization:positive:worldbank_debarred": {
+      "absolute_difference": 0.0,
+      "exploratory_fraction": 0.128,
+      "full_fraction": 0.128
+    },
+    "person:negative:ann_pep_positions": {
+      "absolute_difference": 0.0030000000000000304,
+      "exploratory_fraction": 0.24933333333333332,
+      "full_fraction": 0.25233333333333335
+    },
+    "person:negative:be_fod_sanctions": {
+      "absolute_difference": 0.0006666666666666765,
+      "exploratory_fraction": 0.14266666666666666,
+      "full_fraction": 0.14333333333333334
+    },
+    "person:negative:ca_dfatd_sema_sanctions": {
+      "absolute_difference": 0.015333333333333338,
+      "exploratory_fraction": 0.06266666666666666,
+      "full_fraction": 0.078
+    },
+    "person:negative:ch_seco_sanctions": {
+      "absolute_difference": 0.0040000000000000036,
+      "exploratory_fraction": 0.124,
+      "full_fraction": 0.128
+    },
+    "person:negative:eu_fsf": {
+      "absolute_difference": 0.003333333333333327,
+      "exploratory_fraction": 0.15333333333333332,
+      "full_fraction": 0.15
+    },
+    "person:negative:eu_travel_bans": {
+      "absolute_difference": 0.008000000000000007,
+      "exploratory_fraction": 0.14266666666666666,
+      "full_fraction": 0.13466666666666666
+    },
+    "person:negative:everypolitician": {
+      "absolute_difference": 0.00033333333333333826,
+      "exploratory_fraction": 0.092,
+      "full_fraction": 0.09166666666666666
+    },
+    "person:negative:ext_ru_egrul": {
+      "absolute_difference": 0.019000000000000003,
+      "exploratory_fraction": 0.11066666666666666,
+      "full_fraction": 0.09166666666666666
+    },
+    "person:negative:fr_tresor_gels_avoir": {
+      "absolute_difference": 0.003333333333333327,
+      "exploratory_fraction": 0.15333333333333332,
+      "full_fraction": 0.15
+    },
+    "person:negative:gb_coh_disqualified": {
+      "absolute_difference": 0.0050000000000000044,
+      "exploratory_fraction": 0.064,
+      "full_fraction": 0.059
+    },
+    "person:negative:gb_fcdo_sanctions": {
+      "absolute_difference": 0.004666666666666666,
+      "exploratory_fraction": 0.08266666666666667,
+      "full_fraction": 0.08733333333333333
+    },
+    "person:negative:gb_hmt_sanctions": {
+      "absolute_difference": 0.004333333333333342,
+      "exploratory_fraction": 0.1,
+      "full_fraction": 0.09566666666666666
+    },
+    "person:negative:mc_fund_freezes": {
+      "absolute_difference": 0.00033333333333335213,
+      "exploratory_fraction": 0.136,
+      "full_fraction": 0.13566666666666666
+    },
+    "person:negative:pk_proscribed_persons": {
+      "absolute_difference": 0.011333333333333362,
+      "exploratory_fraction": 0.248,
+      "full_fraction": 0.25933333333333336
+    },
+    "person:negative:ru_acf_bribetakers": {
+      "absolute_difference": 0.0016666666666666635,
+      "exploratory_fraction": 0.05733333333333333,
+      "full_fraction": 0.059
+    },
+    "person:negative:ua_nsdc_sanctions": {
+      "absolute_difference": 0.009333333333333332,
+      "exploratory_fraction": 0.136,
+      "full_fraction": 0.14533333333333334
+    },
+    "person:negative:us_occ_enfact": {
+      "absolute_difference": 0.00799999999999998,
+      "exploratory_fraction": 0.25066666666666665,
+      "full_fraction": 0.24266666666666667
+    },
+    "person:negative:wd_categories": {
+      "absolute_difference": 0.007333333333333303,
+      "exploratory_fraction": 0.30266666666666664,
+      "full_fraction": 0.29533333333333334
+    },
+    "person:negative:wd_peps": {
+      "absolute_difference": 0.0006666666666666765,
+      "exploratory_fraction": 0.21066666666666667,
+      "full_fraction": 0.21133333333333335
+    },
+    "person:negative:wikidata": {
+      "absolute_difference": 0.0026666666666666505,
+      "exploratory_fraction": 0.484,
+      "full_fraction": 0.48133333333333334
+    },
+    "person:positive:ann_pep_positions": {
+      "absolute_difference": 0.0006666666666666488,
+      "exploratory_fraction": 0.4613333333333333,
+      "full_fraction": 0.46066666666666667
+    },
+    "person:positive:be_fod_sanctions": {
+      "absolute_difference": 0.00633333333333333,
+      "exploratory_fraction": 0.04533333333333334,
+      "full_fraction": 0.051666666666666666
+    },
+    "person:positive:eu_fsf": {
+      "absolute_difference": 0.00633333333333333,
+      "exploratory_fraction": 0.05333333333333334,
+      "full_fraction": 0.059666666666666666
+    },
+    "person:positive:everypolitician": {
+      "absolute_difference": 0.0006666666666666765,
+      "exploratory_fraction": 0.216,
+      "full_fraction": 0.21666666666666667
+    },
+    "person:positive:ext_ru_egrul": {
+      "absolute_difference": 0.002333333333333326,
+      "exploratory_fraction": 0.064,
+      "full_fraction": 0.06633333333333333
+    },
+    "person:positive:fr_maires": {
+      "absolute_difference": 0.0020000000000000018,
+      "exploratory_fraction": 0.164,
+      "full_fraction": 0.166
+    },
+    "person:positive:fr_tresor_gels_avoir": {
+      "absolute_difference": 0.0026666666666666644,
+      "exploratory_fraction": 0.05733333333333333,
+      "full_fraction": 0.06
+    },
+    "person:positive:ua_nsdc_sanctions": {
+      "absolute_difference": 0.0,
+      "exploratory_fraction": 0.128,
+      "full_fraction": 0.128
+    },
+    "person:positive:us_ca_med_exclusions": {
+      "absolute_difference": 0.0040000000000000036,
+      "exploratory_fraction": 0.14,
+      "full_fraction": 0.136
+    },
+    "person:positive:us_hhs_exclusions": {
+      "absolute_difference": 0.013333333333333336,
+      "exploratory_fraction": 0.256,
+      "full_fraction": 0.24266666666666667
+    },
+    "person:positive:wd_categories": {
+      "absolute_difference": 0.006666666666666654,
+      "exploratory_fraction": 0.43733333333333335,
+      "full_fraction": 0.444
+    },
+    "person:positive:wd_peps": {
+      "absolute_difference": 0.0036666666666666514,
+      "exploratory_fraction": 0.39466666666666667,
+      "full_fraction": 0.391
+    },
+    "person:positive:wikidata": {
+      "absolute_difference": 0.01200000000000001,
+      "exploratory_fraction": 0.488,
+      "full_fraction": 0.5
+    }
+  },
+  "major_source_minimum_fraction": 0.05,
+  "minimum_cell_target_fraction": 0.95,
+  "private_split_sha256": "55c01a3f0ebaf72faa0a00e2568168790d49a8c58cae627e9b9e0662be7c0eb3",
+  "review_reserve_in_holdout": 600,
+  "scope": "Raw upstream-label exploration only; all 600 review rows sealed",
+  "script_sha256": "5e9b29d8146fb9c5c740f7a35a10454b8eac67e0642013fcf95ca00588a2ac3c",
+  "sealed_holdout_count": 6000,
+  "split_seed": "atlas-phase3-pairs-exploratory-split-v1",
+  "status": "score_blind_exploratory_split_ready_no_external_scores",
+  "target_by_cell": {
+    "organization:negative": 250,
+    "organization:positive": 250,
+    "person:negative": 750,
+    "person:positive": 750
+  }
+}

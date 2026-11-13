@@ -1,0 +1,13 @@
+{
+  "input_sha256": {
+    "atlas_xml": "50eab89b83c0c9dc2e8344792562f77bfe69c88a212b571d7ce43443de456fe1",
+    "candidate_selection": "91a7317b8c68d41ec2e63e66cc8aa9ce545895795af52179c4cd111c03a5230e",
+    "pairs_json_gz": "4044cf5f6edb0d2cdccf11326063f905408224c3b2fe261baa0d779d80a0edd1"
+  },
+  "missed_high_similarity_hits": [],
+  "sample_captions": 240,
+  "sample_pairs": 120,
+  "scope": "Score-free exhaustive WRatio spot check on captions only; not a proof for every alias",
+  "script_sha256": "72ec54ddaaa17f02434cb83c5763a6e17c12cef6bbd480d98c3cf96b08b6b710",
+  "status": "passed"
+}

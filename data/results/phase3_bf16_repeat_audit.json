@@ -1,0 +1,61 @@
+{
+  "input_sha256": {
+    "data/results/dev_phase3_router_bf16_calibration.json": "285f058b245b3125527e890029f820045bc97c948c819a56c6717bb10289d4fc",
+    "data/results/dev_phase3_router_bf16_trace.csv": "57d4c17ffbe004b4b8417acade1669717e90a2d7abe12428306dab3a3100dcf2",
+    "data/results/phase3_vllm_bf16_full_dev.json": "cf65dcf041884c84d0988ec0ab6ff4aa1a57ab25e11e0a26353b50e28c5c8a54",
+    "data/results/phase3_vllm_dev_parity.json": "ae609769c27a7bfb31349cb6b68a7f5c76d14efb3265c6882407b98a8fe417cf"
+  },
+  "scope": "Saved 300-query BF16 repeat at fixed dev cutoffs; no inference or test data",
+  "script_sha256": "6c44900552a94c89fd37e2f2d73d56dab756918474714dbb03f029961052d59d",
+  "systems": {
+    "1epoch": {
+      "alerts_in_sample": {
+        "first_attacked": 90,
+        "first_clean": 97,
+        "first_negatives": 1,
+        "full_attacked": 90,
+        "full_clean": 97,
+        "full_negatives": 1
+      },
+      "changed_score_count_gt_1e_minus_4": 99,
+      "changed_scores_by_kind": {
+        "attacked": 35,
+        "clean": 27,
+        "negatives": 37
+      },
+      "decision_flips": [],
+      "max_abs_score_change": 0.25000011920928955,
+      "mean_abs_score_change": 0.027291751752297085,
+      "sample_count": 300
+    },
+    "3epoch": {
+      "alerts_in_sample": {
+        "first_attacked": 92,
+        "first_clean": 97,
+        "first_negatives": 1,
+        "full_attacked": 91,
+        "full_clean": 97,
+        "full_negatives": 1
+      },
+      "changed_score_count_gt_1e_minus_4": 135,
+      "changed_scores_by_kind": {
+        "attacked": 42,
+        "clean": 49,
+        "negatives": 44
+      },
+      "decision_flips": [
+        {
+          "first_score": 4.625000059604645,
+          "first_status": "alert",
+          "full_score": 4.499999895691872,
+          "full_status": "clear",
+          "id": "A02967",
+          "kind": "attacked"
+        }
+      ],
+      "max_abs_score_change": 0.2500000596046448,
+      "mean_abs_score_change": 0.03812510869776209,
+      "sample_count": 300
+    }
+  }
+}

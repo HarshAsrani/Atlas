@@ -10,3 +10,5 @@
 | 84 | OSS blog post (only if there is a real finding) | 4 |
 
 Update the hours ledger and decide whether Week 13+ overflow is needed.
+
+**Scope update, 2026-11-11:** The owner deferred OSS work. The Day 84 post is optional and can be dropped; use that time for release packaging and clean-clone reproduction. The final README and design document must keep the formal Gate 3, supplemental held-out, dev router, and any exploratory external result in their separate evidence lanes. Publishing the results article waits for owner review and Hugging Face PRO access. A stronger external identity claim still requires independent adjudication; it is not a Gate 6 prerequisite for an explicitly exploratory release.

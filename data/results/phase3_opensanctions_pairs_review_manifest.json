@@ -1,0 +1,20 @@
+{
+  "blind_draft_sha256": "88e5f083637b6c53d6e86e12d26ce87e0f2d5b10e4eaa8c11ca758cbd8907fe5",
+  "input_sha256": {
+    "candidate_selection": "91a7317b8c68d41ec2e63e66cc8aa9ce545895795af52179c4cd111c03a5230e",
+    "pairs_json_gz": "4044cf5f6edb0d2cdccf11326063f905408224c3b2fe261baa0d779d80a0edd1"
+  },
+  "owner_draft_sha256": "9d0002be1aafe01e99c9d25d2c188b82113198a49da2d930d9ee73e64ae44004",
+  "private_key_sha256": "2972006883398a50785c4ca4dacc4a75969d1b75adde4a6457c917d43aa7abee",
+  "review_count": 600,
+  "review_counts_by_cell": {
+    "('organization', 'negative')": 100,
+    "('organization', 'positive')": 100,
+    "('person', 'negative')": 200,
+    "('person', 'positive')": 200
+  },
+  "review_seed": "atlas-phase3-opensanctions-score-blind-label-audit-v1",
+  "scope": "Private gated worksheet and key; no model scores or raw names in this manifest",
+  "script_sha256": "537d876fe1d02f85dc4acc9e7e937ebc506b2bfec017b43238353da180620dd5",
+  "status": "pending_score_blind_label_review"
+}

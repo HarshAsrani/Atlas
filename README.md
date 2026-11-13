@@ -6,7 +6,7 @@ Atlas studies multilingual name matching under adversarial spelling changes usin
 
 > **Exploratory follow-up:** after a separate owner-reviewed audit, three five-epoch mmBERT seeds averaged **76.9%** attacked recall (SD 0.9 points), and one- and three-epoch Qwen SFT pipelines reached **86.5%** and **86.3%** on the 2,947-negative corrected-high supplemental panel. The Qwen epoch difference was −0.1 points (paired 95% CI −2.2 to +2.2). This does not revise the formal Gate 3 headline. See [the supplemental analysis](docs/week7/SUPPLEMENTAL_CHALLENGERS.md).
 
-**Status:** The original Gate 3 and separately authorized supplemental challenger analyses are complete and frozen. The formal Gate 2 outcome remains Case B, and the original three-seed encoder result remains the primary Gate 3 finding. Phase 3 has started with a saved dev-only top-five coverage check; the complete routed system and matched latency/cost study remain ahead. Model/dataset publication is still in preparation. Reproduction steps and hashes are in [docs/REPRODUCE.md](docs/REPRODUCE.md) and [docs/CHALLENGER_REPRODUCE.md](docs/CHALLENGER_REPRODUCE.md). Current handoff: [docs/NEXT_SESSION.md](docs/NEXT_SESSION.md).
+**Status:** The original Gate 3 and separately authorized supplemental challenger analyses are complete and frozen. The formal Gate 2 outcome remains Case B, and the original three-seed encoder result remains the primary Gate 3 finding. Phase 3 has a saved dev top-five coverage check, a [matched L4 reference-runtime study](docs/week8/LIVE_LATENCY.md), and an [exploratory external pair comparison](docs/week9/EXPLORATORY_RESULTS.md). All three optimized Qwen active-decision repeat gates failed; the next endpoint will use D-028 for active decisions and show Qwen only in shadow mode. Deployment, cold-start and concurrent-load measurement, stronger external validation, and model/dataset publication remain open. Reproduction steps and hashes are in [docs/REPRODUCE.md](docs/REPRODUCE.md) and [docs/CHALLENGER_REPRODUCE.md](docs/CHALLENGER_REPRODUCE.md). Current handoff: [docs/NEXT_SESSION.md](docs/NEXT_SESSION.md).
 
 ## Deliverables
 
@@ -14,9 +14,9 @@ Atlas studies multilingual name matching under adversarial spelling changes usin
 |---|---|---|---|
 | 1 | Entity-split evaluation set, attacks, and audited negatives | [`data/`](data), [`src/atlas/`](src/atlas), [`docs/DATASHEET.md`](docs/DATASHEET.md) | Dev and test evaluation complete; dataset release preparation remains |
 | 2 | Hardened multilingual encoder | [`models/`](models), [`docs/week4/HARDENING.md`](docs/week4/HARDENING.md), [model-card draft](docs/week7/MODEL_CARD.md) | Three seeds scored once on test; weights remain local and unpublished |
-| 3 | Router, serving, and observability | [`src/atlas/`](src/atlas), [Phase 3 protocol](docs/week8/PHASE3_PROTOCOL.md) | Dev top-five coverage measured; matched router, latency/cost, and end-to-end Gate 4 work remain |
+| 3 | Router, serving, and observability | [`scripts/phase3_live_inference.py`](scripts/phase3_live_inference.py), [Phase 3 protocol](docs/week8/PHASE3_PROTOCOL.md) | Dev-only live router and matched serial reference-runtime L4 study measured; optimized active Qwen gates failed, so the D-028/shadow-Qwen endpoint and cold-start/load checks remain |
 | 4 | Evaluation and results write-ups | [`docs/week6/README_BLOG_DRAFT.md`](docs/week6/README_BLOG_DRAFT.md), [results draft v2](docs/week7/RESULTS_BLOG_DRAFT_V2.md) | Local drafts; not published |
-| 5 | OSS contribution and design doc | [`docs/`](docs) | Planned for Weeks 11–12 |
+| 5 | OSS contribution and design doc | [OSS investigation](docs/week11/OSS_INVESTIGATION.md), [design draft](docs/week11/DESIGN_DRAFT.md) | Investigation and 1,897-word design draft prepared; Gate 5 review remains |
 
 ## Check this checkout
 
@@ -60,7 +60,7 @@ docs/          plan, gates, decisions, weeks/ (one file per week), week2/ taxono
 
 ## Data and provenance
 
-Public sanctions lists plus programmatic perturbations only; no proprietary data, models, or naming patterns. Source and terms: [data/README.md](data/README.md) (US Treasury OFAC SDN list). Not for real compliance use.
+The primary benchmark uses the public US Treasury OFAC SDN list and programmatic perturbations; source and terms are in [data/README.md](data/README.md). A separate exploratory comparison uses the gated, CC BY-NC OpenSanctions Pairs snapshot; its raw rows and selected pair labels stay local. Neither result is for real compliance use.
 
 ## Licenses
 
