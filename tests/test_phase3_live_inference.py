@@ -1,9 +1,11 @@
 """Guard the new live path against score-rule drift and silent fallback changes."""
 
 import numpy as np
-import torch
+import pytest
 from scripts import phase3_live_inference as live
 from scripts.phase3_router_policy import RouterPolicy
+
+torch = pytest.importorskip("torch")
 
 
 def test_encoder_uses_frozen_fusion_rule_and_cosine_shortlist(monkeypatch):
