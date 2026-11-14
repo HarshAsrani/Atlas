@@ -1,0 +1,1567 @@
+{
+  "audit_lock_manifest_sha256": "ead3fbfe1bff848b86459bb2604e003d7fc7d9d1172218d6984b303e1430a60f",
+  "bootstrap_replicates": 2000,
+  "fpr": 0.01,
+  "panels": {
+    "corrected_all": {
+      "comparisons": {
+        "mmbert_base_f0w25_norm_minus_f0w25_norm": {
+          "ci_95": [
+            0.04722464399883752,
+            0.11887515977844054
+          ],
+          "difference": 0.08216783216783219
+        },
+        "mmbert_base_f1w25_norm_minus_f0w25_norm": {
+          "ci_95": [
+            0.03857824013870825,
+            0.103288490284006
+          ],
+          "difference": 0.06337412587412583
+        },
+        "mmbert_base_f2w25_norm_minus_f0w25_norm": {
+          "ci_95": [
+            0.04656129859034597,
+            0.10822949869603016
+          ],
+          "difference": 0.07153263403263399
+        },
+        "qwen_sft_1epoch_d028top5_minus_f0w25_norm": {
+          "ci_95": [
+            0.1418389166072701,
+            0.20935412026726052
+          ],
+          "difference": 0.1684149184149184
+        },
+        "qwen_sft_3epoch_d028top5_minus_f0w25_norm": {
+          "ci_95": [
+            0.13930567814062966,
+            0.20753886770313867
+          ],
+          "difference": 0.16724941724941722
+        },
+        "qwen_sft_3epoch_d028top5_minus_qwen_sft_1epoch_d028top5": {
+          "ci_95": [
+            -0.021772939346811904,
+            0.021829521829521803
+          ],
+          "difference": -0.0011655011655011815
+        }
+      },
+      "mmbert_seed_summary": {
+        "attacked_recall": {
+          "max": 0.7784090909090909,
+          "mean": 0.7685994560994561,
+          "min": 0.7596153846153846,
+          "sd": 0.00942401268923758
+        },
+        "clean_recall": {
+          "max": 0.9757142857142858,
+          "mean": 0.9714285714285714,
+          "min": 0.9657142857142857,
+          "sd": 0.005150787536377128
+        }
+      },
+      "negative_count": 2947,
+      "systems": {
+        "f0w25_norm": {
+          "attacked_ci_95": [
+            0.6524459613196815,
+            0.718156383448682
+          ],
+          "attacked_recall": 0.6962412587412588,
+          "clean_ci_95": [
+            0.9139167862266858,
+            0.9570815450643777
+          ],
+          "clean_recall": 0.9385714285714286,
+          "held_out_attacked_recall": 0.4643281807372176,
+          "per_attack": {
+            "abbreviation": {
+              "held_out_of_training": false,
+              "recall": 0.5906821963394343,
+              "rows": 601
+            },
+            "affix_strip": {
+              "held_out_of_training": false,
+              "recall": 0.827906976744186,
+              "rows": 215
+            },
+            "flooding": {
+              "held_out_of_training": true,
+              "recall": 0.16857142857142857,
+              "rows": 700
+            },
+            "homoglyph": {
+              "held_out_of_training": true,
+              "recall": 0.914,
+              "rows": 500
+            },
+            "inversion": {
+              "held_out_of_training": false,
+              "recall": 0.9,
+              "rows": 670
+            },
+            "legal_suffix": {
+              "held_out_of_training": false,
+              "recall": 0.8385714285714285,
+              "rows": 700
+            },
+            "middle_truncation": {
+              "held_out_of_training": false,
+              "recall": 0.4189723320158103,
+              "rows": 506
+            },
+            "phonetic": {
+              "held_out_of_training": true,
+              "recall": 0.42738589211618255,
+              "rows": 482
+            },
+            "reorder": {
+              "held_out_of_training": false,
+              "recall": 0.8925373134328358,
+              "rows": 670
+            },
+            "translit_collapse": {
+              "held_out_of_training": false,
+              "recall": 0.5411334552102377,
+              "rows": 547
+            },
+            "unicode_norm": {
+              "held_out_of_training": false,
+              "recall": 0.924956369982548,
+              "rows": 573
+            },
+            "zero_width": {
+              "held_out_of_training": false,
+              "recall": 0.9128571428571428,
+              "rows": 700
+            }
+          },
+          "threshold": 0.821983
+        },
+        "mmbert_base_f0w25_norm": {
+          "attacked_ci_95": [
+            0.7318386955888776,
+            0.8052608632466212
+          ],
+          "attacked_recall": 0.7784090909090909,
+          "clean_ci_95": [
+            0.9571428571428572,
+            0.9870689655172413
+          ],
+          "clean_recall": 0.9757142857142858,
+          "held_out_attacked_recall": 0.5921521997621879,
+          "per_attack": {
+            "abbreviation": {
+              "held_out_of_training": false,
+              "recall": 0.6772046589018302,
+              "rows": 601
+            },
+            "affix_strip": {
+              "held_out_of_training": false,
+              "recall": 0.8976744186046511,
+              "rows": 215
+            },
+            "flooding": {
+              "held_out_of_training": true,
+              "recall": 0.33714285714285713,
+              "rows": 700
+            },
+            "homoglyph": {
+              "held_out_of_training": true,
+              "recall": 0.966,
+              "rows": 500
+            },
+            "inversion": {
+              "held_out_of_training": false,
+              "recall": 0.9432835820895522,
+              "rows": 670
+            },
+            "legal_suffix": {
+              "held_out_of_training": false,
+              "recall": 0.9085714285714286,
+              "rows": 700
+            },
+            "middle_truncation": {
+              "held_out_of_training": false,
+              "recall": 0.4723320158102767,
+              "rows": 506
+            },
+            "phonetic": {
+              "held_out_of_training": true,
+              "recall": 0.5746887966804979,
+              "rows": 482
+            },
+            "reorder": {
+              "held_out_of_training": false,
+              "recall": 0.9432835820895522,
+              "rows": 670
+            },
+            "translit_collapse": {
+              "held_out_of_training": false,
+              "recall": 0.680073126142596,
+              "rows": 547
+            },
+            "unicode_norm": {
+              "held_out_of_training": false,
+              "recall": 0.9703315881326352,
+              "rows": 573
+            },
+            "zero_width": {
+              "held_out_of_training": false,
+              "recall": 0.9714285714285714,
+              "rows": 700
+            }
+          },
+          "threshold": 0.795544
+        },
+        "mmbert_base_f1w25_norm": {
+          "attacked_ci_95": [
+            0.7320678162585132,
+            0.7909247558874211
+          ],
+          "attacked_recall": 0.7596153846153846,
+          "clean_ci_95": [
+            0.9500713266761769,
+            0.9785100286532952
+          ],
+          "clean_recall": 0.9657142857142857,
+          "held_out_attacked_recall": 0.5713436385255648,
+          "per_attack": {
+            "abbreviation": {
+              "held_out_of_training": false,
+              "recall": 0.6589018302828619,
+              "rows": 601
+            },
+            "affix_strip": {
+              "held_out_of_training": false,
+              "recall": 0.8604651162790697,
+              "rows": 215
+            },
+            "flooding": {
+              "held_out_of_training": true,
+              "recall": 0.32142857142857145,
+              "rows": 700
+            },
+            "homoglyph": {
+              "held_out_of_training": true,
+              "recall": 0.952,
+              "rows": 500
+            },
+            "inversion": {
+              "held_out_of_training": false,
+              "recall": 0.9104477611940298,
+              "rows": 670
+            },
+            "legal_suffix": {
+              "held_out_of_training": false,
+              "recall": 0.9028571428571428,
+              "rows": 700
+            },
+            "middle_truncation": {
+              "held_out_of_training": false,
+              "recall": 0.4505928853754941,
+              "rows": 506
+            },
+            "phonetic": {
+              "held_out_of_training": true,
+              "recall": 0.5394190871369294,
+              "rows": 482
+            },
+            "reorder": {
+              "held_out_of_training": false,
+              "recall": 0.9253731343283582,
+              "rows": 670
+            },
+            "translit_collapse": {
+              "held_out_of_training": false,
+              "recall": 0.659963436928702,
+              "rows": 547
+            },
+            "unicode_norm": {
+              "held_out_of_training": false,
+              "recall": 0.9581151832460733,
+              "rows": 573
+            },
+            "zero_width": {
+              "held_out_of_training": false,
+              "recall": 0.96,
+              "rows": 700
+            }
+          },
+          "threshold": 0.799305
+        },
+        "mmbert_base_f2w25_norm": {
+          "attacked_ci_95": [
+            0.7391613361762616,
+            0.7892049598832969
+          ],
+          "attacked_recall": 0.7677738927738927,
+          "clean_ci_95": [
+            0.9567099567099567,
+            0.9844192634560907
+          ],
+          "clean_recall": 0.9728571428571429,
+          "held_out_attacked_recall": 0.5618311533888228,
+          "per_attack": {
+            "abbreviation": {
+              "held_out_of_training": false,
+              "recall": 0.6688851913477537,
+              "rows": 601
+            },
+            "affix_strip": {
+              "held_out_of_training": false,
+              "recall": 0.8790697674418605,
+              "rows": 215
+            },
+            "flooding": {
+              "held_out_of_training": true,
+              "recall": 0.28,
+              "rows": 700
+            },
+            "homoglyph": {
+              "held_out_of_training": true,
+              "recall": 0.962,
+              "rows": 500
+            },
+            "inversion": {
+              "held_out_of_training": false,
+              "recall": 0.9298507462686567,
+              "rows": 670
+            },
+            "legal_suffix": {
+              "held_out_of_training": false,
+              "recall": 0.9057142857142857,
+              "rows": 700
+            },
+            "middle_truncation": {
+              "held_out_of_training": false,
+              "recall": 0.48221343873517786,
+              "rows": 506
+            },
+            "phonetic": {
+              "held_out_of_training": true,
+              "recall": 0.5560165975103735,
+              "rows": 482
+            },
+            "reorder": {
+              "held_out_of_training": false,
+              "recall": 0.9388059701492537,
+              "rows": 670
+            },
+            "translit_collapse": {
+              "held_out_of_training": false,
+              "recall": 0.680073126142596,
+              "rows": 547
+            },
+            "unicode_norm": {
+              "held_out_of_training": false,
+              "recall": 0.9668411867364747,
+              "rows": 573
+            },
+            "zero_width": {
+              "held_out_of_training": false,
+              "recall": 0.9685714285714285,
+              "rows": 700
+            }
+          },
+          "threshold": 0.801537
+        },
+        "qwen_sft_1epoch_d028top5": {
+          "attacked_ci_95": [
+            0.8401137980085348,
+            0.8824308416715715
+          ],
+          "attacked_recall": 0.8646561771561772,
+          "clean_ci_95": [
+            0.9732016925246827,
+            0.992867332382311
+          ],
+          "clean_recall": 0.9842857142857143,
+          "held_out_attacked_recall": 0.7461355529131986,
+          "per_attack": {
+            "abbreviation": {
+              "held_out_of_training": false,
+              "recall": 0.8951747088186356,
+              "rows": 601
+            },
+            "affix_strip": {
+              "held_out_of_training": false,
+              "recall": 0.9255813953488372,
+              "rows": 215
+            },
+            "flooding": {
+              "held_out_of_training": true,
+              "recall": 0.5428571428571428,
+              "rows": 700
+            },
+            "homoglyph": {
+              "held_out_of_training": true,
+              "recall": 0.972,
+              "rows": 500
+            },
+            "inversion": {
+              "held_out_of_training": false,
+              "recall": 0.8955223880597015,
+              "rows": 670
+            },
+            "legal_suffix": {
+              "held_out_of_training": false,
+              "recall": 0.9728571428571429,
+              "rows": 700
+            },
+            "middle_truncation": {
+              "held_out_of_training": false,
+              "recall": 0.5830039525691699,
+              "rows": 506
+            },
+            "phonetic": {
+              "held_out_of_training": true,
+              "recall": 0.8070539419087137,
+              "rows": 482
+            },
+            "reorder": {
+              "held_out_of_training": false,
+              "recall": 0.9462686567164179,
+              "rows": 670
+            },
+            "translit_collapse": {
+              "held_out_of_training": false,
+              "recall": 0.8829981718464351,
+              "rows": 547
+            },
+            "unicode_norm": {
+              "held_out_of_training": false,
+              "recall": 0.9825479930191972,
+              "rows": 573
+            },
+            "zero_width": {
+              "held_out_of_training": false,
+              "recall": 0.9814285714285714,
+              "rows": 700
+            }
+          },
+          "threshold": 3.2734
+        },
+        "qwen_sft_3epoch_d028top5": {
+          "attacked_ci_95": [
+            0.840515977719144,
+            0.8801275547180751
+          ],
+          "attacked_recall": 0.863490675990676,
+          "clean_ci_95": [
+            0.975609756097561,
+            0.9942938659058488
+          ],
+          "clean_recall": 0.9857142857142858,
+          "held_out_attacked_recall": 0.7265160523186682,
+          "per_attack": {
+            "abbreviation": {
+              "held_out_of_training": false,
+              "recall": 0.8885191347753744,
+              "rows": 601
+            },
+            "affix_strip": {
+              "held_out_of_training": false,
+              "recall": 0.9069767441860465,
+              "rows": 215
+            },
+            "flooding": {
+              "held_out_of_training": true,
+              "recall": 0.48857142857142855,
+              "rows": 700
+            },
+            "homoglyph": {
+              "held_out_of_training": true,
+              "recall": 0.974,
+              "rows": 500
+            },
+            "inversion": {
+              "held_out_of_training": false,
+              "recall": 0.9283582089552239,
+              "rows": 670
+            },
+            "legal_suffix": {
+              "held_out_of_training": false,
+              "recall": 0.9814285714285714,
+              "rows": 700
+            },
+            "middle_truncation": {
+              "held_out_of_training": false,
+              "recall": 0.5830039525691699,
+              "rows": 506
+            },
+            "phonetic": {
+              "held_out_of_training": true,
+              "recall": 0.8153526970954357,
+              "rows": 482
+            },
+            "reorder": {
+              "held_out_of_training": false,
+              "recall": 0.9641791044776119,
+              "rows": 670
+            },
+            "translit_collapse": {
+              "held_out_of_training": false,
+              "recall": 0.8811700182815356,
+              "rows": 547
+            },
+            "unicode_norm": {
+              "held_out_of_training": false,
+              "recall": 0.9755671902268761,
+              "rows": 573
+            },
+            "zero_width": {
+              "held_out_of_training": false,
+              "recall": 0.9785714285714285,
+              "rows": 700
+            }
+          },
+          "threshold": 5.3721
+        }
+      }
+    },
+    "corrected_high": {
+      "comparisons": {
+        "mmbert_base_f0w25_norm_minus_f0w25_norm": {
+          "ci_95": [
+            0.04722464399883752,
+            0.11887515977844054
+          ],
+          "difference": 0.08216783216783219
+        },
+        "mmbert_base_f1w25_norm_minus_f0w25_norm": {
+          "ci_95": [
+            0.03857824013870825,
+            0.103288490284006
+          ],
+          "difference": 0.06337412587412583
+        },
+        "mmbert_base_f2w25_norm_minus_f0w25_norm": {
+          "ci_95": [
+            0.04656129859034597,
+            0.10822949869603016
+          ],
+          "difference": 0.07153263403263399
+        },
+        "qwen_sft_1epoch_d028top5_minus_f0w25_norm": {
+          "ci_95": [
+            0.1418389166072701,
+            0.20935412026726052
+          ],
+          "difference": 0.1684149184149184
+        },
+        "qwen_sft_3epoch_d028top5_minus_f0w25_norm": {
+          "ci_95": [
+            0.13930567814062966,
+            0.20753886770313867
+          ],
+          "difference": 0.16724941724941722
+        },
+        "qwen_sft_3epoch_d028top5_minus_qwen_sft_1epoch_d028top5": {
+          "ci_95": [
+            -0.021772939346811904,
+            0.021829521829521803
+          ],
+          "difference": -0.0011655011655011815
+        }
+      },
+      "mmbert_seed_summary": {
+        "attacked_recall": {
+          "max": 0.7784090909090909,
+          "mean": 0.7685994560994561,
+          "min": 0.7596153846153846,
+          "sd": 0.00942401268923758
+        },
+        "clean_recall": {
+          "max": 0.9757142857142858,
+          "mean": 0.9714285714285714,
+          "min": 0.9657142857142857,
+          "sd": 0.005150787536377128
+        }
+      },
+      "negative_count": 2947,
+      "systems": {
+        "f0w25_norm": {
+          "attacked_ci_95": [
+            0.6524459613196815,
+            0.718156383448682
+          ],
+          "attacked_recall": 0.6962412587412588,
+          "clean_ci_95": [
+            0.9139167862266858,
+            0.9570815450643777
+          ],
+          "clean_recall": 0.9385714285714286,
+          "held_out_attacked_recall": 0.4643281807372176,
+          "per_attack": {
+            "abbreviation": {
+              "held_out_of_training": false,
+              "recall": 0.5906821963394343,
+              "rows": 601
+            },
+            "affix_strip": {
+              "held_out_of_training": false,
+              "recall": 0.827906976744186,
+              "rows": 215
+            },
+            "flooding": {
+              "held_out_of_training": true,
+              "recall": 0.16857142857142857,
+              "rows": 700
+            },
+            "homoglyph": {
+              "held_out_of_training": true,
+              "recall": 0.914,
+              "rows": 500
+            },
+            "inversion": {
+              "held_out_of_training": false,
+              "recall": 0.9,
+              "rows": 670
+            },
+            "legal_suffix": {
+              "held_out_of_training": false,
+              "recall": 0.8385714285714285,
+              "rows": 700
+            },
+            "middle_truncation": {
+              "held_out_of_training": false,
+              "recall": 0.4189723320158103,
+              "rows": 506
+            },
+            "phonetic": {
+              "held_out_of_training": true,
+              "recall": 0.42738589211618255,
+              "rows": 482
+            },
+            "reorder": {
+              "held_out_of_training": false,
+              "recall": 0.8925373134328358,
+              "rows": 670
+            },
+            "translit_collapse": {
+              "held_out_of_training": false,
+              "recall": 0.5411334552102377,
+              "rows": 547
+            },
+            "unicode_norm": {
+              "held_out_of_training": false,
+              "recall": 0.924956369982548,
+              "rows": 573
+            },
+            "zero_width": {
+              "held_out_of_training": false,
+              "recall": 0.9128571428571428,
+              "rows": 700
+            }
+          },
+          "threshold": 0.821983
+        },
+        "mmbert_base_f0w25_norm": {
+          "attacked_ci_95": [
+            0.7318386955888776,
+            0.8052608632466212
+          ],
+          "attacked_recall": 0.7784090909090909,
+          "clean_ci_95": [
+            0.9571428571428572,
+            0.9870689655172413
+          ],
+          "clean_recall": 0.9757142857142858,
+          "held_out_attacked_recall": 0.5921521997621879,
+          "per_attack": {
+            "abbreviation": {
+              "held_out_of_training": false,
+              "recall": 0.6772046589018302,
+              "rows": 601
+            },
+            "affix_strip": {
+              "held_out_of_training": false,
+              "recall": 0.8976744186046511,
+              "rows": 215
+            },
+            "flooding": {
+              "held_out_of_training": true,
+              "recall": 0.33714285714285713,
+              "rows": 700
+            },
+            "homoglyph": {
+              "held_out_of_training": true,
+              "recall": 0.966,
+              "rows": 500
+            },
+            "inversion": {
+              "held_out_of_training": false,
+              "recall": 0.9432835820895522,
+              "rows": 670
+            },
+            "legal_suffix": {
+              "held_out_of_training": false,
+              "recall": 0.9085714285714286,
+              "rows": 700
+            },
+            "middle_truncation": {
+              "held_out_of_training": false,
+              "recall": 0.4723320158102767,
+              "rows": 506
+            },
+            "phonetic": {
+              "held_out_of_training": true,
+              "recall": 0.5746887966804979,
+              "rows": 482
+            },
+            "reorder": {
+              "held_out_of_training": false,
+              "recall": 0.9432835820895522,
+              "rows": 670
+            },
+            "translit_collapse": {
+              "held_out_of_training": false,
+              "recall": 0.680073126142596,
+              "rows": 547
+            },
+            "unicode_norm": {
+              "held_out_of_training": false,
+              "recall": 0.9703315881326352,
+              "rows": 573
+            },
+            "zero_width": {
+              "held_out_of_training": false,
+              "recall": 0.9714285714285714,
+              "rows": 700
+            }
+          },
+          "threshold": 0.795544
+        },
+        "mmbert_base_f1w25_norm": {
+          "attacked_ci_95": [
+            0.7320678162585132,
+            0.7909247558874211
+          ],
+          "attacked_recall": 0.7596153846153846,
+          "clean_ci_95": [
+            0.9500713266761769,
+            0.9785100286532952
+          ],
+          "clean_recall": 0.9657142857142857,
+          "held_out_attacked_recall": 0.5713436385255648,
+          "per_attack": {
+            "abbreviation": {
+              "held_out_of_training": false,
+              "recall": 0.6589018302828619,
+              "rows": 601
+            },
+            "affix_strip": {
+              "held_out_of_training": false,
+              "recall": 0.8604651162790697,
+              "rows": 215
+            },
+            "flooding": {
+              "held_out_of_training": true,
+              "recall": 0.32142857142857145,
+              "rows": 700
+            },
+            "homoglyph": {
+              "held_out_of_training": true,
+              "recall": 0.952,
+              "rows": 500
+            },
+            "inversion": {
+              "held_out_of_training": false,
+              "recall": 0.9104477611940298,
+              "rows": 670
+            },
+            "legal_suffix": {
+              "held_out_of_training": false,
+              "recall": 0.9028571428571428,
+              "rows": 700
+            },
+            "middle_truncation": {
+              "held_out_of_training": false,
+              "recall": 0.4505928853754941,
+              "rows": 506
+            },
+            "phonetic": {
+              "held_out_of_training": true,
+              "recall": 0.5394190871369294,
+              "rows": 482
+            },
+            "reorder": {
+              "held_out_of_training": false,
+              "recall": 0.9253731343283582,
+              "rows": 670
+            },
+            "translit_collapse": {
+              "held_out_of_training": false,
+              "recall": 0.659963436928702,
+              "rows": 547
+            },
+            "unicode_norm": {
+              "held_out_of_training": false,
+              "recall": 0.9581151832460733,
+              "rows": 573
+            },
+            "zero_width": {
+              "held_out_of_training": false,
+              "recall": 0.96,
+              "rows": 700
+            }
+          },
+          "threshold": 0.799305
+        },
+        "mmbert_base_f2w25_norm": {
+          "attacked_ci_95": [
+            0.7391613361762616,
+            0.7892049598832969
+          ],
+          "attacked_recall": 0.7677738927738927,
+          "clean_ci_95": [
+            0.9567099567099567,
+            0.9844192634560907
+          ],
+          "clean_recall": 0.9728571428571429,
+          "held_out_attacked_recall": 0.5618311533888228,
+          "per_attack": {
+            "abbreviation": {
+              "held_out_of_training": false,
+              "recall": 0.6688851913477537,
+              "rows": 601
+            },
+            "affix_strip": {
+              "held_out_of_training": false,
+              "recall": 0.8790697674418605,
+              "rows": 215
+            },
+            "flooding": {
+              "held_out_of_training": true,
+              "recall": 0.28,
+              "rows": 700
+            },
+            "homoglyph": {
+              "held_out_of_training": true,
+              "recall": 0.962,
+              "rows": 500
+            },
+            "inversion": {
+              "held_out_of_training": false,
+              "recall": 0.9298507462686567,
+              "rows": 670
+            },
+            "legal_suffix": {
+              "held_out_of_training": false,
+              "recall": 0.9057142857142857,
+              "rows": 700
+            },
+            "middle_truncation": {
+              "held_out_of_training": false,
+              "recall": 0.48221343873517786,
+              "rows": 506
+            },
+            "phonetic": {
+              "held_out_of_training": true,
+              "recall": 0.5560165975103735,
+              "rows": 482
+            },
+            "reorder": {
+              "held_out_of_training": false,
+              "recall": 0.9388059701492537,
+              "rows": 670
+            },
+            "translit_collapse": {
+              "held_out_of_training": false,
+              "recall": 0.680073126142596,
+              "rows": 547
+            },
+            "unicode_norm": {
+              "held_out_of_training": false,
+              "recall": 0.9668411867364747,
+              "rows": 573
+            },
+            "zero_width": {
+              "held_out_of_training": false,
+              "recall": 0.9685714285714285,
+              "rows": 700
+            }
+          },
+          "threshold": 0.801537
+        },
+        "qwen_sft_1epoch_d028top5": {
+          "attacked_ci_95": [
+            0.8401137980085348,
+            0.8824308416715715
+          ],
+          "attacked_recall": 0.8646561771561772,
+          "clean_ci_95": [
+            0.9732016925246827,
+            0.992867332382311
+          ],
+          "clean_recall": 0.9842857142857143,
+          "held_out_attacked_recall": 0.7461355529131986,
+          "per_attack": {
+            "abbreviation": {
+              "held_out_of_training": false,
+              "recall": 0.8951747088186356,
+              "rows": 601
+            },
+            "affix_strip": {
+              "held_out_of_training": false,
+              "recall": 0.9255813953488372,
+              "rows": 215
+            },
+            "flooding": {
+              "held_out_of_training": true,
+              "recall": 0.5428571428571428,
+              "rows": 700
+            },
+            "homoglyph": {
+              "held_out_of_training": true,
+              "recall": 0.972,
+              "rows": 500
+            },
+            "inversion": {
+              "held_out_of_training": false,
+              "recall": 0.8955223880597015,
+              "rows": 670
+            },
+            "legal_suffix": {
+              "held_out_of_training": false,
+              "recall": 0.9728571428571429,
+              "rows": 700
+            },
+            "middle_truncation": {
+              "held_out_of_training": false,
+              "recall": 0.5830039525691699,
+              "rows": 506
+            },
+            "phonetic": {
+              "held_out_of_training": true,
+              "recall": 0.8070539419087137,
+              "rows": 482
+            },
+            "reorder": {
+              "held_out_of_training": false,
+              "recall": 0.9462686567164179,
+              "rows": 670
+            },
+            "translit_collapse": {
+              "held_out_of_training": false,
+              "recall": 0.8829981718464351,
+              "rows": 547
+            },
+            "unicode_norm": {
+              "held_out_of_training": false,
+              "recall": 0.9825479930191972,
+              "rows": 573
+            },
+            "zero_width": {
+              "held_out_of_training": false,
+              "recall": 0.9814285714285714,
+              "rows": 700
+            }
+          },
+          "threshold": 3.2734
+        },
+        "qwen_sft_3epoch_d028top5": {
+          "attacked_ci_95": [
+            0.840515977719144,
+            0.8801275547180751
+          ],
+          "attacked_recall": 0.863490675990676,
+          "clean_ci_95": [
+            0.975609756097561,
+            0.9942938659058488
+          ],
+          "clean_recall": 0.9857142857142858,
+          "held_out_attacked_recall": 0.7265160523186682,
+          "per_attack": {
+            "abbreviation": {
+              "held_out_of_training": false,
+              "recall": 0.8885191347753744,
+              "rows": 601
+            },
+            "affix_strip": {
+              "held_out_of_training": false,
+              "recall": 0.9069767441860465,
+              "rows": 215
+            },
+            "flooding": {
+              "held_out_of_training": true,
+              "recall": 0.48857142857142855,
+              "rows": 700
+            },
+            "homoglyph": {
+              "held_out_of_training": true,
+              "recall": 0.974,
+              "rows": 500
+            },
+            "inversion": {
+              "held_out_of_training": false,
+              "recall": 0.9283582089552239,
+              "rows": 670
+            },
+            "legal_suffix": {
+              "held_out_of_training": false,
+              "recall": 0.9814285714285714,
+              "rows": 700
+            },
+            "middle_truncation": {
+              "held_out_of_training": false,
+              "recall": 0.5830039525691699,
+              "rows": 506
+            },
+            "phonetic": {
+              "held_out_of_training": true,
+              "recall": 0.8153526970954357,
+              "rows": 482
+            },
+            "reorder": {
+              "held_out_of_training": false,
+              "recall": 0.9641791044776119,
+              "rows": 670
+            },
+            "translit_collapse": {
+              "held_out_of_training": false,
+              "recall": 0.8811700182815356,
+              "rows": 547
+            },
+            "unicode_norm": {
+              "held_out_of_training": false,
+              "recall": 0.9755671902268761,
+              "rows": 573
+            },
+            "zero_width": {
+              "held_out_of_training": false,
+              "recall": 0.9785714285714285,
+              "rows": 700
+            }
+          },
+          "threshold": 5.3721
+        }
+      }
+    },
+    "original": {
+      "comparisons": {
+        "mmbert_base_f0w25_norm_minus_f0w25_norm": {
+          "ci_95": [
+            0.040775014459224934,
+            0.13048600883652428
+          ],
+          "difference": 0.08624708624708621
+        },
+        "mmbert_base_f1w25_norm_minus_f0w25_norm": {
+          "ci_95": [
+            0.03467954345917479,
+            0.12451994091580498
+          ],
+          "difference": 0.07823426573426573
+        },
+        "mmbert_base_f2w25_norm_minus_f0w25_norm": {
+          "ci_95": [
+            0.03822222222222227,
+            0.12746386333771353
+          ],
+          "difference": 0.07634032634032628
+        },
+        "qwen_sft_1epoch_d028top5_minus_f0w25_norm": {
+          "ci_95": [
+            0.10078079814921914,
+            0.21289946009047134
+          ],
+          "difference": 0.15894522144522139
+        },
+        "qwen_sft_3epoch_d028top5_minus_f0w25_norm": {
+          "ci_95": [
+            0.12456140350877198,
+            0.23711191335740078
+          ],
+          "difference": 0.18123543123543118
+        },
+        "qwen_sft_3epoch_d028top5_minus_qwen_sft_1epoch_d028top5": {
+          "ci_95": [
+            -0.015604681404421283,
+            0.05847010550996479
+          ],
+          "difference": 0.022290209790209792
+        }
+      },
+      "mmbert_seed_summary": {
+        "attacked_recall": {
+          "max": 0.7141608391608392,
+          "mean": 0.7081876456876457,
+          "min": 0.7042540792540792,
+          "sd": 0.005258900247022162
+        },
+        "clean_recall": {
+          "max": 0.9585714285714285,
+          "mean": 0.9538095238095238,
+          "min": 0.9514285714285714,
+          "sd": 0.004123930494211598
+        }
+      },
+      "negative_count": 2999,
+      "systems": {
+        "f0w25_norm": {
+          "attacked_ci_95": [
+            0.5754115378911464,
+            0.6767947572237116
+          ],
+          "attacked_recall": 0.627913752913753,
+          "clean_ci_95": [
+            0.872992700729927,
+            0.9430199430199431
+          ],
+          "clean_recall": 0.9128571428571428,
+          "held_out_attacked_recall": 0.38882282996432815,
+          "per_attack": {
+            "abbreviation": {
+              "held_out_of_training": false,
+              "recall": 0.46089850249584025,
+              "rows": 601
+            },
+            "affix_strip": {
+              "held_out_of_training": false,
+              "recall": 0.7581395348837209,
+              "rows": 215
+            },
+            "flooding": {
+              "held_out_of_training": true,
+              "recall": 0.08142857142857143,
+              "rows": 700
+            },
+            "homoglyph": {
+              "held_out_of_training": true,
+              "recall": 0.878,
+              "rows": 500
+            },
+            "inversion": {
+              "held_out_of_training": false,
+              "recall": 0.8611940298507462,
+              "rows": 670
+            },
+            "legal_suffix": {
+              "held_out_of_training": false,
+              "recall": 0.7728571428571429,
+              "rows": 700
+            },
+            "middle_truncation": {
+              "held_out_of_training": false,
+              "recall": 0.3300395256916996,
+              "rows": 506
+            },
+            "phonetic": {
+              "held_out_of_training": true,
+              "recall": 0.3278008298755187,
+              "rows": 482
+            },
+            "reorder": {
+              "held_out_of_training": false,
+              "recall": 0.8522388059701492,
+              "rows": 670
+            },
+            "translit_collapse": {
+              "held_out_of_training": false,
+              "recall": 0.42047531992687387,
+              "rows": 547
+            },
+            "unicode_norm": {
+              "held_out_of_training": false,
+              "recall": 0.893542757417103,
+              "rows": 573
+            },
+            "zero_width": {
+              "held_out_of_training": false,
+              "recall": 0.8828571428571429,
+              "rows": 700
+            }
+          },
+          "threshold": 0.850872
+        },
+        "mmbert_base_f0w25_norm": {
+          "attacked_ci_95": [
+            0.6657871591908531,
+            0.7436194895591647
+          ],
+          "attacked_recall": 0.7141608391608392,
+          "clean_ci_95": [
+            0.934876989869754,
+            0.9741007194244604
+          ],
+          "clean_recall": 0.9585714285714285,
+          "held_out_attacked_recall": 0.5101070154577884,
+          "per_attack": {
+            "abbreviation": {
+              "held_out_of_training": false,
+              "recall": 0.5740432612312812,
+              "rows": 601
+            },
+            "affix_strip": {
+              "held_out_of_training": false,
+              "recall": 0.8604651162790697,
+              "rows": 215
+            },
+            "flooding": {
+              "held_out_of_training": true,
+              "recall": 0.23857142857142857,
+              "rows": 700
+            },
+            "homoglyph": {
+              "held_out_of_training": true,
+              "recall": 0.942,
+              "rows": 500
+            },
+            "inversion": {
+              "held_out_of_training": false,
+              "recall": 0.8820895522388059,
+              "rows": 670
+            },
+            "legal_suffix": {
+              "held_out_of_training": false,
+              "recall": 0.8614285714285714,
+              "rows": 700
+            },
+            "middle_truncation": {
+              "held_out_of_training": false,
+              "recall": 0.38537549407114624,
+              "rows": 506
+            },
+            "phonetic": {
+              "held_out_of_training": true,
+              "recall": 0.45643153526970953,
+              "rows": 482
+            },
+            "reorder": {
+              "held_out_of_training": false,
+              "recall": 0.9,
+              "rows": 670
+            },
+            "translit_collapse": {
+              "held_out_of_training": false,
+              "recall": 0.5703839122486288,
+              "rows": 547
+            },
+            "unicode_norm": {
+              "held_out_of_training": false,
+              "recall": 0.9493891797556719,
+              "rows": 573
+            },
+            "zero_width": {
+              "held_out_of_training": false,
+              "recall": 0.9514285714285714,
+              "rows": 700
+            }
+          },
+          "threshold": 0.828442
+        },
+        "mmbert_base_f1w25_norm": {
+          "attacked_ci_95": [
+            0.6568855316676351,
+            0.7424739620487945
+          ],
+          "attacked_recall": 0.7061480186480187,
+          "clean_ci_95": [
+            0.92524682651622,
+            0.9685714285714285
+          ],
+          "clean_recall": 0.9514285714285714,
+          "held_out_attacked_recall": 0.4940546967895363,
+          "per_attack": {
+            "abbreviation": {
+              "held_out_of_training": false,
+              "recall": 0.5723793677204659,
+              "rows": 601
+            },
+            "affix_strip": {
+              "held_out_of_training": false,
+              "recall": 0.8325581395348837,
+              "rows": 215
+            },
+            "flooding": {
+              "held_out_of_training": true,
+              "recall": 0.22857142857142856,
+              "rows": 700
+            },
+            "homoglyph": {
+              "held_out_of_training": true,
+              "recall": 0.932,
+              "rows": 500
+            },
+            "inversion": {
+              "held_out_of_training": false,
+              "recall": 0.8835820895522388,
+              "rows": 670
+            },
+            "legal_suffix": {
+              "held_out_of_training": false,
+              "recall": 0.8628571428571429,
+              "rows": 700
+            },
+            "middle_truncation": {
+              "held_out_of_training": false,
+              "recall": 0.37549407114624506,
+              "rows": 506
+            },
+            "phonetic": {
+              "held_out_of_training": true,
+              "recall": 0.42531120331950206,
+              "rows": 482
+            },
+            "reorder": {
+              "held_out_of_training": false,
+              "recall": 0.8955223880597015,
+              "rows": 670
+            },
+            "translit_collapse": {
+              "held_out_of_training": false,
+              "recall": 0.5594149908592322,
+              "rows": 547
+            },
+            "unicode_norm": {
+              "held_out_of_training": false,
+              "recall": 0.9406631762652705,
+              "rows": 573
+            },
+            "zero_width": {
+              "held_out_of_training": false,
+              "recall": 0.9457142857142857,
+              "rows": 700
+            }
+          },
+          "threshold": 0.827142
+        },
+        "mmbert_base_f2w25_norm": {
+          "attacked_ci_95": [
+            0.6698319941563184,
+            0.744534115920763
+          ],
+          "attacked_recall": 0.7042540792540792,
+          "clean_ci_95": [
+            0.9342857142857143,
+            0.9712230215827338
+          ],
+          "clean_recall": 0.9514285714285714,
+          "held_out_attacked_recall": 0.4815695600475624,
+          "per_attack": {
+            "abbreviation": {
+              "held_out_of_training": false,
+              "recall": 0.5690515806988353,
+              "rows": 601
+            },
+            "affix_strip": {
+              "held_out_of_training": false,
+              "recall": 0.8558139534883721,
+              "rows": 215
+            },
+            "flooding": {
+              "held_out_of_training": true,
+              "recall": 0.20142857142857143,
+              "rows": 700
+            },
+            "homoglyph": {
+              "held_out_of_training": true,
+              "recall": 0.932,
+              "rows": 500
+            },
+            "inversion": {
+              "held_out_of_training": false,
+              "recall": 0.8805970149253731,
+              "rows": 670
+            },
+            "legal_suffix": {
+              "held_out_of_training": false,
+              "recall": 0.8642857142857143,
+              "rows": 700
+            },
+            "middle_truncation": {
+              "held_out_of_training": false,
+              "recall": 0.3774703557312253,
+              "rows": 506
+            },
+            "phonetic": {
+              "held_out_of_training": true,
+              "recall": 0.4211618257261411,
+              "rows": 482
+            },
+            "reorder": {
+              "held_out_of_training": false,
+              "recall": 0.8955223880597015,
+              "rows": 670
+            },
+            "translit_collapse": {
+              "held_out_of_training": false,
+              "recall": 0.5703839122486288,
+              "rows": 547
+            },
+            "unicode_norm": {
+              "held_out_of_training": false,
+              "recall": 0.9406631762652705,
+              "rows": 573
+            },
+            "zero_width": {
+              "held_out_of_training": false,
+              "recall": 0.9442857142857143,
+              "rows": 700
+            }
+          },
+          "threshold": 0.83124
+        },
+        "qwen_sft_1epoch_d028top5": {
+          "attacked_ci_95": [
+            0.7264619883040936,
+            0.8386681909116891
+          ],
+          "attacked_recall": 0.7868589743589743,
+          "clean_ci_95": [
+            0.9638728323699421,
+            0.9871611982881597
+          ],
+          "clean_recall": 0.9757142857142858,
+          "held_out_attacked_recall": 0.6099881093935791,
+          "per_attack": {
+            "abbreviation": {
+              "held_out_of_training": false,
+              "recall": 0.8419301164725458,
+              "rows": 601
+            },
+            "affix_strip": {
+              "held_out_of_training": false,
+              "recall": 0.8651162790697674,
+              "rows": 215
+            },
+            "flooding": {
+              "held_out_of_training": true,
+              "recall": 0.27,
+              "rows": 700
+            },
+            "homoglyph": {
+              "held_out_of_training": true,
+              "recall": 0.96,
+              "rows": 500
+            },
+            "inversion": {
+              "held_out_of_training": false,
+              "recall": 0.7522388059701492,
+              "rows": 670
+            },
+            "legal_suffix": {
+              "held_out_of_training": false,
+              "recall": 0.9285714285714286,
+              "rows": 700
+            },
+            "middle_truncation": {
+              "held_out_of_training": false,
+              "recall": 0.4901185770750988,
+              "rows": 506
+            },
+            "phonetic": {
+              "held_out_of_training": true,
+              "recall": 0.7406639004149378,
+              "rows": 482
+            },
+            "reorder": {
+              "held_out_of_training": false,
+              "recall": 0.8522388059701492,
+              "rows": 670
+            },
+            "translit_collapse": {
+              "held_out_of_training": false,
+              "recall": 0.8574040219378428,
+              "rows": 547
+            },
+            "unicode_norm": {
+              "held_out_of_training": false,
+              "recall": 0.9738219895287958,
+              "rows": 573
+            },
+            "zero_width": {
+              "held_out_of_training": false,
+              "recall": 0.9757142857142858,
+              "rows": 700
+            }
+          },
+          "threshold": 3.9374
+        },
+        "qwen_sft_3epoch_d028top5": {
+          "attacked_ci_95": [
+            0.7639850057670127,
+            0.8494686271655263
+          ],
+          "attacked_recall": 0.8091491841491841,
+          "clean_ci_95": [
+            0.9627507163323782,
+            0.9914285714285714
+          ],
+          "clean_recall": 0.98,
+          "held_out_attacked_recall": 0.6450653983353151,
+          "per_attack": {
+            "abbreviation": {
+              "held_out_of_training": false,
+              "recall": 0.8336106489184693,
+              "rows": 601
+            },
+            "affix_strip": {
+              "held_out_of_training": false,
+              "recall": 0.8511627906976744,
+              "rows": 215
+            },
+            "flooding": {
+              "held_out_of_training": true,
+              "recall": 0.34,
+              "rows": 700
+            },
+            "homoglyph": {
+              "held_out_of_training": true,
+              "recall": 0.95,
+              "rows": 500
+            },
+            "inversion": {
+              "held_out_of_training": false,
+              "recall": 0.8522388059701492,
+              "rows": 670
+            },
+            "legal_suffix": {
+              "held_out_of_training": false,
+              "recall": 0.9657142857142857,
+              "rows": 700
+            },
+            "middle_truncation": {
+              "held_out_of_training": false,
+              "recall": 0.4683794466403162,
+              "rows": 506
+            },
+            "phonetic": {
+              "held_out_of_training": true,
+              "recall": 0.7717842323651453,
+              "rows": 482
+            },
+            "reorder": {
+              "held_out_of_training": false,
+              "recall": 0.9238805970149254,
+              "rows": 670
+            },
+            "translit_collapse": {
+              "held_out_of_training": false,
+              "recall": 0.8464351005484461,
+              "rows": 547
+            },
+            "unicode_norm": {
+              "held_out_of_training": false,
+              "recall": 0.9511343804537522,
+              "rows": 573
+            },
+            "zero_width": {
+              "held_out_of_training": false,
+              "recall": 0.9628571428571429,
+              "rows": 700
+            }
+          },
+          "threshold": 6.1579
+        }
+      }
+    }
+  },
+  "purpose": "Exploratory supplemental challenger comparison; original Gate 3 remains primary",
+  "score_manifest_sha256": "71cca22d0c2a603756f142a67eb56720d3b883358d1575a3e9337e82f427bffc",
+  "threshold_rule": "flag score strictly above threshold"
+}

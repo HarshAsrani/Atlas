@@ -1,5 +1,7 @@
 # Train the encoder on your Mac (baseline 1)
 
+**Historical Day 19 baseline guide.** The current frozen Gate 3 and challenger instructions are in [REPRODUCE.md](REPRODUCE.md) and [CHALLENGER_REPRODUCE.md](CHALLENGER_REPRODUCE.md). For a new baseline reproduction, choose a fresh `--out` directory and do not overwrite the saved local checkpoints or scores. The branch and push examples below describe the original collaboration, not a required current workflow.
+
 You train it; I score it. This is the whole procedure. Training is the only step that needs the Mac's GPU. Scoring on the dev set also runs there (it needs the repo's data, which you have), so **the weights do not have to come back to me for Day 19**: you push two small score files and I take it from there.
 
 ## What is being trained
@@ -11,7 +13,7 @@ A multilingual BERT-style bi-encoder (`paraphrase-multilingual-MiniLM-L12-v2`, 1
 **1. Set up** (a few minutes; the base model, about 470 MB, downloads on first use)
 
 ```
-git pull origin claude/exciting-gauss-ri8t02 && git lfs pull      # the OFAC XML is Git LFS
+git lfs pull      # the OFAC XML is Git LFS; start from a clean checkout of the intended commit
 python3 -m venv .venv && source .venv/bin/activate
 pip install -e ".[dev,encoder]"
 python -c "import torch; print(torch.backends.mps.is_available())"  # expect True on Apple silicon
@@ -46,7 +48,7 @@ Queries and the list are lowercased first (D-017). This writes `data/results/dev
 ```
 git add data/results/dev_scores_encoder.csv data/results/dev_scores_encoder_norm.csv models/encoder_v1/train_log.json
 git commit -m "Encoder baseline: dev scores and training log"
-git push origin claude/exciting-gauss-ri8t02
+git push origin <your-branch>
 ```
 
 Then tell me; I run `scripts/report_baselines.py` and the power rerun.

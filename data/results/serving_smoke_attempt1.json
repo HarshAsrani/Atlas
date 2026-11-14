@@ -1,0 +1,14 @@
+{
+  "status": "cancelled",
+  "model": "Qwen/Qwen3.5-2B",
+  "adapter": "atlas-sft",
+  "gpu": "L4",
+  "vllm": "0.32.0",
+  "remote_error": "RemoteError: Function call was cancelled by user or a failure.",
+  "app_id": "ap-wp9u4fBgnMbxJ69yIOv5qY",
+  "function_id": "fu-OdYhLELL6OBxYEJsChTRYq",
+  "function_call_id": "fc-01M6J7DKMCN9FABB6TTZ5Q2MV9",
+  "modal_call_status": "terminated",
+  "started_at_et": "2026-11-03 21:53:52",
+  "stopped_at_et": "2026-11-03 22:01:11"
+}

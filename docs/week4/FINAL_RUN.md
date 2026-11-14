@@ -2,18 +2,16 @@
 
 Trains the selected system three times (seeds 0, 1, 2), scores each on dev, compares each with the original baseline, and writes the summary and freeze record. About one hour on the Mac, no GPU credits. The configuration is the A2 recipe plus fusion with token-set at w = 0.25 (D-028).
 
-**Run (after `git pull origin claude/serene-wright-hj8g4y`)**
+**Reproduce from the frozen repository**
 ```
-caffeinate -i make final 2>&1 | tee final.log
+caffeinate -i make final RUN_ID=repro1 2>&1 | tee final-repro1.log
 ```
-Per seed it builds the triplets (mining with `encoder_v1`), trains with batch 32, scores the encoder, and runs the fusion with a w = 0 check (printed as `check: largest difference ... 0.000000`). At the end it runs `compare_arms.py` (each seed against `encoder_norm`) and `seed_summary.py`, which prints the per-seed table and the mean, sd and range of attacked recall at 1% FPR. A seed that fails stops the run; rerun only that seed with `make final-seed SEED=n`, then the last two commands by hand:
-```
-python scripts/compare_arms.py --baseline encoder_norm --arms f0w25_norm,f1w25_norm,f2w25_norm \
-  --panel-labels data/audit/dev_panel_labels.csv --out-name final_compare
-python scripts/seed_summary.py
-```
+The default `make final` names are frozen. `RUN_ID=repro1` writes to distinct triplet, checkpoint,
+score and report names so the D-028 artifacts stay intact. Use a new `RUN_ID` for each reproduction.
 
-**Push (the train logs matter this time: they hold the hashes of the frozen weights)**
+Per seed it builds the triplets (mining with `encoder_v1`), trains with batch 32, scores the encoder, and runs the fusion with a w = 0 check (printed as `check: largest difference ... 0.000000`). At the end it runs `compare_arms.py` (each seed against `encoder_norm`) and `seed_summary.py`, which prints the per-seed table and the mean, sd and range of attacked recall at 1% FPR. The reports for a reproduction are `data/results/dev_final_compare_<RUN_ID>.json` and `dev_final_summary_<RUN_ID>.json`. If a seed fails after writing any artifact, preserve those files and restart the full run with a new `RUN_ID`.
+
+**Push the original D-028 run (the train logs hold the frozen weight hashes)**
 ```
 git add data/train/triplets_f*.csv data/train/triplets_f*_manifest.json \
   data/results/dev_scores_enc_f*.csv data/results/dev_scores_f*w*_norm.csv \

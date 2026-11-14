@@ -14,7 +14,7 @@ from atlas.judge import messages
 
 # Third-party list price, confirmed by the owner (openai.com is blocked by the proxy, so unchecked).
 PRICE_PER_MTOK = {"prompt": 0.10, "completion": 0.50}
-RETRY_STATUS = {429, 500, 502, 503, 504, 520}  # 520: transient upstream error seen on the raw run
+RETRY_STATUS = {429}
 ATTEMPTS = 5
 
 
@@ -38,7 +38,8 @@ def cost_usd(prompt_tokens: int, completion_tokens: int) -> float:
 
 async def api_votes(client: httpx.AsyncClient, model: str, query: str, listed: str, k: int) -> dict:
     """k samples for one pair, in one request. Reasoning is off (the lowest effort the model
-    accepts). Retries 429 and 5xx with exponential backoff; other errors raise.
+    accepts). Retries rate limits; transport and server errors raise because completion and billing
+    may be ambiguous.
     """
     body = {
         "model": model,
@@ -48,13 +49,7 @@ async def api_votes(client: httpx.AsyncClient, model: str, query: str, listed: s
         "reasoning_effort": "none",
     }
     for attempt in range(ATTEMPTS):
-        try:
-            r = await client.post(OPENAI_API_URL, json=body)
-        except httpx.TransportError:  # dropped connection or read timeout: same retry as 5xx
-            if attempt == ATTEMPTS - 1:
-                raise
-            await asyncio.sleep(2**attempt)
-            continue
+        r = await client.post(OPENAI_API_URL, json=body)
         if r.status_code in RETRY_STATUS and attempt < ATTEMPTS - 1:
             await asyncio.sleep(2**attempt)
             continue

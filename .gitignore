@@ -225,3 +225,9 @@ __marimo__/
 models/**/*.safetensors
 models/**/*.bin
 models/**/*.pt
+models/*
+
+# Gated external source rows and score-blind review worksheets stay local.
+data/private/
+# Contains gated pair identifiers and upstream labels; reports retain its hash.
+data/results/phase3_opensanctions_pairs_candidate_selection.json

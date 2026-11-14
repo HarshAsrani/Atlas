@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen3.5-2B",
+ "device": "cuda",
+ "torch": "2.14.1+cu130",
+ "transformers": "5.20.2",
+ "adapter": "/root/models/judge_sft",
+ "sanity_match_score": 4.2539262771606445,
+ "sanity_nonmatch_score": -4.465448379516602
+}

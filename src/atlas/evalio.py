@@ -16,6 +16,19 @@ def load_scores(results_dir, tag: str, system: str) -> dict[str, float]:
     return {r["id"]: float(r["score"]) for r in read_rows(path)}
 
 
+def guard_test_outputs(tag: str, out_dir, paths=()) -> None:
+    """Keep the original Gate 3 outputs in place; supplemental runs get a new directory."""
+    if tag != "test":
+        return
+    if Path(out_dir).resolve() == Path("data/results").resolve():
+        raise SystemExit(
+            "the original Gate 3 outputs are frozen; use a separate supplemental output directory"
+        )
+    existing = [str(path) for path in paths if Path(path).exists()]
+    if existing:
+        raise SystemExit(f"refusing to overwrite frozen test outputs: {', '.join(existing)}")
+
+
 def dropped_negatives(labels_path, drop: str = "high") -> set[str]:
     """name_ids of panel negatives the audit labelled as the same entity (D-023).
 

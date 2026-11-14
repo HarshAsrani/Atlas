@@ -1,0 +1,95 @@
+{
+  "arms": {
+    "f0w25_norm": {
+      "attacked": 0.6962412587412588,
+      "ci": [
+        0.07509184423218229,
+        0.14335766423357654
+      ],
+      "clean_change_points": 6.000000000000005,
+      "gain": 0.11990093240093236,
+      "held_out": {
+        "flooding": 0.09428571428571428,
+        "homoglyph": 0.08400000000000007,
+        "phonetic": 0.14937759336099582
+      },
+      "per_attack": {
+        "abbreviation": 0.5906821963394343,
+        "affix_strip": 0.827906976744186,
+        "flooding": 0.16857142857142857,
+        "homoglyph": 0.914,
+        "inversion": 0.9,
+        "legal_suffix": 0.8385714285714285,
+        "middle_truncation": 0.4189723320158103,
+        "phonetic": 0.42738589211618255,
+        "reorder": 0.8925373134328358,
+        "translit_collapse": 0.5411334552102377,
+        "unicode_norm": 0.924956369982548,
+        "zero_width": 0.9128571428571428
+      },
+      "selectable": true
+    },
+    "f1w25_norm": {
+      "attacked": 0.675990675990676,
+      "ci": [
+        0.05892857142857133,
+        0.1273913688269317
+      ],
+      "clean_change_points": 5.1428571428571495,
+      "gain": 0.09965034965034958,
+      "held_out": {
+        "flooding": 0.08571428571428572,
+        "homoglyph": 0.07200000000000006,
+        "phonetic": 0.10995850622406639
+      },
+      "per_attack": {
+        "abbreviation": 0.5374376039933444,
+        "affix_strip": 0.7953488372093023,
+        "flooding": 0.16,
+        "homoglyph": 0.902,
+        "inversion": 0.891044776119403,
+        "legal_suffix": 0.8157142857142857,
+        "middle_truncation": 0.3893280632411067,
+        "phonetic": 0.3879668049792531,
+        "reorder": 0.8850746268656716,
+        "translit_collapse": 0.5155393053016454,
+        "unicode_norm": 0.9144851657940664,
+        "zero_width": 0.9028571428571428
+      },
+      "selectable": true
+    },
+    "f2w25_norm": {
+      "attacked": 0.6800699300699301,
+      "ci": [
+        0.06361057189786468,
+        0.1387197386009208
+      ],
+      "clean_change_points": 5.714285714285716,
+      "gain": 0.10372960372960371,
+      "held_out": {
+        "flooding": 0.05857142857142858,
+        "homoglyph": 0.08000000000000007,
+        "phonetic": 0.11203319502074688
+      },
+      "per_attack": {
+        "abbreviation": 0.5657237936772047,
+        "affix_strip": 0.8093023255813954,
+        "flooding": 0.13285714285714287,
+        "homoglyph": 0.91,
+        "inversion": 0.9,
+        "legal_suffix": 0.8042857142857143,
+        "middle_truncation": 0.4189723320158103,
+        "phonetic": 0.3900414937759336,
+        "reorder": 0.8955223880597015,
+        "translit_collapse": 0.5045703839122486,
+        "unicode_norm": 0.9214659685863874,
+        "zero_width": 0.9085714285714286
+      },
+      "selectable": true
+    }
+  },
+  "baseline": "encoder_norm",
+  "boot": 2000,
+  "fpr": 0.01,
+  "selected": "f0w25_norm"
+}

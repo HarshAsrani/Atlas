@@ -1,0 +1,20 @@
+{
+  "counts": {
+    "attacked": 6885,
+    "clean": 699,
+    "negatives": 2933
+  },
+  "policy": {
+    "class_balanced_band_fraction": 0.3,
+    "encoder_threshold": 0.817393,
+    "judge": "qwen_3epoch",
+    "judge_threshold": 4.6061,
+    "judge_unavailable": "unresolved/manual_review",
+    "radius": 0.10467399999999993,
+    "retriever": "d028_f0w25_norm"
+  },
+  "scope": "Dev-only replay; selected for first timing run, not held-out validation",
+  "script_sha256": "759d6c405f4ce6a11d2911f5e2062d5a3b0b75b2aa8e2dfd092d80279fd5d268",
+  "sweep_sha256": "50b79ff236d2b98d041dbb512d0e67c9450e1929ead9b533be58a3f6c70a06a0",
+  "trace_sha256": "fb2e18b1e623e004dbb5c91369ef1d2d5ec04ffbceb9fe0481fe79781baf1891"
+}

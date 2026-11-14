@@ -1,94 +1,42 @@
-# Next session: Gate 3 analysis and reporting
+# Next session: Phase 3 started, Phase 2 release still open
 
-Start from the latest `main` and work on a fresh branch. This handoff was prepared on `next-session-gate3-docs`, based on the audit-lock commit `93818ef`.
+This checkout is on `next-session-gate3-docs`. The owner pushed the Phase 2 work at `aeaa295` and reports that the model weights are preserved. Phase 3 edits may still be uncommitted. Check `git status` before pulling, cleaning, switching branches, or overwriting an output.
 
-Read, in order: `CLAUDE.md` (auto-loaded), this file, [GATE3_TEST_PANEL_AUDIT.md](GATE3_TEST_PANEL_AUDIT.md), `data/results/test_run_manifest.json`, [DECISIONS.md](DECISIONS.md) (D-027 to D-029), [GATES.md](GATES.md), [REPRODUCE.md](REPRODUCE.md), and [CODE_STATUS.md](CODE_STATUS.md). `REPRODUCE.md` still says the test set is unscored; that statement is stale and must be corrected in the Gate 3 results commit.
+## Read in order
 
-## First commands
-
-```sh
-git pull --ff-only origin main
-git lfs pull
-source .venv/bin/activate                 # create it first if this checkout has none
-python -m pip install -e ".[dev,analysis]"
-make check
-make verify                               # optional CPU provenance check; about 15 minutes
-```
-
-`make verify` rebuilds only deterministic **dev** artifacts into `/tmp`; it does not touch test data or scores. No GPU, Modal, or OpenAI credentials are needed for this session.
+1. [README.md](../README.md) for the current result and [scripts/README.md](../scripts/README.md) for the code map.
+2. [GATES.md](GATES.md) for the formal Gate 3 result, then [the supplemental challenger analysis](week7/SUPPLEMENTAL_CHALLENGERS.md) for the separate follow-up.
+3. [Phase 3 protocol](week8/PHASE3_PROTOCOL.md), [Week 8 decision brief](week8/DECISION_BRIEF.md), [public-dataset assessment](week8/PUBLIC_DATASET_ASSESSMENT.md), and [D-036](DECISIONS.md#d-036-phase-3-focuses-on-an-audited-stress-test-and-measured-pipeline-tradeoffs-2026-11-05) for the next work. Read [REPRODUCE.md](REPRODUCE.md) and [CHALLENGER_REPRODUCE.md](CHALLENGER_REPRODUCE.md) before running a command.
 
 ## State of record
 
-| Item | Status |
-|---|---|
-| Gate 2 | **Case B**: harden the encoder; report the judges as comparators/negative-result ablations. |
-| Final configuration (D-028) | Frozen: A2 training recipe plus whole-list token-set fusion at `w=0.25`, three seeds. Dev attacked recall at 1% FPR: **69.65% mean, sd 0.77, range 68.9--70.4**. |
-| Test inputs | Built once, including `data/pairs/test_attacked.csv`. Do not rebuild or overwrite them. |
-| Test scoring | Complete and frozen. The manifest records hashes for all 18 score files, the Qwen environment, candidates, and audit artifacts. Do not rerun any scorer. |
-| API judge (D-029) | Complete: one raw `gpt-6-luna`, `k=5` pass. The manifest records 52,820 calls and an estimated cost of `$1.194282`. No normalized or fresh API run is authorized. |
-| Test-panel audit | Complete and locked in `93818ef`: pool of 447 rows; 48 labelled Yes and 399 No; all labels high confidence. The owner accepted complete blind-sheet review. |
-| Test metrics / Gate 3 report | **Not yet computed.** This is the next task; the frozen scores may now be analysed repeatedly. |
+- **Formal Case B / Gate 3:** D-028's three-seed hardened encoder is frozen. Mean attacked recall was **68.4% at 1% FPR** (SD 1.1 points) on the original corrected-high test panel. The 447-row owner-accepted blind audit removed 48 same-entity negatives. The [test manifest](../data/results/test_run_manifest.json) and checksum are intact.
+- **Separately frozen supplemental held-out pass:** D-033 scored three five-epoch mmBERT seeds and both Qwen SFT adapters once. The owner reviewed 10 new blind candidates and accepted four additional same-entity labels before the [audit lock](../data/results/supplemental_challengers/audit_lock_manifest.json) and [report](../data/results/supplemental_challengers/test_report.json). On its 2,947-negative corrected-high panel, mmBERT averaged **76.9%** attacked recall (SD 0.9); one- and three-epoch Qwen pipelines reached **86.5%** and **86.3%**. The three-minus-one difference was −0.1 points (paired 95% CI −2.2 to +2.2). The original Gate 3 headline does not change.
+- **Phase 3 first check:** `scripts/phase3_shortlist_coverage.py` read saved D-028 dev candidates only and wrote [dev top-five coverage](../data/results/dev_d028_top5_coverage.json): 96.7% of attacked and 99.6% of clean noncollision queries contain the target primary name or strong alias in the top five. This is a retrieval ceiling, not a routed recall result. The same-shortlist zero-shot Qwen dev scores already exist.
+- **Week 8 decision aid:** `scripts/phase3_dev_router.py` replays saved aligned dev scores without inference. Its [sweep](../data/results/dev_phase3_router_sweep.json) keeps all D-028 and mmBERT seeds, zero-shot Qwen, and both SFT adapters in view. A 20% D-028/Qwen-three-epoch band yields 82.1% attacked recall with 8.1% illustrative judge share; a 30% band yields 85.0% with 14.7%. These are dev-fitted point estimates, not measured cost or a final policy. See the [decision brief](week8/DECISION_BRIEF.md).
+- **First measured router choice:** D-038 selects the 30% D-028/Qwen-three-epoch band and explicit unresolved/manual-review behavior for judge failure. The [dev trace](../data/results/dev_phase3_router_trace.csv) and [manifest](../data/results/dev_phase3_router_trace_manifest.json) replay saved scores and validate the sweep. The owner explicitly authorized one new dev-only Modal L4 timing run; it completed on 2026-11-05. The [live report](week8/LIVE_LATENCY.md) compares D-028, mmBERT, both Qwen pipelines, and the router on 300 matched dev queries. The router measured 69.4 ms p50 / 215.8 ms p99 and an illustrative $0.024 per 1,000 warm serial queries at 1% prevalence. These are **reference-runtime**, not optimized production or held-out figures: Qwen's optional `causal_conv1d` kernel was absent. Both Qwen adapters and mmBERT remain in the comparison plan.
+- **Week 9 preparation:** A pinned Tamga exact-overlap audit leaves 1,234 positives and 2,534 negatives before fuzzy/entity checks. The [external-transfer draft](week9/PUBLIC_TRANSFER_PROTOCOL.md) separates pairwise name transfer from list screening. OpenSanctions Pairs v1 access was accepted and the SHA-verified archive was stored privately. The corrected source/identity/fuzzy screens produced an 8,000-pair candidate set. The [300-row assisted first-stage review](week9/BLIND_REVIEW.md) and the owner's second pass are recorded; the current mechanical check finds 34 owner-versus-upstream label disagreements, 114 ambiguity flags, and eight possible overlaps. OSR0594's source alias conflict was checked against the official U.S. Entity List. No independent reviewer is available. D-045's [score-blind exploratory split](../data/results/phase3_opensanctions_exploratory_split_manifest.json) passed its component/source checks: 2,000 pairs are set aside for a raw-label comparison and 6,000 remain unscored, including all 600 review rows. The [pre-score run lock](../data/results/phase3_opensanctions_exploratory_run_manifest.json) now fixes seven methods, model/code hashes, and tie-aware metrics. The owner separately authorized one caption-only L4 scoring call. Independent adjudication and the provisionally triggered expansion remain open for stronger validation; the owner review labels stay a separate audit.
+- **Saved-dev attack breakdown:** [Week 9 analysis](week9/DEV_ATTACK_ANALYSIS.md) compares D-028, mmBERT seed 0, both Qwen adapters, and the provisional router across all 12 attacks. It uses existing scores and a hashed, deterministic output only. Flooding and middle truncation are the largest remaining weaknesses.
+- **Optimized judge check:** The owner-approved dev-only vLLM L4 [run](https://modal.com/apps/harshasrani/main/ap-ORJnLgbmEW0koxkcPT449D) completed. Its [report](../data/results/phase3_vllm_dev_parity.json) records both adapters and 300 fixed dev IDs. Numeric score tolerances passed and no convolution fallback was reported, but one near-cutoff router decision changed (`A02967`), so the predeclared strict parity gate failed. These judge timings are diagnostic, not a validated optimized full-pipeline estimate. No test data was used.
+- **Float32-head retry:** A separately authorized dev-only vLLM L4 [run](https://modal.com/apps/harshasrani/main/ap-RByhMv6LKW52bzrYgQ1sR6) completed. Its [report](../data/results/phase3_vllm_fp32_head_parity.json) passed the same strict gate: both adapters met numeric tolerances and all 300 router decisions matched the trace. The unchanged threshold clears `A02967` again. Warm five-pair judge batches measured 207.5 ms p50 (one epoch) and 206.4 ms p50 (three epochs), slower than the first bfloat16-head vLLM run. This is judge-stage loopback timing, not a deployed pipeline or concurrency result.
+- **BF16-head serving choice:** D-039 records the owner's choice to develop a separate BF16-head policy. The full-dev L4 [call](https://modal.com/apps/harshasrani/main/ap-ulkk38QPPes9gj9HqT1IQF), `fc-01M6QDPRYKN5CM2GPZW9DKHZ2M`, completed on 2026-11-05. The [score report](../data/results/phase3_vllm_bf16_full_dev.json) covers both adapters on all 10,597 saved dev shortlists; the [local calibration](../data/results/dev_phase3_router_bf16_calibration.json) and [trace](../data/results/dev_phase3_router_bf16_trace.csv) keep D-038's encoder threshold and 30% band fixed. The three-epoch router gives 84.84% attacked recall, 98.28% clean recall, and 28/2,933 false alerts (0.95% FPR) at BF16 judge cutoff 4.625. These are fitted dev figures. A repeated 300-query BF16 sample changed one borderline decision, so serving reproducibility and independent validation remain open; see [the run record](week8/LIVE_LATENCY.md).
+- **BF16 repeat gate:** The [three-start report](../data/results/phase3_bf16_repeat_report.json) failed the fixed zero-flip rule on 2026-11-06: 4, 7, and 7 decisions changed versus the full-dev BF16 trace, although each start stayed at 27/2,933 dev false alerts. BF16 remains unselected. Shared upload hashes and runtime versions matched; see [the run record](week8/LIVE_LATENCY.md).
+- **Float32-head repeat gate:** The separate [three-start report](../data/results/phase3_fp32_repeat_report.json) also failed: 5, 5, and 3 dev decisions changed versus the full-dev fp32 trace, and two starts produced 30 and 31 false alerts against the fixed maximum of 29. No optimized vLLM router policy is selected; see [the run record](week8/LIVE_LATENCY.md).
+- **Next serving path:** D-046's accelerated Transformers [three-start report](../data/results/phase3_transformers_repeat_report.json) is complete and failed its fixed gate: all starts produced identical scores, but each changed seven D-038 dev decisions and produced 30/2,933 false alerts against the maximum 29. The compiled CUDA 12 convolution extension loaded successfully. The two earlier pre-inference failures and corrective locks are preserved in D-046. The research endpoint should now use D-028 for active decisions and label Qwen output as shadow comparison. No endpoint or concurrent-load measurement exists yet.
+- **Week 9 exploratory result:** The first approved [Modal app](https://modal.com/apps/harshasrani/main/ap-EX4kYO9FbgaX1nnVTHrfcc) failed during container import and scored no pairs. Its [failure record](../data/results/phase3_opensanctions_exploratory_attempt1_failure.json) preserves the old lock. The separately approved replacement [Modal call](https://modal.com/apps/harshasrani/main/ap-vrjVv9V0eVM49guaM62YFm), `fc-01M78NNS6DAWAHRMB8YCV64FCY`, completed on 2026-11-12. Its [receipt](../data/results/phase3_opensanctions_exploratory_run_receipt.json) verifies seven score files, and the locked [report](../data/results/phase3_opensanctions_exploratory_report.json) compares those scores with raw upstream labels for 2,000 name pairs. See [results and limits](week9/EXPLORATORY_RESULTS.md). The 6,000-pair holdout, including all owner-review rows, remains unscored.
+- **OpenSanctions name-only fixture:** The pinned upstream 170-pair [local check](../data/results/phase3_ofac_fixture.json) passed: 157/164 positives within five points, mean absolute delta 1.49 points, and 5/6 negatives below 0.8. This used isolated Conda/PyICU and no Atlas names; it does not yet constitute a same-shortlist baseline.
+- **OpenSanctions same-shortlist dev baseline:** The [local report](../data/results/dev_phase3_ofac_shortlist.json) scores all saved D-028 dev top-five pairs. At a strict 1%-FPR threshold it cannot alert because 78 eligible negatives tie at the maximum score 1.0. Alerting at 1.0 yields 38.7% attacked recall and 2.66% FPR. This is a name-only dev diagnostic, not a full-list or test result.
+- **Other Phase 2 work:** tokenization, contamination, fragility, one-epoch Qwen LoRA, the [serving smoke](week4/SERVING_SMOKE.md), and the [dev router prototype](week6/ROUTER_PROTOTYPE.md) are complete. The router is not a Gate 4 latency or cost result.
+- **Release:** Apache-2.0 code and CC BY 4.0 generated-data terms are recorded in D-035. The [model card](week7/MODEL_CARD.md) and [second results-article draft](week7/RESULTS_BLOG_DRAFT_V2.md) are drafts; no weights, dataset, or article are published. The owner plans to activate Hugging Face PRO when the article is ready.
 
-The audit record is [test_run_manifest.json](../data/results/test_run_manifest.json); its current SHA-256 is in [test_run_manifest.sha256](../data/results/test_run_manifest.sha256). Preserve it, the blind sheet, key, labels, and all score files.
+## Continue with
 
-## Do next: deterministic Gate 3 analysis
+1. Preserve and review the uncommitted artifacts before committing. The original test pass, API judge, and supplemental test pass are closed; do not rerun their scorers or alter frozen inputs.
+2. Finish the Phase 2 release package: decide which exact checkpoints/adapters and benchmark files to publish, archive the Git-ignored weights, and review the article against both locked reports. [Release readiness](week7/RELEASE_READINESS.md) lists the remaining decisions.
+3. All optimized Qwen active-decision repeat gates failed. Build and measure the predeclared D-028 active endpoint with Qwen visibly in shadow mode; do not refit the old router cutoff on these repeats. D-045's 2,000-pair exploratory report is complete; preserve the separate 6,000-pair holdout for the stronger D-042 path, which still needs the [59-row independent second review](week9/BLIND_REVIEW.md), expansion, and fresh lock. No old-test rerun is allowed.
 
-Run these commands from the repo root, in this order. They read frozen scores and fixed labels; none performs test scoring or changes a model.
+## Reproduction limits
 
-```sh
-# Baseline/comparator tables on the original and corrected-high test panels.
-python scripts/report_baselines.py --tag test --boot 2000
-python scripts/report_baselines.py --tag test --boot 2000 \
-  --panel-labels data/audit/test_panel_labels.csv --drop high
+`make check` passes; `make verify` rebuilt the deterministic dev files byte-for-byte on 2026-11-05. The supplemental 80-input freeze verifies. The D-028, mmBERT, and Qwen weight files match their local hashes but are ignored by Git, so a fresh clone cannot rerun inference until those files are archived. Four source hashes in the dev challenger reports do not match the current checkout or recoverable Git history; saved dev scores remain hash-verified. The historical Qwen training base revision is unverified. See [CHALLENGER_REPRODUCE.md](CHALLENGER_REPRODUCE.md).
 
-# Final three-seed system: compare every frozen seed with encoder_v1, then report mean/sd/range.
-# `selected` in the generic comparison output is a dev-only field: do not select a test seed.
-python scripts/compare_arms.py --tag test --boot 2000 \
-  --baseline encoder_norm \
-  --arms f0w25_norm,f1w25_norm,f2w25_norm \
-  --panel-labels data/audit/test_panel_labels.csv \
-  --out-name final_compare
-python scripts/seed_summary.py --tag test --compare-name final_compare
-
-# Operating-point table, including the API judge at its reachable operating points.
-python scripts/fpr_table.py --tag test \
-  --systems jw_norm,encoder_norm,f0w25_norm,f1w25_norm,f2w25_norm,qwen35_2b,gpt6_luna \
-  --panel-labels data/audit/test_panel_labels.csv
-```
-
-Expected new result artifacts:
-
-- `data/results/test_baselines.json`
-- `data/results/test_baselines_corrected_high.json`
-- `data/results/test_final_compare.json`
-- `data/results/test_final_summary.json`
-
-`report_baselines.py` intentionally reports the listed baselines/comparators, not the fused final-seed systems. `compare_arms.py` plus `seed_summary.py` is the frozen final-system path. The Gate 3 headline is the **mean across `f0w25_norm`, `f1w25_norm`, and `f2w25_norm`, with sd and range**—never the best seed.
-
-## Interpret and write the Gate 3 result
-
-Before editing any narrative, record these from the generated files:
-
-1. Original-panel and corrected-high-panel results for Jaro-Winkler, `encoder_v1`, Qwen, and the API judge.
-2. Per-seed and mean/sd/range results for the final fused encoder.
-3. Clean recall, attacked pooled recall, every attack's recall, and the held-out-attack versus trained-attack gap for the final configuration.
-4. The API judge only at its actually reachable FPR (expected around 10--11% from dev); it is **not** a 1%-FPR result because its vote-share score is coarse.
-5. The audit provenance sentence: the panel was pooled from final frozen scores; the owner accepted the complete blind-sheet review; 48 of 447 pooled rows were relabelled Yes; results are shown on both the original and corrected panel.
-
-Do not tune a threshold, fusion weight, preprocessing rule, prompt, shortlist, attack mix, or system list after seeing these results. A different choice requires a new `DECISIONS.md` entry and is not part of Gate 3.
-
-Then update the Gate 3 result block in `docs/GATES.md`, the test-state and results sections of `docs/REPRODUCE.md`, and `docs/DECISIONS.md` only if an actual new decision is needed. Add a concise Gate 3 result note to the most appropriate weekly/final-run document. Commit the result JSON files and documentation together; the frozen score/audit files must not change.
-
-## After Gate 3
-
-1. Write the first public-results draft: the hardened encoder, three-seed result, adversarial breakdown, audit provenance, and the Qwen/API judge limitations. Do not lead with the API judge.
-2. Prepare a model card for the hardened encoder. Keep the frozen weights durable and hash-verified; they are git-ignored and must never be retrained in place.
-3. Begin Gate 4 planning only after the Gate 3 results are written: the three-layer serving path, decision traces, latency/cost measurement, and router ablation remain future work.
-
-## Rules that bite
-
-- Test scoring has happened exactly once; analysis is allowed, re-scoring is not.
-- The final system is D-028's three frozen seeds plus `w=0.25` fusion. No test-driven selection.
-- Never use `--fresh` for the API judge; do not call Modal or the API in this session.
-- Keep `.env` local and never print or commit its contents.
-- The untracked `models/enc_*` folders contain valuable local weights. Do not delete, move, or overwrite them while cleaning the worktree.
+Do not run `make challengers-report` over the saved dev artifacts: it rewrites their manifests. Reanalyse in a separate copy. Keep `.env` local and never print or commit its contents.

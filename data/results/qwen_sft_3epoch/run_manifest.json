@@ -1,0 +1,62 @@
+{
+  "status": "dev_scored",
+  "model": "Qwen/Qwen3.5-2B",
+  "seed": 0,
+  "epochs": 3,
+  "training_data": "same seed-0 2,500-entity sample as frozen D-030 one-epoch run",
+  "D-028_list": "encoder f0 top 5; compare zero-shot, one-epoch SFT, three-epoch SFT, and f0w25_norm",
+  "encoder_v1_list": "one-epoch versus three-epoch seed 0; top-1/3/5 analysis",
+  "train_run_sha256": "43b817bef6f027c5f1a938a391ff02abfbbc9cb75667c68a05ecb7555d1c1e58",
+  "base_revision": null,
+  "tokenizer_revision": null,
+  "adapter_sha256": {
+    "README.md": "cb5a6b16c3e674400b8970f6a6b4d56ffd4e91f020230a62471ed3ad424e7563",
+    "adapter_config.json": "3f7ae038ec3a05bcdc3c6562e2f1a728be9de752c633a7b11bc2c47f59bcdfff",
+    "adapter_model.safetensors": "338d095364fd88580edf196d0cfc4c814bd3dd8e6ea652dbfa7066b84b40f478",
+    "chat_template.jinja": "273d8e0e683b885071fb17e08d71e5f2a5ddfb5309756181681de4f5a1822d80",
+    "tokenizer.json": "8dbe3ced37c38d7c33ff0859295069e4d6fa8714513966b4397028f4446fb14e",
+    "tokenizer_config.json": "1853072fc0b00217c98c4f9744fe471357759feceb3fa7c6a25e50a294783a37"
+  },
+  "reproduction_source_sha256": {
+    "scripts/modal_model_challengers.py": "442fb125612775889ec30cbb88636493904a86c5bf69842e3dfe1e0a7032e102",
+    "scripts/report_model_challengers.py": "d2f3593f0853f5f0c20ba81e0c2805d9d34c6b8eb3e8695f0a3dc5be75445152",
+    "scripts/train_encoder.py": "80aa734c2aa6fecbee88935391987879db3a7c6d8a76b8706adaad0e2721594b",
+    "scripts/train_judge_sft.py": "a6046579580dc96b5d56ec5c517bd44f38c21548228e60d541f5478b464ce1f7",
+    "scripts/score_systems.py": "f5a61f595b5a3af721b493de37a726c9c614996fc72fa3a439d1a91f29a5f733",
+    "scripts/score_fusion.py": "b1fde44a60359d63e99d14c02bf462d64024fe2311a2a0b2c00be667fc7690cb",
+    "scripts/score_judge.py": "658339ed43ba14b117355023b21af3c7c20d3103810192aaceff673ce6d8724f",
+    "scripts/make_candidates.py": "058ddee0b5eb56e046f622f18974c1379f913561d403000bf442d9c6bdfc82f5",
+    "scripts/compare_judge_sft.py": "7188097acbac45d0fdb823c467f24a42b1ee320ff929bb1cf2c2e8782dd0a870",
+    "scripts/compare_judge_sft_seeds.py": "8042e789f1a2783a2410d5914abe96c972396ebcd5543229dec0dff962b5d37a",
+    "scripts/compare_arms.py": "bca1ccf71b40ff566057be74f69ee5c44fde78865ba8cad7a0b82fce5df27667",
+    "scripts/fragility_smoke.py": "03c3fbd2c530e117f1d8ff32a694b6e1d298e21ffad7600f6af7c0ed38fc55ac",
+    "scripts/report_baselines.py": "b1640719485ae13a24bd3b995e0251391a9bd1369757641986ee580e89af5b1e",
+    "scripts/seed_summary.py": "4aba0e570b23f36471019e07ddfcabb5d95dc280545b97762289938c441abe97",
+    "src/atlas/encoder.py": "4088786af60429a25feca0a53852865603bdf5a6d95009c7f3f57b1f71f96112",
+    "src/atlas/judge.py": "bc188d799e46ad1bc1757a41b710bdb530a76407f5de4185f864185373ded71d"
+  },
+  "source_snapshot_note": "The active Modal call began before local runner safety/path edits and before base_revision/tokenizer_revision metadata was added. The recipe is unchanged.",
+  "score_files_sha256": {
+    "data/results/qwen_d028_1epoch/dev_candidates.csv": "b3f7e2b7e532f3c78218b542e0d9924291e56cac4b2c4779db05af140fd3db6b",
+    "data/results/qwen_d028_1epoch/dev_judge_qwen35_2b_pairs.csv": "2f8425fcb0d0ea0c5db3f3ffe0a9ea3bef2a0d2a0f993f9780bfd2acbfa1368d",
+    "data/results/qwen_d028_1epoch/dev_judge_qwen35_2b_sft_pairs.csv": "8fb187cca4d597afb8046772bf395a1173a059cd1ce2ec74650defb454b40f84",
+    "data/results/qwen_d028_1epoch/dev_scores_f0w25_norm.csv": "08b5797313a33fc25e0390e7b4f9a332b7ee4a3978e5d2789e58bc6eaa2ef540",
+    "data/results/qwen_d028_1epoch/dev_scores_qwen35_2b.csv": "f0dce072487bd3c50748211b679b6ed00910c336b1d27af11344c2e3db02c644",
+    "data/results/qwen_d028_1epoch/dev_scores_qwen35_2b_sft.csv": "93b730f947de012142cf229a2d017fa27f986a00b9b590f9a70672e261cebc86",
+    "data/results/qwen_d028_3epoch/dev_candidates.csv": "b3f7e2b7e532f3c78218b542e0d9924291e56cac4b2c4779db05af140fd3db6b",
+    "data/results/qwen_d028_3epoch/dev_judge_qwen35_2b_pairs.csv": "2f8425fcb0d0ea0c5db3f3ffe0a9ea3bef2a0d2a0f993f9780bfd2acbfa1368d",
+    "data/results/qwen_d028_3epoch/dev_judge_qwen35_2b_sft_pairs.csv": "ce85e7d52628448a1926b18134eb2b8f6d3c191c35ab2314d2787e3e5251b4d6",
+    "data/results/qwen_d028_3epoch/dev_scores_f0w25_norm.csv": "08b5797313a33fc25e0390e7b4f9a332b7ee4a3978e5d2789e58bc6eaa2ef540",
+    "data/results/qwen_d028_3epoch/dev_scores_qwen35_2b.csv": "f0dce072487bd3c50748211b679b6ed00910c336b1d27af11344c2e3db02c644",
+    "data/results/qwen_d028_3epoch/dev_scores_qwen35_2b_sft.csv": "40c7e6341703b0e43608ad0784bd18b38c190efb4f631a09f1e332b8574b33fe",
+    "data/results/qwen_sft_3epoch/encoder_v1/dev_judge_qwen35_2b_sft_pairs.csv": "5c719d3ee2c04f429ee7d0cc3ac8eafed8a156c64eb9238acfcfb3bd81356a48",
+    "data/results/qwen_sft_3epoch/encoder_v1/dev_scores_qwen35_2b_sft.csv": "19ac2041acc513ec842394f9869557f5e293852458ad05390637845d4030bca1"
+  },
+  "derived_reports_sha256": {
+    "data/results/qwen_d028_1epoch/dev_judge_sft_compare.json": "85e74eccfdc280220054076da70972241da4eb2008f9ab202de48474b81a6bcb",
+    "data/results/qwen_d028_3epoch/dev_judge_sft_compare.json": "064503bb00cef8b5f1125e2ef054df326fb78433e765a1a11a9a95683f94c362",
+    "data/results/qwen_sft_3epoch/dev_qwen_epoch_compare.json": "2e4efd598820b44c766e89adea7f99476258d3d690e626d31494c1d85afbf5fe"
+  },
+  "test_scoring": false,
+  "function_call_id": null
+}

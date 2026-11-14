@@ -1,0 +1,402 @@
+{
+  "bootstrap_replicates": 2000,
+  "bootstrap_seed": 20261111,
+  "bootstrap_unit": "exact normalized caption/alias allocation group",
+  "by_stratum": {
+    "organization": {
+      "methods": {
+        "d028_encoder": {
+          "cluster_bootstrap_95_ci": [
+            0.8096439788373636,
+            0.8762654396826078
+          ],
+          "cross_class_score_tie_pairs": 483,
+          "minus_d028_auroc": 0.0,
+          "minus_d028_cluster_bootstrap_95_ci": [
+            0.0,
+            0.0
+          ],
+          "tie_aware_auroc": 0.8442
+        },
+        "jaro_winkler": {
+          "cluster_bootstrap_95_ci": [
+            0.8233071774182172,
+            0.8928603028631071
+          ],
+          "cross_class_score_tie_pairs": 2802,
+          "minus_d028_auroc": 0.014328000000000007,
+          "minus_d028_cluster_bootstrap_95_ci": [
+            -0.013320139648423887,
+            0.04205754799722381
+          ],
+          "tie_aware_auroc": 0.858528
+        },
+        "mmbert_encoder": {
+          "cluster_bootstrap_95_ci": [
+            0.840250122369803,
+            0.9022064555651367
+          ],
+          "cross_class_score_tie_pairs": 437,
+          "minus_d028_auroc": 0.02844800000000003,
+          "minus_d028_cluster_bootstrap_95_ci": [
+            0.014691633961380866,
+            0.043599461622098545
+          ],
+          "tie_aware_auroc": 0.872648
+        },
+        "qwen_one_epoch": {
+          "cluster_bootstrap_95_ci": [
+            0.8999330352547958,
+            0.9507176645419096
+          ],
+          "cross_class_score_tie_pairs": 0,
+          "minus_d028_auroc": 0.082488,
+          "minus_d028_cluster_bootstrap_95_ci": [
+            0.05855007931691625,
+            0.10967905458311239
+          ],
+          "tie_aware_auroc": 0.926688
+        },
+        "qwen_three_epoch": {
+          "cluster_bootstrap_95_ci": [
+            0.89583911111316,
+            0.9501838894704131
+          ],
+          "cross_class_score_tie_pairs": 0,
+          "minus_d028_auroc": 0.08008800000000005,
+          "minus_d028_cluster_bootstrap_95_ci": [
+            0.05561684618859916,
+            0.10769435876042996
+          ],
+          "tie_aware_auroc": 0.924288
+        },
+        "qwen_zero_shot": {
+          "cluster_bootstrap_95_ci": [
+            0.8629736521994099,
+            0.9244750802462438
+          ],
+          "cross_class_score_tie_pairs": 0,
+          "minus_d028_auroc": 0.0501680000000001,
+          "minus_d028_cluster_bootstrap_95_ci": [
+            0.017604875906069743,
+            0.08472578180562122
+          ],
+          "tie_aware_auroc": 0.894368
+        },
+        "token_set": {
+          "cluster_bootstrap_95_ci": [
+            0.8016083608770608,
+            0.8738920153959419
+          ],
+          "cross_class_score_tie_pairs": 5991,
+          "minus_d028_auroc": -0.005552000000000001,
+          "minus_d028_cluster_bootstrap_95_ci": [
+            -0.03252876022871323,
+            0.021525896055807892
+          ],
+          "tie_aware_auroc": 0.838648
+        }
+      },
+      "negative_pairs": 250,
+      "positive_pairs": 250
+    },
+    "person": {
+      "methods": {
+        "d028_encoder": {
+          "cluster_bootstrap_95_ci": [
+            0.6996447428876094,
+            0.7513242045500376
+          ],
+          "cross_class_score_tie_pairs": 4308,
+          "minus_d028_auroc": 0.0,
+          "minus_d028_cluster_bootstrap_95_ci": [
+            0.0,
+            0.0
+          ],
+          "tie_aware_auroc": 0.7260888888888889
+        },
+        "jaro_winkler": {
+          "cluster_bootstrap_95_ci": [
+            0.7407050247072247,
+            0.7883249359114418
+          ],
+          "cross_class_score_tie_pairs": 70482,
+          "minus_d028_auroc": 0.039111111111111097,
+          "minus_d028_cluster_bootstrap_95_ci": [
+            0.016057415042921047,
+            0.06359840413617546
+          ],
+          "tie_aware_auroc": 0.7652
+        },
+        "mmbert_encoder": {
+          "cluster_bootstrap_95_ci": [
+            0.7604039728582581,
+            0.8069080065633373
+          ],
+          "cross_class_score_tie_pairs": 4322,
+          "minus_d028_auroc": 0.057872000000000035,
+          "minus_d028_cluster_bootstrap_95_ci": [
+            0.043105944635567585,
+            0.07318257770531901
+          ],
+          "tie_aware_auroc": 0.7839608888888889
+        },
+        "qwen_one_epoch": {
+          "cluster_bootstrap_95_ci": [
+            0.8278944915240815,
+            0.8673603201718373
+          ],
+          "cross_class_score_tie_pairs": 0,
+          "minus_d028_auroc": 0.12215288888888887,
+          "minus_d028_cluster_bootstrap_95_ci": [
+            0.10149380677042692,
+            0.14276722045192733
+          ],
+          "tie_aware_auroc": 0.8482417777777778
+        },
+        "qwen_three_epoch": {
+          "cluster_bootstrap_95_ci": [
+            0.847779452536797,
+            0.884381307506618
+          ],
+          "cross_class_score_tie_pairs": 0,
+          "minus_d028_auroc": 0.1404995555555556,
+          "minus_d028_cluster_bootstrap_95_ci": [
+            0.11882841452080847,
+            0.1624997768752423
+          ],
+          "tie_aware_auroc": 0.8665884444444445
+        },
+        "qwen_zero_shot": {
+          "cluster_bootstrap_95_ci": [
+            0.7820977496906149,
+            0.8268441906808901
+          ],
+          "cross_class_score_tie_pairs": 0,
+          "minus_d028_auroc": 0.0784124444444444,
+          "minus_d028_cluster_bootstrap_95_ci": [
+            0.050771937434823694,
+            0.10810544973069769
+          ],
+          "tie_aware_auroc": 0.8045013333333333
+        },
+        "token_set": {
+          "cluster_bootstrap_95_ci": [
+            0.7652433057331649,
+            0.8105766955734582
+          ],
+          "cross_class_score_tie_pairs": 124653,
+          "minus_d028_auroc": 0.06257511111111114,
+          "minus_d028_cluster_bootstrap_95_ci": [
+            0.041467458721368824,
+            0.08541600462370104
+          ],
+          "tie_aware_auroc": 0.788664
+        }
+      },
+      "negative_pairs": 750,
+      "positive_pairs": 750
+    }
+  },
+  "input_sha256": {
+    "candidate_selection": "91a7317b8c68d41ec2e63e66cc8aa9ce545895795af52179c4cd111c03a5230e",
+    "private_split": "55c01a3f0ebaf72faa0a00e2568168790d49a8c58cae627e9b9e0662be7c0eb3",
+    "score_d028_encoder": "b2fda3dceebce0cda8da28fc54912e127e24385729cfd21405a6be27d88e25e2",
+    "score_jaro_winkler": "f861f1821125b4c4f28ffc811f2879b174fa76ff43704e30e784f7d5bea4befa",
+    "score_mmbert_encoder": "5c0facb8584ec4c37e7560bfcac6a6ba76bec24585ab4768457ee04a663afa3f",
+    "score_qwen_one_epoch": "e361bbcfc91f85a5473d96315780b08dbc96b16aff6bf97595588c40359437ba",
+    "score_qwen_three_epoch": "0e9b6215919fa754ca5cf2ca22bb99ab9456ee7c0d25d2d4650078f5deb0c92f",
+    "score_qwen_zero_shot": "4701a9003e927f56c4012e00a32e4aff78085bc9e918205f6701396b127807ac",
+    "score_token_set": "ab78846b97e02bd65b943aa019a09a79cfe57bebea918b5edb5e2c3b752f2b14",
+    "split_manifest": "c59eb9bd83f32845fbf43b662e3e560aa23a3bead0371552f40b43da59ce33be"
+  },
+  "name_group_count": 1949,
+  "scope": "Name-only pair scores; no verified identity, router, or deployment FPR claim",
+  "score_file_count": 7,
+  "script_sha256": "82a00bb9c3eb2f066f1edba14538b454050d763865631cbdabc343fa3c1e09db",
+  "source_sensitivity": {
+    "organization:ext_ru_egrul": {
+      "negative_pairs": 38,
+      "positive_pairs": 55,
+      "tie_aware_auroc": {
+        "d028_encoder": 0.7688995215311005,
+        "jaro_winkler": 0.6858851674641149,
+        "mmbert_encoder": 0.7684210526315789,
+        "qwen_one_epoch": 0.8660287081339713,
+        "qwen_three_epoch": 0.8741626794258374,
+        "qwen_zero_shot": 0.8421052631578947,
+        "token_set": 0.6698564593301436
+      }
+    },
+    "person:ann_pep_positions": {
+      "negative_pairs": 187,
+      "positive_pairs": 346,
+      "tie_aware_auroc": {
+        "d028_encoder": 0.8100754227071806,
+        "jaro_winkler": 0.7928271150814503,
+        "mmbert_encoder": 0.8343250595035702,
+        "qwen_one_epoch": 0.8721677846125313,
+        "qwen_three_epoch": 0.89179623504683,
+        "qwen_zero_shot": 0.845568915953139,
+        "token_set": 0.8329958888442397
+      }
+    },
+    "person:be_fod_sanctions": {
+      "negative_pairs": 107,
+      "positive_pairs": 34,
+      "tie_aware_auroc": {
+        "d028_encoder": 0.9444749862561848,
+        "jaro_winkler": 0.8196811434854315,
+        "mmbert_encoder": 0.9532710280373832,
+        "qwen_one_epoch": 0.9502473886750962,
+        "qwen_three_epoch": 0.9535459043430456,
+        "qwen_zero_shot": 0.9095656954370533,
+        "token_set": 0.8721825178669599
+      }
+    },
+    "person:ch_seco_sanctions": {
+      "negative_pairs": 93,
+      "positive_pairs": 27,
+      "tie_aware_auroc": {
+        "d028_encoder": 0.942652329749104,
+        "jaro_winkler": 0.7467144563918757,
+        "mmbert_encoder": 0.9430505774591796,
+        "qwen_one_epoch": 0.9410593389088012,
+        "qwen_three_epoch": 0.9478295499800876,
+        "qwen_zero_shot": 0.9123855037833533,
+        "token_set": 0.826563122262047
+      }
+    },
+    "person:eu_fsf": {
+      "negative_pairs": 115,
+      "positive_pairs": 40,
+      "tie_aware_auroc": {
+        "d028_encoder": 0.9430434782608695,
+        "jaro_winkler": 0.8008695652173913,
+        "mmbert_encoder": 0.9430434782608695,
+        "qwen_one_epoch": 0.9369565217391305,
+        "qwen_three_epoch": 0.9406521739130435,
+        "qwen_zero_shot": 0.8952173913043479,
+        "token_set": 0.8434782608695652
+      }
+    },
+    "person:everypolitician": {
+      "negative_pairs": 69,
+      "positive_pairs": 162,
+      "tie_aware_auroc": {
+        "d028_encoder": 0.7689210950080515,
+        "jaro_winkler": 0.6894793344068706,
+        "mmbert_encoder": 0.7943281445696905,
+        "qwen_one_epoch": 0.8308284129540168,
+        "qwen_three_epoch": 0.8434424762927178,
+        "qwen_zero_shot": 0.8191089640365002,
+        "token_set": 0.7747360887457506
+      }
+    },
+    "person:ext_ru_egrul": {
+      "negative_pairs": 83,
+      "positive_pairs": 48,
+      "tie_aware_auroc": {
+        "d028_encoder": 0.6532379518072289,
+        "jaro_winkler": 0.6828564257028112,
+        "mmbert_encoder": 0.7221385542168675,
+        "qwen_one_epoch": 0.6322791164658634,
+        "qwen_three_epoch": 0.7090863453815262,
+        "qwen_zero_shot": 0.7660642570281124,
+        "token_set": 0.786144578313253
+      }
+    },
+    "person:fr_tresor_gels_avoir": {
+      "negative_pairs": 115,
+      "positive_pairs": 43,
+      "tie_aware_auroc": {
+        "d028_encoder": 0.9453993933265925,
+        "jaro_winkler": 0.7915065722952477,
+        "mmbert_encoder": 0.9439838220424671,
+        "qwen_one_epoch": 0.9387259858442871,
+        "qwen_three_epoch": 0.9451971688574318,
+        "qwen_zero_shot": 0.8968655207280081,
+        "token_set": 0.8306370070778564
+      }
+    },
+    "person:gb_hmt_sanctions": {
+      "negative_pairs": 75,
+      "positive_pairs": 36,
+      "tie_aware_auroc": {
+        "d028_encoder": 0.9181481481481482,
+        "jaro_winkler": 0.7485185185185185,
+        "mmbert_encoder": 0.9098148148148149,
+        "qwen_one_epoch": 0.9092592592592592,
+        "qwen_three_epoch": 0.9285185185185185,
+        "qwen_zero_shot": 0.8711111111111111,
+        "token_set": 0.8277777777777777
+      }
+    },
+    "person:ru_acf_bribetakers": {
+      "negative_pairs": 43,
+      "positive_pairs": 28,
+      "tie_aware_auroc": {
+        "d028_encoder": 0.8513289036544851,
+        "jaro_winkler": 0.5942691029900332,
+        "mmbert_encoder": 0.8862126245847176,
+        "qwen_one_epoch": 0.882890365448505,
+        "qwen_three_epoch": 0.882890365448505,
+        "qwen_zero_shot": 0.8222591362126246,
+        "token_set": 0.678156146179402
+      }
+    },
+    "person:ua_nsdc_sanctions": {
+      "negative_pairs": 102,
+      "positive_pairs": 96,
+      "tie_aware_auroc": {
+        "d028_encoder": 0.8757148692810458,
+        "jaro_winkler": 0.6311785130718954,
+        "mmbert_encoder": 0.9122753267973857,
+        "qwen_one_epoch": 0.9444444444444444,
+        "qwen_three_epoch": 0.9574142156862745,
+        "qwen_zero_shot": 0.9534313725490197,
+        "token_set": 0.7658292483660131
+      }
+    },
+    "person:wd_categories": {
+      "negative_pairs": 227,
+      "positive_pairs": 328,
+      "tie_aware_auroc": {
+        "d028_encoder": 0.865329859245729,
+        "jaro_winkler": 0.8354330074137746,
+        "mmbert_encoder": 0.8922450843451166,
+        "qwen_one_epoch": 0.9122031804018481,
+        "qwen_three_epoch": 0.9292199419791555,
+        "qwen_zero_shot": 0.8507709251101322,
+        "token_set": 0.8777062963360911
+      }
+    },
+    "person:wd_peps": {
+      "negative_pairs": 158,
+      "positive_pairs": 296,
+      "tie_aware_auroc": {
+        "d028_encoder": 0.871268816284639,
+        "jaro_winkler": 0.8572528224426958,
+        "mmbert_encoder": 0.8993970236058844,
+        "qwen_one_epoch": 0.9380131713992473,
+        "qwen_three_epoch": 0.9541994526171741,
+        "qwen_zero_shot": 0.8918705097502566,
+        "token_set": 0.898082021895313
+      }
+    },
+    "person:wikidata": {
+      "negative_pairs": 363,
+      "positive_pairs": 366,
+      "tie_aware_auroc": {
+        "d028_encoder": 0.8051453431483238,
+        "jaro_winkler": 0.7656708666395701,
+        "mmbert_encoder": 0.8328591428442397,
+        "qwen_one_epoch": 0.8365849252585468,
+        "qwen_three_epoch": 0.8592632735702781,
+        "qwen_zero_shot": 0.7861250357524575,
+        "token_set": 0.807486188261151
+      }
+    }
+  },
+  "status": "exploratory_raw_upstream_label_comparison"
+}

@@ -1,0 +1,17 @@
+{
+ "model": "Qwen/Qwen3.5-2B",
+ "adapter": "/root/models/judge_sft_3epoch_seed0",
+ "revision": "15852e8c16360a2fea060d615a32b45270f8a8fc",
+ "candidates_sha256": "efb120233629016481fe1fe39b53324b63617170fa3b53da56d11cbd078c6790",
+ "pairs_sha256": {
+  "recall": "7f562ca9b7cf532da6705ae261cd27d7c0cf010bb9c8c28e145b5e7a5ed8d383",
+  "attacked": "b5bb4618f88d5dde057a05cab10f24b451f27f2b08943802e6194c8dc7b3a24f",
+  "panel": "4ca5f38b677c2efd94c28dca0a49122578ac6e2e6aafc7ecf5db6569da511c2e"
+ },
+ "adapter_sha256": "338d095364fd88580edf196d0cfc4c814bd3dd8e6ea652dbfa7066b84b40f478",
+ "device": "cuda",
+ "torch": "2.14.1+cu130",
+ "transformers": "5.20.2",
+ "sanity_match_score": 7.903221130371094,
+ "sanity_nonmatch_score": -5.946012496948242
+}

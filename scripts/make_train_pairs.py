@@ -67,6 +67,17 @@ if args.mine_from:  # D-027 arm A1: neighbours under the trained encoder (folded
 out = Path(args.out_dir)
 out.mkdir(parents=True, exist_ok=True)
 path = out / f"{args.name}.csv"
+manifest_path = out / f"{args.name}_manifest.json"
+if (
+    args.name in {"triplets_f0", "triplets_f1", "triplets_f2"}
+    and out.resolve() == Path("data/train").resolve()
+    and (
+        path.exists()
+        or manifest_path.exists()
+        or Path("data/results/dev_final_summary.json").exists()
+    )
+):
+    raise SystemExit(f"D-028 triplets are frozen: {path}; choose a separate --name or --out-dir")
 with open(path, "w", newline="") as f:
     w = csv.DictWriter(f, fieldnames=list(rows[0]))
     w.writeheader()
@@ -87,7 +98,5 @@ manifest = {
     },
     "output_sha256": sha(path),
 }
-(out / f"{args.name}_manifest.json").write_text(
-    json.dumps(manifest, indent=2, sort_keys=True) + "\n"
-)
+manifest_path.write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n")
 print(json.dumps({k: v for k, v in manifest.items() if not k.endswith("sha256")}, indent=2))

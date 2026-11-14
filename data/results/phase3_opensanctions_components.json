@@ -1,0 +1,23 @@
+{
+  "component_count": 440290,
+  "input_sha256": {
+    "pairs_json_gz": "4044cf5f6edb0d2cdccf11326063f905408224c3b2fe261baa0d779d80a0edd1"
+  },
+  "largest_component_nodes": 143,
+  "negative_contradictions_by_schema": {
+    "Company:Company": 5,
+    "Company:LegalEntity": 1,
+    "Company:Organization": 1,
+    "LegalEntity:Company": 1,
+    "LegalEntity:LegalEntity": 2,
+    "LegalEntity:Organization": 3,
+    "Organization:Company": 1,
+    "Organization:LegalEntity": 2,
+    "Organization:Organization": 12,
+    "Person:Person": 14
+  },
+  "negative_edges_within_positive_component": 42,
+  "node_count": 1325277,
+  "scope": "Identity graph from Pairs v1 IDs/referents/positive links; no model scores",
+  "script_sha256": "433bb7f1aece45eebb211e4a81d61d9c94a279000d59601eeb11d67638939b3a"
+}

@@ -1,0 +1,8 @@
+{
+  "attempted_app_url": "https://modal.com/apps/harshasrani/main/ap-0TfJ8zYsSAF2iqdn3GoAEc",
+  "stage": "image_build_aborted_before_function_call",
+  "reason": "The PyTorch 2.10.0 Linux wheel selected CUDA 12.8 dependencies, but the initial causal-conv1d wheel targeted CUDA 13.",
+  "archived_plan_sha256": "6c4491201a29e5e3aeaea8e57fec0f63de5551787a6f23da8a3fe91a1a18762a",
+  "replacement_plan_sha256": "7828be97990d043e1b7d66aefb3ba679c35494e8cba7b6c7867788801a2efcd8",
+  "gpu_scoring_started": false
+}

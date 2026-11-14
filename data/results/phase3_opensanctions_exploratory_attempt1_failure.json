@@ -1,0 +1,12 @@
+{
+  "status": "failed_before_inference",
+  "app_id": "ap-EX4kYO9FbgaX1nnVTHrfcc",
+  "function_id": "fu-1XBJFTKcKe6D722fZJMWEv",
+  "failure": "ModuleNotFoundError: No module named 'scripts.phase3_opensanctions_explore_freeze'",
+  "cause": "The Modal image omitted a module imported by the remote entrypoint",
+  "observed_failure_local_time": "2026-11-11 20:58:15-05:00",
+  "app_stopped_local_time": "2026-11-12 00:36:44-05:00",
+  "attempt1_run_manifest_sha256": "50d27136bf43641226e1f7b9043e208378a385c462162ed055bc10b55d26cd1e",
+  "external_score_files_written": 0,
+  "test_or_holdout_files_uploaded": false
+}

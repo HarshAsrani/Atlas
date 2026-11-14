@@ -1,0 +1,125 @@
+{
+  "allowed_false_alerts": 29,
+  "bf16_300_repeat_score_drift": {
+    "1epoch": {
+      "max_abs": 0.25000011920928955,
+      "mean_abs": 0.027291751752297085
+    },
+    "3epoch": {
+      "max_abs": 0.2500000596046448,
+      "mean_abs": 0.03812510869776209
+    }
+  },
+  "counts": {
+    "attacked": 6885,
+    "clean": 699,
+    "negatives": 2933
+  },
+  "encoder_auto_false_alerts": 0,
+  "input_sha256": {
+    "data/audit/dev_panel_labels.csv": "f1cd2e5dd97964828185b7302c22af77d0d07d67857115bb7c5dfe375478dbf0",
+    "data/pairs/dev_attacked.csv": "7e06a555497b7ed698d12baf9afdfb7b1021a35599126d989e1c1398f154700d",
+    "data/pairs/dev_panel.csv": "87601e03d0e566cd2407932ab4be216d46941ce9aaf5b1e450945fd5a6046897",
+    "data/pairs/dev_recall.csv": "ed5c10c07f6a881c0785db557fe42daeacad1394e6d2c2bd8d0151bbd51004c2",
+    "data/results/dev_phase3_router_trace.csv": "fb2e18b1e623e004dbb5c91369ef1d2d5ec04ffbceb9fe0481fe79781baf1891",
+    "data/results/dev_phase3_router_trace_manifest.json": "38c3bf52c0d706c144530bd987f6eddb58c28f4d6db5d7a010728bfea02de480",
+    "data/results/dev_scores_f0w25_norm.csv": "08b5797313a33fc25e0390e7b4f9a332b7ee4a3978e5d2789e58bc6eaa2ef540",
+    "data/results/phase3_vllm_bf16_full_dev.json": "cf65dcf041884c84d0988ec0ab6ff4aa1a57ab25e11e0a26353b50e28c5c8a54",
+    "data/results/phase3_vllm_dev_parity.json": "ae609769c27a7bfb31349cb6b68a7f5c76d14efb3265c6882407b98a8fe417cf"
+  },
+  "original_band_fraction": 0.3,
+  "scope": "Full corrected-high dev calibration; fitted point estimates, no test scoring",
+  "script_sha256": "4088bb33fb4ffc8e7a97cd3c192fe8fbf1619abea8a7f0a42addd85b5e4f39c9",
+  "selected_router": "3epoch",
+  "selected_router_decision_changes_vs_reference": {
+    "attacked:alert->clear": 11,
+    "negatives:alert->clear": 1
+  },
+  "systems": {
+    "1epoch": {
+      "router": {
+        "attacked_recall": 0.8456063907044299,
+        "clean_recall": 0.9814020028612304,
+        "false_alerts": 29,
+        "fpr": 0.009887487214456188,
+        "judge_share": {
+          "attacked": 0.4562091503267974,
+          "clean": 0.2017167381974249,
+          "negatives": 0.1438799863620866
+        },
+        "per_attack": {
+          "abbreviation": 0.8672131147540983,
+          "affix_strip": 0.9134615384615384,
+          "flooding": 0.5121602288984263,
+          "homoglyph": 0.9779559118236473,
+          "inversion": 0.9595808383233533,
+          "legal_suffix": 0.9427753934191703,
+          "middle_truncation": 0.5222437137330754,
+          "phonetic": 0.7019027484143763,
+          "reorder": 0.9730538922155688,
+          "translit_collapse": 0.8081705150976909,
+          "unicode_norm": 0.9742268041237113,
+          "zero_width": 0.977110157367668
+        },
+        "policy": {
+          "encoder_threshold": 0.817393,
+          "judge_flags_all_routed": false,
+          "judge_threshold": 2.75,
+          "judge_unavailable": "unresolved/manual_review",
+          "radius": 0.10467399999999993
+        },
+        "routed_negative_ties_at_judge_threshold": 4
+      },
+      "standalone": {
+        "attacked_recall": 0.8681190994916486,
+        "clean_recall": 0.9842632331902719,
+        "fpr": 0.009887487214456188,
+        "negative_ties_at_threshold": 2,
+        "threshold": 3.3125
+      }
+    },
+    "3epoch": {
+      "router": {
+        "attacked_recall": 0.8483660130718954,
+        "clean_recall": 0.9828326180257511,
+        "false_alerts": 28,
+        "fpr": 0.00954653937947494,
+        "judge_share": {
+          "attacked": 0.4562091503267974,
+          "clean": 0.2017167381974249,
+          "negatives": 0.1438799863620866
+        },
+        "per_attack": {
+          "abbreviation": 0.8590163934426229,
+          "affix_strip": 0.9278846153846154,
+          "flooding": 0.4907010014306152,
+          "homoglyph": 0.9739478957915831,
+          "inversion": 0.9670658682634731,
+          "legal_suffix": 0.9456366237482118,
+          "middle_truncation": 0.5667311411992263,
+          "phonetic": 0.7103594080338267,
+          "reorder": 0.9715568862275449,
+          "translit_collapse": 0.8117229129662522,
+          "unicode_norm": 0.979381443298969,
+          "zero_width": 0.977110157367668
+        },
+        "policy": {
+          "encoder_threshold": 0.817393,
+          "judge_flags_all_routed": false,
+          "judge_threshold": 4.625,
+          "judge_unavailable": "unresolved/manual_review",
+          "radius": 0.10467399999999993
+        },
+        "routed_negative_ties_at_judge_threshold": 4
+      },
+      "standalone": {
+        "attacked_recall": 0.8871459694989107,
+        "clean_recall": 0.9899856938483548,
+        "fpr": 0.009887487214456188,
+        "negative_ties_at_threshold": 2,
+        "threshold": 5.1875
+      }
+    }
+  },
+  "trace_sha256": "57d4c17ffbe004b4b8417acade1669717e90a2d7abe12428306dab3a3100dcf2"
+}

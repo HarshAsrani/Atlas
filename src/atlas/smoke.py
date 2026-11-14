@@ -41,7 +41,11 @@ def evaluate(status_code: int, elapsed_s: float, text: str, limit_s: float) -> S
 
 
 def query(
-    base_url: str, model: str, prompt: str, timeout_s: float = 300.0
+    base_url: str,
+    model: str,
+    prompt: str,
+    timeout_s: float = 300.0,
+    headers: dict[str, str] | None = None,
 ) -> tuple[int, float, str]:
     start = time.perf_counter()
     resp = httpx.post(
@@ -54,6 +58,7 @@ def query(
         },
         timeout=timeout_s,
         follow_redirects=True,  # Modal returns 303 for requests over 150s (cold start)
+        headers=headers,
     )
     elapsed = time.perf_counter() - start
     text = ""

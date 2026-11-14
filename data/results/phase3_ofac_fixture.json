@@ -1,0 +1,16 @@
+{
+  "fixture_sha256": "51db29d10b7c1b783ae9ba3eae910f312fd7fccac225dd89b3b538ae2c6df498",
+  "invalid_scores": [],
+  "negative_below_80": 5,
+  "negative_total": 6,
+  "nomenklatura_revision": "a9138bb9c1300c38efbbef326555099e301b561a",
+  "nomenklatura_version": "4.17.4",
+  "pairs": 170,
+  "passes_upstream_bars": true,
+  "positive_mean_absolute_delta": 1.4939024390243902,
+  "positive_total": 164,
+  "positive_within_five_points": 157,
+  "scope": "Upstream public fixture only; no Atlas dev/test score",
+  "scorer_source_sha256": "db6c64b6971fb529a8dc9ff6416bffa3297d9bddb353d9cf9b7ee8aadb9d6f7b",
+  "seconds": 0.0010431250557303429
+}

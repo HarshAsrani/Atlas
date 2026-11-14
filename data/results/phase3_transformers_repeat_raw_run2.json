@@ -1,0 +1,5 @@
+{
+  "error": "RuntimeError: Process 1 failed: Command '['/usr/local/bin/python', '-m', 'scripts.phase3_transformers_repeat_worker', '--input', '/root/data/private/phase3_transformers_repeat_inputs.json', '--output', '/tmp/atlas-transformers-start-1.json']' returned non-zero exit status 1.\nTraceback (most recent call last):\n  File \"<frozen runpy>\", line 198, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/root/scripts/phase3_transformers_repeat_worker.py\", line 83, in <module>\n    main()\n  File \"/root/scripts/phase3_transformers_repeat_worker.py\", line 19, in main\n    import causal_conv1d_cuda\nImportError: libc10.so: cannot open shared object file: No such file or directory",
+  "function_call_id": "fc-01M795B0M1ADQ4PG5EPN21KGV9",
+  "status": "failed"
+}

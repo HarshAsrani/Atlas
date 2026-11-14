@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen3.5-2B",
+ "device": "cuda",
+ "torch": "2.14.1+cu130",
+ "transformers": "5.20.2",
+ "adapter": "/out/caseb_label_only_seed0/adapter",
+ "sanity_match_score": 4.238604545593262,
+ "sanity_nonmatch_score": -4.500497817993164
+}

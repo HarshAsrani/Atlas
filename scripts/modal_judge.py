@@ -1,14 +1,15 @@
 """Run scripts/score_judge.py on a Modal GPU instead of the laptop (baseline 2, D-019).
 
 Run:  set ATLAS_GPU in .env if needed
-Then modal run scripts/modal_judge.py [--tag dev|test] [--normalize] [--batch 16]
+Then modal run scripts/modal_judge.py [--tag dev] [--normalize] [--batch 16]
                 [--limit 200] [--fresh]
 Needs `pip install -e ".[serve]"`, `modal setup` done once, a Modal secret named `huggingface`
 (`modal secret create huggingface HF_TOKEN=<a read-only token>`), and
 data/results/<tag>_candidates.csv (scripts/make_candidates.py). The first call downloads
 Qwen3.5-2B into a Modal volume.
-Scores go to a persistent volume, so an interrupted or timed-out run resumes where it stopped
-(rerun the same command; --fresh discards the saved pairs and rescores). On success the two
+Scores go to a persistent volume, so an interrupted dev run resumes where it stopped
+(rerun the same command; --fresh discards the saved pairs and rescores). Test-tag runs are disabled.
+On success the two
 CSVs are also written to data/results/ here.
 Run the raw variant first: the --normalize run reuses its scores for unchanged queries.
 The GPU container exists only while this command runs (D-001); log the hours in the ledger.
@@ -58,6 +59,10 @@ for candidate_file in Path("data/results").glob("*_candidates.csv"):
     timeout=60 * 60 * 4,
 )
 def run(tag: str, normalize: bool, batch: int, limit: int, fresh: bool) -> dict[str, str]:
+    if tag == "test":
+        raise SystemExit(
+            "the original Gate 3 Modal judge pass is frozen; test-tag runs are disabled"
+        )
     out = Path("/out")
     (out / f"{tag}_candidates.csv").write_bytes(
         Path(f"/root/data/results/{tag}_candidates.csv").read_bytes()
@@ -114,6 +119,11 @@ def main(
     fresh: bool = False,
     out_dir: str = "data/results",
 ):
+    if tag == "test":
+        raise SystemExit(
+            "the original Gate 3 Modal judge pass is frozen; use the separately authorized "
+            "supplemental challenger workflow"
+        )
     for name, text in run.remote(tag, normalize, batch, limit, fresh).items():
         (Path(out_dir) / name).write_text(text)
         print(f"wrote {Path(out_dir) / name}")

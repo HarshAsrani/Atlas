@@ -1,0 +1,11 @@
+pool_id,name_id,kind,flagged_by
+S001,N00139,surname_hard,mmbert_base_f1w25_norm
+S002,N00265,surname_hard,mmbert_base_f0w25_norm mmbert_base_f1w25_norm mmbert_base_f2w25_norm
+S003,N00419,surname_hard,mmbert_base_f1w25_norm
+S004,N00748,given_hard,qwen_sft_1epoch_d028top5 qwen_sft_3epoch_d028top5
+S005,N01254,control_person,mmbert_base_f2w25_norm
+S006,N01316,control_person,qwen_sft_3epoch_d028top5
+S007,N01656,control_person,mmbert_base_f1w25_norm
+S008,N01924,control_person,qwen_sft_3epoch_d028top5
+S009,N01942,control_person,qwen_sft_1epoch_d028top5
+S010,N02033,control_person,mmbert_base_f0w25_norm

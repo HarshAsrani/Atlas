@@ -1,0 +1,12 @@
+{
+  "app_url": "https://modal.com/apps/harshasrani/main/ap-qSJEMo7cXLk6pJIpghQyNB",
+  "function_call_id": "fc-01M795B0M1ADQ4PG5EPN21KGV9",
+  "plan_sha256": "4cb760553233d5daab9f066913ec3b60b1eff006ee980b49c3c163780b305049",
+  "stage": "first_gpu_worker_import_before_inference",
+  "reason": "causal_conv1d_cuda was imported before torch and could not find libc10.so.",
+  "gpu_worker_started": true,
+  "gpu_scoring_started": false,
+  "archived_plan": "data/results/phase3_transformers_repeat_plan_run2.json",
+  "archived_raw": "data/results/phase3_transformers_repeat_raw_run2.json",
+  "replacement_plan_sha256": "7d2dfe86ab43430cd9d727f2bfd8e23b2ba7e70363fea517413a0e67bdc88d94"
+}

@@ -1,6 +1,6 @@
 # Atlas: working notes for Claude
 
-Read first, in order: `docs/NEXT_SESSION.md`, `docs/PROJECT_PLAN.md`, `docs/GATES.md`, `docs/DECISIONS.md`, then the current week in `docs/weeks/`. They hold the state; do not rely on chat history.
+Read `docs/NEXT_SESSION.md` first. It links the current results, reproduction guides, and next work. Consult `docs/PROJECT_PLAN.md`, `docs/GATES.md`, `docs/DECISIONS.md`, and the relevant weekly file when a task touches their scope; do not rely on chat history.
 
 Conventions
 - **Ponytail mode** (smallest complete change, no over-engineering), but fully documented and repeatable: every experiment is one command, every random step uses `atlas.seeds.rng_for(seed, entry_id, category)`, and every run records seeds and data hashes.

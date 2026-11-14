@@ -13,7 +13,7 @@ from pathlib import Path
 from atlas.attacks import normalize
 from atlas.baselines import listed_strings
 from atlas.encoder import encode, load
-from atlas.evalio import query_items
+from atlas.evalio import guard_test_outputs, query_items
 from atlas.judge import top_candidates
 from atlas.seeds import DEFAULT_XML, load_seeds
 
@@ -27,6 +27,9 @@ p.add_argument("--xml", default=DEFAULT_XML)
 p.add_argument("--device", choices=["mps", "cuda", "cpu"])
 args = p.parse_args()
 
+path = Path(args.out_dir) / f"{args.tag}_candidates.csv"
+guard_test_outputs(args.tag, args.out_dir, [path])
+path.parent.mkdir(parents=True, exist_ok=True)
 
 items = query_items(args.pairs_dir, args.tag)
 listed = listed_strings(load_seeds(args.xml))
@@ -36,7 +39,6 @@ list_vecs = encode(tok, model, [fold(t) for t in listed], device)
 query_vecs = encode(tok, model, [fold(q) for _, _, q in items], device)
 cands = top_candidates(query_vecs, list_vecs, args.k)
 
-path = Path(args.out_dir) / f"{args.tag}_candidates.csv"
 with open(path, "w", newline="") as f:
     w = csv.writer(f)
     w.writerow(["id", "kind", "rank", "candidate", "cosine"])

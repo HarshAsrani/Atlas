@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen3.5-2B",
+ "device": "cuda",
+ "torch": "2.14.1+cu130",
+ "transformers": "5.20.2",
+ "adapter": "/out/challengers/qwen/runs/caseb_label_only_3epoch_seed0/adapter",
+ "sanity_match_score": 7.903221130371094,
+ "sanity_nonmatch_score": -5.946012496948242
+}

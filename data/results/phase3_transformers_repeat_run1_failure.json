@@ -1,0 +1,11 @@
+{
+  "app_url": "https://modal.com/apps/harshasrani/main/ap-hHciiRSzVVIYI2A5rdb3eC",
+  "function_call_id": "fc-01M78XNKVQYRFB8Y8SEXZ0NSDV",
+  "plan_sha256": "7828be97990d043e1b7d66aefb3ba679c35494e8cba7b6c7867788801a2efcd8",
+  "stage": "remote_input_verification_before_inference",
+  "reason": "The remote verifier treated its /root path as the local repository root and required dev_attacked.csv, which the approved payload intentionally omitted.",
+  "gpu_scoring_started": false,
+  "archived_plan": "data/results/phase3_transformers_repeat_plan_run1.json",
+  "archived_raw": "data/results/phase3_transformers_repeat_raw_run1.json",
+  "replacement_plan_sha256": "4cb760553233d5daab9f066913ec3b60b1eff006ee980b49c3c163780b305049"
+}

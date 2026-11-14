@@ -48,7 +48,9 @@ def best_per_query(pairs: list[tuple[str, float]]) -> dict[str, float]:
     return best
 
 
-def load_local(path: str, device: str | None = None):
+def load_local(
+    path: str, device: str | None = None, adapter: str | None = None, revision: str | None = None
+):
     """(tokenizer, causal LM, device); bfloat16 on GPU, float32 on CPU."""
     import torch
     from transformers import AutoModelForCausalLM, AutoTokenizer
@@ -56,9 +58,15 @@ def load_local(path: str, device: str | None = None):
     from atlas.encoder import pick_device
 
     device = device or pick_device()
-    tok = AutoTokenizer.from_pretrained(path, padding_side="left")
+    tok = AutoTokenizer.from_pretrained(path, padding_side="left", revision=revision)
     dtype = torch.float32 if device == "cpu" else torch.bfloat16
-    model = AutoModelForCausalLM.from_pretrained(path, dtype=dtype).to(device).eval()
+    model = (
+        AutoModelForCausalLM.from_pretrained(path, dtype=dtype, revision=revision).to(device).eval()
+    )
+    if adapter:
+        from peft import PeftModel
+
+        model = PeftModel.from_pretrained(model, adapter).to(device).eval()
     return tok, model, device
 
 
@@ -88,6 +96,7 @@ def local_scores(pairs: list[tuple[str, str]], tok, model, device: str, batch: i
     yes, no = yes_no_ids(tok)
     texts = prompts(tok, pairs)
     order = sorted(range(len(texts)), key=lambda i: len(texts[i]))
+    base = model.get_base_model() if hasattr(model, "get_base_model") else model
     out = [0.0] * len(texts)
     for i in range(0, len(order), batch):
         idx = order[i : i + batch]
@@ -95,8 +104,8 @@ def local_scores(pairs: list[tuple[str, str]], tok, model, device: str, batch: i
             [texts[j] for j in idx], return_tensors="pt", padding=True, pad_to_multiple_of=16
         ).to(device)
         with torch.no_grad():
-            h = model.model(**enc).last_hidden_state[:, -1].float()  # last token only
-            w = model.lm_head.weight[[yes, no]].float()  # fp32 dot: bf16 logits sit on a 0.125 grid
+            h = base.model(**enc).last_hidden_state[:, -1].float()  # last token only
+            w = base.lm_head.weight[[yes, no]].float()  # fp32 dot: bf16 logits sit on a 0.125 grid
             logits = h @ w.T
         for j, v in zip(idx, (logits[:, 0] - logits[:, 1]).tolist(), strict=True):
             out[j] = v

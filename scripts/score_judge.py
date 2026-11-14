@@ -15,17 +15,21 @@ how it resumes); --fresh rescores them.
 
 import argparse
 import csv
+import hashlib
 import json
 from pathlib import Path
 
 from tqdm import tqdm
 
 from atlas.attacks import normalize
+from atlas.evalio import guard_test_outputs
 from atlas.judge import best_per_query, load_local, local_scores
 
 p = argparse.ArgumentParser()
 p.add_argument("--tag", default="dev")
 p.add_argument("--model", default="Qwen/Qwen3.5-2B")
+p.add_argument("--adapter", help="PEFT adapter to apply to --model")
+p.add_argument("--revision", help="immutable Hugging Face commit for both model and tokenizer")
 p.add_argument("--normalize", action="store_true")
 p.add_argument("--batch", type=int, default=16)
 p.add_argument("--fresh", action="store_true", help="ignore and overwrite earlier pair scores")
@@ -37,8 +41,16 @@ args = p.parse_args()
 
 out = Path(args.out_dir)
 name = args.model.split("/")[-1].lower().replace(".", "").replace("-", "_")
+name += "_sft" if args.adapter else ""
 name += "_norm" if args.normalize else ""
 pairs_path = out / f"{args.tag}_judge_{name}_pairs.csv"
+scores_path = out / f"{args.tag}_scores_{name}.csv"
+env_path = out / f"{args.tag}_judge_{name}_env.json"
+if args.tag == "test" and args.fresh:
+    raise SystemExit("--fresh is disabled for test runs; resume the existing pair file instead")
+if args.tag == "test" and args.limit is not None:
+    raise SystemExit("--limit is disabled for test runs; score the complete frozen panel")
+guard_test_outputs(args.tag, out, [scores_path])
 queries = {}
 for file, idc, qc, kind in [
     ("recall", "pair_id", "query", "clean"),
@@ -49,6 +61,40 @@ for file, idc, qc, kind in [
         queries |= {r[idc]: (kind, r[qc]) for r in csv.DictReader(f)}
 with open(out / f"{args.tag}_candidates.csv", newline="") as f:
     cands = list(csv.DictReader(f))[: args.limit]
+
+
+def sha256(path: Path) -> str:
+    h = hashlib.sha256()
+    with path.open("rb") as f:
+        for chunk in iter(lambda: f.read(1024 * 1024), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+inputs = {
+    "model": args.model,
+    "adapter": args.adapter,
+    "revision": args.revision,
+    "candidates_sha256": sha256(out / f"{args.tag}_candidates.csv"),
+    "pairs_sha256": {
+        kind: sha256(Path(args.pairs_dir) / f"{args.tag}_{kind}.csv")
+        for kind in ("recall", "attacked", "panel")
+    },
+    "adapter_sha256": sha256(Path(args.adapter) / "adapter_model.safetensors")
+    if args.adapter
+    else None,
+}
+if args.tag == "test":
+    if not args.revision:
+        raise SystemExit("supplemental test judge scoring requires --revision")
+    if pairs_path.exists():
+        if not env_path.exists():
+            raise SystemExit(f"cannot resume {pairs_path} without {env_path}")
+        recorded = json.loads(env_path.read_text())
+        if any(recorded.get(key) != value for key, value in inputs.items()):
+            raise SystemExit(
+                f"test scoring inputs changed since {env_path}; refusing to mix scores"
+            )
 
 shown = normalize if args.normalize else str
 if args.fresh:
@@ -76,19 +122,23 @@ todo = [c for c in cands if (c["id"], c["rank"]) not in done]
 print(f"{len(cands)} pairs, {len(done)} done, {len(todo)} to score with {args.model}")
 
 if todo:
-    tok, model, device = load_local(args.model, args.device)
+    tok, model, device = load_local(args.model, args.device, args.adapter, args.revision)
     sane = local_scores(
         [("Vladimir PUTIN", "PUTIN, Vladimir"), ("Maria Silva", "Oleg PETROV")], tok, model, device
     )
     print(f"sanity (a match, then a non-match): {sane[0]:.2f}, {sane[1]:.2f}")
-    if sane[0] <= sane[1]:
+    if sane[0] <= sane[1] and not args.adapter:
         raise SystemExit("sanity check failed: the model did not load properly or ignores the task")
     import torch  # the library versions behind the scores (extra `encoder`)
     import transformers
 
-    env = {"model": args.model, "device": device, "torch": torch.__version__}
+    env = {**inputs, "device": device, "torch": torch.__version__}
     env["transformers"] = transformers.__version__
-    (out / f"{args.tag}_judge_{name}_env.json").write_text(json.dumps(env, indent=1))
+    if args.adapter:
+        env["adapter"] = args.adapter
+        env["sanity_match_score"] = sane[0]
+        env["sanity_nonmatch_score"] = sane[1]
+    env_path.write_text(json.dumps(env, indent=1))
     new = not pairs_path.exists()
     bar = tqdm(total=len(todo), unit="pair", smoothing=0.05)  # rate and time left
     with open(pairs_path, "a", newline="") as f:
@@ -109,7 +159,12 @@ if todo:
     bar.close()
 
 best = best_per_query([(i, s) for (i, _), s in done.items()])
-scores_path = out / f"{args.tag}_scores_{name}.csv"
+if args.tag == "test" and any(
+    (candidate["id"], candidate["rank"]) not in done for candidate in cands
+):
+    raise SystemExit(
+        "test shortlist is incomplete; resume the existing pair file before writing scores"
+    )
 with open(scores_path, "w", newline="") as f:
     w = csv.writer(f)
     w.writerow(["id", "kind", "score"])

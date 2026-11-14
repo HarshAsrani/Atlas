@@ -1,0 +1,12 @@
+{
+  "input_sha256": {
+    "pairs_json_gz": "4044cf5f6edb0d2cdccf11326063f905408224c3b2fe261baa0d779d80a0edd1",
+    "private_split": "55c01a3f0ebaf72faa0a00e2568168790d49a8c58cae627e9b9e0662be7c0eb3",
+    "split_manifest": "c59eb9bd83f32845fbf43b662e3e560aa23a3bead0371552f40b43da59ce33be"
+  },
+  "pair_count": 2000,
+  "private_caption_csv_sha256": "2fd0415e2060b10f7c8a1085632ea4b4467889b9933f920e57725f684ede3a85",
+  "scope": "Ignored gated caption CSV; no labels or metadata in inference input",
+  "script_sha256": "1ded86824b3cbaa0c92e3cf3e50bd38d39ce089ba4d930ad4b130af8aafee1d7",
+  "status": "score_blind_name_only_inference_inputs_ready"
+}

@@ -5,7 +5,8 @@ Reads data/results/<tag>_<compare-name>.json (scripts/compare_arms.py with one a
 against the original baseline) and the models' train_log.json. Prints the per-seed table and the
 mean, standard deviation (n - 1), min and max; writes data/results/<tag>_final_summary.json with
 those numbers and, per seed, the hashes of triplets and weights and the git commit that trained
-it. Commit that file BEFORE the test set is touched: it is the freeze record.
+it. `--out-name` changes the report stem when summarizing a challenger. Commit the original
+`final_summary` file BEFORE the test set is touched: it is the freeze record.
 """
 
 import argparse
@@ -18,6 +19,7 @@ p.add_argument("--tag", default="dev")
 p.add_argument("--compare-name", default="final_compare")
 p.add_argument("--models", default="models/enc_f0,models/enc_f1,models/enc_f2")
 p.add_argument("--results-dir", default="data/results")
+p.add_argument("--out-name", default="final_summary", help="output file stem under results-dir")
 args = p.parse_args()
 
 res = Path(args.results_dir)
@@ -42,7 +44,16 @@ for m in args.models.split(","):
     log = Path(m) / "train_log.json"
     if log.exists():
         t = json.loads(log.read_text())
-        keys = ("seed", "batch", "epochs", "lr", "triplets_sha256", "weights_sha256", "git_commit")
+        keys = (
+            "seed",
+            "batch",
+            "epochs",
+            "lr",
+            "triplets_sha256",
+            "weights_sha256",
+            "base_revision",
+            "git_commit",
+        )
         out["frozen"][Path(m).name] = {k: t.get(k) for k in keys}
 
 print("| seed system | attacked | gain over baseline (CI) | clean change |\n|---|---|---|---|")
@@ -55,6 +66,6 @@ a = out["attacked"]
 print(f"\nattacked recall: mean {100 * a['mean']:.1f}, sd {100 * a['sd']:.1f}, "
       f"range {100 * a['min']:.1f} to {100 * a['max']:.1f}")  # fmt: skip
 print(f"frozen records found for: {', '.join(out['frozen']) or 'none (train_log.json missing)'}")
-(res / f"{args.tag}_final_summary.json").write_text(
+(res / f"{args.tag}_{args.out_name}.json").write_text(
     json.dumps(out, indent=2, sort_keys=True) + "\n"
 )
