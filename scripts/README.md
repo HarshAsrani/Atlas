@@ -1,34 +1,7 @@
-# Code map
+# Scripts
 
-`src/atlas/` holds reusable logic; `scripts/` holds commands that load files, call that logic, and write artifacts. The Makefile names the common workflows. Most scripts are historical experiment entry points, so the saved commands and paths stay stable for provenance.
+The main release commands are `make check`, `make verify`, `make verify-freeze`, and `make demo`; see the [reproduction guide](../REPRODUCE.md). Reusable functions live in `src/atlas/`.
 
-| Work | Reusable code | Main commands |
-|---|---|---|
-| Source data and entity split | `seeds.py`, `split.py`, `pairs.py`, `perturb.py`, `attacks.py` | `make_split.py`, `make_pairs.py`, `make_attacked.py` |
-| Training data and encoders | `trainpairs.py`, `encoder.py`, `baselines.py`, `fusion.py` | `make_train_pairs.py`, `train_encoder.py`, `score_systems.py`, `score_fusion.py` |
-| Judge and shortlist | `judge.py`, `api_judge.py` | `make_candidates.py`, `score_judge.py`, `train_judge_sft.py`, `score_api_judge.py` |
-| Metrics and audits | `stats.py`, `evalio.py`, `power.py` | `report_baselines.py`, `compare_arms.py`, `seed_summary.py`, `make_pool_review.py` |
-| Challenger analysis | same modules above | `report_model_challengers.py`, `make_supplemental_audit.py`, `lock_supplemental_audit.py`, `report_supplemental_challengers.py` |
-| Phase 3 first check | saved dev candidates and OFAC names | `phase3_shortlist_coverage.py` (dev-only; writes `dev_d028_top5_coverage.json`) |
-| Phase 3 decision sweep | saved aligned dev scores | `phase3_dev_router.py` (dev-only; writes `dev_phase3_router_sweep.json`; no inference) |
-| Phase 3 selected trace | `phase3_router_policy.py` pure policy and saved dev scores | `python -m scripts.phase3_router_trace` (writes a per-query dev trace and manifest; no inference) |
-| Phase 3 live path and timing | `phase3_live_inference.py` uses the frozen score rules and selected policy | `modal run scripts/modal_phase3_latency.py` (one approved dev-only L4 run completed; saved `phase3_live_latency.json`; no overwrite) |
-| Phase 3 optimized judge gate | `phase3_vllm_judge.py` extracts exact Yes/No margins from a vLLM batch | `modal_phase3_vllm_parity.py`: first dev-only L4 run failed strict router parity on one near-cutoff row; separately approved `--fp32-head` retry passed on the same 300 dev IDs. Both reports are saved separately; see `docs/week8/LIVE_LATENCY.md`. |
-| Phase 3 BF16 policy fit | `phase3_router_policy.py` and saved full-dev vLLM scores | The completed `modal_phase3_bf16_dev.py` call scored both Qwen adapters once on dev top-five lists; `python -m scripts.phase3_bf16_calibrate` fitted a separate corrected-high dev cutoff and trace. Reports are `phase3_vllm_bf16_full_dev.json` and `dev_phase3_router_bf16_calibration.json`; both refuse overwrite. |
-| Phase 3 attack failures | saved dev scores, D-028 top five, selected router trace | `python -m scripts.phase3_dev_attack_failures` (writes `dev_phase3_attack_failures.json`; no inference or test files) |
-| Phase 3 public-data preparation | fixed Atlas XML/split and pinned public source files | `python -m scripts.phase3_tamga_overlap --pairs PATH`; `python scripts/phase3_ofac_fixture.py --fixture PATH` (public fixture only); `phase3_ofac_dev_baseline.py` (pinned name-only scorer on saved D-028 dev top five) |
-| Phase 3 OpenSanctions pair transfer preparation | `phase3_opensanctions_overlap.py` checks Atlas overlap; other modules screen source and identity graph | `make -f Phase3.mk pairs-fetch`, then `pairs-screen`, `pairs-components`, `pairs-select`, `pairs-overlap-audit`, `pairs-review`, `pairs-stage1`, and after owner review `pairs-review-check` with the same `-f Phase3.mk` (score-free; see `docs/week9/BLIND_REVIEW.md`) |
-| Phase 3 serving precision gate | frozen dev trace and candidate cutoff | Both BF16 and float32-head three-start repeat reports failed the fixed zero-flip gate; see `docs/week8/LIVE_LATENCY.md`. Neither optimized vLLM router policy is selected. |
-| Phase 3 external exploratory comparison | ignored, caption-only 2,000-pair input and four saved model directories | `make -f Phase3.mk pairs-explore-freeze` locked the seven methods and hashes before inference. The first approved L4 call failed during container import; the separately approved replacement succeeded and `pairs-explore-report` produced the [raw-label analysis](../docs/week9/EXPLORATORY_RESULTS.md). The 6,000-pair holdout and owner review stay unscored. |
-| Phase 3 float32-head repeat gate | saved full-dev fp32 scores, dev trace, and fixed D-028 dev shortlists | The separately authorized L4 call and local `fp32-repeat-report` completed. Three starts flipped 5/5/3 dev decisions; two exceeded the 29-false-alert ceiling. No old test or external pair was read. |
-| Phase 3 review-band diagnostic | saved BF16/fp32 dev scores, traces, and three-start reports | `make -f Phase3.mk margin-diagnostic` replays symmetric unresolved bands without inference or policy selection. Its [report](../data/results/phase3_margin_diagnostic.json) shows new band-edge disagreements and the review workload fitted to the observed restarts. |
-| Phase 3 accelerated Transformers gate | fixed D-038 dev trace and 3,704 saved routed top-five names | `make -f Phase3.mk transformers-repeat-plan` locks caption-only inputs, package and source hashes, the original cutoff, and three fresh processes. The separately authorized `transformers-repeat-score` needs one L4 call; `transformers-repeat-report` applies the fixed zero-flip and false-alert gates locally. No test or external pair is uploaded. |
-| Remote runs and serving | `serving/modal_app.py`, `smoke.py` | `modal_judge_sft.py`, `modal_model_challengers.py`, `modal_supplemental_challengers.py`, `modal_serving_smoke.py` |
+The remaining scripts preserve historical training, scoring, auditing, and Modal studies. They may require model weights, gated data, API credentials, a GPU, or fresh output paths. The original and supplemental held-out test scorers have already run and must not be rerun or overwrite the saved artifacts. Detailed historical commands are available on the local `codex/research-archive` branch.
 
-Start with [the README](../README.md) for the current result and safe checks. Use [the reproduction guide](../docs/REPRODUCE.md) for the original experiment, [the challenger guide](../docs/CHALLENGER_REPRODUCE.md) for mmBERT/Qwen, and [the gate report](../docs/GATES.md) for the formal test result. `docs/DECISIONS.md` records why configurations were chosen; it is not a runbook.
-
-The original Gate 3 and supplemental test scorers have already run. Reanalyse their saved scores only; do not start another test scorer. The supplemental freeze hashes the Makefile, selected scripts, and all `src/atlas/*.py` files. Preserve those exact files until their snapshot is committed or otherwise archived, then make later code changes in a separate revision.
-
-The new Phase 3 scripts run as modules from the repository root: `python -m scripts.phase3_dev_router` for the saved-dev sweep, then `python -m scripts.phase3_router_trace` for the owner-chosen dev trace. They refuse to overwrite their outputs.
-
-The live benchmark also refuses to overwrite its result. It uses 300 deterministic dev names and never uploads test files. The public-data audit writes row IDs and overlap reasons only; it does not make a model selection. See the [Phase 3 protocol](../docs/week8/PHASE3_PROTOCOL.md) and [Week 9 transfer draft](../docs/week9/PUBLIC_TRANSFER_PROTOCOL.md) before running either command.
+`python -m scripts.stage_huggingface` builds verified local Hugging Face candidates; see the [release guide](../huggingface/README.md).

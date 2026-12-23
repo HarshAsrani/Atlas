@@ -1,0 +1,20 @@
+{
+  "cold_retry_plan_sha256": "7b401316e3e97e817b9cc2e188d2b29851c0d8732d6c20bc20d8b5f4cd65bf73",
+  "endpoint_plan_sha256": "3a7f566367810e2dbce4f0d373d42f126fc5d6123226d65b28339bff67f94366",
+  "endpoint_url": "https://harshasrani--atlas-phase3-research-endpoint-screen.us-east.modal.run",
+  "rounds": [
+    {
+      "paths": {
+        "d028": {
+          "elapsed_ms": 134692.88933323696,
+          "error": "HTTP 303",
+          "http_status": 303,
+          "id": "A01920"
+        }
+      },
+      "round": 1
+    }
+  ],
+  "scope": "Three fixed dev cold-start rounds, persisting each path before the next request",
+  "stopped": "Cold request failed on round 1, d028: HTTP 303"
+}

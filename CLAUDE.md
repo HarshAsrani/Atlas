@@ -1,11 +1,10 @@
-# Atlas: working notes for Claude
+# Atlas working conventions
 
-Read `docs/NEXT_SESSION.md` first. It links the current results, reproduction guides, and next work. Consult `docs/PROJECT_PLAN.md`, `docs/GATES.md`, `docs/DECISIONS.md`, and the relevant weekly file when a task touches their scope; do not rely on chat history.
+Start with `README.md`, `REPRODUCE.md`, and `WHITE_PAPER.md`. Detailed historical decisions and experiment commands are preserved on `codex/research-archive`.
 
-Conventions
-- **Ponytail mode** (smallest complete change, no over-engineering), but fully documented and repeatable: every experiment is one command, every random step uses `atlas.seeds.rng_for(seed, entry_id, category)`, and every run records seeds and data hashes.
-- **No test-set or gold-slice use for tuning or selection.** Entity-level train/dev/test split comes first; the test set is scored once (D-007).
-- **Do not edit decisions silently.** A change to a Decided item needs a new DECISIONS.md entry. Items marked Proposed/Open are confirmed with the owner first.
-- Data: one source, the Treasury OFAC enhanced XML (public domain, see `data/README.md`); `sdn_enhanced.xml` is Git LFS. No other sanctions-data sources.
-- Commit and push to the branch named in the session; never open a PR unless asked.
-- Tests, `ruff check`, `ruff format --check` before pushing; coverage >=80% on core modules.
+- Keep changes small, documented, and repeatable. Use `atlas.seeds.rng_for(seed, entry_id, category)` for random steps and record seeds and data hashes.
+- Never tune on the test set or gold slice. The original and supplemental test scorers are closed; preserve their inputs and saved outputs.
+- Record any change to an existing research decision explicitly. The original decision log is on the archive branch.
+- The main benchmark uses the Treasury OFAC enhanced XML. Do not redistribute gated external data or private review records.
+- Keep credentials and model weights out of Git. Run `make check` and relevant reproduction checks before pushing; core coverage target is at least 80%.
+- Do not open a PR unless requested.

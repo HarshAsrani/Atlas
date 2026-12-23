@@ -1,0 +1,17 @@
+{
+  "endpoint_plan_sha256": "3a7f566367810e2dbce4f0d373d42f126fc5d6123226d65b28339bff67f94366",
+  "idle_seconds_before_round": 150,
+  "paths": [
+    "d028",
+    "mmbert_comparison",
+    "qwen_1epoch_shadow",
+    "qwen_3epoch_shadow",
+    "qwen_3epoch_band_shadow"
+  ],
+  "prior_attempt_sha256": "1aef3066f221362f962c84aaa643018828589a6ddc07643f66c5557684a580ee",
+  "query_id": "A01920",
+  "rounds": 3,
+  "scope": "Three fixed dev cold-start rounds, persisting each path before the next request",
+  "script_sha256": "675719aa2354726973ad100acc4fee4c84ad18cfd6924de817211692d5341c70",
+  "timeout_seconds": 145
+}

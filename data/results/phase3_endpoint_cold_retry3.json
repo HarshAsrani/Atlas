@@ -1,0 +1,41 @@
+{
+  "cold_retry_plan_sha256": "7b401316e3e97e817b9cc2e188d2b29851c0d8732d6c20bc20d8b5f4cd65bf73",
+  "endpoint_plan_sha256": "3a7f566367810e2dbce4f0d373d42f126fc5d6123226d65b28339bff67f94366",
+  "endpoint_url": "https://harshasrani--atlas-phase3-research-endpoint-screen.us-east.modal.run",
+  "rounds": [
+    {
+      "paths": {
+        "d028": {
+          "active_cutoff": 0.817393,
+          "active_status": "alert",
+          "container_id": "1ca4efc0b05644f8bc09f7073ea70eae",
+          "elapsed_ms": 21659.40316580236,
+          "encoder_score": 0.818362,
+          "gateway_container_id": "8ba60afad060492ab0fff8996e7270da",
+          "gateway_ms": 32184.034360999995,
+          "gpu_peak_mib": 633.791015625,
+          "http_status": 200,
+          "id": "A01920",
+          "judge_ms": 0.0,
+          "judge_requested": false,
+          "plan_sha256": "3a7f566367810e2dbce4f0d373d42f126fc5d6123226d65b28339bff67f94366",
+          "screen_ms": 80.37894399999956,
+          "setup_ms": 28889.968307,
+          "shadow_margin": null,
+          "shadow_status": null,
+          "worker_ms": 80.4027889999972,
+          "worker_rss_peak_mib": 6125.96484375
+        },
+        "mmbert_comparison": {
+          "elapsed_ms": 119822.85991683602,
+          "error": "HTTP 303",
+          "http_status": 303,
+          "id": "A01920"
+        }
+      },
+      "round": 1
+    }
+  ],
+  "scope": "Three fixed dev cold-start rounds, persisting each path before the next request",
+  "stopped": "Cold request failed on round 1, mmbert_comparison: HTTP 303"
+}
