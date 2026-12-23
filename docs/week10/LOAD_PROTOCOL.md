@@ -1,6 +1,8 @@
-# Week 10 endpoint load protocol — pre-measurement draft
+# Week 10 endpoint load protocol
 
-**Status, 2026-11-12:** fixed methodology, no deployed Phase 3 endpoint or concurrency result yet. The first [warm serial L4 result](../week8/LIVE_LATENCY.md) is a reference-runtime diagnostic. The BF16, float32-head, and accelerated Transformers active-Qwen gates failed. D-046 selects D-028 active decisions with Qwen shown only as a shadow comparison for this endpoint study.
+**Status, 2026-11-14:** fixed methodology and a deployed proxy-authenticated endpoint. All five paths completed the [matched warm dev load](DEPLOYED_MEASUREMENT.md); three independent cold-start rounds remain incomplete after L4-capacity timeouts. The first [warm serial L4 result](../week8/LIVE_LATENCY.md) is a reference-runtime diagnostic. The BF16, float32-head, and accelerated Transformers active-Qwen gates failed. D-046 selects D-028 active decisions with Qwen shown only as a shadow comparison for this endpoint study.
+
+The [endpoint contract](ENDPOINT_CONTRACT.md) now fixes a proxy-authenticated URL, five isolated measurement pools, response fields, a pre-load D-028 decision gate, and non-overwriting load commands. `mmbert_comparison` returns a score-only benchmark result; the public active policy is D-028.
 
 ## Workload and paths
 

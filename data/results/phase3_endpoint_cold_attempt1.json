@@ -1,0 +1,11 @@
+{
+  "app_id": "ap-D7sRb4J7nRxXOjums2oyDY",
+  "client_date": "2026-11-14",
+  "endpoint_plan_sha256": "3a7f566367810e2dbce4f0d373d42f126fc5d6123226d65b28339bff67f94366",
+  "scope": "First cold-start round on the fixed dev ID A01920; no test or external pairs",
+  "idle_seconds_before_round": 150,
+  "observed": "The first D-028 cold request did not return a model score. Modal system logs at 14:39:59 and 14:40:41 ET reported that PathWorker.* was waiting for GPU_L4 capacity; the function input hit its 150-second timeout at 14:41:29 ET.",
+  "stopped": "The local client was interrupted during the subsequent path request because the first failed request already invalidated the round. The original cold runner writes only after a complete round; it produced no cold result file.",
+  "completed_cold_rounds": 0,
+  "interpretation": "No cold-start latency or independence claim follows from this attempt. A future cold runner should persist each path result and stop immediately after a failed request."
+}

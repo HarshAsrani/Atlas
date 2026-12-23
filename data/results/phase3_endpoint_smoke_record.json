@@ -1,0 +1,26 @@
+{
+  "app_id": "ap-D7sRb4J7nRxXOjums2oyDY",
+  "client_date": "2026-11-14",
+  "deployment_url": "https://harshasrani--atlas-phase3-research-endpoint-screen.us-east.modal.run",
+  "deployment_v1": {
+    "plan_sha256": "eef0b84dd58e770b31386256ff8623b98fd1d3ff5d0492e7846ab820133687ff",
+    "status": "deployed_then_superseded",
+    "smoke": "One fixed dev D-028 query succeeded after an earlier capacity timeout: A01920 scored 0.818362, alert at cutoff 0.817393. This version returned a generic hostname, so it cannot support the cold-start container check."
+  },
+  "deployment_v2": {
+    "plan_sha256": "3a7f566367810e2dbce4f0d373d42f126fc5d6123226d65b28339bff67f94366",
+    "status": "deployed_proxy_authenticated",
+    "smoke": "After the initial rollover and L4 capacity timeouts, a later fixed dev D-028 request succeeded on v2: A01920 scored 0.818362, alert at cutoff 0.817393.",
+    "retry_history": [
+      "2026-11-14 around 13:02 ET: the same fixed dev D-028 smoke timed out at the 145-second client limit. Modal logged L4 scheduling wait at 13:03:20 ET; no score returned.",
+      "2026-11-14 around 13:16 ET: the fixed dev D-028 smoke again timed out at the 145-second client limit. Modal logged L4 scheduling wait at 13:15:35 ET; no score returned."
+    ],
+    "successful_smoke": true
+  },
+  "fixed_dev_id_sent": "A01920",
+  "unauthenticated_empty_post_http_status": 401,
+  "full_dev_load_passes": 25,
+  "cold_start_rounds": 0,
+  "test_or_external_pairs_sent": false,
+  "interpretation": "The v2 smoke and all 25 fixed warm dev load passes succeeded across five paths. Three independent cold-start rounds remain incomplete after a valid single D-028 cold response and an mmBERT capacity timeout. See docs/week10/DEPLOYED_MEASUREMENT.md for report links and limits."
+}

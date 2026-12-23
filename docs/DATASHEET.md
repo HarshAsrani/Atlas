@@ -1,10 +1,10 @@
 # Datasheet: Atlas sanctions-name evaluation set (draft)
 
-Status: **draft (2026-11-05)**. The full dev and test sets exist. The original Gate 3 and separate supplemental challenger scores, audits, and reports are frozen. Release packaging and maintenance details remain open. Not for compliance use.
+Status: **draft (2026-11-14)**. The full dev and test sets exist. The original Gate 3 and separate supplemental challenger scores, audits, and reports are frozen. The [release package](week12/RELEASE_PACKAGE.md) proposes a distribution scope for owner review. Not for compliance use.
 
 ## 1. Motivation
 - **Purpose:** measure how well a name-matching system recognises a sanctioned name that has been changed (transliterated, respelled, mistyped, shortened, replaced by an alias), while not flagging innocent names. First use case of the Atlas detection project.
-- **Who made it, who paid:** a single-person project; no external funding. TODO: name, contact, repository link.
+- **Who made it, who paid:** GitHub user `HarshAsrani`'s single-person [Atlas project](https://github.com/HarshAsrani/Atlas); no external funding is recorded. Use repository issues for contact and corrections.
 
 ## 2. Composition
 - **Instances:** two kinds.
@@ -42,4 +42,4 @@ Bidi controls removed; names matched case-, punctuation- and spacing-insensitive
 ## 7. Distribution and maintenance
 - **License:** Atlas-authored software and documentation are Apache-2.0; Atlas-generated benchmark material in `data/splits/`, `data/pairs/`, `data/train/`, and `data/audit/` is CC BY 4.0 to the extent Atlas holds rights. Raw OFAC files and public-domain facts are outside that grant. See [`data/LICENSE.md`](../data/LICENSE.md), the repository [`LICENSE`](../LICENSE), and D-035. A release package must carry source attribution and state that the benchmark is not validated for compliance use; that warning is not an extra license condition.
 - **Versioning:** split `v1`; pairs are regenerated from (XML hash, split hash, seed, code hash). A new OFAC snapshot means a new split.
-- **Maintenance:** TODO.
+- **Maintenance:** this is a frozen 2026-10-15 OFAC snapshot, not a continuously refreshed screening list. Corrections can be raised through repository issues; any new source snapshot or changed label set should receive a new version and manifest rather than silently replacing the evaluated files.

@@ -1,0 +1,19 @@
+{
+  "active_preflight": {},
+  "continuation_plan_sha256": "f88525661098b4ffa1629012357208827b369412f25bae823c085cb19f9ebbeb",
+  "endpoint_plan_sha256": "3a7f566367810e2dbce4f0d373d42f126fc5d6123226d65b28339bff67f94366",
+  "endpoint_url": "https://harshasrani--atlas-phase3-research-endpoint-screen.us-east.modal.run",
+  "passes": [],
+  "prior_report_sha256": "b4dde4bc37f0aaffa4a428fee3cde4849ad2fc4d16babfc37e02df97e083e45c",
+  "retries": 0,
+  "scope": "Complete only the three Qwen shadow paths on the same fixed dev workload",
+  "stopped": "Warmup failed on qwen_1epoch_shadow: ReadTimeout",
+  "warmups": {
+    "qwen_1epoch_shadow": {
+      "elapsed_ms": 145098.2429999858,
+      "error": "ReadTimeout",
+      "http_status": null,
+      "id": "A01920"
+    }
+  }
+}

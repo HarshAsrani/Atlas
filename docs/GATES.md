@@ -11,6 +11,12 @@ Gates are **go / pivot** checkpoints. Gate 2 is **pre-registered**: its rules be
 | **5: Deploy + OSS** | 77 | Public Modal URL live, latency reported per path, cold start separate · OSS contribution: merged, in review, **or** a written investigation with a reproduction (D-010) | Keep it open; the investigation counts |
 | **6: Ship** | 84 | Design doc 1,500-2,000 words · 60s video · README headline filled with real numbers · clean-clone reproduction passes | Ship what exists |
 
+**Gate 5 status, 2026-11-14:** The proxy-authenticated Modal endpoint completed the [matched five-path warm load](week10/DEPLOYED_MEASUREMENT.md). Five attempts at the frozen L4 cold-start protocol completed **zero full rounds** after capacity-delayed timeouts or Modal 303 redirects. The [written OSS investigation](week11/OSS_INVESTIGATION.md) is prepared, with further OSS work deferred by the owner. Gate 5 remains open; warm latency does not establish cold readiness.
+
+**Cold retry, 2026-12-20:** One complete five-path round succeeded, but the second stopped at a gateway HTTP 500 coinciding with container preemption; the second-round mmBERT setup duration exceeded client elapsed time, so its independence is unverified. The [report](week10/DEPLOYED_MEASUREMENT.md#cold-retry-2026-12-20) records the limits. The planned three-round comparison and Gate 5 remain open.
+
+**Cold retry, 2026-12-22:** Four paths responded successfully, then the routed-band client encountered a read error before a response; the attempt completed no full round. No corresponding app error or preemption was observed in the recent logs. See the [record](week10/DEPLOYED_MEASUREMENT.md#cold-retry-2026-12-22); the cause is unresolved and Gate 5 remains open.
+
 ## Gate 2 (Day 21), pre-registered
 
 **Deliverables**

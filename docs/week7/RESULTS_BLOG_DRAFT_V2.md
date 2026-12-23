@@ -1,6 +1,6 @@
 # What happened when we changed the names?
 
-**Second draft · 2026-11-05.** Intended for the Hugging Face blog. This is a local draft, not a published result or a compliance tool. The [formal Gate 3 report](../GATES.md) and [supplemental challenger report](SUPPLEMENTAL_CHALLENGERS.md) are the records behind the numbers.
+**Second draft · updated 2026-11-14.** Intended for the Hugging Face blog. This is a local draft, not a published result or a compliance tool. The [formal Gate 3 report](../GATES.md), [supplemental challenger report](SUPPLEMENTAL_CHALLENGERS.md), and [warm endpoint study](../week10/DEPLOYED_MEASUREMENT.md) are the records behind the numbers.
 
 A screening system can look great on names that are written exactly as they appear on a list. Our question was what happens when someone changes the name: swaps letters for lookalikes, drops a middle name, compresses a transliteration, or adds a flood of extra words.
 
@@ -31,7 +31,7 @@ Here is the supplemental pass at the same 1% panel-FPR rule:
 | System | Attacked recall | Clean recall | Recall on the three encoder-held-out attacks |
 |---|---:|---:|---:|
 | Original MiniLM, seed 0 | 69.6% | 93.9% | 46.4% |
-| Five-epoch mmBERT, three-seed mean | **76.9%** | 97.2%* | 57.5%* |
+| Five-epoch mmBERT, three-seed mean | **76.9%** | 97.1%* | 57.5%* |
 | Qwen LoRA, one epoch, MiniLM top five | **86.5%** | 98.4% | 74.6% |
 | Qwen LoRA, three epochs, same top five | **86.3%** | 98.6% | 72.7% |
 
@@ -39,7 +39,7 @@ Here is the supplemental pass at the same 1% panel-FPR rule:
 
 mmBERT was fully fine-tuned as a bi-encoder for five epochs using the existing training triplets. It searches the full list. Qwen was trained differently: a label-only LoRA adapter learned to judge a query against a listed name. The frozen MiniLM encoder first retrieves five candidate names; Qwen scores those pairs. So Qwen's number describes the **whole shortlist-plus-judge pipeline**. It cannot recover a true match missing from that top five.
 
-On this same supplemental panel, the one-epoch Qwen pipeline beat the original MiniLM seed-0 system by **16.8 percentage points** in attacked recall (paired 95% CI **14.2 to 20.9** points). The mmBERT seeds also each beat that seed-0 comparator, with paired gains between **6.3 and 8.2 points**. These are meaningful benchmark results. They do not choose a deployment winner; Qwen needs a second model pass, and we have not measured matched end-to-end latency or cost.
+On this same supplemental panel, the one-epoch Qwen pipeline beat the original MiniLM seed-0 system by **16.8 percentage points** in attacked recall (paired 95% CI **14.2 to 20.9** points). The mmBERT seeds also each beat that seed-0 comparator, with paired gains between **6.3 and 8.2 points**. These are meaningful benchmark results. They do not choose a deployment winner; Qwen needs a second model pass, and the later serving study measured that tradeoff separately.
 
 ## More training did not buy us more recall
 
@@ -47,12 +47,20 @@ Three Qwen epochs looked better than one on dev. On the corrected supplemental t
 
 The matched dev comparison shows that SFT helped Qwen relative to zero-shot Qwen on the *same* D-028 shortlist. We did not score that zero-shot control on the supplemental test shortlist. The test comparison therefore tells us how the saved pipelines performed, not exactly how much of Qwen's test gain came from fine-tuning alone. The original Qwen training run also did not record the exact base-model revision; we pinned a reference revision for the supplemental scoring and state that provenance limit in the [reproduction guide](../CHALLENGER_REPRODUCE.md).
 
+## What happened when we served the complete paths
+
+We deployed a research endpoint on an L4 and sent the same 300 dev names through five paths: MiniLM alone, mmBERT alone, both always-on Qwen adapters after MiniLM retrieval, and a path that called three-epoch Qwen only near MiniLM's cutoff. Each path completed a serial pass and separate passes at 1, 4, 8, and 16 concurrent clients, with no request errors.
+
+At 16 clients, MiniLM completed **11.35 requests/s** with **823/1,516 ms p50/p99** client latency. mmBERT completed **9.43/s** at **970/1,746 ms**. The one- and three-epoch always-on Qwen paths completed **7.46/s** at **1,235/2,225 ms** and **4.37/s** at **2,087/3,872 ms**, respectively. The near-cutoff path sent **76 of 300 names** to Qwen and completed **7.46/s** at **1,280/2,570 ms**. Its busy-window rate estimate was **$0.0401 per 1,000** versus **$0.0684** for always-on three-epoch Qwen. Those estimates use published resource rates, observed worker counts, and pass durations; they are not billed costs. Each path was a separate warm session on a balanced research sample, so these figures are not production traffic forecasts.
+
+Qwen was a **shadow** comparison at the endpoint: the deployed alert still came from MiniLM. We tested optimized Qwen serving in repeated starts, but the proposed router changed borderline dev decisions or exceeded its predeclared false-alert budget. We kept the D-028 active policy while the Qwen router remained unverified. Five initial cold attempts completed no full five-path round; a later retry completed one round before a gateway preemption interrupted the second. The planned three-round comparison remains incomplete. The [full timing record](../week10/DEPLOYED_MEASUREMENT.md) keeps those failures visible.
+
 ## What we take from it
 
 The formal three-seed result still answers the question we committed to first: the hardened encoder improved on the earlier baseline, and unfamiliar attacks exposed real gaps. The later, separately frozen pass adds a strong finding: a larger encoder helped further, while the fine-tuned Qwen shortlist pipeline caught the most changed names **on this audited benchmark**. Flooding remained difficult even for Qwen: 54.3% recall after one epoch.
 
 Other public work studies related problems. [OpenSanctions Pairs](https://arxiv.org/html/2603.11051v2) supplies a much larger expert-labeled set for sanctions and OSINT entity matching. A [Federal Reserve staff study](https://www.federalreserve.gov/econres/feds/files/2025092pap.pdf) has already explored LLM screening cascades. Atlas's contribution is the recorded stress test of deliberate name changes and the measured failures and tradeoffs of these particular pipelines. We are not claiming the first sanctions benchmark or a new cascade architecture.
 
-Next, we are measuring how often the right name reaches the top five, then building one simple router and timing the complete paths. A saved-dev diagnostic already finds the target name or strong alias in the top five for **96.7% of attacked dev queries** (95% entity-cluster interval **96.0–97.3%**); that is a retrieval ceiling, not a router score. We also need independently sourced, adjudicated examples before claiming the benchmark reflects broader screening traffic.
+The fixed top five contains the target name or strong alias for **96.7% of attacked dev queries** (95% entity-cluster interval **96.0–97.3%**). That is a retrieval ceiling, not a router score. On a separate 2,000-pair OpenSanctions sample, the three-epoch Qwen judge ranked raw upstream labels more consistently than MiniLM for both people and organizations; the [exploratory report](../week9/EXPLORATORY_RESULTS.md) gives the numbers and source checks. Those labels have unresolved disagreements with our owner review, and no independent identity adjudicator was available. That pair study cannot establish a whole-list screening false-alert rate or resolve which labels are right. Stronger validation needs independently adjudicated examples.
 
-The [dataset description](../DATASHEET.md), [original test analysis](../GATES.md), [supplemental analysis](SUPPLEMENTAL_CHALLENGERS.md), and [code and reproduction guide](../CHALLENGER_REPRODUCE.md) contain the exact panels, hashes, per-attack values, and limitations. The weights and dataset release package are still being prepared, so this draft should remain unpublished until the referenced artifacts are available and checked.
+The [dataset description](../DATASHEET.md), [original test analysis](../GATES.md), [supplemental analysis](SUPPLEMENTAL_CHALLENGERS.md), [serving report](../week10/DEPLOYED_MEASUREMENT.md), and [code and reproduction guide](../CHALLENGER_REPRODUCE.md) contain the exact panels, hashes, per-attack values, and limitations. The [weights and dataset release package](../week12/RELEASE_PACKAGE.md) is still being prepared, so this draft should remain unpublished until the referenced artifacts are available and checked.

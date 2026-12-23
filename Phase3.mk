@@ -5,7 +5,9 @@
 	pairs-explore-report bf16-repeat-audit bf16-repeat-plan bf16-repeat-report \
 	fp32-dev-compare fp32-repeat-plan fp32-repeat-score fp32-repeat-report \
 	margin-diagnostic transformers-repeat-plan transformers-repeat-score \
-	transformers-repeat-report
+	transformers-repeat-report endpoint-plan endpoint-deploy endpoint-demo endpoint-load \
+	endpoint-qwen-freeze endpoint-qwen-load endpoint-cold endpoint-cold-retry-freeze \
+	endpoint-cold-retry
 
 PAIRS = data/private/opensanctions_pairs_v1.json.gz
 
@@ -63,3 +65,28 @@ transformers-repeat-score:
 	modal run scripts/modal_phase3_transformers_repeat.py
 transformers-repeat-report:
 	python -m scripts.phase3_transformers_repeat_report
+# Week 10 endpoint. The plan refuses overwrite; deploy and load require explicit remote approval.
+ENDPOINT_URL ?=
+endpoint-plan:
+	python -m scripts.phase3_endpoint_plan
+endpoint-deploy:
+	modal deploy scripts/modal_phase3_endpoint.py
+endpoint-demo:
+	@test -n "$(ENDPOINT_URL)" || (echo "Set ENDPOINT_URL" >&2; exit 1)
+	python -m scripts.phase3_endpoint_demo --url "$(ENDPOINT_URL)"
+endpoint-load:
+	@test -n "$(ENDPOINT_URL)" || (echo "Set ENDPOINT_URL" >&2; exit 1)
+	python -m scripts.phase3_endpoint_load --url "$(ENDPOINT_URL)" --out data/results/phase3_endpoint_load.json
+endpoint-qwen-freeze:
+	python -m scripts.phase3_endpoint_qwen_continue --freeze
+endpoint-qwen-load:
+	@test -n "$(ENDPOINT_URL)" || (echo "Set ENDPOINT_URL" >&2; exit 1)
+	python -m scripts.phase3_endpoint_qwen_continue --url "$(ENDPOINT_URL)"
+endpoint-cold:
+	@test -n "$(ENDPOINT_URL)" || (echo "Set ENDPOINT_URL" >&2; exit 1)
+	python -m scripts.phase3_endpoint_load --url "$(ENDPOINT_URL)" --cold --out data/results/phase3_endpoint_cold.json
+endpoint-cold-retry-freeze:
+	python -m scripts.phase3_endpoint_cold_retry --freeze
+endpoint-cold-retry:
+	@test -n "$(ENDPOINT_URL)" || (echo "Set ENDPOINT_URL" >&2; exit 1)
+	python -m scripts.phase3_endpoint_cold_retry --url "$(ENDPOINT_URL)"

@@ -2,7 +2,7 @@
 
 **Release status:** draft only. The three frozen checkpoints are stored locally and are not published. This card does not grant a model-weight license. D-035 licenses Atlas software and generated benchmark material separately; confirm the checkpoint release terms and preserve upstream notices before upload.
 
-This card describes the original D-028 encoder and its formal Gate 3 result. Later mmBERT and Qwen SFT challenger scores are reported separately in the [exploratory supplemental analysis](SUPPLEMENTAL_CHALLENGERS.md); they do not change this model's frozen evaluation.
+This card describes the original D-028 encoder and its formal Gate 3 result. Later mmBERT and Qwen SFT challenger scores are reported separately in the [exploratory supplemental analysis](SUPPLEMENTAL_CHALLENGERS.md), with separate [mmBERT](../week12/MMBERT_MODEL_CARD_DRAFT.md) and [Qwen](../week12/QWEN_ADAPTER_CARD_DRAFT.md) release drafts; they do not change this model's frozen evaluation. The [local release inventory](../../data/results/release_model_artifact_manifest.json) hashes all eight evaluated weight files and supporting artifacts without publishing them.
 
 ## Model summary
 

@@ -1,6 +1,6 @@
-# Phase 2 release readiness (2026-11-05)
+# Phase 2 release readiness (updated 2026-11-14)
 
-The original Gate 3 result is frozen. Supplemental mmBERT/Qwen test scoring, the 10-row owner blind review, audit lock, and predetermined analysis are complete under D-033/D-034. See [the supplemental analysis](SUPPLEMENTAL_CHALLENGERS.md). The model card and [second results-post draft](RESULTS_BLOG_DRAFT_V2.md) remain drafts. No weights, dataset, or post have been published from this closeout.
+The original Gate 3 result is frozen. Supplemental mmBERT/Qwen test scoring, the 10-row owner blind review, audit lock, and predetermined analysis are complete under D-033/D-034. See [the supplemental analysis](SUPPLEMENTAL_CHALLENGERS.md). The D-028, [mmBERT](../week12/MMBERT_MODEL_CARD_DRAFT.md), and [Qwen](../week12/QWEN_ADAPTER_CARD_DRAFT.md) cards and [second results-post draft](RESULTS_BLOG_DRAFT_V2.md) remain drafts. The owner chose to package all eight evaluated artifacts locally; the [Week 12 release inventory](../week12/RELEASE_PACKAGE.md) records the verified family archives. No weights, separate dataset package, or post have been published from this closeout.
 
 ## Verified upstream records
 

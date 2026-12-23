@@ -27,3 +27,21 @@ The report includes cross-class score ties and source-specific AUROCs where a so
 The separate 300-row owner review disagreed with upstream labels on 34 rows and flagged 114 name-only ambiguities and eight possible Atlas overlaps. Those 300 rows are **in the unscored holdout**, not in this table, so their label changes cannot be applied to the 2,000 scored pairs. The result supports an exploratory statement that the fine-tuned Qwen pair scores rank this selected Pairs v1 sample more consistently with its raw labels than D-028 does. It does not establish verified identity accuracy, independent generalization, a 1%-FPR operating point, whole-list screening performance, or deployment cost.
 
 The stronger D-042 evaluation still requires an independent review of the fixed 59-row packet, any triggered expansion, overlap/source resolution, and a new lock before touching the 6,000 held-out pairs. No independent reviewer is currently available. Keep the holdout sealed and the original Gate 3 test passes closed. For Week 10, the BF16, float32-head, and accelerated Transformers active-Qwen gates failed; D-046 calls for a D-028 active endpoint with Qwen shadow output before deployed load measurements.
+
+## Post-hoc pair F1 diagnostic (2026-11-14)
+
+The original study locked AUROC without a match/no-match cutoff. At the owner's request, a separate [diagnostic report](../../data/results/phase3_opensanctions_f1_diagnostic.json) computes F1 from the **same saved 2,000 scores and raw upstream labels**, without rescoring models or opening the 6,000-pair holdout. For each method and person/organization stratum, five deterministic folds keep exact-name allocation groups together. Each fold uses the other four folds to select the F1-maximizing cutoff, then applies that cutoff to its held-out pairs. The table pools those out-of-fold predictions. To reproduce, run `python3 scripts/phase3_opensanctions_f1_diagnostic.py` in a scratch copy: the script writes its output to the saved report path.
+
+The [original diagnostic source](phase3_opensanctions_f1_diagnostic_20261114.txt) is preserved exactly as hashed in the saved report. The active script was reformatted on 2026-12-20; a scratch run reproduced every saved field except the script's own hash, without overwriting the historical report.
+
+| Method | Person F1 | Organization F1 |
+|---|---:|---:|
+| D-028 encoder | 0.719 | 0.754 |
+| mmBERT encoder | 0.763 | 0.797 |
+| Qwen zero-shot | 0.808 | 0.879 |
+| Qwen one-epoch SFT | 0.835 | 0.902 |
+| Qwen three-epoch SFT | 0.833 | 0.907 |
+| Jaro-Winkler | 0.749 | 0.805 |
+| Token-set | 0.814 | 0.804 |
+
+These are post-hoc exploratory pair-classification numbers on deliberately balanced 50/50 strata. The cutoffs differ by method, stratum, and fold; they are not a single deployable policy. F1 depends on match prevalence, and the dataset's original labels have the review caveats above. This diagnostic does not change the locked AUROC result, validate a 1%-FPR point, or establish real-traffic precision.
