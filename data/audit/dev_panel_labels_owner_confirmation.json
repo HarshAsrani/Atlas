@@ -1,0 +1,10 @@
+{
+  "confirmed_on": "2026-12-22",
+  "statement": "The project owner stated they had reviewed and accepted all 553 development-panel labels, names and reasons. The date and method of the underlying review were not recorded.",
+  "original_file": "data/audit/dev_panel_labels.csv",
+  "original_sha256": "f1cd2e5dd97964828185b7302c22af77d0d07d67857115bb7c5dfe375478dbf0",
+  "confirmed_file": "data/audit/dev_panel_labels_owner_confirmed.csv",
+  "confirmed_sha256": "b30b2aafec0a0ae4c9a121cdb52ce5581e25b0832146e563b602ca4af38754bc",
+  "rows": 553,
+  "note": "Original label, confidence, source and reason fields are unchanged. The original source field records historical provenance; owner_review_status records the subsequent confirmation."
+}

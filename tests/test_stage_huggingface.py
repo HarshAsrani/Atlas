@@ -35,13 +35,18 @@ def test_stage_checks_hashes_and_never_overwrites(tmp_path):
         )
     )
     (tmp_path / "data/LICENSE.md").write_text("license")
+    (tmp_path / "LICENSE").write_text("apache")
     for group in ("d028", "mmbert", "qwen", "dataset"):
         path = tmp_path / "huggingface" / group
         path.mkdir()
         (path / "README.md").write_text(group)
+    (tmp_path / "huggingface/mmbert/UPSTREAM_MMBERT_LICENSE").write_text("mit notice")
     output = tmp_path / "staged"
     assert stage(tmp_path, output) == (8, 1)
     assert (output / "dataset/data/pairs/test.csv").read_bytes() == b"test"
+    assert (output / "mmbert/UPSTREAM_MMBERT_LICENSE").read_text() == "mit notice"
+    for group in ("d028", "mmbert", "qwen"):
+        assert (output / group / "LICENSE").read_text() == "apache"
     with pytest.raises(FileExistsError):
         stage(tmp_path, output)
     data.write_bytes(b"fail")

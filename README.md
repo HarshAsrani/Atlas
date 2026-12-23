@@ -29,4 +29,4 @@ The original and supplemental test scorers are closed. Recheck their saved artif
 
 ## License and status
 
-Atlas-authored code and documentation use [Apache-2.0](LICENSE); specified generated benchmark material uses [CC BY 4.0](data/LICENSE.md), subject to source rights. Model checkpoints have separate upstream obligations and their outbound terms remain to be chosen. An older OpenSanctions CSV remains in Git history under CC BY-NC terms and should be reviewed before public release. The model weights and separate Hugging Face packages are not yet published.
+Atlas-authored code and documentation use [Apache-2.0](LICENSE); specified generated benchmark material uses [CC BY 4.0](data/LICENSE.md), subject to source rights. Atlas model checkpoints use Apache-2.0 with applicable upstream notices retained. An older OpenSanctions CSV remains in Git history under CC BY-NC terms. The model weights and separate Hugging Face packages are not yet published.

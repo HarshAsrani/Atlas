@@ -28,6 +28,14 @@
       "bytes": 66390,
       "sha256": "f1cd2e5dd97964828185b7302c22af77d0d07d67857115bb7c5dfe375478dbf0"
     },
+    "data/audit/dev_panel_labels_owner_confirmation.json": {
+      "bytes": 740,
+      "sha256": "cbf0dd35c19c4581f0b02538259979761733d22eb90811f0ba34860131702478"
+    },
+    "data/audit/dev_panel_labels_owner_confirmed.csv": {
+      "bytes": 84683,
+      "sha256": "b30b2aafec0a0ae4c9a121cdb52ce5581e25b0832146e563b602ca4af38754bc"
+    },
     "data/audit/dev_pool_key.csv": {
       "bytes": 12236,
       "sha256": "081afcc7ed50e7a7b5a0d2a0e4dc3d800625bf9c9e195ada7298530a99a3d5df"
@@ -225,5 +233,5 @@
       "sha256": "2586644b3a30befdf77505da5c095f2c345e7a448f926e3ac53861106b9530fc"
     }
   },
-  "purpose": "Local draft; file-level review required before publication"
+  "purpose": "Owner-reviewed Atlas benchmark files selected for the Hugging Face dataset."
 }

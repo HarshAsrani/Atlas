@@ -1,0 +1,554 @@
+name_id,same_entity,confidence,source,reason,owner_review_status,owner_confirmation_date
+N00002,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N00006,no,high,"model draft, accepted by owner","shares a name part, but the given names differ",reviewed_and_accepted,2026-12-22
+N00013,no,high,"model draft, accepted by owner","shares a name part, but the given names differ",reviewed_and_accepted,2026-12-22
+N00015,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N00023,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N00025,no,high,"model draft, accepted by owner","shares a name part, but the given names differ",reviewed_and_accepted,2026-12-22
+N00027,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N00028,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N00045,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N00049,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N00055,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N00075,no,high,"model draft, NOT reviewed by owner","shares a name part, but the given names differ",reviewed_and_accepted,2026-12-22
+N00081,no,high,"model draft, accepted by owner","shares a name part, but the given names differ",reviewed_and_accepted,2026-12-22
+N00091,yes,owner,owner label,not enough difference Muhammad could be immaterial part of name and a significantly different first name is missing,reviewed_and_accepted,2026-12-22
+N00104,no,high,"model draft, accepted by owner","shares a name part, but the given names differ",reviewed_and_accepted,2026-12-22
+N00110,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N00114,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N00119,no,high,"model draft, accepted by owner","shares a name part, but the given names differ",reviewed_and_accepted,2026-12-22
+N00123,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N00124,no,high,"model draft, accepted by owner","shares a name part, but the given names differ",reviewed_and_accepted,2026-12-22
+N00125,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N00126,no,high,"model draft, accepted by owner","shares a name part, but the given names differ",reviewed_and_accepted,2026-12-22
+N00133,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N00136,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N00138,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N00139,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N00140,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N00155,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N00161,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N00162,no,high,"model draft, accepted by owner","shares a name part, but the given names differ",reviewed_and_accepted,2026-12-22
+N00164,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N00176,no,high,"model draft, accepted by owner","shares a name part, but the given names differ",reviewed_and_accepted,2026-12-22
+N00180,no,high,"model draft, accepted by owner","shares a name part, but the given names differ",reviewed_and_accepted,2026-12-22
+N00184,no,high,"model draft, accepted by owner","shares a name part, but the given names differ",reviewed_and_accepted,2026-12-22
+N00186,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N00187,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N00188,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N00189,no,high,"model draft, accepted by owner","shares a name part, but the given names differ",reviewed_and_accepted,2026-12-22
+N00200,no,high,"model draft, accepted by owner","shares a name part, but the given names differ",reviewed_and_accepted,2026-12-22
+N00209,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N00213,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N00226,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N00227,no,high,"model draft, accepted by owner","shares a name part, but the given names differ",reviewed_and_accepted,2026-12-22
+N00228,no,high,"model draft, accepted by owner","shares a name part, but the given names differ",reviewed_and_accepted,2026-12-22
+N00230,no,high,"model draft, NOT reviewed by owner",no meaningful overlap with any candidate,reviewed_and_accepted,2026-12-22
+N00239,no,high,"model draft, NOT reviewed by owner","shares a name part, but the given names differ",reviewed_and_accepted,2026-12-22
+N00243,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N00244,no,high,"model draft, accepted by owner","shares a name part, but the given names differ",reviewed_and_accepted,2026-12-22
+N00254,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N00255,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N00259,no,high,"model draft, accepted by owner","shares a name part, but the given names differ",reviewed_and_accepted,2026-12-22
+N00261,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N00266,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N00270,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N00272,no,high,"model draft, accepted by owner","shares a name part, but the given names differ",reviewed_and_accepted,2026-12-22
+N00274,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N00275,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N00290,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N00293,no,high,"model draft, accepted by owner","shares a name part, but the given names differ",reviewed_and_accepted,2026-12-22
+N00296,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N00314,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N00324,no,owner,owner label,significantly different names,reviewed_and_accepted,2026-12-22
+N00326,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N00341,yes,low,"model draft, accepted by owner","query adds a first name to Tay ZA; same core name, needs more information",reviewed_and_accepted,2026-12-22
+N00344,no,high,"model draft, NOT reviewed by owner","shares a name part, but the given names differ",reviewed_and_accepted,2026-12-22
+N00348,no,high,"model draft, NOT reviewed by owner","shares a name part, but the given names differ",reviewed_and_accepted,2026-12-22
+N00352,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N00354,no,high,"model draft, accepted by owner","shares a name part, but the given names differ",reviewed_and_accepted,2026-12-22
+N00368,no,high,"model draft, accepted by owner","shares a name part, but the given names differ",reviewed_and_accepted,2026-12-22
+N00374,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N00375,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N00385,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N00390,no,high,"model draft, NOT reviewed by owner","shares a name part, but the given names differ",reviewed_and_accepted,2026-12-22
+N00391,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N00409,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N00410,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N00418,no,high,"model draft, accepted by owner","shares a name part, but the given names differ",reviewed_and_accepted,2026-12-22
+N00425,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N00430,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N00436,no,owner,owner label,significantly different first names,reviewed_and_accepted,2026-12-22
+N00440,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N00442,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N00455,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N00456,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N00465,no,high,"model draft, accepted by owner","shares a name part, but the given names differ",reviewed_and_accepted,2026-12-22
+N00467,no,high,"model draft, accepted by owner","shares a name part, but the given names differ",reviewed_and_accepted,2026-12-22
+N00468,no,high,"model draft, accepted by owner","shares a name part, but the given names differ",reviewed_and_accepted,2026-12-22
+N00470,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N00476,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N00479,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N00490,no,owner,owner label,significantly different first names,reviewed_and_accepted,2026-12-22
+N00491,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N00493,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N00499,yes,owner,owner label,same name with different spelling,reviewed_and_accepted,2026-12-22
+N00504,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N00513,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N00515,yes,high,"model draft, pooled review, not yet reviewed by owner",AHMMED is a spelling of AHMAD; same first name Ayman,reviewed_and_accepted,2026-12-22
+N00524,no,owner,owner label,significantly different first names,reviewed_and_accepted,2026-12-22
+N00525,no,high,"model draft, accepted by owner","shares a name part, but the given names differ",reviewed_and_accepted,2026-12-22
+N00532,no,high,"model draft, accepted by owner","shares a name part, but the given names differ",reviewed_and_accepted,2026-12-22
+N00538,no,high,"model draft, NOT reviewed by owner",no meaningful overlap with any candidate,reviewed_and_accepted,2026-12-22
+N00566,yes,low,"model draft, accepted by owner",query adds a first name to Abdul BASEER; same core name,reviewed_and_accepted,2026-12-22
+N00569,no,high,"model draft, NOT reviewed by owner","shares a name part, but the given names differ",reviewed_and_accepted,2026-12-22
+N00575,no,high,"model draft, NOT reviewed by owner","shares a name part, but the given names differ",reviewed_and_accepted,2026-12-22
+N00579,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N00586,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N00591,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N00595,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N00596,no,high,"model draft, accepted by owner","shares a name part, but the given names differ",reviewed_and_accepted,2026-12-22
+N00597,yes,high,"model draft, pooled review, not yet reviewed by owner",Ostrovsky/Ostrowsky/Ostrousky are spellings of one surname; same first name,reviewed_and_accepted,2026-12-22
+N00602,yes,low,"model draft, accepted by owner",Seyyed is an honorific; surname YAZBAK matches Muhammad YAZBAK/YAZBIK,reviewed_and_accepted,2026-12-22
+N00603,yes,low,"model draft, pooled review, not yet reviewed by owner",Zada ~ ZADEH; Mohammad Reza matches; query lacks NASSER,reviewed_and_accepted,2026-12-22
+N00609,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N00610,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N00612,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N00622,yes,low,"model draft, pooled review, not yet reviewed by owner",same first name Yan; surname O could be a truncation of GAO,reviewed_and_accepted,2026-12-22
+N00632,yes,low,"model draft, pooled review, not yet reviewed by owner",query adds a first name to Abdul BASEER; same core name,reviewed_and_accepted,2026-12-22
+N00646,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N00664,no,high,"model draft, accepted by owner","shares a name part, but the given names differ",reviewed_and_accepted,2026-12-22
+N00673,no,high,"model draft, accepted by owner","shares a name part, but the given names differ",reviewed_and_accepted,2026-12-22
+N00689,no,high,"model draft, NOT reviewed by owner","shares a name part, but the given names differ",reviewed_and_accepted,2026-12-22
+N00696,no,high,"model draft, accepted by owner","shares a name part, but the given names differ",reviewed_and_accepted,2026-12-22
+N00703,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N00705,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N00707,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N00708,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N00723,no,high,"model draft, accepted by owner","shares a name part, but the given names differ",reviewed_and_accepted,2026-12-22
+N00735,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N00737,no,high,"model draft, NOT reviewed by owner","shares a name part, but the given names differ",reviewed_and_accepted,2026-12-22
+N00744,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N00746,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N00747,no,high,"model draft, accepted by owner","shares a name part, but the given names differ",reviewed_and_accepted,2026-12-22
+N00753,yes,high,"model draft, NOT reviewed by owner",same core KHEDMATI; INDUSTRIES is generic,reviewed_and_accepted,2026-12-22
+N00759,yes,high,"model draft, pooled review, not yet reviewed by owner",same core GEOS; only legal form differs,reviewed_and_accepted,2026-12-22
+N00762,yes,high,"model draft, pooled review, not yet reviewed by owner",same core CHADORMALU; legal form and descriptors differ,reviewed_and_accepted,2026-12-22
+N00763,yes,high,"model draft, accepted by owner",same core GAVIOTAS; OTVETSTVENNOSTIU (liability) is a legal-form word,reviewed_and_accepted,2026-12-22
+N00766,yes,high,"model draft, pooled review, not yet reviewed by owner",same core ARDAL; only legal form differs,reviewed_and_accepted,2026-12-22
+N00768,yes,low,"model draft, pooled review, not yet reviewed by owner",same core PUNTO; FARMACEUTICO is a descriptor,reviewed_and_accepted,2026-12-22
+N00771,yes,owner,owner label,the material part hormoz is similar with the rest being filler words for companies on both,reviewed_and_accepted,2026-12-22
+N00774,no,high,"model draft, accepted by owner","shares a name part, but another material word differs",reviewed_and_accepted,2026-12-22
+N00782,yes,high,"model draft, pooled review, not yet reviewed by owner",same core MOTOJEN; only legal form differs,reviewed_and_accepted,2026-12-22
+N00785,yes,low,"model draft, pooled review, not yet reviewed by owner",same core ATBIN; ISTA TECHNICAL COMPANY not in query,reviewed_and_accepted,2026-12-22
+N00812,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N00817,yes,high,"model draft, accepted by owner",same core NAFTAN; P and COMPANY are filler,reviewed_and_accepted,2026-12-22
+N00821,yes,low,"model draft, pooled review, not yet reviewed by owner",generic word PROEKT only (project),reviewed_and_accepted,2026-12-22
+N00822,no,high,"model draft, accepted by owner",no meaningful overlap with any candidate,reviewed_and_accepted,2026-12-22
+N00823,yes,low,"model draft, pooled review, not yet reviewed by owner",generic words only (HOLDING),reviewed_and_accepted,2026-12-22
+N00826,yes,high,"model draft, pooled review, not yet reviewed by owner",same core KHOROSHAN; COMPANY/MARITIME descriptors,reviewed_and_accepted,2026-12-22
+N00835,yes,low,"model draft, pooled review, not yet reviewed by owner",generic word only (GAS),reviewed_and_accepted,2026-12-22
+N00841,no,owner,owner label,OBEDIENT is a material difference,reviewed_and_accepted,2026-12-22
+N00852,yes,low,"model draft, NOT reviewed by owner",same core STRELA; UNIVERSAL is a generic modifier,reviewed_and_accepted,2026-12-22
+N00854,no,high,"model draft, accepted by owner","shares a name part, but another material word differs",reviewed_and_accepted,2026-12-22
+N00855,yes,high,"model draft, pooled review, not yet reviewed by owner",same core JARVIS; only legal form differs,reviewed_and_accepted,2026-12-22
+N00857,yes,owner,owner label,the material part is similar with rest being filler company words,reviewed_and_accepted,2026-12-22
+N00861,yes,owner,owner label,immaterial company names are the difference need additional information,reviewed_and_accepted,2026-12-22
+N00862,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N00864,yes,low,"model draft, accepted by owner",same core KHEDMATI; GRADNJA (construction) is generic,reviewed_and_accepted,2026-12-22
+N00865,yes,high,"model draft, pooled review, not yet reviewed by owner",same core ASTAN QUDS; legal form differs,reviewed_and_accepted,2026-12-22
+N00866,yes,low,"model draft, NOT reviewed by owner",same core BIZNES-STOLITSA; NOVYE (new) is a generic modifier,reviewed_and_accepted,2026-12-22
+N00874,yes,high,"model draft, pooled review, not yet reviewed by owner",same core DOTONE; only legal form differs,reviewed_and_accepted,2026-12-22
+N00879,yes,high,"model draft, pooled review, not yet reviewed by owner",same core RASPADSKAYA; only legal form differs,reviewed_and_accepted,2026-12-22
+N00883,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N00887,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N00892,yes,low,"model draft, pooled review, not yet reviewed by owner",generic words only (GROUP),reviewed_and_accepted,2026-12-22
+N00894,no,high,"model draft, NOT reviewed by owner","shares a name part, but another material word differs",reviewed_and_accepted,2026-12-22
+N00901,yes,high,"model draft, pooled review, not yet reviewed by owner",same core STRELA; stray letter K and legal form differ,reviewed_and_accepted,2026-12-22
+N00903,yes,owner,owner label,similar material name need additional information,reviewed_and_accepted,2026-12-22
+N00905,no,high,"model draft, accepted by owner","shares a name part, but another material word differs",reviewed_and_accepted,2026-12-22
+N00916,no,high,"model draft, accepted by owner","shares a name part, but another material word differs",reviewed_and_accepted,2026-12-22
+N00922,yes,low,"model draft, pooled review, not yet reviewed by owner",generic word only (ITHALAT = import),reviewed_and_accepted,2026-12-22
+N00924,yes,high,"model draft, accepted by owner",same core OPTRON; only legal form differs,reviewed_and_accepted,2026-12-22
+N00926,yes,low,"model draft, pooled review, not yet reviewed by owner",same core STANKO; DWC-LLC is a legal/zone label,reviewed_and_accepted,2026-12-22
+N00933,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N00936,no,high,"model draft, NOT reviewed by owner","shares a name part, but another material word differs",reviewed_and_accepted,2026-12-22
+N00940,yes,high,"model draft, pooled review, not yet reviewed by owner",same core URALREDMET; only legal form differs,reviewed_and_accepted,2026-12-22
+N00942,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N00945,yes,high,"model draft, pooled review, not yet reviewed by owner",same core NOVILAB; only legal form/MOBILE differ,reviewed_and_accepted,2026-12-22
+N00947,yes,low,"model draft, pooled review, not yet reviewed by owner",DENIZ ~ DENISE; one-letter spelling difference,reviewed_and_accepted,2026-12-22
+N00950,no,high,"model draft, NOT reviewed by owner","shares a name part, but another material word differs",reviewed_and_accepted,2026-12-22
+N00951,yes,high,"model draft, pooled review, not yet reviewed by owner",same core AKKERMANN; descriptors/legal form differ,reviewed_and_accepted,2026-12-22
+N00954,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N00963,no,high,"model draft, accepted by owner","shares a name part, but another material word differs",reviewed_and_accepted,2026-12-22
+N00966,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N00974,no,high,"model draft, accepted by owner","shares a name part, but another material word differs",reviewed_and_accepted,2026-12-22
+N00980,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N00981,no,high,"model draft, NOT reviewed by owner","shares a name part, but another material word differs",reviewed_and_accepted,2026-12-22
+N00987,no,high,"model draft, accepted by owner","shares a name part, but another material word differs",reviewed_and_accepted,2026-12-22
+N00992,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N00994,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N00995,yes,high,"model draft, pooled review, not yet reviewed by owner",same core PRECIOUS; BULLION is a descriptor,reviewed_and_accepted,2026-12-22
+N01005,no,high,"model draft, accepted by owner",no meaningful overlap with any candidate,reviewed_and_accepted,2026-12-22
+N01007,yes,low,"model draft, pooled review, not yet reviewed by owner",generic word only (EQTESAD = economy),reviewed_and_accepted,2026-12-22
+N01008,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N01020,yes,high,"model draft, NOT reviewed by owner",OBSHCHESTVO S OGRANICHENNOI OTVETSTVENNOSTYU is the Russian long form of LLC,reviewed_and_accepted,2026-12-22
+N01027,yes,high,"model draft, accepted by owner",same core KODO-KAI; CAPITAL is generic,reviewed_and_accepted,2026-12-22
+N01030,yes,high,"model draft, accepted by owner",same core SUPERCHIP; CONTRATISTAS (contractors) is a generic word,reviewed_and_accepted,2026-12-22
+N01034,yes,low,"model draft, pooled review, not yet reviewed by owner",generic word only (ROBOTICS),reviewed_and_accepted,2026-12-22
+N01043,yes,high,"model draft, pooled review, not yet reviewed by owner",same core PROMTEKHNOLOGIYA; PROPERTY is a descriptor,reviewed_and_accepted,2026-12-22
+N01048,yes,low,"model draft, pooled review, not yet reviewed by owner",generic word only (AERO),reviewed_and_accepted,2026-12-22
+N01062,yes,owner,owner label,immaterial company names differ,reviewed_and_accepted,2026-12-22
+N01068,yes,high,"model draft, accepted by owner",same core BYSTROBANK; only legal form differs,reviewed_and_accepted,2026-12-22
+N01075,yes,low,"model draft, pooled review, not yet reviewed by owner",generic word only (MILITARY),reviewed_and_accepted,2026-12-22
+N01077,no,high,"model draft, accepted by owner","shares a name part, but another material word differs",reviewed_and_accepted,2026-12-22
+N01078,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N01083,yes,owner,owner label,similar enough to investigate,reviewed_and_accepted,2026-12-22
+N01084,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N01086,yes,high,"model draft, pooled review, not yet reviewed by owner",same core JALA; GRUPO and LOGISTICA are descriptors,reviewed_and_accepted,2026-12-22
+N01099,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N01101,yes,high,"model draft, accepted by owner",same core ADDITIVE; TECHNOLOGY is generic,reviewed_and_accepted,2026-12-22
+N01107,yes,high,"model draft, pooled review, not yet reviewed by owner",same core BODECARNE; only legal form differs,reviewed_and_accepted,2026-12-22
+N01114,yes,high,"model draft, pooled review, not yet reviewed by owner",same core SUZAN; descriptors differ,reviewed_and_accepted,2026-12-22
+N01122,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N01124,no,owner,owner label,warriors is a material difference for companies,reviewed_and_accepted,2026-12-22
+N01127,yes,high,"model draft, NOT reviewed by owner",same core IMPAN-COL; PROEKTY (projects) is generic,reviewed_and_accepted,2026-12-22
+N01136,no,high,"model draft, accepted by owner","shares a name part, but another material word differs",reviewed_and_accepted,2026-12-22
+N01140,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N01143,yes,low,"model draft, pooled review, not yet reviewed by owner",same core CHONSURIM; REPAIR is a descriptor,reviewed_and_accepted,2026-12-22
+N01146,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N01147,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N01151,yes,high,"model draft, NOT reviewed by owner",same core PETROLIANCE; only legal form and TRADING differ,reviewed_and_accepted,2026-12-22
+N01154,yes,high,"model draft, pooled review, not yet reviewed by owner",same core IHAG; only legal form differs,reviewed_and_accepted,2026-12-22
+N01155,no,high,"model draft, accepted by owner","shares a name part, but another material word differs",reviewed_and_accepted,2026-12-22
+N01156,no,high,"model draft, accepted by owner","shares a name part, but another material word differs",reviewed_and_accepted,2026-12-22
+N01162,yes,low,"model draft, pooled review, not yet reviewed by owner",generic word only (IMPORT),reviewed_and_accepted,2026-12-22
+N01164,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N01178,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N01180,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N01183,yes,low,"model draft, pooled review, not yet reviewed by owner",generic word only (INSTRUMENTS),reviewed_and_accepted,2026-12-22
+N01184,no,high,"model draft, accepted by owner","shares a name part, but another material word differs",reviewed_and_accepted,2026-12-22
+N01185,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N01190,yes,low,"model draft, accepted by owner",core DIGITAL is a generic word; many candidates share it,reviewed_and_accepted,2026-12-22
+N01192,no,high,"model draft, accepted by owner","shares a name part, but another material word differs",reviewed_and_accepted,2026-12-22
+N01195,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N01198,yes,low,"model draft, pooled review, not yet reviewed by owner",generic word only (INVESTMENTS),reviewed_and_accepted,2026-12-22
+N01206,yes,high,"model draft, pooled review, not yet reviewed by owner",Mohammed ~ Mohammad Reza; same surname RAHBAR MADANI,reviewed_and_accepted,2026-12-22
+N01209,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N01212,no,high,"model draft, accepted by owner","shares a name part, but the given names differ",reviewed_and_accepted,2026-12-22
+N01213,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N01223,no,owner,owner label,significantly different first names,reviewed_and_accepted,2026-12-22
+N01225,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N01227,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N01233,yes,owner,owner label,similar first and last name with only middle name different,reviewed_and_accepted,2026-12-22
+N01239,no,high,"model draft, NOT reviewed by owner","shares a name part, but the given names differ",reviewed_and_accepted,2026-12-22
+N01240,no,high,"model draft, accepted by owner","shares a name part, but the given names differ",reviewed_and_accepted,2026-12-22
+N01241,no,high,"model draft, NOT reviewed by owner","shares a name part, but the given names differ",reviewed_and_accepted,2026-12-22
+N01248,no,high,"model draft, accepted by owner","shares a name part, but the given names differ",reviewed_and_accepted,2026-12-22
+N01250,no,high,"model draft, accepted by owner","shares a name part, but the given names differ",reviewed_and_accepted,2026-12-22
+N01266,yes,low,"model draft, pooled review, not yet reviewed by owner",Ameneh ~ Ameen (one-letter-pair difference); same surname AHMED,reviewed_and_accepted,2026-12-22
+N01279,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N01282,no,high,"model draft, accepted by owner","shares a name part, but the given names differ",reviewed_and_accepted,2026-12-22
+N01289,no,high,"model draft, NOT reviewed by owner","shares a name part, but the given names differ",reviewed_and_accepted,2026-12-22
+N01291,no,owner,owner label,significantly different first names,reviewed_and_accepted,2026-12-22
+N01292,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N01293,no,owner,owner label,significantly different first names,reviewed_and_accepted,2026-12-22
+N01304,no,high,"model draft, accepted by owner","shares a name part, but the given names differ",reviewed_and_accepted,2026-12-22
+N01310,no,high,"model draft, accepted by owner","shares a name part, but the given names differ",reviewed_and_accepted,2026-12-22
+N01317,no,owner,owner label,significantly different first names,reviewed_and_accepted,2026-12-22
+N01330,yes,high,"model draft, pooled review, not yet reviewed by owner",Abu is a kunya prefix; Mohammed AL-ATIFI matches,reviewed_and_accepted,2026-12-22
+N01341,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N01352,no,owner,owner label,significantly different first names,reviewed_and_accepted,2026-12-22
+N01356,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N01360,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N01361,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N01367,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N01369,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N01377,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N01382,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N01394,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N01395,no,high,"model draft, NOT reviewed by owner","shares a name part, but the given names differ",reviewed_and_accepted,2026-12-22
+N01397,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N01398,no,high,"model draft, accepted by owner","shares a name part, but the given names differ",reviewed_and_accepted,2026-12-22
+N01401,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N01414,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N01419,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N01420,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N01429,no,owner,owner label,significantly different first names,reviewed_and_accepted,2026-12-22
+N01440,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N01441,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N01444,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N01446,no,high,"model draft, NOT reviewed by owner","shares a name part, but the given names differ",reviewed_and_accepted,2026-12-22
+N01453,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N01462,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N01466,no,high,"model draft, accepted by owner","shares a name part, but the given names differ",reviewed_and_accepted,2026-12-22
+N01479,no,high,"model draft, accepted by owner","shares a name part, but the given names differ",reviewed_and_accepted,2026-12-22
+N01481,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N01482,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N01486,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N01491,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N01502,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N01508,no,owner,owner label,significantly different first names,reviewed_and_accepted,2026-12-22
+N01513,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N01526,yes,high,"model draft, accepted by owner",Aleksejs is a spelling of Alexei/Alexey; same surname DYUMIN,reviewed_and_accepted,2026-12-22
+N01531,no,owner,owner label,significantly different first names,reviewed_and_accepted,2026-12-22
+N01533,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N01539,no,high,"model draft, accepted by owner","shares a name part, but the given names differ",reviewed_and_accepted,2026-12-22
+N01540,no,high,"model draft, accepted by owner","shares a name part, but the given names differ",reviewed_and_accepted,2026-12-22
+N01543,no,high,"model draft, accepted by owner","shares a name part, but the given names differ",reviewed_and_accepted,2026-12-22
+N01549,no,high,"model draft, accepted by owner","shares a name part, but the given names differ",reviewed_and_accepted,2026-12-22
+N01551,no,high,"model draft, accepted by owner","shares a name part, but the given names differ",reviewed_and_accepted,2026-12-22
+N01553,yes,owner,owner label,different first names but additional information might be needed,reviewed_and_accepted,2026-12-22
+N01554,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N01562,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N01572,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N01578,no,high,"model draft, accepted by owner","shares a name part, but the given names differ",reviewed_and_accepted,2026-12-22
+N01584,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N01589,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N01594,yes,owner,owner label,different first names but additional information might be needed,reviewed_and_accepted,2026-12-22
+N01609,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N01616,no,high,"model draft, NOT reviewed by owner","shares a name part, but the given names differ",reviewed_and_accepted,2026-12-22
+N01617,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N01619,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N01626,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N01632,no,high,"model draft, accepted by owner","shares a name part, but the given names differ",reviewed_and_accepted,2026-12-22
+N01633,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N01640,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N01644,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N01647,no,high,"model draft, accepted by owner","shares a name part, but the given names differ",reviewed_and_accepted,2026-12-22
+N01650,no,high,"model draft, accepted by owner","shares a name part, but the given names differ",reviewed_and_accepted,2026-12-22
+N01670,no,high,"model draft, accepted by owner","shares a name part, but the given names differ",reviewed_and_accepted,2026-12-22
+N01672,no,high,"model draft, accepted by owner","shares a name part, but the given names differ",reviewed_and_accepted,2026-12-22
+N01678,yes,low,"model draft, pooled review, not yet reviewed by owner",Seyed is an honorific; IM may be a truncation of IMANI,reviewed_and_accepted,2026-12-22
+N01692,no,high,"model draft, accepted by owner","shares a name part, but the given names differ",reviewed_and_accepted,2026-12-22
+N01702,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N01710,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N01713,yes,low,"model draft, accepted by owner",query adds a first name to Abdul BASEER; same core name,reviewed_and_accepted,2026-12-22
+N01719,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N01723,yes,high,"model draft, pooled review, not yet reviewed by owner",Abud ~ Abu; same surname ABDALLAH,reviewed_and_accepted,2026-12-22
+N01733,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N01735,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N01737,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N01738,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N01746,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N01748,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N01758,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N01780,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N01787,no,high,"model draft, accepted by owner","shares a name part, but the given names differ",reviewed_and_accepted,2026-12-22
+N01789,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N01792,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N01796,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N01800,no,high,"model draft, accepted by owner","shares a name part, but the given names differ",reviewed_and_accepted,2026-12-22
+N01811,no,high,"model draft, accepted by owner","shares a name part, but the given names differ",reviewed_and_accepted,2026-12-22
+N01816,no,high,"model draft, accepted by owner","shares a name part, but another material word differs",reviewed_and_accepted,2026-12-22
+N01818,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N01827,no,high,"model draft, accepted by owner","shares a name part, but the given names differ",reviewed_and_accepted,2026-12-22
+N01829,no,high,"model draft, accepted by owner","shares a name part, but the given names differ",reviewed_and_accepted,2026-12-22
+N01833,no,high,"model draft, accepted by owner","shares a name part, but the given names differ",reviewed_and_accepted,2026-12-22
+N01852,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N01855,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N01858,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N01862,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N01865,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N01868,yes,high,"model draft, pooled review, not yet reviewed by owner",Husayn ~ Hosein (spelling variant); same surname ABDOLRAHIMI,reviewed_and_accepted,2026-12-22
+N01880,no,high,"model draft, accepted by owner","shares a name part, but the given names differ",reviewed_and_accepted,2026-12-22
+N01884,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N01890,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N01896,no,high,"model draft, NOT reviewed by owner","shares a name part, but the given names differ",reviewed_and_accepted,2026-12-22
+N01899,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N01903,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N01905,no,high,"model draft, accepted by owner","shares a name part, but the given names differ",reviewed_and_accepted,2026-12-22
+N01913,no,high,"model draft, accepted by owner","shares a name part, but the given names differ",reviewed_and_accepted,2026-12-22
+N01914,no,high,"model draft, accepted by owner","shares a name part, but the given names differ",reviewed_and_accepted,2026-12-22
+N01917,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N01921,no,high,"model draft, accepted by owner","shares a name part, but the given names differ",reviewed_and_accepted,2026-12-22
+N01923,yes,low,"model draft, pooled review, not yet reviewed by owner",query adds a first name to Abdul BASEER; same core name,reviewed_and_accepted,2026-12-22
+N01928,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N01930,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N01938,no,high,"model draft, accepted by owner","shares a name part, but the given names differ",reviewed_and_accepted,2026-12-22
+N01939,no,high,"model draft, accepted by owner","shares a name part, but the given names differ",reviewed_and_accepted,2026-12-22
+N01943,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N01956,no,high,"model draft, accepted by owner","shares a name part, but the given names differ",reviewed_and_accepted,2026-12-22
+N01964,no,high,"model draft, NOT reviewed by owner","shares a name part, but the given names differ",reviewed_and_accepted,2026-12-22
+N01967,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N01974,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N01977,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N01981,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N01986,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N01993,no,high,"model draft, accepted by owner","shares a name part, but the given names differ",reviewed_and_accepted,2026-12-22
+N01994,yes,high,"model draft, accepted by owner",Mohammad Hossein ~ Mohammed; same surname,reviewed_and_accepted,2026-12-22
+N02000,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N02001,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N02016,yes,low,"model draft, pooled review, not yet reviewed by owner",query adds a first name to Tay ZA; same core name,reviewed_and_accepted,2026-12-22
+N02018,no,high,"model draft, accepted by owner","shares a name part, but the given names differ",reviewed_and_accepted,2026-12-22
+N02020,no,high,"model draft, accepted by owner","shares a name part, but the given names differ",reviewed_and_accepted,2026-12-22
+N02026,no,high,"model draft, accepted by owner","shares a name part, but the given names differ",reviewed_and_accepted,2026-12-22
+N02037,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N02050,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N02051,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N02053,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N02054,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N02055,no,high,"model draft, NOT reviewed by owner","shares a name part, but the given names differ",reviewed_and_accepted,2026-12-22
+N02056,no,high,"model draft, NOT reviewed by owner","shares a name part, but the given names differ",reviewed_and_accepted,2026-12-22
+N02065,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N02070,no,high,"model draft, accepted by owner",no meaningful overlap with any candidate,reviewed_and_accepted,2026-12-22
+N02076,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N02077,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N02082,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N02088,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N02090,no,high,"model draft, accepted by owner","shares a name part, but the given names differ",reviewed_and_accepted,2026-12-22
+N02092,no,high,"model draft, accepted by owner","shares a name part, but the given names differ",reviewed_and_accepted,2026-12-22
+N02107,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N02114,yes,high,"model draft, pooled review, not yet reviewed by owner",same core SAKHATRANS; SALES is a descriptor,reviewed_and_accepted,2026-12-22
+N02116,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N02126,no,high,"model draft, accepted by owner",no meaningful overlap with any candidate,reviewed_and_accepted,2026-12-22
+N02128,yes,low,"model draft, pooled review, not yet reviewed by owner",generic word only (PROEKT); TEAM is a modifier,reviewed_and_accepted,2026-12-22
+N02154,no,high,"model draft, accepted by owner",no meaningful overlap with any candidate,reviewed_and_accepted,2026-12-22
+N02160,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N02172,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N02184,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N02187,yes,low,"model draft, pooled review, not yet reviewed by owner",same core GALAPAGOS; KB (design bureau) is a descriptor,reviewed_and_accepted,2026-12-22
+N02200,yes,low,"model draft, pooled review, not yet reviewed by owner",generic word only (STANKOZAVOD); EA is extra,reviewed_and_accepted,2026-12-22
+N02213,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N02219,yes,low,"model draft, pooled review, not yet reviewed by owner",same core EMSYSTECH; extra words are generic descriptors,reviewed_and_accepted,2026-12-22
+N02220,yes,high,"model draft, pooled review, not yet reviewed by owner",same core INKOTEKH; ARQUITECTONICO is a descriptor,reviewed_and_accepted,2026-12-22
+N02223,no,high,"model draft, NOT reviewed by owner","shares a name part, but another material word differs",reviewed_and_accepted,2026-12-22
+N02236,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N02238,no,high,"model draft, accepted by owner","shares a name part, but another material word differs",reviewed_and_accepted,2026-12-22
+N02240,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N02249,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N02253,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N02282,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N02283,no,high,"model draft, NOT reviewed by owner","shares a name part, but another material word differs",reviewed_and_accepted,2026-12-22
+N02290,yes,low,"model draft, pooled review, not yet reviewed by owner",same core NEMAN; FUELS is a descriptor,reviewed_and_accepted,2026-12-22
+N02293,no,high,"model draft, accepted by owner","shares a name part, but another material word differs",reviewed_and_accepted,2026-12-22
+N02295,no,high,"model draft, accepted by owner","shares a name part, but another material word differs",reviewed_and_accepted,2026-12-22
+N02305,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N02312,yes,owner,owner label,ticaret means trading which could lead to it being materially similar,reviewed_and_accepted,2026-12-22
+N02313,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N02322,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N02329,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N02330,yes,high,"model draft, pooled review, not yet reviewed by owner",same core ZORSECURITY; UNION is generic,reviewed_and_accepted,2026-12-22
+N02333,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N02342,no,high,"model draft, accepted by owner","shares a name part, but another material word differs",reviewed_and_accepted,2026-12-22
+N02345,no,high,"model draft, accepted by owner","shares a name part, but another material word differs",reviewed_and_accepted,2026-12-22
+N02347,yes,low,"model draft, NOT reviewed by owner",same core NAMCHONGANG; TRADING and LOUNGE are generic,reviewed_and_accepted,2026-12-22
+N02355,no,high,"model draft, accepted by owner","shares a name part, but another material word differs",reviewed_and_accepted,2026-12-22
+N02358,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N02362,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N02363,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N02364,no,high,"model draft, NOT reviewed by owner","shares a name part, but another material word differs",reviewed_and_accepted,2026-12-22
+N02371,no,high,"model draft, accepted by owner","shares a name part, but another material word differs",reviewed_and_accepted,2026-12-22
+N02382,yes,low,"model draft, pooled review, not yet reviewed by owner",generic word only (PROEKT); WATER is a modifier,reviewed_and_accepted,2026-12-22
+N02396,no,high,"model draft, accepted by owner","shares a name part, but another material word differs",reviewed_and_accepted,2026-12-22
+N02398,no,high,"model draft, accepted by owner","shares a name part, but another material word differs",reviewed_and_accepted,2026-12-22
+N02405,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N02410,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N02413,no,owner,owner label,several names differ,reviewed_and_accepted,2026-12-22
+N02414,no,high,"model draft, accepted by owner","shares a name part, but another material word differs",reviewed_and_accepted,2026-12-22
+N02417,no,owner,owner label,several names differ,reviewed_and_accepted,2026-12-22
+N02420,yes,low,"model draft, pooled review, not yet reviewed by owner",same core ANGSTREM; OF LAMINADO is a descriptor,reviewed_and_accepted,2026-12-22
+N02422,no,high,"model draft, accepted by owner","shares a name part, but another material word differs",reviewed_and_accepted,2026-12-22
+N02433,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N02443,no,high,"model draft, accepted by owner","shares a name part, but another material word differs",reviewed_and_accepted,2026-12-22
+N02447,yes,low,"model draft, pooled review, not yet reviewed by owner",same core RAMZINEX; JET is a generic extra,reviewed_and_accepted,2026-12-22
+N02449,no,high,"model draft, accepted by owner","shares a name part, but another material word differs",reviewed_and_accepted,2026-12-22
+N02450,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N02452,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N02457,yes,low,"model draft, pooled review, not yet reviewed by owner",same core OKTAVA; NOVAYA (new) is a generic modifier,reviewed_and_accepted,2026-12-22
+N02458,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N02463,yes,low,"model draft, pooled review, not yet reviewed by owner",same core INGOSSTRAKH; T.M.G. is extra initials,reviewed_and_accepted,2026-12-22
+N02471,no,high,"model draft, accepted by owner","shares a name part, but another material word differs",reviewed_and_accepted,2026-12-22
+N02473,no,high,"model draft, accepted by owner","shares a name part, but another material word differs",reviewed_and_accepted,2026-12-22
+N02496,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N02498,no,high,"model draft, accepted by owner","shares a name part, but another material word differs",reviewed_and_accepted,2026-12-22
+N02508,no,high,"model draft, NOT reviewed by owner","shares a name part, but another material word differs",reviewed_and_accepted,2026-12-22
+N02512,no,high,"model draft, NOT reviewed by owner","shares a name part, but another material word differs",reviewed_and_accepted,2026-12-22
+N02516,no,high,"model draft, accepted by owner","shares a name part, but another material word differs",reviewed_and_accepted,2026-12-22
+N02519,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N02533,no,high,"model draft, accepted by owner","shares a name part, but another material word differs",reviewed_and_accepted,2026-12-22
+N02538,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N02539,yes,low,"model draft, pooled review, not yet reviewed by owner",same core STANKOMASH; FIRM SECURITIES are descriptors,reviewed_and_accepted,2026-12-22
+N02545,no,high,"model draft, accepted by owner","shares a name part, but another material word differs",reviewed_and_accepted,2026-12-22
+N02556,yes,low,"model draft, accepted by owner",same core ELFARO; RECONNAISSANCE is a descriptor,reviewed_and_accepted,2026-12-22
+N02557,yes,low,"model draft, accepted by owner",same core AL-AQSA; STANKOZAVOD (machine-tool plant) is a descriptor,reviewed_and_accepted,2026-12-22
+N02566,no,high,"model draft, accepted by owner",no meaningful overlap with any candidate,reviewed_and_accepted,2026-12-22
+N02570,yes,low,"model draft, accepted by owner",same core PETROPARS; OVERSEAS PROFIT YATIRIM are generic,reviewed_and_accepted,2026-12-22
+N02572,no,high,"model draft, accepted by owner","shares a name part, but another material word differs",reviewed_and_accepted,2026-12-22
+N02574,no,high,"model draft, accepted by owner","shares a name part, but another material word differs",reviewed_and_accepted,2026-12-22
+N02575,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N02586,yes,high,"model draft, pooled review, not yet reviewed by owner",same core PETROPARS; ELECTRONIC is a descriptor,reviewed_and_accepted,2026-12-22
+N02589,yes,high,"model draft, pooled review, not yet reviewed by owner",same core SG-DEVELOPMENT; PLANT is a descriptor,reviewed_and_accepted,2026-12-22
+N02590,yes,low,"model draft, pooled review, not yet reviewed by owner",same core GREMLOS; extra words are weapons/tanker descriptors,reviewed_and_accepted,2026-12-22
+N02591,no,high,"model draft, accepted by owner","shares a name part, but another material word differs",reviewed_and_accepted,2026-12-22
+N02596,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N02601,yes,low,"model draft, pooled review, not yet reviewed by owner",same core SEVMORNEFTEGEOFIZIKA; LAB descriptor and KTH extra,reviewed_and_accepted,2026-12-22
+N02606,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N02621,no,high,"model draft, NOT reviewed by owner","shares a name part, but another material word differs",reviewed_and_accepted,2026-12-22
+N02623,no,high,"model draft, accepted by owner","shares a name part, but another material word differs",reviewed_and_accepted,2026-12-22
+N02642,yes,low,"model draft, pooled review, not yet reviewed by owner",same core SELKBAF; DRUG and SHENZHEN are descriptor and place,reviewed_and_accepted,2026-12-22
+N02643,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N02646,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N02649,yes,high,"model draft, pooled review, not yet reviewed by owner",same core ZORSECURITY; BILGISAYAR (computer) is a descriptor,reviewed_and_accepted,2026-12-22
+N02651,yes,low,"model draft, pooled review, not yet reviewed by owner",same core DENKARS; extra words are descriptors,reviewed_and_accepted,2026-12-22
+N02662,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N02663,yes,low,"model draft, pooled review, not yet reviewed by owner",same core VNESHECONOMBANK; GRAPHITE-BASED is a modifier,reviewed_and_accepted,2026-12-22
+N02668,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N02672,no,high,"model draft, accepted by owner","shares a name part, but another material word differs",reviewed_and_accepted,2026-12-22
+N02674,no,high,"model draft, accepted by owner","shares a name part, but another material word differs",reviewed_and_accepted,2026-12-22
+N02683,no,high,"model draft, accepted by owner","shares a name part, but another material word differs",reviewed_and_accepted,2026-12-22
+N02693,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N02714,yes,low,"model draft, NOT reviewed by owner",same core DENKARS; PARS is a common prefix,reviewed_and_accepted,2026-12-22
+N02718,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N02731,yes,high,"model draft, pooled review, not yet reviewed by owner",same core KODO-KAI; FO is a stray token,reviewed_and_accepted,2026-12-22
+N02735,no,high,"model draft, accepted by owner","shares a name part, but another material word differs",reviewed_and_accepted,2026-12-22
+N02745,yes,high,"model draft, pooled review, not yet reviewed by owner",same core TEKHARGOS; PRIBORNYKH (instrument) is a descriptor,reviewed_and_accepted,2026-12-22
+N02747,no,high,"model draft, accepted by owner","shares a name part, but another material word differs",reviewed_and_accepted,2026-12-22
+N02753,no,high,"model draft, accepted by owner",no meaningful overlap with any candidate,reviewed_and_accepted,2026-12-22
+N02756,yes,high,"model draft, accepted by owner",same core ANKA; SANAYI (industry) and ELECTRICITY ~ ENERJI are generic,reviewed_and_accepted,2026-12-22
+N02776,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N02780,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N02782,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N02791,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N02792,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N02794,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N02798,no,high,"model draft, accepted by owner","shares a name part, but another material word differs",reviewed_and_accepted,2026-12-22
+N02806,no,high,"model draft, accepted by owner","shares a name part, but another material word differs",reviewed_and_accepted,2026-12-22
+N02808,no,high,"model draft, accepted by owner","shares a name part, but another material word differs",reviewed_and_accepted,2026-12-22
+N02811,yes,low,"model draft, pooled review, not yet reviewed by owner",same core NORILSKNIKELREMONT; C&I KOO is extra,reviewed_and_accepted,2026-12-22
+N02816,yes,low,"model draft, pooled review, not yet reviewed by owner",same core BLENDER.IO; MASAULIYATI (liability) is a legal-form word,reviewed_and_accepted,2026-12-22
+N02821,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N02824,no,high,"model draft, accepted by owner","shares a name part, but another material word differs",reviewed_and_accepted,2026-12-22
+N02839,no,high,"model draft, NOT reviewed by owner","shares a name part, but another material word differs",reviewed_and_accepted,2026-12-22
+N02843,no,owner,owner label,significantly different first names,reviewed_and_accepted,2026-12-22
+N02844,no,high,"model draft, accepted by owner","shares a name part, but another material word differs",reviewed_and_accepted,2026-12-22
+N02850,no,owner,owner label,several names differ,reviewed_and_accepted,2026-12-22
+N02851,yes,low,"model draft, pooled review, not yet reviewed by owner",same core KODO-KAI; C.A. LITHIUM are descriptors,reviewed_and_accepted,2026-12-22
+N02856,no,high,"model draft, accepted by owner","shares a name part, but another material word differs",reviewed_and_accepted,2026-12-22
+N02857,yes,high,"model draft, accepted by owner",same core BYSTROBANK; EMPRESARIAL is generic,reviewed_and_accepted,2026-12-22
+N02858,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N02861,no,high,"model draft, accepted by owner","shares a name part, but another material word differs",reviewed_and_accepted,2026-12-22
+N02864,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N02869,yes,low,"model draft, pooled review, not yet reviewed by owner",same core BELINVEST-ENGINEERING; MECHANICAL ALUMINUM are descriptors,reviewed_and_accepted,2026-12-22
+N02870,no,high,"model draft, accepted by owner","shares a name part, but another material word differs",reviewed_and_accepted,2026-12-22
+N02872,yes,high,"model draft, pooled review, not yet reviewed by owner",same core ANGSTREM-T; AEROKOSMICHESKOI (aerospace) is a descriptor,reviewed_and_accepted,2026-12-22
+N02873,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N02880,yes,high,"model draft, pooled review, not yet reviewed by owner",same core STRATIM; RESORT is a descriptor,reviewed_and_accepted,2026-12-22
+N02887,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N02889,yes,low,"model draft, accepted by owner",same core EMSYSTECH; MATERIALS and FIELD are generic,reviewed_and_accepted,2026-12-22
+N02890,no,high,"model draft, accepted by owner",no meaningful overlap with any candidate,reviewed_and_accepted,2026-12-22
+N02898,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N02908,yes,low,"model draft, pooled review, not yet reviewed by owner",same core KHAMLE-O-NAGHLE; COMPANIA is generic,reviewed_and_accepted,2026-12-22
+N02911,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N02916,yes,low,"model draft, accepted by owner",same core MORION; DEFENSE is a descriptor,reviewed_and_accepted,2026-12-22
+N02918,no,high,"model draft, accepted by owner","shares a name part, but another material word differs",reviewed_and_accepted,2026-12-22
+N02931,no,high,"model draft, accepted by owner","shares a name part, but another material word differs",reviewed_and_accepted,2026-12-22
+N02933,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N02936,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N02942,yes,low,"model draft, pooled review, not yet reviewed by owner",same core NOVGORODNEFTEPRODUCT; INNOVATIVE POWER are generic,reviewed_and_accepted,2026-12-22
+N02949,no,high,"model draft, pooled review, not yet reviewed by owner",no candidate shares the core name with a matching given name or core,reviewed_and_accepted,2026-12-22
+N02959,yes,low,"model draft, pooled review, not yet reviewed by owner",same core OPTRON; BSG is an extra acronym,reviewed_and_accepted,2026-12-22
+N02963,no,high,"model draft, accepted by owner",no meaningful overlap with any candidate,reviewed_and_accepted,2026-12-22
+N02966,yes,high,"model draft, pooled review, not yet reviewed by owner",same core ELECTROVIPRYAMITEL; LIABILITY is a legal-form word,reviewed_and_accepted,2026-12-22
+N02967,yes,high,"model draft, pooled review, not yet reviewed by owner",same core CONFERUM; NOMINEES is a descriptor,reviewed_and_accepted,2026-12-22
+N02981,no,high,"model draft, accepted by owner","shares a name part, but another material word differs",reviewed_and_accepted,2026-12-22

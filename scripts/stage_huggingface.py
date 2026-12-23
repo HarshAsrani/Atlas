@@ -71,6 +71,9 @@ def stage(root: Path, output: Path) -> tuple[int, int]:
             shutil.copy2(root / f"huggingface/{group}/README.md", target / "README.md")
         for group in ("d028", "mmbert", "qwen"):
             shutil.copy2(model_manifest, staged / group / "artifact_manifest.json")
+            shutil.copy2(root / "LICENSE", staged / group / "LICENSE")
+            for notice in (root / "huggingface" / group).glob("UPSTREAM_*"):
+                shutil.copy2(notice, staged / group / notice.name)
         shutil.copy2(dataset_manifest, staged / "dataset/artifact_manifest.json")
         shutil.copy2(root / "data/LICENSE.md", staged / "dataset/data/LICENSE.md")
         staged.rename(output)
@@ -83,7 +86,7 @@ def main() -> None:
     args = parser.parse_args()
     models, dataset = stage(ROOT, args.out.resolve())
     print(f"Staged {models} model files and {dataset} benchmark files in {args.out.resolve()}")
-    print("Local draft only: review files, model licenses, and upstream notices before upload.")
+    print("Local candidates only; this command does not upload to the Hub.")
 
 
 if __name__ == "__main__":

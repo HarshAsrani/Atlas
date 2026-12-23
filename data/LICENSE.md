@@ -4,6 +4,6 @@ Atlas-created dataset material in `data/splits/`, `data/pairs/`, `data/train/`, 
 
 When those rights apply, credit **Atlas (HarshAsrani/Atlas)**, link to [the project](https://github.com/HarshAsrani/Atlas) and the CC BY 4.0 license, and indicate if you changed the material. The [white paper](https://github.com/HarshAsrani/Atlas/blob/main/WHITE_PAPER.md) records the source snapshot, generation method, and limits.
 
-This license does not claim rights in the U.S. Treasury OFAC source files in `data/raw/`, underlying public-domain facts, third-party material, or model weights. The [OFAC Sanctions List Service](https://ofac.treasury.gov/sanctions-list-service) is the source of the names; cite it separately. The software is licensed under [Apache-2.0](../LICENSE). Model artifacts retain their applicable upstream terms.
+This license does not claim rights in the U.S. Treasury OFAC source files in `data/raw/`, underlying public-domain facts, third-party material, or model weights. Name source: U.S. Department of the Treasury, [OFAC Sanctions List Service](https://ofac.treasury.gov/sanctions-list-service), enhanced SDN snapshot dated 2026-10-15. The software and Atlas model artifacts are licensed under [Apache-2.0](https://github.com/HarshAsrani/Atlas/blob/main/LICENSE), with applicable upstream terms retained.
 
 The benchmark has not been validated for real sanctions-screening decisions. This is a research limitation, not an extra license condition.

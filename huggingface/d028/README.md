@@ -1,5 +1,6 @@
 ---
 language: multilingual
+license: apache-2.0
 library_name: transformers
 base_model: sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2
 tags:
@@ -8,7 +9,7 @@ tags:
 ---
 # Atlas D-028 name encoder
 
-Three independently trained `enc_f0`, `enc_f1`, and `enc_f2` checkpoint directories are included; no test-best seed was selected. These are research encoders, not identity verifiers or compliance systems. The outbound license for these derived weights must be selected before publication. The [upstream MiniLM model](https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2) is Apache-2.0; preserve its attribution and notices.
+Three independently trained `enc_f0`, `enc_f1`, and `enc_f2` checkpoint directories are included; no test-best seed was selected. These are research encoders, not identity verifiers or compliance systems. Atlas distributes these derived weights under Apache-2.0. The [upstream MiniLM model](https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2) is Apache-2.0; see the included upstream notice.
 
 Atlas fine-tuned the base with hard-negative triplets, weak-attack oversampling, and stacked perturbations: two epochs, batch 32, learning rate 2e-5, maximum length 48. The actual screening pipeline mean-pools and normalizes embeddings, fuses cosine with a token-set score at weight 0.25, and searches primary names and strong aliases. The checkpoint alone is not the complete screen. See Atlas's [white paper](https://github.com/HarshAsrani/Atlas/blob/main/WHITE_PAPER.md) for its recipe, data, and operating-point limits.
 

@@ -1,5 +1,6 @@
 ---
 language: multilingual
+license: apache-2.0
 library_name: transformers
 base_model: jhu-clsp/mmBERT-base
 tags:
@@ -8,7 +9,7 @@ tags:
 ---
 # Atlas mmBERT name encoder
 
-This package contains all three five-epoch checkpoints, `mmbert_base_f0` through `mmbert_base_f2`; no test-best seed was selected. These are research models, not identity verifiers or compliance systems. The outbound license for the derived weights must be chosen before publication. The [upstream mmBERT base](https://huggingface.co/jhu-clsp/mmBERT-base) lists MIT terms; preserve its attribution and notices.
+This package contains all three five-epoch checkpoints, `mmbert_base_f0` through `mmbert_base_f2`; no test-best seed was selected. These are research models, not identity verifiers or compliance systems. Atlas distributes these derived weights under Apache-2.0. The [upstream mmBERT base](https://huggingface.co/jhu-clsp/mmBERT-base) lists MIT terms; the upstream copyright and license are included.
 
 Atlas fully fine-tuned the base with the D-028 triplet recipe for five epochs, batch 32, learning rate 2e-5, and maximum length 48. The full-list screen uses mean-pooled, normalized embeddings and token-set fusion at 0.25. The checkpoint alone is not the complete screening system. The historical base revision was not recorded; the hashes below identify the saved checkpoints. See the Atlas [white paper](https://github.com/HarshAsrani/Atlas/blob/main/WHITE_PAPER.md).
 
