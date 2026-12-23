@@ -25,8 +25,8 @@ make check
 - [Hugging Face release guide](huggingface/README.md): model cards and locally staged release candidates.
 - `src/atlas/`, `scripts/`, `tests/`, and `data/`: reusable code, experiment entry points, tests, and benchmark artifacts.
 
-The original and supplemental test scorers are closed. Recheck their saved artifacts rather than rerunning them. Detailed weekly notes, experiments, and decision logs are preserved on the local `codex/research-archive` branch; that branch must also be pushed if they should be available remotely.
+The original and supplemental test scorers are closed. Recheck their saved artifacts rather than rerunning them. Detailed weekly notes, experiments, and decision logs are preserved on the [`codex/research-archive`](https://github.com/HarshAsrani/Atlas/tree/codex/research-archive) branch.
 
 ## License and status
 
-Atlas-authored code and documentation use [Apache-2.0](LICENSE); specified generated benchmark material uses [CC BY 4.0](data/LICENSE.md), subject to source rights. Atlas model checkpoints use Apache-2.0 with applicable upstream notices retained. An older OpenSanctions CSV remains in Git history under CC BY-NC terms. The model weights and separate Hugging Face packages are not yet published.
+Atlas-authored code and documentation use [Apache-2.0](LICENSE); specified generated benchmark material uses [CC BY 4.0](data/LICENSE.md), subject to source rights. Atlas model checkpoints use Apache-2.0 with applicable upstream notices retained. An older OpenSanctions CSV remains in Git history under CC BY-NC terms. The separate Hugging Face model and dataset packages are currently private.
